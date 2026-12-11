@@ -37,13 +37,11 @@ new-steps/951/951-roma-words.md; the shape approved in 608, «Домен» in 62
   template repos → card 59fa23a0 «Выполнить» `bash logs/953-release-templates.sh` (his gh key: release + pin both). After it: the proof
   (substep 5) — a fresh element born here without `--start`, his «Привет», no commit beyond the birth; then release 1.3.39 (no core build:
   nothing in app/lib/components changed). Then roll the templates to root/dqtfc (`offer`).
-- **Under discussion (Roma 653–659):** the studio's «Сайт» opens skills.sh for every skill (`siteOf`, lib/main-agent/design-skills.mjs:128);
-  he expected the author's showcase. MEASURED (logs/951-design-skill-sites.tsv, all 58 repos of 106 design skills): repo homepage 38, owner
-  site 41, ≈30 real showcases (impeccable.style, interface-design.dev/examples.html, usehallmark.com …), README demo links 5. My first
-  claim «almost none» came from 3 repos — wrong, told him. Proposal (659): «Сайт» = the repo's real homepage, else its GitHub; «Автор» = the
-  owner's site; both written into the catalog card at marking, model-free. Roma 662: he approves EVERY link himself — the list of 48 repos with
-  candidates + 11 GitHub-only sent (663–664, logs/951-design-skill-review.txt); his answer «<n><с|а|д|г|х>», unnamed = GitHub. Then: write
-  his choices into cards.jsonl (a `site` field), `siteOf` reads it, a core build after his yes, ships with 952's release.
+- **Design previews (Roma 674, 22:27 UTC):** the «Сайт» links task is CANCELLED (he looked at the sites: «полное безобразие»). New
+  direction: every design skill gets its own PREVIEW page on our side; he waits for fractera.ai's report of yesterday's design work (6
+  skills built there), then we design the storage. My proposal (675): a custom element «Витрина дизайнов» on fractera.ai
+  (designs.fractera.ai/<skill>), the studio reads its index.json live → «Превью» button only where a page exists; one shared demo page
+  for every design. Asked: one shared demo page or each skill's own. Built by fractera.ai's agent; mine — the button and the link rule.
 - Step 952 (intake only, after the weekly reset): aifa.dev's report — limit meter, a task on the limit screen, a queued message lost
   across a build, TS5097. Roma 649: not critical, no update now.
 - Owed, after that: dqtfc («Рома 2») takes v0.3.289 the same way; the rename FOR REAL on it (ask Roma the name; its agent asleep): the new
