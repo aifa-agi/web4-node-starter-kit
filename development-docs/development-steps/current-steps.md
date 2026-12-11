@@ -40,7 +40,7 @@ new-steps/951/951-roma-words.md; the shape approved in 608, «Домен» in 62
 - **954 Design previews (Roma 674, 676; brief verbatim new-steps/954/954-fractera-brief.md):** «Сайт» links CANCELLED. Six previews exist
   on fractera.ai root `public/landings/<n>-*.html` (1 impeccable, 2 top-design, 3 hallmark, 4 design-taste-frontend, 5 frontend-design
   open-design, 7 dithered; 6 = a style board), all on Yulia's text + the truth table. Five more by five new skills — built by ME (Roma 400),
-  each skill alone in a clean session, pages 8–12. My scheme (677): element «Витрина дизайнов» designs.fractera.ai born by fractera.ai's
+  each skill alone in a clean session, pages 8–12. My scheme (677): element «Витрина дизайнов» designs.fractera.ai — NATIVE (Roma 682; I said custom, wrong → law in CLAUDE.md §3), born by fractera.ai's
   agent; pages by catalog skill name + index.json {skill, page, shots, made}; the studio's «Превью» button from index.json live; the six
   move there; then 1–2 skills a day (each 2–4 % of the week). Awaiting his «годится».
 - Step 952 (intake only, after the weekly reset): aifa.dev's report — limit meter, a task on the limit screen, a queued message lost
