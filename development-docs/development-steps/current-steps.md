@@ -26,8 +26,11 @@ new-steps/951/951-roma-words.md; the shape approved in 608, «Домен» in 62
   (root says «стоит на домене самого узла»), settings, the glasses dialog, apps-telegram. Seen, not fixed: the title «Telegram-приложения» is cut
   at 390 px. Root's finding: a full `tsc --noEmit` gives TS5097 in `lib/own-site.test.mts:5` of the template (its prebuild does not catch it).
   Both wait for the next template release.
-- THEN `bash logs/951-release-1338.sh --check` → green → ONE run card «Выполнить» `bash logs/951-release-1338.sh` (commit nothing to the core while
-  it waits) → after ===RELEASE_DONE=== tell Roma: fractera.ai (he deletes the test elements, repeats the «Личный штаб» cycle), then aifa.dev.
+- DONE 18:33 UTC: Fractera 1.3.38 RELEASED — Fractera main = the fork's main = 47b7f8c1 (read from GitHub), card ce7e08ae closed. Before the
+  servers: 8 wall/bot tests, `check:bundle-requires`, `prove:build-wall` on 47b7f8c1 all green (logs/951-wall-proof.log).
+- **NOW: the checklist lfbf11e8b «Fractera 1.3.38 на серверах»** — 1 fractera.ai (its card is out) · 2 there: the test elements deleted, the
+  «Личный штаб» cycle repeated · 3 aifa.dev. One card at a time. Step 1 is proven by https://architect.fractera.ai/api/health → release 1.3.38
+  AND a walled element's bot answering «привет» before and after. Both servers stood on 1.3.37 at 18:33.
 - Owed, after that: dqtfc («Рома 2») takes v0.3.289 the same way; the rename FOR REAL on it (ask Roma the name; its agent asleep): the new
   address answers, the old does not, the bot's button follows — promised to him in 629. On a server: an own domain attached, «Ключи»,
   «GitHub», «Развёртывание» open. 950's filled prototype screens and 950-6's behaviour run — a model's work, the price to Roma first, not
