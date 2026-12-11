@@ -35,7 +35,9 @@ new-steps/951/951-roma-words.md; the shape approved in 608, «Домен» in 62
   he expected the author's showcase. MEASURED (logs/951-design-skill-sites.tsv, all 58 repos of 106 design skills): repo homepage 38, owner
   site 41, ≈30 real showcases (impeccable.style, interface-design.dev/examples.html, usehallmark.com …), README demo links 5. My first
   claim «almost none» came from 3 repos — wrong, told him. Proposal (659): «Сайт» = the repo's real homepage, else its GitHub; «Автор» = the
-  owner's site; both written into the catalog card at marking, model-free. Awaiting his «да».
+  owner's site; both written into the catalog card at marking, model-free. Roma 662: he approves EVERY link himself — the list of 48 repos with
+  candidates + 11 GitHub-only sent (663–664, logs/951-design-skill-review.txt); his answer «<n><с|а|д|г|х>», unnamed = GitHub. Then: write
+  his choices into cards.jsonl (a `site` field), `siteOf` reads it, a core build after his yes, ships with 952's release.
 - Step 952 (intake only, after the weekly reset): aifa.dev's report — limit meter, a task on the limit screen, a queued message lost
   across a build, TS5097. Roma 649: not critical, no update now.
 - Owed, after that: dqtfc («Рома 2») takes v0.3.289 the same way; the rename FOR REAL on it (ask Roma the name; its agent asleep): the new
