@@ -31,6 +31,12 @@ new-steps/951/951-roma-words.md; the shape approved in 608, «Домен» in 62
 - **NOW: the checklist lfbf11e8b «Fractera 1.3.38 на серверах»** — 1 fractera.ai (its card is out) · 2 there: the test elements deleted, the
   «Личный штаб» cycle repeated · 3 aifa.dev. One card at a time. Step 1 is proven by https://architect.fractera.ai/api/health → release 1.3.38
   AND a walled element's bot answering «привет» before and after. Both servers stood on 1.3.37 at 18:33.
+- **Under discussion (Roma 653, 21:27 UTC):** the studio's «Сайт» opens skills.sh for every skill (`siteOf`, lib/main-agent/design-skills.mjs:128) —
+  he expected the author's page showing what the design can do. Checked: no showcase is recorded for any of 106 design skills; GitHub
+  homepages empty or skills.sh. My proposal (654): 1 each studio prototype becomes the skill's example (its shot in the list), 2 «Сайт» →
+  the author's GitHub, 3 the catalog's marking pulls a README demo link and first image. Asked: untried skills — «будьте первым» or lower. No code until he answers.
+- Step 952 (intake only, after the weekly reset): aifa.dev's report — limit meter, a task on the limit screen, a queued message lost
+  across a build, TS5097. Roma 649: not critical, no update now.
 - Owed, after that: dqtfc («Рома 2») takes v0.3.289 the same way; the rename FOR REAL on it (ask Roma the name; its agent asleep): the new
   address answers, the old does not, the bot's button follows — promised to him in 629. On a server: an own domain attached, «Ключи»,
   «GitHub», «Развёртывание» open. 950's filled prototype screens and 950-6's behaviour run — a model's work, the price to Roma first, not
