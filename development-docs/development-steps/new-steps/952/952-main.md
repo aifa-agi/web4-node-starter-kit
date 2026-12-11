@@ -13,5 +13,9 @@ Started after the weekly reset (Mon 14.12 21:00 UTC): the week stood at 99 % whe
    same (18:15). NOT proven that `next build` fails: root on v0.3.289 built and deployed at 18:16. Fix: `allowImportingTsExtensions: true`
    in the template's tsconfig (valid with `noEmit`), a template release, and the new trap «full tsc» into the template's prebuild.
 4. **`npm run passport -- me` → «the core did not answer» in `app`** — unverified by the reporter.
+5. **A person's message queued in a live session is lost across a core build** (r5o5m: Юля's Telegram 162, 2026-12-10 23:52 UTC,
+   `queue-operation enqueue` with no turn; the return after the 11:53 UTC build passed only her earlier «hello»; she waited 20 hours).
+   Ask: the return after a build carries the queued messages too. Likely the same root as 2: an insert «when the screen is free» fails
+   silently. The report's second version (Telegram 651) added this item; `952-aifa-report.md` is that version.
 
 Roma, 2026-12-11 20:03 UTC (Telegram 649), verbatim: «Имей в виду проблемы не критично можешь зафиксировать её аккуратно решить обновлять сейчас не будем» — no release now; solve carefully.
