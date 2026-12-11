@@ -13,3 +13,5 @@ Started after the weekly reset (Mon 14.12 21:00 UTC): the week stood at 99 % whe
    same (18:15). NOT proven that `next build` fails: root on v0.3.289 built and deployed at 18:16. Fix: `allowImportingTsExtensions: true`
    in the template's tsconfig (valid with `noEmit`), a template release, and the new trap «full tsc» into the template's prebuild.
 4. **`npm run passport -- me` → «the core did not answer» in `app`** — unverified by the reporter.
+
+Roma, 2026-12-11 20:03 UTC (Telegram 649), verbatim: «Имей в виду проблемы не критично можешь зафиксировать её аккуратно решить обновлять сейчас не будем» — no release now; solve carefully.
