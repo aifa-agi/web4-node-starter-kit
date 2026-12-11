@@ -31,6 +31,12 @@ new-steps/951/951-roma-words.md; the shape approved in 608, «Домен» in 62
 - **NOW: the checklist lfbf11e8b «Fractera 1.3.38 на серверах»** — 1 fractera.ai (its card is out) · 2 there: the test elements deleted, the
   «Личный штаб» cycle repeated · 3 aifa.dev. One card at a time. Step 1 is proven by https://architect.fractera.ai/api/health → release 1.3.38
   AND a walled element's bot answering «привет» before and after. Both servers stood on 1.3.37 at 18:33.
+- **NOW — 953 «No heavy work without the person's request»** (plan new-steps/953/953-main.md; fractera.ai's report via Roma 667). DONE:
+  core c9534bf4 (birth waits unless `--start`, CLAUDE.md §4/§6 sealed a91938b53d7e, 3 skills), both templates committed in the workshops
+  (custom b9bc28e with TS5097, native eaf3d61), template prebuilds + core prebuild RC=0. The node's token gets 403 from Fractera's
+  template repos → card 59fa23a0 «Выполнить» `bash logs/953-release-templates.sh` (his gh key: release + pin both). After it: the proof
+  (substep 5) — a fresh element born here without `--start`, his «Привет», no commit beyond the birth; then release 1.3.39 (no core build:
+  nothing in app/lib/components changed). Then roll the templates to root/dqtfc (`offer`).
 - **Under discussion (Roma 653–659):** the studio's «Сайт» opens skills.sh for every skill (`siteOf`, lib/main-agent/design-skills.mjs:128);
   he expected the author's showcase. MEASURED (logs/951-design-skill-sites.tsv, all 58 repos of 106 design skills): repo homepage 38, owner
   site 41, ≈30 real showcases (impeccable.style, interface-design.dev/examples.html, usehallmark.com …), README demo links 5. My first
