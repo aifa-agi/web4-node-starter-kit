@@ -59,9 +59,12 @@ The owner of Fractera, 2026-10-23: «не всегда в наш проект п
      company's server where all the data is the company's anyway; strangers, clients, money or personal data — recommend a dedicated
      server (skill `dedicated-server`), where every element lives as its own user behind the wall (skill `server-wall`). The birth
      goes on after the person's answer; never a refusal.
-   Custom by default — the person's products. Native (`--native`) for a job of the node itself that is never sold and never leaves it,
-   and for a heavy shared tool many elements use — image generation, a music clip, video editing, mailings (the owner, 2026-11-21:
-   «все это должно уходить в группу нативных элементов»; CLAUDE.md §3).
+   The type by the architecture the job needs (CLAUDE.md §3; Roma, 2026-12-11, Telegram 682): custom — a person's autonomous product
+   that needs the product's architecture (Mini App, projects, quiz, product design, apps, working process, payments); native
+   (`--native`) — a service job without it: keep, serve, compute, show, pages included (the store, a showcase), and every heavy shared
+   tool — image generation, a music clip, video editing, mailings (the owner, 2026-11-21: «все это должно уходить в группу нативных
+   элементов»). ✗ 2026-12-11: I called the design showcase of fractera.ai custom for its public pages and its one server, without
+   reading the store's `elementType` (native) — read the nearest analogue's card before naming the type.
 4. **Create.** Write the task into a file in this folder (no shell quoting of the person's words), then:
    ```
    npm run create -- --role "<one sentence>" --name "<the name the person sees in the menu>" --vector-file vector-<words>.md --quiz-file quiz-<words>.json --describe "<what it is for in this node, 1–3 sentences>" --app project|own --area "<the field>" --grows "<a job>; <another>" --brief-file task-<words>.md [--start "<the person's own words asking to start now>"] [--close-after-first-session] [--supervise main] [--native]

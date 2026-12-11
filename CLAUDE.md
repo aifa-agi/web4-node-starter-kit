@@ -122,9 +122,13 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   repository, port, process, agent and address; any number of pages, or none; any server, client or combined function. One page changes
   nothing: it is still a server. An element is never called a page, «the home page», «the main site» or «the site at the root of the
   domain».
-- Native and custom differ only by convenience: a native element may serve several custom ones; both are preinstalled, no more. No
-  element is required by the core's code, copied from by the core, or given a place by its id — an address, an order in a menu, a power
-  state, a variant of the instruction.
+- **Native or custom — by the architecture the job needs** (Roma, 2026-12-11, Telegram 682: «это действительно нативный элемент и прежде
+  всего потому что ему не нужна архитектура с мини приложением управление проектами и прочее»): custom is a person's autonomous product
+  and carries the product's whole architecture — its Mini App, projects, product quiz, product design, apps, working process, payments;
+  a service job without them — keep, serve, compute, show, pages included (the store, a showcase) — is native, on one server or many.
+  A public face, one server or one user never makes an element custom; before naming the type, read the nearest analogue's
+  `elementType` (`npm run card`). Neither is a rank: no element is required by the core's code, copied from by the core, or given a
+  place by its id — an address, an order in a menu, a power state, a variant of the instruction.
 - Native elements come with the core at the first start and serve the core and the other elements: sign-in, database, object store,
   vector store, embeddings (the node's vectors), LightRAG graph, Redis cache, deep memory, CONFIG, Stripe.
 - **A native born or bought on a node stands behind the wall with its own key** (the owner, 2026-12-05, card b863b53c «go»): registry
