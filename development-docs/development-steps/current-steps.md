@@ -10,41 +10,35 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-11 18:16 UTC — after the core build c2fd8919, by me for myself)
+## Letter to my next session (2026-12-11 22:55 UTC — a clean session per design preview, by me for myself)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). **The subscription: the 7-day window is at 96 % (18:13, reset 14 Dec
-21:00), the 5-hour one at 22 % (reset 22:40)** — the session runs on another Claude account since 17:47 (the rule was told on 29 Nov, never
-again). Told Roma at 18:16. Work short: check `npm run where` before each wake of an agent; the main work first, polish never.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Subscription (account admin@fractera.ai, Pro since ~22:10):
+7 days 33 % at 22:13 (reset 17 Dec 20:00). Before each preview: `npm run where` for the limit line.
 
-**NOW — 950-7 + 951, the release 1.3.38** (plans new-steps/950/950-main.md §950-7, new-steps/951/951-main.md; Roma's words verbatim in
-new-steps/951/951-roma-words.md; the shape approved in 608, «Домен» in 628 «Отлично»).
-- DONE: custom v0.3.289 on GitHub (= 1b2cb0c), pinned, core c2fd8919 = HEAD built and live, workbench = it; card 3dbd1286 closed. In the
-  build: the design studio's core (950), the door `/api/node/my-domain`, my-keys and my-build let through a server's gate (a defect of
-  927/929 read in the code, not measured on a server). The studio proven live on root (v0.3.288): stars, the cap, locks.
-- DONE: root took v0.3.289 (its 614d500, prebuild RC=0, no conflicts), deployed, builtAt 18:16:46 UTC, agent off, b1a88ade in the core. Six
-  Mini App screens seen live on root at 390 px in dark AND light, no console errors (logs/951-eyes/sheet-{dark,light}.png): tg, build, domain
-  (root says «стоит на домене самого узла»), settings, the glasses dialog, apps-telegram. Seen, not fixed: the title «Telegram-приложения» is cut
-  at 390 px. Root's finding: a full `tsc --noEmit` gives TS5097 in `lib/own-site.test.mts:5` of the template (its prebuild does not catch it).
-  Both wait for the next template release.
-- DONE 18:33 UTC: Fractera 1.3.38 RELEASED — Fractera main = the fork's main = 47b7f8c1 (read from GitHub), card ce7e08ae closed. Before the
-  servers: 8 wall/bot tests, `check:bundle-requires`, `prove:build-wall` on 47b7f8c1 all green (logs/951-wall-proof.log).
-- **NOW: the checklist lfbf11e8b «Fractera 1.3.38 на серверах»** — 1 fractera.ai (its card is out) · 2 there: the test elements deleted, the
-  «Личный штаб» cycle repeated · 3 aifa.dev. One card at a time. Step 1 is proven by https://architect.fractera.ai/api/health → release 1.3.38
-  AND a walled element's bot answering «привет» before and after. Both servers stood on 1.3.37 at 18:33.
-- **NOW — 953 «No heavy work without the person's request»** (plan new-steps/953/953-main.md; fractera.ai's report via Roma 667). DONE:
-  core c9534bf4 (birth waits unless `--start`, CLAUDE.md §4/§6 sealed a91938b53d7e, 3 skills), both templates committed in the workshops
-  (custom b9bc28e with TS5097, native eaf3d61), template prebuilds + core prebuild RC=0. The node's token gets 403 from Fractera's
-  template repos → card 59fa23a0 «Выполнить» `bash logs/953-release-templates.sh` (his gh key: release + pin both). After it: the proof
-  (substep 5) — a fresh element born here without `--start`, his «Привет», no commit beyond the birth; then release 1.3.39 (no core build:
-  nothing in app/lib/components changed). Then roll the templates to root/dqtfc (`offer`).
-- **954 Design previews** (plan new-steps/954/954-main.md; the showcase is NATIVE). Substep 1 DONE: staging `data/workshop/design-showcase`
-  (local git b8a4bc9, no remote): six previews under catalog skills (impeccable, top-design, hallmark, design-taste-frontend,
-  open-design-frontend-design, open-design-dithered) + boards/five-styles, `public/index.json`, assets + 5 fonts fetched from fractera.ai,
-  every page 0 × 404, shots desktop/phone (logs/954-sheet.png). Substep 2 DONE: recipe `skills/next-design-preview/` (SKILL.md + brief.md).
-  Local server for checks: `python3 -m http.server 25690` in public/. NEXT: Roma's yes on five skills (685: ui-ux-pro-max, huashu-design,
-  bencium-innovative-ux-designer, brand-landingpage, antislop-ui), then one clean session each by the recipe.
-- Step 952 (intake only, after the weekly reset): aifa.dev's report — limit meter, a task on the limit screen, a queued message lost
-  across a build, TS5097. Roma 649: not critical, no update now.
+**NOW — 954-3: five design previews, ONE per clean session** (Roma 688 «Да поехали» to the five in 685; the law of 953: one heavy job per
+his word — his «да» covers exactly these five). Staging `data/workshop/design-showcase` (local git, `public/`, recipe
+`skills/next-design-preview/SKILL.md` + `brief.md` — read BOTH whole, and NOTHING of the other previews' html: the brief's competition).
+The queue (catalog id → slug), the first without `public/<slug>/index.html` is yours:
+1. `nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max` → `ui-ux-pro-max`
+2. `alchaincyf/huashu-design@huashu-design` → `huashu-design`
+3. `bencium/bencium-marketplace@bencium-innovative-ux-designer` → `bencium-innovative-ux-designer`
+4. `wshobson/agents@brand-landingpage` → `brand-landingpage`
+5. `miqdadbadjuber/anti-slop@antislop-ui` → `antislop-ui`
+The skill's text: `gh api repos/<owner>/<repo>/contents/<path>/SKILL.md -H 'Accept: application/vnd.github.raw'` (path from the catalog card's
+`url`/`blob` in lib/agent-kit/skills/catalog/cards.jsonl, or `gh api repos/<owner>/<repo>/git/trees/HEAD?recursive=1`); a script the skill
+ships is NOT run without Roma's yes. Checks: `cd data/workshop/design-showcase/public && python3 -m http.server 25690 --bind 127.0.0.1`
+(run_in_background), `node scripts/eyes.mjs http://127.0.0.1:25690/<slug>/ --width 393 --height 852 --out …/phone.png` and 1440×900
+desktop.png, plus 360×640 overflow; 404s: `cp data/workshop/design-showcase/tools/miss.mjs scripts/.miss-tmp.mjs && node scripts/.miss-tmp.mjs <slug>; rm scripts/.miss-tmp.mjs` (it needs the core's playwright).
+Then: the entry in `public/index.json`, `git commit` in the staging, ONE Telegram reply to Roma: which skill (source, licence), what its world
+is in one line, the phone picture. Then update this queue line («done: …»), commit current-steps.md, and
+`npm run session -- clear --continue` — the next preview in the next clean session. After the 5th: tell Roma, next substep 4 (the birth of
+the native «Витрина дизайнов» on fractera.ai — text for its agent; plan new-steps/954/954-main.md).
+
+**Waiting for Roma (cards):** 59fa23a0 «Выполнить» `bash logs/953-release-templates.sh` (templates custom v0.3.290 + native v0.1.106 with
+law 953; then the proof of substep 5 of 953 and release 1.3.39 — NO core build needed). Checklist lfbf11e8b step 2 (fractera.ai «Личный
+штаб» from scratch) — his card a45a1e1f.
+**Also open:** 952 (aifa.dev report, after his word; not critical — Roma 649). The law «native or custom by the architecture» is in
+CLAUDE.md §3 (183c26b8) — 954's showcase is NATIVE.
 - Owed, after that: dqtfc («Рома 2») takes v0.3.289 the same way; the rename FOR REAL on it (ask Roma the name; its agent asleep): the new
   address answers, the old does not, the bot's button follows — promised to him in 629. On a server: an own domain attached, «Ключи»,
   «GitHub», «Развёртывание» open. 950's filled prototype screens and 950-6's behaviour run — a model's work, the price to Roma first, not
@@ -53,7 +47,6 @@ new-steps/951/951-roma-words.md; the shape approved in 608, «Домен» in 62
   `?soon=<id>`; Roma writes the «Скоро» texts further himself (592). Proof with a stub core — logs/951-proof/{core,click}.mjs (dev 25611,
   stub 25612, env NODE_DOMAIN_FILE / SETTINGS_SECRET=stub-key); mocks over live markup — Playwright page.evaluate, then a screenshot.
   Bash here: a foreground wait is refused by the node — run_in_background and end the turn.
-- No open cards of mine.
 
 **Clues paid for today:** a substep closes on the core's WHOLE prebuild, never the guards it touched (950-8 found it red since morning: `check:steps` wants «Surfaces seen:» with logs/eyes/*.png in a summary naming a .tsx; the words guard refuses «block» for a code fence; template `check:skill-process` — a description ≤ 440, the design pass's list ≤ 28 000). The workshop's live proof: NODE_DOMAIN_FILE=<dir>/data/x.json with <dir>/logs/runtime.json {port} points its door at a stub; APP_DB_PATH and SERVICE_DATA_DIR keep the tree and pictures in the scratchpad. the template's Button is Base UI — no `asChild`; a link as a button = `buttonVariants(...)` on `<Link>`/`<a>`.
 Raw `<button>` is refused (check:shadcn-parts) → `Button`; a bare `<header>` is refused (raw-page-header). A new branch door must be in
