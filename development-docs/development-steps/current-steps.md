@@ -37,12 +37,12 @@ new-steps/951/951-roma-words.md; the shape approved in 608, «Домен» in 62
   template repos → card 59fa23a0 «Выполнить» `bash logs/953-release-templates.sh` (his gh key: release + pin both). After it: the proof
   (substep 5) — a fresh element born here without `--start`, his «Привет», no commit beyond the birth; then release 1.3.39 (no core build:
   nothing in app/lib/components changed). Then roll the templates to root/dqtfc (`offer`).
-- **954 Design previews (Roma 674, 676; brief verbatim new-steps/954/954-fractera-brief.md):** «Сайт» links CANCELLED. Six previews exist
-  on fractera.ai root `public/landings/<n>-*.html` (1 impeccable, 2 top-design, 3 hallmark, 4 design-taste-frontend, 5 frontend-design
-  open-design, 7 dithered; 6 = a style board), all on Yulia's text + the truth table. Five more by five new skills — built by ME (Roma 400),
-  each skill alone in a clean session, pages 8–12. My scheme (677): element «Витрина дизайнов» designs.fractera.ai — NATIVE (Roma 682; I said custom, wrong → law in CLAUDE.md §3), born by fractera.ai's
-  agent; pages by catalog skill name + index.json {skill, page, shots, made}; the studio's «Превью» button from index.json live; the six
-  move there; then 1–2 skills a day (each 2–4 % of the week). Awaiting his «годится».
+- **954 Design previews** (plan new-steps/954/954-main.md; the showcase is NATIVE). Substep 1 DONE: staging `data/workshop/design-showcase`
+  (local git b8a4bc9, no remote): six previews under catalog skills (impeccable, top-design, hallmark, design-taste-frontend,
+  open-design-frontend-design, open-design-dithered) + boards/five-styles, `public/index.json`, assets + 5 fonts fetched from fractera.ai,
+  every page 0 × 404, shots desktop/phone (logs/954-sheet.png). Substep 2 DONE: recipe `skills/next-design-preview/` (SKILL.md + brief.md).
+  Local server for checks: `python3 -m http.server 25690` in public/. NEXT: Roma's yes on five skills (685: ui-ux-pro-max, huashu-design,
+  bencium-innovative-ux-designer, brand-landingpage, antislop-ui), then one clean session each by the recipe.
 - Step 952 (intake only, after the weekly reset): aifa.dev's report — limit meter, a task on the limit screen, a queued message lost
   across a build, TS5097. Roma 649: not critical, no update now.
 - Owed, after that: dqtfc («Рома 2») takes v0.3.289 the same way; the rename FOR REAL on it (ask Roma the name; its agent asleep): the new
