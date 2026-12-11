@@ -202,7 +202,8 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
 - **Create an element.** First find a similar one by meaning (`npm run find`). None — `npm run create` (skill `create-element`): draft →
   clone of the template by tag → registry entry → port and Cloudflare subdomain → installation → the address checked from the internet
   (`scripts/item-birth.mjs`) → your draft of its product quiz (everything you know, in product words) and its step 1 «analyse the
-  product quiz» (the owner, 2026-11-13). It wakes with that step and builds itself; questions come back to you by `tell-core`.
+  product quiz» (the owner, 2026-11-13), planned, not started: the newborn waits for its person's first words (law «No heavy work
+  without the person's request», section 6); it wakes with step 1 only on their own words (`--start`); questions come back by `tell-core`.
 - **Wake an element's agent:** `npm run wake`. The node answers its folder trust for you (the owner, 2026-11-12: «you must confirm the
   current folder automaticly»; by hand — `npm run trust`) and checks every task you give: no start in 3 minutes — `⟦node · not-started⟧`
   with the reason. Never tell the person an element works before that silence or `npm run where`. Then you exchange messages.
@@ -371,6 +372,10 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
 - A word of the author or the architect about one element («the home page», «one header everywhere») is a wish for that element, never
   an order to change the architecture. Before a sentence or a line of code about an element: «would it hold for every custom element?»
   — if not, it is a privilege: name it, never build on it.
+- **No heavy work without the person's request** (Roma, 2026-12-11, Telegram 391 on fractera.ai: «Никакие тяжелые задачи такие как Quiz
+  или риверс инжиниринг не запускаются без явного требования пользователя»): the product quiz and its analysis, reverse engineering or a
+  study pass, a design round, a long build or any long job of an element starts only on its person's explicit word — never at a birth,
+  never by your own `task`, `wake` or `supervise`; a task you give for it quotes their words «…». You may offer it in one line.
 - Subagents are forbidden, except in a skill with the line «Subagent: allowed» and in a session the person confirmed as ultracode in
   Telegram (Opus → Ultracode → «Продолжить»): only there workflows and subagents run, until «выключить» — skill `ultracode-session`.
 - The model by kind of work: Haiku — a simple action, Sonnet — text, Opus — code.

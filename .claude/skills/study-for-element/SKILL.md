@@ -20,6 +20,9 @@ with its write guard. Nothing of that is in your session.
 
 ## How
 
+0. **Only on the person's own request** (core law 953; Roma, 2026-12-11, Telegram 391: «Никакие тяжелые задачи такие как Quiz или
+   риверс инжиниринг не запускаются без явного требования пользователя»): a study is a heavy job on their subscription — never because a
+   product «would benefit» from one; you may offer it in one line, and the task quotes their words.
 1. **Which element builds the product?** The one the person named, or `npm run find -- <the product in plain English words>`. Nobody
    fits — skill `create-element` first: a study needs the element the product will be built in.
 2. **The site's rules:** `npm run site-rules -- <url>`. `DISALLOWED` or `UNKNOWN` — say so in one line: that site is studied only from the

@@ -24,6 +24,11 @@ carries `--lang <code>` of that language (`ru` when the person writes Russian); 
 `first-session-done`, `limit-resume`, `core-back`, `held-during-build`, `build-failed`. Act by the kind; what each asks —
 `lib/agent-kit/NODE-LINES.md`.
 
+**No heavy work by your own choice** (core law 953; Roma, 2026-12-11, Telegram 391: «Никакие тяжелые задачи такие как Quiz или риверс
+инжиниринг не запускаются без явного требования пользователя»). Supervising answers what the element asks inside the work the person
+ordered; it never starts the quiz, its analysis, a study pass, a design round or a new long step the person did not ask for — offer it
+to the person in one line and wait for their word.
+
 ## One cycle
 
 1. `npm run state -- <id>` — its role, who leads, intake, last commits and `current-step.md`.

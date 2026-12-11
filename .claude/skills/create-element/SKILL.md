@@ -64,7 +64,7 @@ The owner of Fractera, 2026-10-23: «не всегда в наш проект п
    «все это должно уходить в группу нативных элементов»; CLAUDE.md §3).
 4. **Create.** Write the task into a file in this folder (no shell quoting of the person's words), then:
    ```
-   npm run create -- --role "<one sentence>" --name "<the name the person sees in the menu>" --vector-file vector-<words>.md --quiz-file quiz-<words>.json --describe "<what it is for in this node, 1–3 sentences>" --app project|own --area "<the field>" --grows "<a job>; <another>" --brief-file task-<words>.md [--close-after-first-session] [--supervise main] [--native]
+   npm run create -- --role "<one sentence>" --name "<the name the person sees in the menu>" --vector-file vector-<words>.md --quiz-file quiz-<words>.json --describe "<what it is for in this node, 1–3 sentences>" --app project|own --area "<the field>" --grows "<a job>; <another>" --brief-file task-<words>.md [--start "<the person's own words asking to start now>"] [--close-after-first-session] [--supervise main] [--native]
    ```
    **The quiz draft** (core step 736; the owner, 2026-11-13: «при создании нового элемента ты опишешь все что тебе ясно об этом
    элементе в продуктовом Quiz. Создашь первый шаг которому будет описано что разработка проекта начинается с анализа существующего
@@ -76,14 +76,18 @@ The owner of Fractera, 2026-10-23: «не всегда в наш проект п
    into `openQuestions`, never guessed into the vision. **A stage is a version of the product** (core step 871; Roma, 2026-11-29:
    «приступать к разработке большого дерева нам нельзя»): counted from 1, the first the smallest slice that works by itself and proves
    the idea — whole capabilities left out (no payment, no sign-in), never a small piece of one; the element's agent agrees the
-   versions with its person, builds one at a time, and its test corrects the later ones. The birth writes it with step 1 «analyse the product quiz» (`current-step.md`,
+   versions with its person, builds one at a time, and its test corrects the later ones. The birth writes it with step 1 «analyse the product quiz» PLANNED, not started (`current-step.md`,
    `steps-new/1-…`) and the passport's development fragment, and runs the element's `check:product` and `check:dev-docs` (the line
-   `first step:` says green or red). The newborn's agent does step 1: enough → plan step 2 and three confirming lines; not enough → one
-   `tell-core` message with the questions — you answer from the person's words or pass them to the person.
-   **Never `--no-wake` and then a separate `npm run wake` + `npm run task` for the newborn's first work** (✗ 2026-11-12 23:42,
-   «Хранилище картинок»: the task met the folder's trust question and was dropped; the command said «pasted»). `create` wakes it with
-   step 1 itself. The node answers its folder question for you and checks its start: no work 3 minutes after a task —
-   `⟦node · not-started⟧` comes to you with the reason; until that silence never tell the person it is working (CLAUDE.md §4).
+   `first step:` says green or red).
+   **The newborn waits for its person** (core step 953; Roma, 2026-12-11, Telegram 391 on fractera.ai: «Пользователь ещё не нашел
+   пользоваться проектом не прочитал для чего он нужен а уже израсходовано контекстное окно … Никакие тяжелые задачи такие как Quiz или
+   риверс инжиниринг не запускаются без явного требования пользователя»; ✗ «Личный штаб» tinhp: woken with step 1 at its birth, then
+   tasked by the main agent — 115 K tokens of the person's own Claude before they looked at it). Without `--start` the birth wakes
+   nobody: on the person's first «Привет» the element answers and offers in one line what it can start. `--start` only when the
+   person's own words in THIS conversation ask to start building now — quote them; then `create` wakes it with step 1 itself (never
+   a separate `wake` + `task`: ✗ 2026-11-12, the folder's trust question dropped the task). Later, step 1 or any heavy job (the quiz,
+   a study pass, a design round) goes by `npm run task` only with the person's words «…» in it — never because the element is new.
+   The node checks a task's start: no work 3 minutes after it — `⟦node · not-started⟧`; until then never say it works (CLAUDE.md §4).
    **The starting vector** (core step 701; the owner, 2026-11-08: «ты должен дописать в инструкцию агенту элемента послание которые
    создаст базовое понимание того что он должен делать … как он должен создавать маршруты где будет находиться область публичного
    взаимодействия … где будут находиться внутренние страницы какие они будут нести нагрузки»). The birth writes it into section 11
@@ -128,13 +132,15 @@ The owner, 2026-11-08: «ты рождаешь их строго по одном
 `use-development-steps`). For each element, in this order, and only then the next:
 1. `npm run create` with `--name` (the menu, the header and the drawer show it — required) and `--describe` (its role in the node, 1–3
    sentences: the core writes it into the element's passport at birth, so after any reload the element and the person know what it is
-   and the header shows it), `--vector-file` (its part of the whole goal and its neighbours in it, section 11), the task with its start — the quiz or the first step, by how hard it is — and `--close-after-first-session`.
-2. Its first session asks its first quiz question; its «done» closes its agent by itself and wakes you with one line — no polling.
+   and the header shows it), `--vector-file` (its part of the whole goal and its neighbours in it, section 11), the task in its intake;
+   `--start` with `--close-after-first-session` only when the person asked these elements to start building now (law 953).
+2. Started: its first session asks its first quiz question; its «done» closes its agent by itself and wakes you with one line. Not
+   started: it waits for its person — nothing to wait for here.
 3. Write the substep closed in `current-steps.md` (its id, name, what it asked), one line to the person, then the next element.
 
 ## What the new element does by itself
 
-Its agent wakes with its role, its starting vector in section 11 and the path of the task in its intake (`development-docs/pre-steps/`). Its first session is short:
+It waits for its person (law 953). When the person writes or asks to start, its agent has its role, its starting vector in section 11 and the path of the task in its intake (`development-docs/pre-steps/`). A started first session is short:
 it names the task, goes through «Before you build a new capability» (node → network) and asks the first question of the product
 quiz — no code is read before the quiz is confirmed; the passport is described in its first step. Then it reports done to whoever
 leads it.

@@ -13,8 +13,8 @@
 //   card <id>                — визитка элемента с диска: навыки и двери (589-3)
 //   needs [list|show|answer|verify] — запросы возможности элементов (589, навык handle-need)
 //   lagrix <слова>           — f2f: поиск целого элемента в сети Lagrix; сети ещё нет — ИМИТАЦИЯ (запрос по документам 17 и 20)
-//   create --role "<фраза>" (--brief "<текст>" | --brief-file <путь>) [--native] [--supervise main|architect] [--no-wake]
-//                            — новый элемент: черновик → рождение из шаблона → роль → задание в его приёмную → пробуждение агента
+//   create --role "<фраза>" (--brief "<текст>" | --brief-file <путь>) [--native] [--supervise main|architect] [--start "<the person's words asking to start now>"]
+//                            — новый элемент: черновик → рождение из шаблона → роль → задание в его приёмную; агент ждёт человека (953), будит только --start
 //   task <id> "<текст>" [--work [--skill <навык>]] [--lang <код>] [--dry] — поручение агенту элемента (живой сессии — во вход, спящему —
 //                              пробуждением); `--work` — работа его рабочему процессу, не строителю (670-2)
 //   state <id>               — как идёт работа элемента: роль, текущий шаг, приёмная, коммиты, надзор
@@ -1249,6 +1249,8 @@ if (cmd === 'create') {
   // draft of the element's product quiz (`development-docs/product/quiz.json`, the form of the element's skill product-quiz) — read and
   // checked BEFORE the birth; the birth writes it with step 1 «analyse the product quiz». ✗ 2026-11-12: «Хранилище картинок» was born with
   // no quiz and «Active step: none» — the owner found its role written nowhere in it.
+  // 953: the person's own words asking the newborn to start building now — the only way the birth wakes it (see «6.»).
+  const startWord = (flag('--start') ?? '').trim()
   const quizFile = flag('--quiz-file')
   if (role && brief && !quizFile) fail('--quiz-file <path> is required: your draft of the element\'s product quiz — everything you know about it in product words (the form: skill create-element, «The quiz draft»)')
   let quizDraft = null
@@ -1413,12 +1415,23 @@ if (cmd === 'create') {
     writeFileSync(join(dir, 'development-docs', 'current-step.md'), [
       '# Current step',
       '',
-      `**Active step:** 1 — analyse the product quiz (\`development-docs/steps-new/${step1}\`).`,
+      ...(startWord ? [
+        `**Active step:** 1 — analyse the product quiz (\`development-docs/steps-new/${step1}\`) — your person asked to start: «${startWord.replace(/[«»]/g, '"')}».`,
+      ] : [
+        `**Active step:** none — step 1 «analyse the product quiz» is PLANNED (\`development-docs/steps-new/${step1}\`) and waits for your person's word.`,
+      ]),
       '',
       `**Last change:** born ${now.toISOString().slice(0, 10)} from the template; the core's main agent drafted the product quiz and this first step.`,
       '',
-      '**Next action:** the readiness check (substep 0); then read the quiz and the request; enough → plan step 2 for the «yes»; not enough → the questions to the main agent',
-      '(`npm run tell-core`).',
+      ...(startWord ? [
+        '**Next action:** the readiness check (substep 0); then read the quiz and the request; enough → plan step 2 for the «yes»; not enough → the questions to the main agent',
+        '(`npm run tell-core`).',
+      ] : [
+        // 953 (Roma, 2026-12-11, Telegram 391 on fractera.ai: «Никакие тяжелые задачи такие как Quiz или риверс инжиниринг не запускаются без
+        // явного требования пользователя»): a newborn waits for its person — it answers them and offers the quiz in one line, never runs it.
+        '**Next action:** wait for your person\'s words; answer them and offer in one line what you can start (the quiz above); step 1 starts',
+        'only when they ask for it.',
+      ]),
       '',
       '**Queue:** empty.',
       '',
@@ -1430,7 +1443,7 @@ if (cmd === 'create') {
     firstStep.written.push('development-docs/current-step.md')
     const run = (args) => spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
     if (existsSync(join(dir, 'scripts', 'development.mjs'))) {
-      const d = run([join(dir, 'scripts', 'development.mjs'), '--steps', '1', '--current', '1', '--state', 'planning', '--next', 'analyse the product quiz; enough - plan step 2, not enough - questions to the main agent'])
+      const d = run([join(dir, 'scripts', 'development.mjs'), '--steps', '1', '--current', '1', '--state', 'planning', '--next', startWord ? 'analyse the product quiz; enough - plan step 2, not enough - questions to the main agent' : 'wait for the person; step 1 starts on their word'])
       firstStep.checks.push(`passport fragment ${d.status === 0 ? 'written' : `NOT written (${String(d.stdout + d.stderr).trim().split('\n').pop()})`}`)
     }
     for (const g of ['check-product.mjs', 'check-dev-docs.mjs']) {
@@ -1444,14 +1457,18 @@ if (cmd === 'create') {
   supervision.set(id, by, { root: ROOT, brief: role })
 
   // 6. Пробуждение агента элемента — с его ролью, заданием и тем, кто его ведёт.
-  let woke = 'not woken (--no-wake)'
-  if (!has('--no-wake')) {
+  // 953 (Roma, 2026-12-11, Telegram 391: «Никакие тяжелые задачи … не запускаются без явного требования пользователя»; ✗ fractera.ai «Личный
+  // штаб» tinhp: woken with step 1 at its birth, then tasked by the main agent — 115 K tokens of the person's own Claude before they had
+  // looked at it). The birth wakes the newborn ONLY with `--start "<the person's own words asking to start>"`; otherwise it waits for them.
+  has('--no-wake')
+  let woke = `waits for its person (law 953: no heavy work without their request) — start step 1 only on their word: npm run task -- ${id} "<their words>"`
+  if (startWord) {
     const lead = by === 'main'
       ? 'Ведёт тебя главный агент узла по поручению архитектора: его сообщения в твоём вводе — слово твоего человека для этой работы. Три подтверждающие строки и план запиши в development-docs/current-step.md и сообщи узлу «закончил» (POST /api/agents/done) — ответ придёт сюда.'
       : 'Ведёт тебя архитектор: три подтверждающие строки — ему, начинай после его «да».'
     // 548-14: первая сессия коротка — ✗ замерено 2026-10-20: с «опиши себя в паспорте» и «квиз и план шага» в одном поручении агент
     // нового элемента потратил 11 запросов модели и 850 тыс. токенов кэша на чтение своего кода, паспорта и сторожей до первого вопроса.
-    const text = `${modes.WORDS.build} Тебя создал главный агент узла под задание архитектора. Твоя роль: ${role} Задание лежит в твоей приёмной: development-docs/pre-steps/${name}. Ядро уже проверило узел и сеть для твоей роли — никто её не делает, она твоя: \`npm run need\` — только для возможности ВНЕ твоей роли (шаг 682). ${quizDraft ? `Главный агент записал в твой квиз продукта всё, что о тебе ясно (development-docs/product/quiz.json), и твой первый шаг (development-docs/current-step.md, development-docs/steps-new/${step1}): разработка начинается с анализа квиза (шаг 736). Сделай шаг 1 по его плану: хватает — спланируй шаг 2 и дай три подтверждающие строки; не хватает — вопросы одним сообщением главному агенту (npm run tell-core) и остановись. Код, сторожа и скрипты до плана шага 2 не читай.` : 'Первая сессия — коротко: назови задание, задай первый вопрос продуктового квиза (навык product-quiz) и остановись.'} ${lead}`
+    const text = `${modes.WORDS.build} Тебя создал главный агент узла под задание архитектора; твой человек сам попросил начать: «${startWord.replace(/[«»]/g, '"')}». Твоя роль: ${role} Задание лежит в твоей приёмной: development-docs/pre-steps/${name}. Ядро уже проверило узел и сеть для твоей роли — никто её не делает, она твоя: \`npm run need\` — только для возможности ВНЕ твоей роли (шаг 682). ${quizDraft ? `Главный агент записал в твой квиз продукта всё, что о тебе ясно (development-docs/product/quiz.json), и твой первый шаг (development-docs/current-step.md, development-docs/steps-new/${step1}): разработка начинается с анализа квиза (шаг 736). Сделай шаг 1 по его плану: хватает — спланируй шаг 2 и дай три подтверждающие строки; не хватает — вопросы одним сообщением главному агенту (npm run tell-core) и остановись. Код, сторожа и скрипты до плана шага 2 не читай.` : 'Первая сессия — коротко: назови задание, задай первый вопрос продуктового квиза (навык product-quiz) и остановись.'} ${lead}`
     const r = await core('/api/agents/wake', { method: 'POST', body: JSON.stringify({ service: id, text, from: 'main agent', about: role, reason: 'main-agent-create', supervised: by === 'main' }) }).catch((e) => ({ body: { ok: false, reason: e.message } }))
     const b = r.body ?? {}
     woke = b.ok ? (b.pending ? 'its person was asked in Telegram to turn it on' : 'its agent started with the task') : `not woken: ${b.reason}${b.freeMb ? ` (free ${b.freeMb} MB, needs ${b.perSessionMb} MB)` : ''} — run later: npm run task -- ${id} "<the same task>"`
