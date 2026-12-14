@@ -16,7 +16,7 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 changed); the weekly limit was ~90 % on 13 Dec (reset 17 Dec 20:00): spend carefully, and run `npm run session -- context` if in doubt.
 
 **NEXT ACTION — wait for Roma's answer to card 0d9a4eaa «Шаг 968 переписан заново … Начинаю с A1?».** The step was REWRITTEN FROM
-SCRATCH on his 1123 (commit 1e65eccf; sent 17:35 UTC as Telegram 1124–1125 with the file): new-steps/968/968-main.md — the matter as
+SCRATCH on his 1123 (commit 1e65eccf; sent 17:20 UTC as Telegram 1124–1125 with the file): new-steps/968/968-main.md — the matter as
 the unit of work (its chat by the AI SDK's model + its own headless session + its clock), phases A store+law · B exact input (Mini App
 matter chat, «Открыть дело») · C the dead end = 966's prototype (dispatcher, executor, the matter's clock) · D branches · E Telegram
 topics (gated) · F the rest; the prototype = A–C (5–7 sessions); a test checklist T-A…T-E (two planes + a negative control each).
