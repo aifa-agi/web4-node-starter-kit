@@ -1,203 +1,209 @@
-# 968 — a chat store by the AI SDK's model: chat → messages → parts, one chat per matter
+# 968 — the matter as the unit of work: its chat by the AI SDK's model, its own session, its clock (966's prototype inside)
 
-Roma, 2026-12-14, Telegram 1094–1105 (the whole talk with my answers: pre-steps/2026-12-14-968-chat-store.md). His last word, 1105:
-«Да я согласен если ты знаешь какие куски можно взять целиком это лучше чем писать их если то чтобы перенести минимально рабочие
-прототип а затем добиться всего что нужно. То что для меня важно это именно архитектура работы с сообщениями и их частями в базе данных».
-His picture, 1094: «идентификатор чата плюс идентификатор сообщений плюс идентификатор частей сообщения … части могут быть текстами …
-медиа … документами». Status: the plan, sent for his «yes». No code before it.
+Rewritten from scratch on Roma's word 1123 (2026-12-14 17:16 UTC): «заново переписать шаг на основе всей полученной информации с учётом
+плана тестирования по … двум позициям в последнем сообщении» — the two positions of 1121: a matter's clock, and branches inside a matter.
+The talk behind it, every word verbatim: pre-steps/2026-12-14-968-chat-store.md (1094–1121) and pre-steps/2026-12-14-966-proactivity-hole.md.
+The earlier versions of this plan are in git (162b4d3f … 0c530987). Status: a plan for his «yes». No code before it.
 
-## The architecture (the part he cares about)
+## The problem — the primary task (Roma 1117)
 
-Tables in the element's OWN space of «Данные» (SQLite, its own database file — 654-1), declared once in the element's code like
-THREAD_TABLES (`lib/projects/threads.mjs`), put into `lib/db/index.ts` SCHEMA, with one writer file. No Drizzle, no new engine.
-**Changed after the critical review (Roma 1119, below): the parts live as JSON inside the message row, as in the AI SDK's own docs and
-Vercel Chat — not in a separate parts table.**
+The dead end in the parallel process, proven in code (966, 1062): every task of an element — the person's words, its clock, a
+neighbour's task — is pasted into its ONE live session (bridge.cjs deliver(): a clock's task after ≤120 s even mid-turn). So matters mix
+in one window («про тренировку агент думает что речь идёт про Instagram»), a matter's clock interrupts a heavy build, and nothing runs a
+runnable matter by itself (1042: «я что, записную книжку делал?»). The root: the element has no unit smaller than itself — no chat per
+matter and no session per matter. The diary is one stream of words with no matter, no message ids and no files.
 
-- `chat_chats (id PK, title, created_at, last_at, session_id, tg_thread)` — id = the matter's id (`tg_nodes.id` of the file): one id
-  for the chat and its chronology (Roma 1094); `tg_thread` = its Telegram topic (Roma 1121, below). Talk with no matter goes to the
-  element's chat `general`.
-- `chat_messages (id PK, chat_id, branch, role, at, via, author, tg_chat, tg_msg, reply_to, parts JSON, text, metadata JSON)` — the UIMessage
-  row of Vercel Chat's `Message_v2` with our columns: id from the AI SDK's `generateId`; role user | assistant | system; via telegram |
-  miniapp; `parts` = `UIMessage['parts']` exactly, checked by `validateUIMessages` BEFORE it is written; `text` = its text parts joined,
-  for the word search; `(tg_chat, tg_msg)` UNIQUE, so one Telegram message is never written twice; index `(chat_id, at, id)`.
-  A part's identity is its address `<message id>#<index>`: a message is never rewritten part by part, so the address holds.
-- `chat_files (message_id, idx, storage_id, media_type, filename)` — an index of the file parts only, rebuilt from `parts` when lost:
-  it finds the storage objects to delete and a chat's gallery without reading JSON.
-- Text lives in the database (both Vercel references keep it there: it is the feed and the word search). Photos, voice, documents and
-  the agent's pictures live in the element's «Хранилище», private; the part keeps the storage id. The browser gets a file only through
-  the element's door with an access check (912-7 measured: the open media route serves anyone holding the id).
-- `loadChat(chatId, { around | before | after: messageId, limit = 10 }) → UIMessage[]`: one query, `{ id, role, metadata: { at, via,
-  author, tg }, parts }`, checked by `validateUIMessages`. AI Elements draw it as it is, and `convertToModelMessages` gives it to a
-  model as it is. The cursor is `(at, id)`: Vercel's paging compares the time only and skips messages with an equal time.
-- `saveMessage(chatId, UIMessage, { via, author, tg })` — ONE statement (the data door runs one statement per call: no transaction in
-  the template's client), then the file index; `moveMessages(ids, chatId)` — «перенеси в другое дело»; `deleteMessage(id)` — with its
-  storage objects.
+## The shape
+
+- **Three levels.** The element owns its space in every store. A matter is a chat AND its own agent session — the AI SDK's own model:
+  a harness session is created with `sessionId: chatId` and its resume state is kept per chat
+  (node_modules/ai/docs/03-ai-sdk-harnesses/07-ui.mdx:99–130). A branch inside a matter (Vasya, Petya) is a header inside its chat.
+- **The face** — the element's one interactive agent: it talks in the general chat and routes words it cannot place. It never runs a
+  matter's work and is never interrupted by it.
+- **The executor** — a headless Claude Code session per matter, keyed by the chat id (`--session-id` on the first run, `--resume`
+  after, as 708's lib/agent-kit/resume.cjs). Its memory is the matter's card (`tg_nodes`, its events) and `loadChat(matter)`; no other
+  matter is in its window. It only SENDS to Telegram.
+- **The dispatcher** — code, no model: a due clock entry of a matter, a runnable step, the person's words in a matter's chat → that
+  matter's executor, one slot by default.
+- **One listener.** A bot has one poller (Telegram serves updates to one getUpdates consumer; the node's own idle poller already
+  steps aside for the plugin, telegram.cjs). It stays the official plugin in the face.
+
+## The data — in the element's own space of «Данные» (its own database file, 654-1)
+
+Declared once in the element's code like THREAD_TABLES (`lib/projects/threads.mjs`), put into `lib/db/index.ts` SCHEMA; one writer file
+`lib/chat/store.mjs`. No Drizzle, no new engine.
+
+- `chat_chats (id PK, title, created_at, last_at, session_id, tg_thread)` — id = the matter's id (`tg_nodes.id` of the file; Roma 1094:
+  one id for the chat and its chronology), or `general`; `session_id` = its executor's session; `tg_thread` = its Telegram topic (E).
+- `chat_messages (id PK, chat_id, branch, role, at, via, author, tg_chat, tg_msg, reply_to, parts JSON, text, metadata JSON)` — Vercel
+  Chat's `Message_v2` with our columns. `parts` = `UIMessage['parts']` exactly, checked by `validateUIMessages` BEFORE it is written;
+  a part's identity is its address `<message id>#<index>` (a message is never rewritten part by part). `text` = its text parts, for
+  the word search. `branch` = the id of the branch event in the matter's chronology (D). `author` from a closed list: person:<telegram
+  id> · agent (the face) · executor · clock · node · party:<name> (an outside person relayed by an agent). `(tg_chat, tg_msg)` UNIQUE:
+  one Telegram message is never written twice. Indexes `(chat_id, at, id)` and `(chat_id, branch, at)`.
+- `chat_files (message_id, idx, storage_id, media_type, filename)` — an index of the file parts, rebuilt from `parts` when lost: what to
+  delete in «Хранилище», a chat's gallery.
+- Text lives in the database; photos, voice, documents and the agents' pictures live in the element's «Хранилище», private; the
+  browser gets a file only through the element's door with an access check (912-7: the open media route serves anyone with the id).
+- `loadChat(chatId, { around | before | after: messageId, branch?, limit = 10 }) → UIMessage[]` with `metadata: { at, via, author,
+  branch, tg }`, cursor `(at, id)` (Vercel's paging compares the time only and skips equal times); `saveMessage` — ONE statement (the
+  data door takes one statement per call; the template's client has no transaction), then the file index; `moveMessages`;
+  `deleteMessage` · `deleteChat` · `deleteByAuthor` with their files.
+
+## Where a message comes from, and which chat it lands in
+
+| Comes from | Arrives by | Chat | Branch |
+|---|---|---|---|
+| the person, in the Mini App's matter chat | the element's door with the chat id | that matter, exact | the one chosen («Ответить Васе») |
+| the person, in Telegram after «Открыть дело» / «Перейти в чат» | came-from (821) | that matter, exact | — |
+| the person, free text in Telegram | the face (official plugin; hook UserPromptSubmit) | the ONE matter the face works in that turn, else `general` | the face's `projects` command |
+| the face's reply | hook PostToolUse on the reply; the turn's surviving reply only | the chat of its turn | — |
+| an executor | its own send (Bot API, the element's bot token) | its matter, exact | its branch |
+| a clock entry | the dispatcher, by `next_entry` / `entry` | its matter, exact | — |
+| an outside person (Vasya) | relayed by an agent | the matter | that party's branch |
+
+A turn that touched several matters stays where it was said; each of those matters' chats gets an origin part (`data-origin`: the chat
+and message ids it was born from): one message, one chat; never a copy, never a move. The meaning guess never files a message.
 
 ## Taken whole, and from where
 
-1. **The AI SDK itself** (`ai` 7.0.89, already in the core and the custom template): the types `UIMessage` and its parts, `generateId`,
-   `validateUIMessages`, `convertToModelMessages`. We write no message format of our own.
-2. **AI Elements** (already in both): Conversation, Message, Response, Attachments, PromptInput draw UIMessage parts.
-3. **Vercel Chat** (vercel/chatbot, Apache-2.0, 21k stars): its data API one to one — `saveChat`, `saveMessages`,
-   `getMessagesByChatId`, `getMessageById`, `updateMessage`, `deleteMessagesByChatIdAfterTimestamp`, the `limit + 1 → hasMore` paging
-   of `getChatsByUserId` applied to messages, and `convertToUIMessages`. Later its `api/files/upload` (to «Хранилище» instead of Blob)
-   and `hooks/use-messages` with `components/chat/messages.tsx` for the Mini App's scroll. The logic is taken whole; the dialect is ours
-   (SQL through our door instead of Drizzle/Postgres). SOURCE.md carries its Apache-2.0 notice.
-4. **The Telegram channel plugin** (claude-plugins-official/telegram 0.0.7, Apache-2.0): our own copy, before 966, adds what it
-   does not pass today — the quoted message (`reply_to_message`), edits (`edited_message`) and the topic (`message_thread_id`, in and out).
-- **Considered and NOT taken: the separate parts table** of vercel-labs/ai-sdk-persistence-db (233 stars, a demo, no licence). Against
-  it: the AI SDK's own docs (25-migration-guide-5-0-data.mdx: `parts: jsonb().$type<UIMessage['parts']>()`) and Vercel's production
-  chat keep parts as JSON; a message + its parts in two tables is two statements over a one-statement door (a half-written message);
-  every new part kind of the AI SDK would be a schema change (that demo adds columns per tool).
+1. **The AI SDK** (`ai` 7.0.89, in the core and the custom template): `UIMessage` and its parts, `generateId`, `validateUIMessages`,
+   `convertToModelMessages`; its harness model (session per chat) as the shape. No message format of our own.
+2. **AI Elements** (in both): Conversation, Message, Response, Attachments, PromptInput — the Mini App's matter chat.
+3. **Vercel Chat** (vercel/chatbot, Apache-2.0, 21k stars): `Message_v2` (parts as JSON), `saveChat`, `saveMessages`,
+   `getMessagesByChatId`, `getMessageById`, `updateMessage`, `deleteMessagesByChatIdAfterTimestamp`, the `limit + 1 → hasMore` paging,
+   `convertToUIMessages`; later `api/files/upload` and `hooks/use-messages`. The logic whole, our SQL dialect; SOURCE.md with its notice.
+
+**Not taken, on facts:** a matter tag in the diary (no ids, parts or files); Vercel Chat as the base (Postgres, Blob, Redis, its own
+auth — a rewrite); Drizzle per element (a second owner of tables); a separate parts table (vercel-labs/ai-sdk-persistence-db: a demo,
+no licence; two statements over a one-statement door; a schema change per AI SDK release); a project element per matter (1.0 GB, 99–141 s
+birth, a bot each — the top rung, for a matter with its own face); subagents inside the face (their result lands in the same window;
+the law forbids them); the AI SDK harness package (`@ai-sdk/harness-claude-code` needs a cloud sandbox, 02-harness-agent.mdx:18); our
+own copy of the Telegram plugin as the channel (Claude Code runs a channel off the Anthropic allowlist only under
+`--dangerously-load-development-channels`, «to test a channel you're building» — code.claude.com/docs/en/channels).
 
 ## Decisions (mine, with why)
 
-- **Who writes: the node's turn hooks, with no model, at the moment it happens.** The person's message: the UserPromptSubmit hook (the
-  one that adds the came-from line) sees the `<channel … chat_id message_id ts>` with its text, `image_path` or `attachment_file_id`.
-  The agent's reply: PostToolUse on the Telegram reply (progress.cjs already reads its chat_id, text, files and the sent ids). Both
-  hand the message to the ELEMENT's writer (its command, like `scripts/projects.mjs`): the element writes into its own space with its
-  own key, before its server ever opened the database too, and on a walled server as its own user. The core keeps nothing.
-- **The agent's Telegram reply is the assistant's record; its terminal words never become a chat part** (Roma 1082).
-- **Which chat:** «Перейти в чат» (came-from, exact) → the ONE matter the agent worked in that turn (its `npm run projects … <id>`,
-  exact; the turn's messages are filed at Stop) → `general`. The meaning guess (threads.cjs, about 4 in 5) never files a message: a
-  wrong chat is worse than the general one. The person moves a message with «перенеси в дело …».
-- **A message lives in ONE chat, where it was said; everything else is a link by id** (Roma 1115: in «Личный штаб» one talk in the
-  general feed gave six to eight matters). A turn that created or touched several matters stays where it was said, and each of those
-  matters' chats starts with an origin part (`data-origin`: the chat id and the message ids it was born from) — open the matter, see
-  its beginning, tap it, land in the general feed at that place. Never a copy (a second store of one message) and never a move (one
-  message may give several matters). Asked of the main agent, the place is found by meaning and shown with «Показать»; the person's
-  words go to the element's agent (`npm run task`), whose answer the element records in the matter's chat.
-- **Alongside, then the switch** (Roma 1096; the AI SDK's own «Side-by-Side Schema Migration»): the diary keeps working untouched, new
-  messages go to both, the readers move one by one, and the diary stops copying Telegram words when the last one has moved.
-- **The past is imported where matters already live** (changed after Roma 1115: fractera.ai's «Личный штаб», tinhp, holds matters made
-  today; 1096's «no matters on the servers yet» no longer holds). The source is Claude Code's session logs, not the diary: they keep
-  every Telegram message with its chat_id and message_id, every reply with its sent ids, and the turn whose command created each
-  matter, so the origin links are exact. Claude Code removes old session logs (`cleanupPeriodDays`, 30 days by default — the node's
-  setting is checked first), so the import runs at the update. Elements with no matters start empty; the diary keeps the rest.
-- **An app of its own keeps its chats to its owner:** the core's Pult reads only project elements through the element's door.
-- **967 rides in this MVP's build:** one core build instead of two, and the reminder's feed starts on the right store.
-- **Deletion goes by the same boundary** (Roma 1114: «возможность связанного удаления данных в случае удаления элемента?»). The
-  element's own space in each store IS the registry of its chats: no second list. A message takes its parts and their files; a chat
-  takes its messages, vectors and its facts in the deep memory (each fact keeps its chat and message id); a person inside an element
-  takes their messages (`author`); the element takes its space in all five stores. Measured 2026-12-14: today's deletion door
-  (`lib/web4-items/element-delete.ts`) clears the process, the address, the registry, its folder in the core, the logs and the code —
-  no store. The deleted zkya7 still has `memory-log--zkya7.md`, `graph-labels--zkya7.json` and the graph space `memory-zkya7`. The
-  deep memory cannot forget yet. Dropping an element's whole memory space is one move. Dropping one chat from merged graph entities
-  (912-1: a repeated insert replaces an entity's description) is measured before it is promised.
+- **A matter's clock belongs to the matter** (Roma 1121): the dispatcher gives a due entry to that matter's executor, ahead of background
+  steps; the face, even mid-build, is never interrupted. An element's own entry (no matter) waits for the face's free moment
+  (`whenIdle`), never pasted mid-turn. Each firing is recorded in the matter's chat (author `clock`).
+- **A branch = a header and «Ответить <party>»** (Roma's idea, 1121). A branch is an event of the matter's chronology (the template has
+  «a branch is an event with a parent» and its `parties`). The feed shows the header when the branch changes; the header filters the
+  feed to that branch's own chronology; a third party opens a third branch; a winning branch may grow into its own matter
+  (`moveMessages`, an origin link left behind).
+- **Exact input without a new plugin:** the Mini App's matter chat (the element's door knows the chat and branch), and every message of
+  a matter in Telegram carries «Открыть дело» (startapp → the matter, its branch) — which also closes fractera.ai's requirement 1, the
+  report this whole talk began with (buttons open the matter, not a notice window).
+- **Telegram topics are the matter's natural home but wait for the plugin** (primary source, core.telegram.org/bots/api-changelog):
+  Bot API 9.3 (31 Dec 2025) topics in private chats with `message_thread_id`; 9.4 (9 Feb 2026) a bot creates them; 10.4 (9 Nov 2026) a
+  link opens a topic; 10.5 (22 Nov 2026) `setMySettings` switches the mode. The official plugin passes no topic, no quote, no edit —
+  its latest change (2026-08-13) too. Turning topics on now would hide the matter from the face. So: a pull request with the fields to
+  anthropics/claude-plugins-official (Apache-2.0) on Roma's yes — it is a publication under his account; topics only when an allowlisted
+  plugin passes them.
+- **One slot by default.** Every executor spends the same subscription (the week was ~90 % on 13 Dec). Matters run one after another,
+  each in its own clean window — the mixing ends already; more slots are the person's decision (money), with the limit's forecast
+  beside it, and the node's load rule guards the RAM (a session is 195–313 MB while running).
+- **One assistant voice per chat:** a chat with an executor — the face hands the person's words to it and does not answer itself.
+- **Interim lines are never recorded** («ищу…» vanish in 30 s): the writer keeps the turn's surviving replies, at Stop.
+- **Deletion goes by the same boundary** (Roma 1114): a message takes its files; a chat its messages, vectors and facts; a person their
+  messages (`author`); an element its space in all five stores. Today's deletion door clears no store: the deleted zkya7 still has its
+  deep-memory space (`memory-zkya7`); the deep memory cannot forget yet.
+- **The past is imported where matters live** (Roma 1115: tinhp on fractera.ai) from Claude Code's session logs — exact Telegram ids,
+  and the turn whose command created each matter (origin links); kept 30 days by default (`cleanupPeriodDays`), so at the update.
+- **Alongside, then the switch** (Roma 1096; the AI SDK's «Side-by-Side Schema Migration»): the diary keeps working; readers move one by
+  one; the diary stops copying Telegram words when the last one moved.
 
-## Why 968 comes first, and what 966 needs from it — fixed now (Roma 1117)
+## Phases and substeps — the prototype is A–C (the dead end removed on one element), then D–F
 
-Roma 1117: «в рамках этого задания мы решаем прежде всего первичную основную задачу тупика в параллельном процессе и как теперь чат
-позволяет либо препятствует либо помогает этой задачи». The dead end (966, proven): every task of an element (the person, its clock, a
-neighbour) is pasted into its ONE live session (bridge.cjs deliver(), pasteWhenReady), so matters mix and wait.
+**A. The store and the law**
+- A1 The law, before any code (Roma 1096; his «Да» 1097), in the core's CLAUDE.md §3 and the element's instruction: «A conversation is a
+  chat of the AI SDK's model, in the element's own space; `lib/chat/store.mjs` is its only door» and «A matter's work — its clock, its
+  runnable steps, the person's words in it — runs in that matter's own session; the face is never interrupted by it». The template
+  guard `check:chat-store` (the tables' shape, the only writer, `loadChat` passes `validateUIMessages`).
+- A2 Template: `lib/chat/tables.mjs`, `lib/chat/store.mjs`, the file index; unit tests and measurements (T-A2).
+- A3 Template: the writer `npm run chat -- save` for the hooks; doors `GET /api/chat/<chat>` (around, before, after, branch, limit),
+  `GET /api/chat/file/<part>`, `POST /api/chat/<chat>` (the Mini App's input); `chatOfTelegram(tg_chat, tg_msg)`.
+- A4 Core: the hooks write the person's Telegram text and photo (UserPromptSubmit) and the face's surviving reply (PostToolUse + Stop).
+- A5 Core: the Pult's 967 feed reads the element's door instead of the diary.
+- A6 Live proof (T-A6); a template release; one core build after Roma's explicit yes, with 967 inside; a Fractera release.
 
-- **The AI SDK's own answer is a session per chat.** Its harness model (node_modules/ai/docs/03-ai-sdk-harnesses/07-ui.mdx:99–130):
-  the agent session is created with `sessionId: chatId`, and «persist only the opaque resume state returned by session.detach()» —
-  per chat. So chat = matter (968) and an executor per matter (966) are the AI SDK's model, and a session cannot hang on a chat that
-  does not exist: 968 first. Its Claude Code adapter (`@ai-sdk/harness-claude-code`) «require[s] using real network sandbox like
-  @ai-sdk/sandbox-vercel» (02-harness-agent.mdx:18), a cloud sandbox outside the node, so the shape is taken, not the package: our
-  executor is a local Claude Code session keyed by the chat id, resumed by our own `--resume` (708, lib/agent-kit/resume.cjs).
-- **What the chat gives the parallel process:** each matter's memory (an executor starts from the matter's card and `loadChat`, with no
-  other matter in it); exact routing of the person's answer (a Telegram quote → `(tg_chat, tg_msg)` → the chat → its executor —
-  only with our copy of the channel plugin: today's passes no quote, see the review); one
-  failure domain per matter (an executor killed by RAM, a limit or a reset loses nothing and resumes from the store); a visible feed
-  of each matter's progress (`data-*` parts drawn by AI Elements).
-- **What the chat does not do:** stop the mixing — while the bridge pastes everything into one window, the window is one (966's
-  dispatcher and executors do it); the budget — a session is 195–313 MB while running (measured 966) and every session spends the
-  same subscription's limits; one git working tree for code-changing matters (one at a time, or a workshop branch — 966's ladder).
-- **Fixed in 968 now, so 966 needs no migration:** `chat_chats.session_id` (nullable: the executor's Claude Code session, its resume
-  key); `author` from a closed list — person:<telegram id> | agent (the element's face) | executor (of this chat) | clock | node; one
-  assistant voice per chat — when a chat has an executor, the face hands it the person's message instead of answering (966 enforces,
-  968 records the author); interim lines that vanish («ищу…») are never recorded: the writer keeps the turn's surviving replies at
-  Stop; `chatOfTelegram(tg_chat, tg_msg)` in 968-3 for the router; 968-2 measures parallel writers (8 writers × 100 messages, nothing
-  lost, order kept).
-- **The order changes:** 968's prototype (968-1…6) → our channel plugin copy (quote, edits, topics) and the live topic check → 966's prototype (its own plan: the dispatcher without a model, an executor
-  per runnable matter, the face as router) → then 968-7…12. The dead end is the primary task; 968's later steps wait for it.
+**B. Exact input**
+- B1 The element's Mini App: the matter's chat on AI Elements (`_tools/chat`), with input to `POST /api/chat/<chat>`.
+- B2 «Открыть дело» on every message of a matter in Telegram (startapp → the matter, its branch); the face's and the executors'.
 
-## The critical review (Roma 1119: «Давай максимально критично нашей лучшее решение из того что мы раньше рассматривали»)
+**C. The dead end — position 1 of 1121 (966's prototype)**
+- C1 The dispatcher (no model): due clock entries of matters (`next_entry`, `entry`) → their executors; runnable steps the face marked
+  → the queue; a person's message in a chat with an executor → that executor; ONE slot; due entries first.
+- C2 The executor: headless Claude Code in the element's folder, per matter (`chat_chats.session_id`), started with the card and
+  `loadChat`; sends through the node's send command (Bot API, the element's token, «Открыть дело»); writes author `executor`.
+- C3 The element's clock path: a matter's entry never reaches the face; an element's own entry waits for `whenIdle`.
+- C4 The slot count is the person's word (default 1), shown beside the limit's forecast; the load rule may pause an executor (sleep,
+  resumed from the store).
 
-The direction holds against everything considered, on facts: the Bot API exposes no history (we must keep messages ourselves); the
-AI SDK hangs an agent session on a chat; the element's own space gives the owner and the one-move deletion. Lost on facts: a matter
-tag in the diary (no ids, parts or files); Vercel Chat as the base (four second stores, a rewrite); Drizzle per element (a second owner
-of tables); a project element per matter (1.0 GB folder, 99–141 s birth, a bot each — the ladder's top, for a matter with its own
-face); Claude Code subagents inside the face (their result lands in the same window; the law forbids them); the AI SDK harness (a cloud
-sandbox). Weak points found in MY plan, each fixed:
+**D. Branches — position 2 of 1121**
+- D1 The branch event (parent + parties) opened by the face or the executor; `branch` on messages; `party:<name>` authors.
+- D2 The Mini App feed: the header on a branch change, the filter by branch, «Ответить <party>»; the same button in Telegram.
+- D3 A third party → a third branch; a branch grown into its own matter (`moveMessages` + origin).
 
-1. **The parts table → JSON parts** (above): atomic over a one-statement door, no schema change per AI SDK release, taken whole.
-2. **My 1118 claim «a quote finds its matter» was wrong for today's plugin.** Its inbound meta (server.ts:970–985) is chat_id,
-   message_id, user, user_id, ts, image_path, attachment_*: no quoted message; its handlers (server.ts:738–882) take no
-   `edited_message`. Fix: our copy of the plugin (Apache-2.0) with both, before 966; 968's MVP routes by came-from and the turn.
-3. **Parallel is not «all at once».** Every executor spends the same subscription (the week was ~90 % on 13 Dec): the dispatcher
-   starts with ONE background slot — matters run one after another, each in its own clean window, so the mixing ends already; more
-   slots are the person's decision (money), with the limit's forecast beside it.
-4. **One bot has one listener:** Telegram serves a bot's updates to one getUpdates consumer (a second one gets 409 Conflict).
-   Executors only SEND; one receiver routes — by code first (came-from, the quote, the matter whose open question waits for an
-   answer), the face only when unclear.
-5. **The general chat may swallow most of the talk** (the filing is conservative): measured on tinhp's import (968-8) — the share of
-   messages that landed in matters; low → the face files more by its own `projects` command.
+**E. Telegram topics (gated)**
+- E1 The live check on a test bot: topic mode on, a message written inside a topic — what reaches the session (expected: no topic).
+- E2 On Roma's yes: the pull request with `message_thread_id`, `reply_to_message`, `edited_message` (in) and `message_thread_id` (out).
+- E3 When an allowlisted plugin passes them: a matter = a topic (`tg_thread`), created with the matter; «Открыть дело» opens the topic.
 
-## A matter's clock, and branches inside a matter (Roma 1121)
+**F. The rest**
+- F1 Deletion by the element's space in all five stores and the diary; zkya7's and my probe-912* leftovers cleared.
+- F2 The import of the past from session logs (tinhp first); the share of messages filed into matters measured.
+- F3 Voice and documents into «Хранилище». F4 Meaning search: a vector per exchange keyed by message id, «Показать» opens the place.
+- F5 The deep memory: summaries at milestones linked to chat and message; a chat's forgetting measured first.
+- F6 Native elements; the diary stops copying Telegram words; the servers updated.
 
-- **A matter's clock belongs to the matter, never to the face.** Today an element's clock → template lib/cron/wake.ts → /api/agents/wake
-  → bridge.cjs deliver() pastes it into the ONE live session after ≤120 s even mid-turn (proven 1062; talked over 1062–1063, never
-  written as a rule until now). With 966: a clock entry is tied to its matter already (`next_entry` of the file, `entry` of a planned
-  step — ids in data/cron.json, «time's one truth is the calendar»), so the dispatcher (no model) gives it to that matter's executor,
-  ahead of background steps because it is due; the face, even mid-build, is never interrupted. An element's own entry (no matter)
-  waits for the face's free moment (`whenIdle`), never pasted mid-turn. Each firing is recorded in the matter's chat (author `clock`).
-- **A matter = a Telegram topic** (primary source, core.telegram.org/bots/api-changelog, read 2026-12-14): Bot API 9.3 (31 Dec 2025)
-  «Topics in private chats» — `message_thread_id` and `is_topic_message` in private chats, sending into a topic; 9.4 (9 Feb 2026) a bot
-  creates topics in a private chat (`createForumTopic`) and may forbid the user to create or delete them; 10.4 (9 Nov 2026) a link
-  `https://t.me/<bot>/<message_thread_id>` opens the topic; 10.5 (22 Nov 2026) `setMySettings` switches the forum topic mode and the
-  topic sidebar. So the person writes INSIDE the matter's topic and the update carries the topic: routing is exact and by code, the
-  face is not asked; «Перейти в чат» and «Показать» open the topic itself. `chat_chats.tg_thread` holds it; the general chat is the
-  bot's main thread. Our plugin copy passes and sends `message_thread_id`. A live check on Roma's phone (topic mode on one element's
-  bot) comes before anything is built on it.
-- **A branch inside a matter = a header and a reply button** (Roma's idea, 1121: «Вася написал … кнопку ответить Васе»). Telegram's
-  topics are one level deep, so a branch cannot be a topic inside a topic — the header is the right tool there. `chat_messages.branch`
-  = the id of the branch event in the matter's chronology (the template already has «a branch is an event with a parent» and its
-  `parties`), index `(chat_id, branch, at)`. The feed shows the branch's header when it changes from the message above; the header
-  filters the feed to that branch (`loadChat(matter, { branch })` — its own chronology, which may diverge in time from the others); «Ответить
-  Васе» presets the branch of the person's next message; a quote of Vasya's message gives the same branch (our plugin copy). A third
-  party opens a third branch. A branch that wins (Vasya chosen) may grow into its own matter by `moveMessages`.
+## The test plan — checklist; every item is two planes, one with a negative control; a build log is never a proof
 
-## Substeps
+Run by me before each «done», marked ✅ or ❌ here with the evidence; a screen goes to Roma as a screenshot (`npm run eyes`).
 
-968-1 The law, before any code (Roma 1096: «если мы изначально в самом начале не зафиксируем требования»; his «Да» 1097): «A
-      conversation is a chat of the AI SDK's model — chat → messages → parts in the element's own space; `lib/chat/store.mjs` is its only
-      door; no second message store» in the core's CLAUDE.md §3 and the element's instruction; the template guard `check:chat-store`
-      (the tables' shape, the only writer, `loadChat` passes `validateUIMessages`).
-968-2 Template: `lib/chat/tables.mjs` (CHAT_TABLES) and `lib/chat/store.mjs` (saveMessage, loadChat, moveMessages, deleteMessage,
-      deleteChat, deleteByAuthor, the file index). Tests: every part kind round-trips through `validateUIMessages`, paging with equal
-      times, a Telegram message written twice stays one, a broken message is refused before it is written, a deleted chat leaves no
-      row or file. Measured: one page at 100 000 messages in a chat (target under 20 ms); 8 parallel writers × 100 messages (nothing
-      lost, the order kept).
-968-3 Template: the writer `npm run chat -- save` for the hooks; the doors `GET /api/chat/<chat>` (around, before, after, limit) and
-      `GET /api/chat/file/<part>` (access checked), both `// @api`.
-968-4 Core: the turn hooks write — the person's Telegram text and photo, the agent's reply with its files; the chat by came-from, the
-      turn's matter, or general.
-968-5 Core: the Pult's 967 feed reads the element's door instead of the diary (an anchor, 10 up and 10 down).
-968-6 MVP proof on a live element, two planes: Roma writes to an element's bot about a matter, with a photo → (a) its space holds the
-      message and its two parts with the Telegram ids; (b) the Pult's feed shows the text and the photo at the anchor. Negative control:
-      another matter's feed does not show it; the diary's path is unchanged. Then a template release, one core build after Roma's yes
-      (967 inside), a Fractera release.
-— the minimal working prototype ends here; then 966's prototype (the dead end, the primary task); then the rest —
-968-7 The element's deletion takes its space in every store: «Данные», «Хранилище», «Векторы», the graph, the deep memory, and its
-      rows in the node's diary while the diary still copies words. Each store's agent is asked for its «drop the space» door first
-      (`npm run task`), the deletion door names each store in its answer, the loss sheet lists them. Proof: an element born and
-      deleted leaves nothing in any store; negative control: a neighbour's space is untouched. Then zkya7's leftovers and my own
-      graph probe spaces (probe-912*) are cleared.
-968-8 The import of the past for elements with matters (tinhp first): the session logs → the general chat with exact Telegram ids;
-      every matter gets its origin part from the turn that created it. Proof on tinhp: each of its matters opens at the talk it was
-      born from; a message is never in two chats.
-968-9 Voice and documents into «Хранилище»; the element's Mini App matter chat on AI Elements.
-968-10 Meaning search: one vector per exchange in «Векторы», keyed by message id («Векторы» measured first at 100 000+ rows); his
-      scenario «около двух лет назад» → a date window + meaning + words → the message id → «Показать» opens the chat at that message.
-968-11 The deep memory: summaries and facts at milestones (a decision, the matter closed, once a day for a live chat), each linked to
-      the chat and message id; a chat's deletion takes its facts (measured first: one source dropped from merged graph entities).
-968-12 966's executors read `loadChat(matter)`; native elements get the same store (their general chat); the diary stops copying
-      Telegram words; the servers updated.
+**A — the store**
+- [ ] T-A2a every part kind (text, file, reasoning, source-url, data-*, tool-*) round-trips `saveMessage` → `loadChat` →
+  `validateUIMessages` unchanged · negative: a broken message is refused and no row exists.
+- [ ] T-A2b paging: 30 messages, 10 with the same `at` — every page complete, no message twice or missing · negative: Vercel's
+  time-only cursor on the same data skips them (shown, not shipped).
+- [ ] T-A2c the same Telegram message written twice → one row · a deleted chat leaves no row and no file in «Хранилище».
+- [ ] T-A2d measured: a page at 100 000 messages in one chat under 20 ms; 8 parallel writers × 100 messages — 800 rows, order kept.
+- [ ] T-A6a live: Roma writes text + a photo to a test element's bot about a matter → its space holds ONE message, parts text + file,
+  the storage id, its Telegram ids · the Pult's feed shows both at the anchor (screenshot).
+- [ ] T-A6b negative: the agent's interim «ищу…» is absent from the chat; another matter's feed does not show the message; the diary
+  still gets its row (alongside).
+
+**B — exact input**
+- [ ] T-B1 a message typed in the Mini App's matter chat → a row in that chat (author person) · it shows in the feed (screenshot) ·
+  negative: `general` and other chats unchanged.
+- [ ] T-B2 «Открыть дело» under an executor's message opens that matter in the Mini App, in Roma's language, with no sign-in.
+
+**C — position 1: a matter's clock while the face builds**
+- [ ] T-C1 the face is mid-turn on a long job; a matter's entry falls due → the dispatcher's log «entry → matter → executor», the
+  matter's chat gets author `clock` then `executor` · Roma's Telegram gets the executor's message with «Открыть дело» (screenshot).
+- [ ] T-C1 negative: the face's session log holds NO pasted text between its turn's start and end, and its job finishes unchanged.
+- [ ] T-C2 two matters due at once, one slot → they run one after another in two sessions (two `session_id`) · negative: no message of
+  matter A in matter B's chat or window.
+- [ ] T-C3 an element's own entry (no matter) during the face's turn → delivered after the turn ends (paste time > turn end) ·
+  negative control: today's path pastes it within 120 s mid-turn (measured before the change).
+- [ ] T-C4 the executor killed mid-run (the load rule) → resumed later from the store with the same `session_id`, its matter intact.
+
+**D — position 2: branches**
+- [ ] T-D1 a matter «мастер для шкафа»: branches Вася and Петя opened (events with parent and parties) · `loadChat(matter)` returns
+  both interleaved by time with `metadata.branch`; `loadChat(matter, { branch: Вася })` returns Вася's only.
+- [ ] T-D2 the Mini App: a header at each branch change; tap → only that branch (screenshot) · «Ответить Васе» «согласны за 8 €» →
+  the row is in Вася's branch · negative: Петя's branch receives nothing; a message with no branch shows no header.
+- [ ] T-D3 a third party Коля → a third branch with its header · Вася chosen → his branch moved into its own matter: none of his
+  messages left in the old matter, an origin link in its place.
+
+**E — topics (the gate)**
+- [ ] T-E1 topic mode on a test bot, a message inside a topic → the session's channel meta recorded: expected without
+  `message_thread_id` (the gate proven); after an allowlisted plugin passes it — the same message lands in the topic's matter.
+
+**F** — each substep gets its pair before it starts (F1: an element born and deleted leaves nothing in any store, a neighbour's space
+untouched; F2: each tinhp matter opens at the talk it was born from, no message in two chats).
 
 ## Price
 
-The prototype (968-1…6): 2–3 sessions. All of it: 5–8 sessions (said in 1104), plus 1–2 for the deletion across five stores and the import (968-7, 968-8). The week's limit was about 90 % on 13 Dec (reset 17 Dec
-20:00): 968-1 and 968-2 are cheap; the live proof and the build go on his word.
+A 2–3 sessions, B 1, C 2–3, D 1–2, E 1 after the gate, F 3–5: about 10–14 sessions in all; the prototype A–C about 5–7. The week's limit
+was ~90 % on 13 Dec (reset 17 Dec 20:00): A1–A2 are cheap; the live proofs and the build go on his word.

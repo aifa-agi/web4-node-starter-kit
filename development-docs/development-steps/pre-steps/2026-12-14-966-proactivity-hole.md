@@ -12,3 +12,6 @@ Roma 1062: his real worry — a busy builder + clock tasks (trading, a post, a v
 before 968's later steps. The AI SDK's harness model keys the agent session by the chat (`sessionId: chatId`, resume state persisted
 per chat — node_modules/ai/docs/03-ai-sdk-harnesses/07-ui.mdx:99–130): executor = a local Claude Code session keyed by the matter's
 chat id (`chat_chats.session_id`), never the cloud-sandbox package. What 968 fixes for 966: 968-main.md, that section.
+
+**Folded into 968 (Roma 1123, 14 Dec 17:16 UTC):** 966's prototype is phase C of new-steps/968/968-main.md — the dispatcher (no model),
+the executor per matter (headless Claude Code keyed by the chat), the matter's clock to its executor, one slot by default; tests T-C1…C4.
