@@ -472,11 +472,11 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
 - [ ] T-C4 the executor killed mid-run (the load rule) → resumed later from the store with the same `session_id`, its matter intact.
 
 **D — position 2: branches, in the chat**
-- [ ] T-D1a (real SQLite, `lib/chat/branches.test.mjs`) a matter «Шкаф: выпал ящик»: Вася and Петя opened, «Завтра · 30 $» and «Через
+- [x] T-D1a ✅ 2026-12-14 (workshop ab44608: `node --test lib/chat/branches.test.mjs` pass 2/2; the refusals: unknown branch, a parent from another chat, a blank title, a state outside the list, an undeclared data part, another chat's branch id — six, no row) (real SQLite, `lib/chat/branches.test.mjs`) a matter «Шкаф: выпал ящик»: Вася and Петя opened, «Завтра · 30 $» and «Через
   месяц · 5 $» under Вася, messages in each → `loadChat(matter)` all, by time; `{ branch: Вася, subtree: true }` → his and his
   sub-branches', none of Петя's; `{ branch: Вася }` → his own only; `branchesOf(matter)` → two tiles with each subtree's last moment ·
   negative: a state for an unknown branch, a parent from another chat, a `data-branch` without a title → refused by the schema, no row.
-- [ ] T-D1b Петя closed «не договорились» → closed, its date and reason; reopened → open; his branch holds both messages · the index
+- [x] T-D1b ✅ (same file; plus `npm run chat -- branch open|close|reopen` and `branches` over the fake data door in scripts/chat.test.mjs) Петя closed «не договорились» → closed, its date and reason; reopened → open; his branch holds both messages · the index
   dropped, `reindexChat` → identical rows · negative control: an index row set to «open» by hand → `reindexChat` puts «closed» back
   (the index has no truth of its own).
 - [ ] T-D2a the mock round 2 live: the outer level, Вася, Петя on a test element whose data the agents' commands wrote → three 390-px
