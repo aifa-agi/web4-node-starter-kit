@@ -15,18 +15,24 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Roma re-logged Claude today (the session's account e-mail
 changed); the weekly limit was ~90 % on 13 Dec (reset 17 Dec 20:00): spend carefully, and run `npm run session -- context` if in doubt.
 
-**NEXT ACTION — 968's plan is WRITTEN and sent to Roma (16:20 UTC, Telegram 1111–1112 with the plan file) with one card b0009012 «План 968 — начинаю с шага 1?»; wait for his
-answer.** Updated after his 1114–1115 (0126e320): 968-7 deletion across five stores, 968-8 the past from session logs; answered 1116. After 1117 (e4942f48): the chat is the unit of parallelism (AI SDK harness sessionId = chatId); what 966 needs is fixed in 968; ORDER: 968-1…6 → 966 prototype → 968-7…12; answered 1118. After 1119 (2e7e83c5, answered 1120): parts as JSON in the message (not a parts table), the plugin passes no quote — own Apache-2.0 copy before 966, one executor slot by default. After 1121 (f715137f, answered 1122): a matter's clock → its executor, never the busy face; a matter = a Telegram topic (Bot API 9.3–10.5, live check on his phone first); a branch = a header + «Ответить …» (chat_messages.branch).
-The plan: new-steps/968/968-main.md (the three tables chat_chats → chat_messages → chat_parts, what is taken whole and from
-where, the decisions, the critical review, 968-1…12, the MVP = 968-1…6). The intake with all his words: pre-steps/2026-12-14-968-chat-store.md. His «да» →
-start 968-1 (the law in both instructions + the guard `check:chat-store`), then 968-2 in the custom template's workshop
+**NEXT ACTION — wait for Roma's answer to card 0d9a4eaa «Шаг 968 переписан заново … Начинаю с A1?».** The step was REWRITTEN FROM
+SCRATCH on his 1123 (commit 1e65eccf; sent 17:35 UTC as Telegram 1124–1125 with the file): new-steps/968/968-main.md — the matter as
+the unit of work (its chat by the AI SDK's model + its own headless session + its clock), phases A store+law · B exact input (Mini App
+matter chat, «Открыть дело») · C the dead end = 966's prototype (dispatcher, executor, the matter's clock) · D branches · E Telegram
+topics (gated) · F the rest; the prototype = A–C (5–7 sessions); a test checklist T-A…T-E (two planes + a negative control each).
+His «да» → A1 (the law, two sentences, in both instructions + the guard `check:chat-store`), then A2 in the custom template's workshop
 (data/workshop/fractera-custom-item-starter; release-template skill). A correction → change the plan first, then re-ask.
-- **Facts paid for it:** vercel-labs/ai-sdk-persistence-db (the AI SDK team's example with a separate `parts` table) has NO licence —
-  the scheme only, never its code. vercel/chatbot (Apache-2.0) — its queries' logic whole; its paging compares time only (we use
-  `(at, id)`). The hooks that see both directions: UserPromptSubmit (the channel tag with chat_id, message_id, ts, image_path or
-  attachment_file_id) and PostToolUse on the reply (progress.cjs onPost: tool_input + sent ids).
-- **Cards dropped at 16:17 so the 968 card shows** (one card per asker): a1c9a771 (962-5b «Что нового» plan), aa30309f (965 version
-  line), be8fa4f0 (966 plan — now after 968). Re-ask them one at a time after his 968 answer: 965 first, then 962-5b; 966 after 968-2.
+The whole talk 1094–1123, verbatim with my answers: pre-steps/2026-12-14-968-chat-store.md.
+- **Facts paid for it (do not measure again):** the data door takes ONE statement per call (template lib/db/remote-client.ts, no
+  transaction) → parts as JSON in the message row; the official Telegram plugin (0.0.7 installed; repo's latest change 2026-08-13)
+  passes no topic, quote or edit, and handles no `edited_message`; a channel off the Anthropic allowlist runs only under
+  `--dangerously-load-development-channels` (code.claude.com/docs/en/channels) → no own plugin copy in production; Telegram topics
+  in private bot chats: Bot API 9.3 (31 Dec 2025) … 10.5 (22 Nov 2026); the AI SDK harness keys a session by the chat
+  (07-ui.mdx:99–130), its Claude Code adapter needs a Vercel cloud sandbox; vercel-labs/ai-sdk-persistence-db has NO licence; today's
+  element deletion clears no store (zkya7's `memory-zkya7` is left behind).
+- **Cards dropped so the 968 card shows** (one card per asker): a1c9a771 (962-5b «Что нового» plan), aa30309f (965 version line),
+  be8fa4f0 (966 plan — now phase C of 968), b0009012 (the first 968 card, outdated by the rewrite). Re-ask one at a time after his
+  968 answer: 965 first, then 962-5b.
 
 **967 — the reminder's screen in the Pult is BUILT IN CODE and waits only for Roma's explicit yes to the core build** (asked 1079 and
 1093, no answer yet; he moved to the architecture). On af8fba79: prebuild RC=0, tsc RC=0, tg-app.test 27/27, notices.test 16/16.
