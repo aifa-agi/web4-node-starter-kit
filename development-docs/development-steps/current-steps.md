@@ -15,41 +15,25 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Roma re-logged Claude today (the session's account e-mail
 changed); the weekly limit was ~90 % on 13 Dec (reset 17 Dec 20:00): spend carefully, and run `npm run session -- context` if in doubt.
 
-**NEXT ACTION — write the plan of 968, the chat store, and send it to Roma for his «yes». No code before it.** Read the intake first:
-pre-steps/2026-12-14-968-chat-store.md. It holds every word of his (1094, 1096, 1098, 1100, 1102–1103), my answers, and the facts from
-the primary sources. His last word, 1105 (16:11 UTC), verbatim: «Да я согласен если ты знаешь какие куски можно взять целиком это лучше
-чем писать их если то чтобы перенести минимально рабочие прототип а затем добиться всего что нужно. То что для меня важно это именно
-архитектура работы с сообщениями и их частями в базе данных».
-
-So the plan leads with the architecture of messages and their parts in the database, taken whole where possible from **vercel/chatbot**
-(Apache-2.0, read via `gh api repos/vercel/ai-chatbot/contents/...`). Its pieces:
-- `lib/db/schema.ts`: `Message_v2 { id, chatId, role, parts json, attachments json, createdAt }`, plus Chat, Vote, Stream.
-- `lib/db/queries.ts`: saveChat, getChatById, saveMessages, updateMessage, getMessagesByChatId (it loads them all — we add the paging
-  that its getChatsByUserId has with startingAfter/endingBefore), getMessageById, deleteMessagesByChatIdAfterTimestamp.
-- `lib/db/migrations/0000_initial.sql`.
-
-Our side of it:
-- **Where the tables go.** Into the element's own space in the native «Данные», beside its matters: custom template
-  `lib/projects/threads.mjs` (THREAD_TABLES — «a file is a chat, a THREAD of this element's database») and `lib/db/index.ts` (remoteDb).
-- **No Drizzle.** Each element declares its tables once, in its own code.
-- **Files** go to «Хранилище» with a storage key in the part.
-- **Meaning search.** One vector per exchange in «Векторы» (sqlite-vec; computed locally by `embeddings`, no key), keyed by message id.
-- **Deep memory.** Summaries and facts at milestones only, each linked to chat id and message id.
-- **Build it alongside**, the AI SDK's own «Side-by-Side Schema Migration»
-  (node_modules/ai/docs/08-migration-guides/25-migration-guide-5-0-data.mdx): dual write, readers move one by one, then the diary stops
-  copying words.
-- **The law** «a conversation is a chat of the AI SDK's model» goes into both instructions, with a build guard. That is the owner's word
-  (he agreed: «Да»).
-- **The minimal working prototype first** (his words), then the rest.
-- **Open questions in the intake:** who writes the incoming message (the core's Telegram relay or the agent), the agent's reply as the
-  record, and the diary migration.
+**NEXT ACTION — 968's plan is WRITTEN and sent to Roma (16:40 UTC) with one card «План 968 — начинаю с шага 1?»; wait for his
+answer.** The plan: new-steps/968/968-main.md (the three tables chat_chats → chat_messages → chat_parts, what is taken whole and from
+where, the decisions, 968-1…10, the MVP = 968-1…6). The intake with all his words: pre-steps/2026-12-14-968-chat-store.md. His «да» →
+start 968-1 (the law in both instructions + the guard `check:chat-store`), then 968-2 in the custom template's workshop
+(data/workshop/fractera-custom-item-starter; release-template skill). A correction → change the plan first, then re-ask.
+- **Facts paid for it:** vercel-labs/ai-sdk-persistence-db (the AI SDK team's example with a separate `parts` table) has NO licence —
+  the scheme only, never its code. vercel/chatbot (Apache-2.0) — its queries' logic whole; its paging compares time only (we use
+  `(at, id)`). The hooks that see both directions: UserPromptSubmit (the channel tag with chat_id, message_id, ts, image_path or
+  attachment_file_id) and PostToolUse on the reply (progress.cjs onPost: tool_input + sent ids).
+- **Cards dropped at 16:35 so the 968 card shows** (one card per asker): a1c9a771 (962-5b «Что нового» plan), aa30309f (965 version
+  line), be8fa4f0 (966 plan — now after 968). Re-ask them one at a time after his 968 answer: 965 first, then 962-5b; 966 after 968-2.
 
 **967 — the reminder's screen in the Pult is BUILT IN CODE and waits only for Roma's explicit yes to the core build** (asked 1079 and
 1093, no answer yet; he moved to the architecture). On af8fba79: prebuild RC=0, tsc RC=0, tg-app.test 27/27, notices.test 16/16.
 - The screen: a fixed header, a feed of the element's Telegram talk from the node's diary (opened where the matter was talked about,
   10 at a time up and down), a 2×2 grid Desktop · Telegram Mini App / Отложить · Выполнено, and a sheet of six times.
 - Everything is in pre-steps/2026-12-14-notice-card-four-buttons.md: the history, the state and the live-proof plan.
-- Before the build: ask «Ухожу на сборку, 15–20 минут — можно?» and wait for his word.
+- Before the build: ask «Ухожу на сборку, 15–20 минут — можно?» and wait for his word. Decided 16:40 (in the 968 plan): 967 rides in
+  the MVP's build (968-6), one build instead of two; if he wants 967 sooner, build it on his word alone.
 - After the build: the live proof, then a Fractera release (1.3.44) so fractera.ai gets it; aifa.dev is still behind.
 
 **Released today:** Fractera 1.3.43 = Fractera main = fork main = 1551ff9a (964: skill-classes.test judged a person's own skill;
