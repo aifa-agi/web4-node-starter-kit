@@ -33,8 +33,9 @@ matter and no session per matter. The diary is one stream of words with no matte
 Declared once in the element's code like THREAD_TABLES (`lib/projects/threads.mjs`), put into `lib/db/index.ts` SCHEMA; one writer file
 `lib/chat/store.mjs`. No Drizzle, no new engine.
 
-- `chat_chats (id PK, title, created_at, last_at, session_id, tg_thread)` — id = the matter's id (`tg_nodes.id` of the file; Roma 1094:
-  one id for the chat and its chronology), or `general`; `session_id` = its executor's session; `tg_thread` = its Telegram topic (E).
+- `chat_chats (id PK, title, created_at, session_id, tg_thread)` — id = the matter's id (`tg_nodes.id` of the file; Roma 1094: one id
+  for the chat and its chronology), or `general`; `session_id` = its executor's session; `tg_thread` = its Telegram topic (E). No
+  `last_at` (built in A2): it is MAX(at) through the page index — a stored copy would drift the day one of two writes fails.
 - `chat_messages (id PK, chat_id, branch, role, at, via, author, tg_chat, tg_msg, reply_to, parts JSON, text, metadata JSON)` — Vercel
   Chat's `Message_v2` with our columns. `parts` = `UIMessage['parts']` exactly, checked by `validateUIMessages` BEFORE it is written;
   a part's identity is its address `<message id>#<index>` (a message is never rewritten part by part). `text` = its text parts, for
@@ -43,10 +44,11 @@ Declared once in the element's code like THREAD_TABLES (`lib/projects/threads.mj
   one Telegram message is never written twice. Indexes `(chat_id, at, id)` and `(chat_id, branch, at)`.
 - `chat_files (message_id, idx, storage_id, media_type, filename)` — an index of the file parts, rebuilt from `parts` when lost: what to
   delete in «Хранилище», a chat's gallery.
-- Text lives in the database; photos, voice, documents and the agents' pictures live in the element's «Хранилище», private; the
-  browser gets a file only through the element's door with an access check (912-7: the open media route serves anyone with the id).
-- `loadChat(chatId, { around | before | after: messageId, branch?, limit = 10 }) → UIMessage[]` with `metadata: { at, via, author,
-  branch, tg }`, cursor `(at, id)` (Vercel's paging compares the time only and skips equal times); `saveMessage` — ONE statement (the
+- Text lives in the database; photos, voice, documents and the agents' pictures live in the element's «Хранилище», private; a file
+  part holds `storage:<id>` (the AI SDK's validator takes any url string — probed); the browser gets a file only through the element's
+  door with an access check (912-7: the open media route serves anyone with the id).
+- `loadChat(chatId, { around | before | after: messageId, branch?, limit = 10 }) → { messages: UIMessage[], before, after }` with
+  `metadata: { at, via, author, branch, tg, replyTo }`, cursor `(at, id)` (Vercel's paging compares the time only and skips equal times); `saveMessage` — ONE statement (the
   data door takes one statement per call; the template's client has no transaction), then the file index; `moveMessages`;
   `deleteMessage` · `deleteChat` · `deleteByAuthor` with their files.
 
@@ -124,6 +126,8 @@ own copy of the Telegram plugin as the channel (Claude Code runs a channel off t
   rule once `tables.mjs` exists. Found in A1: the Telegram Desk sample of `lib/db/index.ts` keeps its own `tgdesk_messages` (its
   `message_id` columns in four tables point at it) — a second message store a copying agent would learn from; A2 moves its talk into
   the chat store and drops the guard's one exception said aloud (`KNOWN` in `scripts/check-chat-store.mjs`).
+  **Built 2026-12-14, workshop b372f27** (A1 eaffc4c before it; v0.3.291, not released): T-A2a–d ✅; the sample's talk moved —
+  `tgdesk_facts (message_id TEXT PK …)` keeps what the product understood, its lessons in the comment; no exception left.
 - A3 Template: the writer `npm run chat -- save` for the hooks; doors `GET /api/chat/<chat>` (around, before, after, branch, limit),
   `GET /api/chat/file/<part>`, `POST /api/chat/<chat>` (the Mini App's input); `chatOfTelegram(tg_chat, tg_msg)`.
 - A4 Core: the hooks write the person's Telegram text and photo (UserPromptSubmit) and the face's surviving reply (PostToolUse + Stop).
@@ -179,16 +183,35 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   CLAUDE.md (no law): «создам таблицу в хранилище элемента … добавлю запись каждого входящего и исходящего сообщения».
 
 **A — the store**
-- [ ] T-A2a every part kind (text, file, reasoning, source-url, data-*, tool-*) round-trips `saveMessage` → `loadChat` →
-  `validateUIMessages` unchanged · negative: a broken message is refused and no row exists.
-- [ ] T-A2b paging: 30 messages, 10 with the same `at` — every page complete, no message twice or missing · negative: Vercel's
-  time-only cursor on the same data skips them (shown, not shipped).
-- [ ] T-A2c the same Telegram message written twice → one row · a deleted chat leaves no row and no file in «Хранилище».
-- [ ] T-A2d measured: a page at 100 000 messages in one chat under 20 ms; 8 parallel writers × 100 messages — 800 rows, order kept.
+- [x] T-A2a ✅ every part kind (text, file, reasoning, source-url, data-origin, tool-search, dynamic-tool, step-start) round-trips
+  `saveMessage` → `loadChat` → `validateUIMessages` unchanged, its metadata and its file index too (`lib/chat/store.test.mjs`) ·
+  negative: ten broken messages (empty parts, a text part without text, an unknown part, role robot, an empty id — the validator lets
+  that one pass, our check does not —, an unknown author or via, a string time, half a Telegram key, 600 KB of parts) refused, no row,
+  no chat, no file.
+- [x] T-A2b ✅ 30 messages, 10 sharing one `at`, pages of 7 back and forth and around → all 30, none twice, in order · negative control:
+  a time-only cursor (`at < ?`) on the same data finds fewer than 30 (shown in the test, not shipped). A branch filter gives that
+  branch only, `null` the trunk.
+- [x] T-A2c ✅ one Telegram message written twice → one row, the second call answers `stored: false` with the first id · a deleted chat
+  → no message, no file row, no chat row, its two files gone from the faked «Хранилище», the neighbour's file kept; without `dropFile`
+  the deletion is refused and nothing is deleted; a file two messages share is not dropped with one of them. Live «Хранилище» — T-A6.
+- [x] T-A2d ✅ measured (`npm run bench:chat`, a database file, 100 000 messages in the chat beside 100 000 in a neighbour, every third
+  `at` shared): p95 latest 0.229 ms, before the middle 0.303, after 0.293, around 0.417, the trunk 0.227 (limit 20); the plan «SEARCH
+  chat_messages USING INDEX chat_messages_page (chat_id=? AND (at,id)<(?,?))»; 8 writers × 100 at once → 800 rows, 800 distinct, each
+  writer's order kept, 0.33 ms a message with the AI SDK's check. The diary's page today: 165–175 ms.
 - [ ] T-A6a live: Roma writes text + a photo to a test element's bot about a matter → its space holds ONE message, parts text + file,
   the storage id, its Telegram ids · the Pult's feed shows both at the anchor (screenshot).
 - [ ] T-A6b negative: the agent's interim «ищу…» is absent from the chat; another matter's feed does not show the message; the diary
   still gets its row (alongside).
+
+**A3 — the writer and the doors** (shown to Roma before code)
+- [ ] T-A3a `npm run chat -- save` (the hooks' writer): a text and a photo from the command line → one message, parts text + file
+  `storage:<id>` · negative: the same Telegram message again → still one row.
+- [ ] T-A3b `GET /api/chat/<chat>` (around, before, after, branch, limit) gives the page to the Mini App's admin and to the core with the
+  node key · negative: a guest and a foreign role get nothing.
+- [ ] T-A3c `GET /api/chat/file/<message>/<idx>` gives the file to an allowed reader · negative: a guest gets nothing, even with the
+  storage id.
+- [ ] T-A3d `POST /api/chat/<chat>` (the Mini App's input) keeps the person's message (author person, via miniapp) · negative: a broken
+  message → refused, no row.
 
 **B — exact input**
 - [ ] T-B1 a message typed in the Mini App's matter chat → a row in that chat (author person) · it shows in the feed (screenshot) ·

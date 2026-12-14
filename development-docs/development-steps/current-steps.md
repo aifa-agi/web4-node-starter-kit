@@ -15,17 +15,18 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Roma re-logged Claude today (the session's account e-mail
 changed); the weekly limit was ~90 % on 13 Dec (reset 17 Dec 20:00): spend carefully, and run `npm run session -- context` if in doubt.
 
-**968-A1 DONE (2026-12-14, all three tests ✅, marked in 968-main.md).** The two laws are in CLAUDE.md §3 (sealed 2d63600823fc)
-and in the element source §7 as `@C` lines; the custom template's workshop has them with the guard `check:chat-store` + its break test
-in prebuild (workshop commit eaffc4c on v0.3.291, NOT released: it rides with A2/A3 in one release; the whole template prebuild RC=0).
-Found: the Telegram Desk sample's `tgdesk_messages` in the template's lib/db/index.ts is a second message store — the guard's one
-exception said aloud (`KNOWN`), A2 removes it. The behaviour probe recipe that worked (cheap, ~20K tokens a run): `claude -p` from the
+**968-A1 and A2 DONE (2026-12-14; T-A1a–c, T-A2a–d ✅ with evidence in 968-main.md).** The laws: CLAUDE.md §3 (sealed 2d63600823fc)
+and the element source §7 (`@C`). The custom template's workshop (v0.3.291, NOT released — one release with A3): eaffc4c the law +
+the guard `check:chat-store`; b372f27 `lib/chat/` (tables, store, tests, bench, README), CHAT_TABLES in the server SCHEMA, the guard's
+shape rule, the Telegram Desk sample's talk moved (`tgdesk_facts`). The whole template prebuild RC=0, check:types RC=0. A page at
+100 000 messages: p95 ≤ 0.42 ms (the diary: 165–175 ms). The behaviour probe recipe (~20K tokens a run): `claude -p` from the
 scratchpad, `--model sonnet --tools "Glob" --append-system-prompt-file <soul element part + build.md + CLAUDE.md> --setting-sources
 project --strict-mcp-config --no-session-persistence` (no MCP: a second Telegram poller would steal the bot's updates).
-**NEXT ACTION — 968-A2** (plan: new-steps/968/968-main.md, «The data» + A2 + T-A2a–d): in the workshop `lib/chat/tables.mjs`
-(CHAT_TABLES into lib/db/index.ts SCHEMA, like THREAD_TABLES), `lib/chat/store.mjs` (saveMessage one statement, loadChat with the
-(at, id) cursor, validateUIMessages before a write, the file index, delete*), unit tests and measurements, the guard's shape rule, the
-tgdesk sample moved. Show Roma the T-A2 checklist before code (sent with the A1 result).
+**NEXT ACTION — 968-A3** (the T-A3 checklist is in 968-main.md and was sent to Roma with the A2 result): in the workshop the writer
+`npm run chat -- save` (for the core's hooks, A4), the doors `GET /api/chat/<chat>`, `GET /api/chat/file/<message>/<idx>`, `POST
+/api/chat/<chat>` — read first how the template's doors check a role and the node key (skills use-roles, use-dynamic-pages, the
+`check:api` guard; an existing door such as app/api/tg-menu with its test). Then ONE template release for A1–A3 (skill
+release-template), then A4/A5 in the core; the core build only on Roma's explicit yes, with 967 inside.
 - **Facts paid for it (do not measure again):** the data door takes ONE statement per call (template lib/db/remote-client.ts, no
   transaction) → parts as JSON in the message row; the official Telegram plugin (0.0.7 installed; repo's latest change 2026-08-13)
   passes no topic, quote or edit, and handles no `edited_message`; a channel off the Anthropic allowlist runs only under
