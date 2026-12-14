@@ -204,14 +204,20 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   still gets its row (alongside).
 
 **A3 — the writer and the doors** (shown to Roma before code)
-- [ ] T-A3a `npm run chat -- save` (the hooks' writer): a text and a photo from the command line → one message, parts text + file
-  `storage:<id>` · negative: the same Telegram message again → still one row.
-- [ ] T-A3b `GET /api/chat/<chat>` (around, before, after, branch, limit) gives the page to the Mini App's admin and to the core with the
-  node key · negative: a guest and a foreign role get nothing.
-- [ ] T-A3c `GET /api/chat/file/<message>/<idx>` gives the file to an allowed reader · negative: a guest gets nothing, even with the
-  storage id.
-- [ ] T-A3d `POST /api/chat/<chat>` (the Mini App's input) keeps the person's message (author person, via miniapp) · negative: a broken
-  message → refused, no row.
+- [x] T-A3a ✅ `npm run chat -- save` run as a child process over HTTP to a fake data element (`scripts/chat.test.mjs`: `/db/migrate`
+  on a real SQLite, `/media/*` on a Map, each refusing a call without the element key): a text and a photo → one message, parts text +
+  file `storage:st00000001`, the photo in the storage, its index row · negative: the same Telegram message again → `stored: false`,
+  still one row, nothing uploaded; a refused message (via email) takes its upload back.
+- [x] T-A3b ✅ in code and tests (`lib/chat/doors.test.mjs`): `pageOf` — latest, around, trunk, branch, a Telegram message found; five
+  wrong queries 400, a foreign anchor 404; the locks stand in the files (`nodeOnly` in the core's two doors, no `nodeKeyOk`;
+  `adminOfMiniApp` / `adminSessionOfMiniApp` in the Mini App's). The live refusal of a guest, a foreign role and a neighbour's pair key
+  is T-A6 (it needs a running element).
+- [x] T-A3c ✅ in code and tests: a file is served only at a part's address the store holds (`fileAt`), only pictures, video, voice,
+  PDF with nosniff; `isChatFile` true for a chat's file, false for another id; the open media route refuses chat files. Live — T-A6.
+- [x] T-A3d ✅ `inputOf`: «согласны за 8 €» kept as `person:<session id>`, via miniapp, its branch — a body's `author` ignored · five
+  broken inputs 400 and no person 401, one row in all.
+  **Built 2026-12-14, workshop c962585**; the whole template prebuild RC=0, check:types RC=0 (the A2A card guard asked for the doors in
+  its `private` list — done).
 
 **B — exact input**
 - [ ] T-B1 a message typed in the Mini App's matter chat → a row in that chat (author person) · it shows in the feed (screenshot) ·

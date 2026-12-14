@@ -15,18 +15,23 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Roma re-logged Claude today (the session's account e-mail
 changed); the weekly limit was ~90 % on 13 Dec (reset 17 Dec 20:00): spend carefully, and run `npm run session -- context` if in doubt.
 
-**968-A1 and A2 DONE (2026-12-14; T-A1a–c, T-A2a–d ✅ with evidence in 968-main.md).** The laws: CLAUDE.md §3 (sealed 2d63600823fc)
-and the element source §7 (`@C`). The custom template's workshop (v0.3.291, NOT released — one release with A3): eaffc4c the law +
-the guard `check:chat-store`; b372f27 `lib/chat/` (tables, store, tests, bench, README), CHAT_TABLES in the server SCHEMA, the guard's
-shape rule, the Telegram Desk sample's talk moved (`tgdesk_facts`). The whole template prebuild RC=0, check:types RC=0. A page at
-100 000 messages: p95 ≤ 0.42 ms (the diary: 165–175 ms). The behaviour probe recipe (~20K tokens a run): `claude -p` from the
-scratchpad, `--model sonnet --tools "Glob" --append-system-prompt-file <soul element part + build.md + CLAUDE.md> --setting-sources
-project --strict-mcp-config --no-session-persistence` (no MCP: a second Telegram poller would steal the bot's updates).
-**NEXT ACTION — 968-A3** (the T-A3 checklist is in 968-main.md and was sent to Roma with the A2 result): in the workshop the writer
-`npm run chat -- save` (for the core's hooks, A4), the doors `GET /api/chat/<chat>`, `GET /api/chat/file/<message>/<idx>`, `POST
-/api/chat/<chat>` — read first how the template's doors check a role and the node key (skills use-roles, use-dynamic-pages, the
-`check:api` guard; an existing door such as app/api/tg-menu with its test). Then ONE template release for A1–A3 (skill
-release-template), then A4/A5 in the core; the core build only on Roma's explicit yes, with 967 inside.
+**968-A1, A2, A3 DONE (2026-12-14; T-A1a–c, T-A2a–d, T-A3a–d ✅, evidence in 968-main.md).** The laws: CLAUDE.md §3 (sealed
+2d63600823fc), the element source §7 (`@C`). The custom template's workshop (v0.3.291, three commits, NOT released): eaffc4c the law +
+`check:chat-store`; b372f27 `lib/chat/` store (a page at 100 000 messages p95 ≤ 0.42 ms; the diary 165–175 ms) + the Telegram Desk
+sample moved; c962585 `npm run chat` (save/load/of-telegram) + the doors: core `GET /api/chat`, `/api/chat/file` (`nodeOnly`: the
+element's own key, never a neighbour's pair key), Mini App `tg/api/chat` (GET, POST) and `tg/api/chat/file` (its admin), the open
+media route refuses chat files. Whole template prebuild RC=0, check:types RC=0.
+**The template release goes by ROMA'S PRESS, not mine** (skill release-template: on the owner's node the node's token gets 403 on
+Fractera's repositories — `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` in his run card, pattern `logs/945-release-templates-and-core-build.sh`).
+So ONE card later: release custom v0.3.292 + pin + the core build (967 + A4 + A5) — one press, his explicit yes to the build.
+**NEXT ACTION — 968-A4 and A5 in the core, code only, no build:** show Roma the T-A4/T-A5 checklist first (write it into 968-main.md).
+A4: the node's hooks of an element session write into the element's store by running ITS `npm run chat -- save` (cwd = the element;
+an element without `scripts/chat.mjs` is skipped, the diary keeps working alongside): the person's Telegram text + `image_path`
+(UserPromptSubmit; chat = the matter of `⟦came from …⟧` / the threads hint, else `general`), the agent's surviving reply (the
+reply tool's PostToolUse gives «sent (id: N)», saved at Stop — only the turn's last reply). Read first: lib/agent-kit/modes.cjs
+(memoryHooks, how the diary is written without a model), the 639/911 «only the last reply stays» code. A5: the Pult's 967 feed
+(lib/node/tg-app/reminder-window.cjs, notice-talk.rowsOf) reads the element's `GET /api/chat` with the element's own key (how the
+core makes it: lib/neighbour / element-key), the diary as the fallback for an element without the door.
 - **Facts paid for it (do not measure again):** the data door takes ONE statement per call (template lib/db/remote-client.ts, no
   transaction) → parts as JSON in the message row; the official Telegram plugin (0.0.7 installed; repo's latest change 2026-08-13)
   passes no topic, quote or edit, and handles no `edited_message`; a channel off the Anthropic allowlist runs only under
