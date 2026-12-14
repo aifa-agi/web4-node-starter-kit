@@ -26,7 +26,7 @@ const batArg = opt('battery', '75')
 const battery = batArg === 'none' ? null : { percent: Math.min(100, Number.parseInt(batArg, 10) || 0), charging: batArg.endsWith('c'), minutesLeft: null }
 const state = {
   // 967-1: a reminder of an element with its matter's address — the card's words, «Подробнее», «Отложить», «Выполнено»
-  notices: [{ id: 'a1b2c3d4', at: now, from: 'dqtfc', who: 'Личный штаб', kind: 'reminder', text: ru ? 'Подготовить пост о новой коллекции и согласовать картинки\n💬 «Instagram: посты на неделю» — https://example.org/ru/tg/projects/content/instagram/k3x9q2' : 'Prepare a post about the new collection and agree the pictures\n💬 «Instagram: posts for the week» — https://example.org/en/tg/projects/content/instagram/k3x9q2' }],
+  notices: [{ id: 'a1b2c3d4', at: now, from: 'root', who: ru ? 'Личный штаб' : 'Personal Headquarters', kind: 'reminder', text: ru ? 'Подготовить пост о новой коллекции и согласовать картинки\n💬 «Instagram: посты на неделю» — https://example.org/ru/tg/projects/content/instagram/k3x9q2' : 'Prepare a post about the new collection and agree the pictures\n💬 «Instagram: posts for the week» — https://example.org/en/tg/projects/content/instagram/k3x9q2' }],
   system: { machine: { platform: 'Darwin 21.6.0 (x64)', cpus: 8, cpuModel: 'Intel Core i7', aes: true, ramGb: 16, ramFreeGb: 5.3, diskTotalGb: 466, diskFreeGb: 182, uptimeHours: 31, node: 'v22', measuredAt: now }, rows: [], nodeMb: 4100, at: now, battery },
   context: percent === null ? null : { used: percent * 10_000, window: 1_000_000, percent, model: 'claude-opus-5-5', at: now },
   builds: { running: false, current: null, queue: [], done: [] },

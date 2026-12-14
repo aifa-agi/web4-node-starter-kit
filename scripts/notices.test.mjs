@@ -105,6 +105,15 @@ t('967-1: the card\'s words lose a bare address and keep the rest', () => {
   assert.equal(plainText('https://a.b/c'), '', 'a line of a bare address alone goes')
   assert.equal(plainText('Выпить воды'), 'Выпить воды')
 })
+t('967-1 (Roma 1072): the matter\'s address becomes «Desktop» and «Telegram Mini App» — the start_param is the matter id (negative: no address → null, a strange last part → no start_param)', () => {
+  const src = win.SOURCE
+  const body = src.slice(src.indexOf('function plainText'), src.indexOf('function seenBtn'))
+  const matterLink = new Function(`${body}; return matterLink`)()
+  assert.deepEqual(matterLink('Узнать\n💬 «SEO» — https://tinhp.fractera.ai/en/tg/projects/product/fractera/mxn9ur214f8a69f7'), { url: 'https://tinhp.fractera.ai/en/tg/projects/product/fractera/mxn9ur214f8a69f7', param: 'mxn9ur214f8a69f7' })
+  assert.equal(matterLink('Выпить воды'), null)
+  assert.equal(matterLink('см. https://a.b/c/x.y').param, null, 'a dot is not allowed in start_param')
+  assert.ok(src.includes("post('web_app_open_tg_link',{path_full:'/'+bot+(ml&&ml.param?'?startapp='+ml.param:'')})"))
+})
 
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===NOTICES_FAILED=== ${passed} passed` : `===NOTICES_OK=== ${passed} passed`)

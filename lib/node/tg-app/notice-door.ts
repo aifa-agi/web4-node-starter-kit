@@ -19,7 +19,9 @@ export function snoozeAction(id: string, minutes: unknown, lang: string): Out {
   if (!n) return { ok: false, reason: "gone", status: 410 }
   if (n.kind !== "reminder") return { ok: false, reason: "not-a-reminder", status: 409 }
   // the reminder first: a failed write keeps the card where it is
-  const r = addReminder(ROOT, { at, text: n.text, repeat: "once", lang, notice: { from: n.from, who: n.who } }) as { ok: boolean; why?: string; id?: string }
+  // the .mjs carries no types of its own: its JSDoc reads `notice = null` as «always null»
+  const add = addReminder as unknown as (r: string, o: Record<string, unknown>) => { ok: boolean; why?: string; id?: string }
+  const r = add(ROOT, { at, text: n.text, repeat: "once", lang, notice: { from: n.from, who: n.who } })
   if (!r.ok) {
     console.log(`[node/tg-app] notice ${id}: not put off — ${r.why}`)
     return { ok: false, reason: "calendar", status: 500 }
