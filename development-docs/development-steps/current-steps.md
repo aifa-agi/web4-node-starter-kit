@@ -10,66 +10,75 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-13 22:05 UTC — after 958, 959, 960 released; by me for myself)
+## Letter to my next session (2026-12-14 16:15 UTC, by me for myself; the window was 55 %, reset by my own choice)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Weekly limit ~90 % (reset 17 Dec 20:00) — spend carefully.
-On match days the Pult is blocked (LaLiga Cloudflare IPs): Roma answers cards in the chat — his chat «да» is the yes.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Roma re-logged Claude today (the session's account e-mail
+changed); the weekly limit was ~90 % on 13 Dec (reset 17 Dec 20:00): spend carefully, and run `npm run session -- context` if in doubt.
 
-**Released today:** templates custom v0.3.290 + native v0.1.106 (953 law + 958 «Превью»), Fractera 1.3.39 (957 + 958), 1.3.40 (959: the
-stop-line test accepted «Сброс во вторник»), **1.3.41 (960: a cut turn goes on by itself — turn-cut.cjs, a task's term --within, where words,
-the walled journal) = Fractera main = fork main = ae2eb314.** Both servers were on 1.3.40 (958 live there: Roma's screenshot, 10 «Превью» first).
-960 live-proven here on i9eon (fake server_error → continued after 30 s; fake rate_limit → untouched; its side effects cleaned).
+**NEXT ACTION — write the plan of 968, the chat store, and send it to Roma for his «yes». No code before it.** Read the intake first:
+pre-steps/2026-12-14-968-chat-store.md. It holds every word of his (1094, 1096, 1098, 1100, 1102–1103), my answers, and the facts from
+the primary sources. His last word, 1105 (16:11 UTC), verbatim: «Да я согласен если ты знаешь какие куски можно взять целиком это лучше
+чем писать их если то чтобы перенести минимально рабочие прототип а затем добиться всего что нужно. То что для меня важно это именно
+архитектура работы с сообщениями и их частями в базе данных».
 
-**NOW — 962 (Roma 965–993, 13 Dec):** 962-1 2302103a (Telegram-turn guard). 962-2..5 code 46a2e00e (prebuild green): `lookHourly`
-(lib/deploy/update-state.ts) on Pult/element-app open; lib/web4-items/template-lag.cjs (born elements behind their pin, card id =
-sha1(962:id:target)[0:8], skip 24 h, offer via scripts/template-offer-run.mjs, settle → `taken` + deploy in lag-door); element card in
-ownAgentOf asks; Pult lag tile two buttons. Build card e115d012 waits for his yes. After the build: live proofs (dqtfc card via my-agent,
-skip, tile; Roma presses «Обновить»), then release 1.3.42 → servers update once (1.3.41+1.3.42). 962-5b: release-template skill — plain
-ru/en notes per template release (not done yet).
+So the plan leads with the architecture of messages and their parts in the database, taken whole where possible from **vercel/chatbot**
+(Apache-2.0, read via `gh api repos/vercel/ai-chatbot/contents/...`). Its pieces:
+- `lib/db/schema.ts`: `Message_v2 { id, chatId, role, parts json, attachments json, createdAt }`, plus Chat, Vote, Stream.
+- `lib/db/queries.ts`: saveChat, getChatById, saveMessages, updateMessage, getMessagesByChatId (it loads them all — we add the paging
+  that its getChatsByUserId has with startingAfter/endingBefore), getMessageById, deleteMessagesByChatIdAfterTimestamp.
+- `lib/db/migrations/0000_initial.sql`.
 
-**962+963 BUILT (run card 457e4406, 23:21 UTC: custom v0.3.291, native v0.1.107 released and pinned 0199ae0f/db26831c, core built
-db26831c).** Live proofs: eyes door as dqtfc (own key via element-call-key) → 200 + PNG of its /ru; root's from → 403; neighbour URL →
-400; --out → 400; no/fake key → 401. my-agent dqtfc → card d7dd81f2 «Обновить/Пропустить на сутки» with notes; i9eon skip → card gone
-(snooze cleared after); update-look at 23:22, a second open within the hour did not look again. Not yet: Roma's «Обновить» on a live
-element (an agent's merge on its subscription) and the card seen in a real element Mini App. RELEASED Fractera 1.3.42 = Fractera main = fork main = 5579ff4f
-(logs/962-release-1342.sh). Now the servers update ONCE (1.3.41+1.3.42); the 134 checks (fractera.ai's script) later.
+Our side of it:
+- **Where the tables go.** Into the element's own space in the native «Данные», beside its matters: custom template
+  `lib/projects/threads.mjs` (THREAD_TABLES — «a file is a chat, a THREAD of this element's database») and `lib/db/index.ts` (remoteDb).
+- **No Drizzle.** Each element declares its tables once, in its own code.
+- **Files** go to «Хранилище» with a storage key in the part.
+- **Meaning search.** One vector per exchange in «Векторы» (sqlite-vec; computed locally by `embeddings`, no key), keyed by message id.
+- **Deep memory.** Summaries and facts at milestones only, each linked to chat id and message id.
+- **Build it alongside**, the AI SDK's own «Side-by-Side Schema Migration»
+  (node_modules/ai/docs/08-migration-guides/25-migration-guide-5-0-data.mdx): dual write, readers move one by one, then the diary stops
+  copying words.
+- **The law** «a conversation is a chat of the AI SDK's model» goes into both instructions, with a build guard. That is the owner's word
+  (he agreed: «Да»).
+- **The minimal working prototype first** (his words), then the rest.
+- **Open questions in the intake:** who writes the incoming message (the core's Telegram relay or the agent), the agent's reply as the
+  record, and the diary migration.
 
-**964 (14 Dec, fractera.ai's reports 10:06/10:07 UTC in Fractera's mailbox — pull: creator-inbox ask(root,'pull'), NOT `creator inbox status`):** its update 1.3.40→1.3.42 rolled back on scripts/skill-classes.test.mjs — the test copied the person's own skill next-design-page and judged it strict. Fix: copy only git-tracked skills, cases 4-5 the same copy (old+probe red, new+probe green). RELEASED Fractera 1.3.43 = both mains = 1551ff9a. creator fixed ×2 → lib/node/creator-fixed.json (rides the next release); mailbox ack got 503 at 10:3x (fractera.ai «The site is updating») — ack again later. Debt: the main agent's listing 38419 of 38500 — 81 chars left, shorten descriptions before the next core skill.
+**967 — the reminder's screen in the Pult is BUILT IN CODE and waits only for Roma's explicit yes to the core build** (asked 1079 and
+1093, no answer yet; he moved to the architecture). On af8fba79: prebuild RC=0, tsc RC=0, tg-app.test 27/27, notices.test 16/16.
+- The screen: a fixed header, a feed of the element's Telegram talk from the node's diary (opened where the matter was talked about,
+  10 at a time up and down), a 2×2 grid Desktop · Telegram Mini App / Отложить · Выполнено, and a sheet of six times.
+- Everything is in pre-steps/2026-12-14-notice-card-four-buttons.md: the history, the state and the live-proof plan.
+- Before the build: ask «Ухожу на сборку, 15–20 минут — можно?» and wait for his word.
+- After the build: the live proof, then a Fractera release (1.3.44) so fractera.ai gets it; aifa.dev is still behind.
 
-**965 — version on every screen (Roma, Telegram 1025, 14 Dec 10:37 UTC):** «покажешь в ядре нативном и кастомным элементе внизу его версию … внизу небольшие … немножко приглушенный но не абсолютно прозрачным … по центру экрана напиши работает на Fractera ссылкой на репозиторий, а верхней части сразу после названия напиши версию; покажи один экран ядра». Mock sent (scratchpad mock.mjs injects into the live /ru/dashboard): header «Fractera 1.3.43» opacity .6 text-xs; the 8-px mark → text-xs opacity .65 «Работает на Fractera» (i18n, was English-only by 753), still the last line. Facts: core = RELEASE.json version; preinstalled natives = their tag (auth v2.4.55); born elements = registry version = the template tag taken (root v0.3.291, dqtfc v0.3.256). CORRECTED (Telegram 1030): «речь идёт только про телеграм мини приложение» — the web panel stays as is. Pult mock (tg-app:preview + scratchpad pult.mjs): «Пульт узла 1.3.43» 13 px opacity .55; bottom «Работает на Fractera» 12 px opacity .6 link to the repo. Same in element Mini Apps (custom /tg, native core parts). Roma 1034: baseline + «v» prefix; 1038: «после этого номера правее через дефис текст зелёный обновлено либо оранжевый есть обновления … перенеси это всё на вторую строчку под заголовок» → mock pult3.mjs: second line under the title row, left edge = title's. My proposal (1039): status line «обновлено 10:41» → «данные 10:41»; «есть обновления» taps to the update tile. Waits: his yes, then the build yes.
+**Released today:** Fractera 1.3.43 = Fractera main = fork main = 1551ff9a (964: skill-classes.test judged a person's own skill;
+fractera.ai's update had rolled back on it). fractera.ai is now ON 1.3.43 (per its main agent's letter). aifa.dev is not updated yet.
+lib/node/creator-fixed.json has both fixes marked and rides the next release.
 
-**966 — the proactivity hole (Roma, Telegram 1042–1043, 14 Dec 13:48 UTC):** «Накидал тебе шесть подробно описанных кейсов. Ты сказал окей я это все записал. … если бы я хотел записную книжку я бы купил блокнот … почему не просыпается какой-либо агент который обнаруживает … и не запускает процедуру работы в фоновом режиме»; «нету агента оркестра про активности … агент работающий над выполнением этой задачи будет сеппарирован от агента самого элемента противном случае … будут смешиваться в контексте». Facts (template lib/projects/clock.mjs): a file's default entry is a check `nudge` (no model); `work` wakes the element's ONE session (910-2) — mixes contexts; nothing scans files for runnable steps. Letter for fractera.ai's main agent → tinhp chronology: pre-steps/2026-12-14-for-fractera-ai-tinhp-chronology.md (via Roma). Also its task (buttons open the matter; `app: own` matters never reach the node): pre-steps/2026-12-14-from-fractera-ai-buttons-to-the-matter-and-owners.md. fractera.ai is ON 1.3.43 (aeadfb0c8 per its letter); mailbox ack 200 (acked 0).
+**Open threads, each with its intake (pre-steps/2026-12-14-*):**
+- **965, the version line in the Mini Apps.** The last mock is at 1039: under the title «v1.3.43 — обновлено» in green or
+  «— есть обновления» in orange, the status line renamed «данные 10:41». Waits for his yes.
+- **966, the proactivity hole.** Runnable matters are not run, and parallel matters mix in one window, which is proven in bridge.cjs
+  deliver(). The design talk is recorded; it is planned AFTER 968, because a per-matter executor needs `loadChat(matter)`.
+- **The letter for fractera.ai's main agent** about the chronology of «Личный штаб»: sent to Roma to forward, no answer yet.
+- **fractera.ai's task** (buttons open the matter; `app: own` matters never reach the node). Its requirement 1 is half done by 967
+  (startapp); requirement 2 is open.
+- **From before:** 961 (a proactive task checks the person's time and distance conflicts — read the Telegram live-location docs first),
+  956 (the hand-over letter form), i9eon is disposable (Roma's press), the checklist l30c6cc7e step 3 (offer the new custom template to
+  born elements, on Roma's word). Debt: the main agent's skill listing is 38419 of 38500, so shorten descriptions before a new core skill.
 
-**966 discussion (Roma 1056, 1058, 14 Dec):** two tasks agreed — (1) start a runnable matter now when resources are free, whatever its date; (2) parallel matters never mix in one window. 1058: «агент запустил строительство … в этот момент … создать пост в Instagram … оркестратором этого поста выступает все то же элемент … десятки других процессов от простых … до более сложных». CORRECTION of my 13:5x claim: `task --work` has NO separate session since 910-2 (modes.cjs sessionMode()='build'; Roma 3478/3484 removed the persistent kind-split build/work terminals). New axis = per-matter, ephemeral, invisible attentions; one face stays. My map (1059): face·attention·hands fused; matter state in its file → stateless attentions; knots: one git working tree (router «will git change?»), priority, fuel/RAM budget, the person's attention (one question queue), coherence (rules leave the window into the element's memory). Asked: the git rule first.
-Roma 1060: did not understand; proposes «собственный сервер для каждой задачи» = a new entity «проектный элемент» on the element's subscription; asks lighter alternatives, their functionality/reliability/stress resistance vs his, and his project element through my eyes. Measured 14 Dec: an awake element server 110–130 MB RSS (one 461), an element folder 1.0 GB (920 MB node_modules), a birth 99–141 s (5 birth logs), a Claude session 195–313 MB while running. My answer (1061): autonomy = window · state outside the window · own clock · own code site · own face · owner; the server gives only the face. Ladder: matter worker → matter workshop (own branch, = his project element made light) → project element (a full element when the matter grows a face). Asked for his six cases to lay them on the ladder.
-Roma 1062: his real worry — a busy builder + clock tasks (trading, a post, a video) on ONE custom element: «неминуемо … в одном контекстном окне будут решаться разные задачи?». PROVEN in code: element clock → template lib/cron/wake.ts → core /api/agents/wake (service=from=element) → bridge.cjs deliver(): a LIVE session gets the text pasted into its own input; only the main agent's tasks wait out a running turn (850-3, ≤30 min); a clock's or a neighbour's task is pasted after ≤120 s even mid-turn (pasteWhenReady `late`) → same window. Answered 1063 with today's flow and the dispatcher flow, numbered.
-
-**967 — a reminder's card gets four buttons (Roma 1064, 14 Dec 15:06 UTC), recorded for work:** «Подробнее» (his words, the model's answer, a summary — from the matter's file) · «Перейти в проект» (the matter in its element's «Хронология»; = fractera.ai requirement 1, startapp) · «Отложить» (30 min · 1 h · 4 h · 1 day · 1 week · 1 month — the element's «Другое время» through its door) · «Выполнено» (closes the card). Intake pre-steps/2026-12-14-notice-card-four-buttons.md. Asked: does «Выполнено» also close the matter's step?
-Roma 1066: «если это не очень сложно то выполни это сейчас … в ближайшие 30 минут». Told him (1067): whole — no; stage 1 in the core now. 967-1 DONE in code (commit below): reminder card — words without a bare address (plainText), «Подробнее» (only what the card hides), «Отложить» 30m·1h·4h·1d·1w·1mo → the core's calendar (reminders.mjs addReminder `notice`{from,who}; runner brings it back under the element's name; lib/node/tg-app/notice-door.ts, action `snooze`), «Выполнено» (= seen). Other notice kinds keep «Понятно». notices.test 12/12. Mock 390 from the real page (tg-app:preview sample reminder). Roma 1072 (15:15): «что по поводу этой строки бестолковой … добавилось две кнопки: Desktop, Telegram мини app» — the bare link line removed everywhere (it had moved into «Подробнее» — my miss); rows «Desktop» (web_app_open_link) and «Telegram Mini App» (web_app_open_tg_link /<element bot>?startapp=<matter id>; no Main Mini App → the bot's chat, core.telegram.org/api/links); «Подробнее» hidden until stage 2. tsc caught notice-door.ts TS2322 (fixed, tsc RC=0). notices.test 13/13. Prebuild on 7f8dda95 RED: the words guard (a param named «block») → renamed (mark), prebuild rerun. Roma 1075: «Подробнее» must show how the dialog went — «имитацию … в виде чата карточка слева карточка справа … нету этих данных … или … нескольких функций?». Facts: the node's diary data/node/memory/episodes/<YYYY-MM>.jsonl {t, agent, session, who person|agent, via telegram|terminal|core, text} — 6130 lines in Dec, element talks included (zkya7 48 telegram). Mock 1076: real zkya7 slice 1 Dec 16:02–16:15 as bubbles (person right, agent left, 5-line clamp), «Что решили» on top (written by me in the chronology's form). Design: the element records the session + time into the matter at `projects add` (exact slice) — template; until then the core searches the element's diary by meaning. Not checked: the diary of walled elements on a server. Asked: build «Подробнее» like the mock? Roma 1080 (15:24) — the architecture: «четыре кнопки зафиксированы в нижней части экрана лучше в сетке два на два. Все остальные часть … контейнер с вертикальной прокруткой и ленивой загрузкой … примерно 10 последних сообщений … вверх … индикатор загрузки сервер возвращает ещё 10». My fill (mock arch-a/arch-b, 1081): fixed header (kind · element · time, title) + pinned «📌 Что решили» (stage 2, from the matter's chronology; absent until then); the feed (10 newest, up → spinner → 10 more, position kept, day separators, «Начало разговора»); fixed 2×2 grid Desktop · Telegram Mini App / Отложить · Выполнено (only «Выполнено» blue; no matter link → only the bottom row); «Отложить» → a bottom sheet of 6 times + «Отмена». Door action `talk` {id, before} → 10 lines {t, who, text} + more, from the node's diary, this element only, person/agent words (no core lines), no model. Anchor: stage 1 meaning search in the element's diary, else the lines before the notice; stage 2 the matter records its session+time. An `app: own` element's talk is refused (the architect never reads another owner's talk). The stage-1 window code (b6fab4d6) gets this layout before the one build. Roma 1082: «обычное сообщение … в формате Telegram компактные и красивые … сообщения от терминала это жуткая свалка» → the feed shows ONLY via=telegram lines (Dec: 59 element telegram lines, terminal 384 of work notes); a matter talked only in the terminal → the feed says so in words. Roma 1086 «Да» (15:31) to the design. BUILT in code: lib/node/notice-talk.cjs (diary rows of that agent, via telegram, person/agent; anchor by recall.recallBest → findings; first page ends with the anchor's answer; before/after pages of 10; own app refused; static requires — BUNDLE_REQUIRES), notice-door.ts talkAction + route action `talk`, lib/node/tg-app/reminder-window.cjs (fixed header, lazy feed both ways, day separators, «Начало разговора», 2×2 grid, sheet of 6 + «Отмена»), words (laterTitle, talkStart, talkEmpty, talkOwn, talkFail, you), preview stub answers `talk`. notices.test 16/16 (talk on a synthetic diary). Bench 390: 10 → 12 on scroll up, no console errors. Real diary check: zkya7 «документ Fractera + Claude» → found, page ends 16:13, newer below. Roma 1087 asked: with 100 topics can plain functions show only related messages? Answer 1088: half-solved — the node names a message's matter at write time (came-from exact, the agent's `projects <id>` exact, threads.cjs ~4/5 measured 912-4) but never stores it; storing a matter id in the diary row makes the feed a filter. Asked: add it to this build (+1–2 h, core only)? Prebuild GREEN on af8fba79 (tg-app.test had refused innerHTML='' → replaceChildren). Roma 1094: «стандартный чат … идентификатор чата плюс идентификатор сообщений плюс … частей … ai sdk … эталонный … 0% 50% или 100%?» → 1095: ~20%; the reference verified in node_modules/ai 7.0.89 (persistence guide, UIMessage/FileUIPart); the diary-tag NOT built; intake 968 chat store = pre-steps/2026-12-14-968-chat-store.md. Proposed: build the 967 screen now (its feed source swaps to the chat store later), plan 968 for his yes. Roma 1096: scale? ready engines? «рядом построить новую архитектуру потом постепенно переключиться»; → 1097 (measured: a feed page 165–175 ms reading the whole diary, ~12 MB/month): critical at scale, build alongside with dual write, the law + a guard. Asked: fix the law and start 968? Roma 1098 (Drizzle? feed + semantic search «два года назад») → 1099; 1100 (Drizzle per element? summaries to deep memory?) → 1101: no Drizzle — chat_messages beside THREAD_TABLES in the element's «Данные» space; three layers (chats · vectors · deep memory facts at milestones). Waits: «фиксируем так?» → 968 plan; and the build yes for 967.
-Stage 2: «Перейти в проект» (startapp + BotFather Main Mini App), real «Подробнее» and the element's own calendar move (template).
-
-**NEXT, in order:**
-1. Card «обнови fractera.ai до 1.3.42» (dropped ab14fd3b; one update brings 1.3.41+1.3.42) → then aifa.dev the same way. Before/after a walled element bot «привет».
-2. On fractera.ai (by its main agent, a letter through Roma): delete its crutch `watch.mjs`; `npm run retired-names -- keep-old tiho3 tiho3`
-   and `… keep-old tiho3 designs` (957, still open); prove designs.fractera.ai/antislop-ui/?x=1 → 308 → design.fractera.ai/antislop-ui/?x=1.
-3. Checklist l30c6cc7e step 3: offer the new custom template to born custom elements here (`npm run template -- offer custom <id> --dry`
-   per element: root, dqtfc, k9u76, a7v66, cck60 — check which are custom) — only on Roma's word for heavy element work? It is a merge task
-   for each element's agent (law «no heavy work without the person's request»: Roma 917 asked for it — «обновить существующие узлы … чтобы
-   они могли работать как новые» = his request). Servers' main agents do the same (the 1.3.39 notes say so).
-4. **961 — Roma 953 + 957:** a proactive task checks itself for the person's mistake (time/distance conflicts) — intake
-   pre-steps/2026-12-13-proactive-conflict-check.md with my outline (Telegram 958): (1) at planning — check against neighbouring calendar
-   entries (time + place), deep thinking only then; (2) near the event — a second calendar entry «пора выходить» set at planning; with
-   location only while the person shares Telegram live location. Travel time: a native «Карты» element by the ladder; until then the model's
-   estimate named as such. Read the Telegram Bot API page on live location BEFORE the plan; skills_find found nothing. Plan → his yes → code
-   (it lives in the custom template's proactivity: skill `proactivity`, `npm run projects`, the calendar) → a template release.
-5. Open from before: 956 (the hand-over letter form) plan; i9eon is disposable (Roma's press to delete).
-
-**Clues paid today:** a release script stops on ANY uncommitted core file (my own state edit) — commit first; tests must not depend on the
-weekday (clock-shift all 7 days); `prove:build-wall` BEFORE a push that touches server code (I pushed 1.3.39 first — it passed, luckily);
-a touched interface file leaves clean (title= → Tooltip); a new core reader of SETTINGS_SECRET must be named in node-key-split's READERS;
-the parts map goes stale after any interface edit — `npm run build:parts-map`; a fake rate_limit in a pulse SENDS a real limit line to the
-person and schedules a resume — clean data/node/stops/<id>-node.json and the cron entry; `npm run owner` refreshes the owner verdict
-(the system-part guard refused a write after an hour).
+**Clues paid today:**
+- Fractera's mailbox: the creator pulls with `require('./lib/node/creator-inbox.cjs').ask(root,'pull')`; `creator inbox status` shows
+  only this node's own (off) mailbox. My first answer to Roma was wrong because I looked there.
+- In zsh, `$F` with spaces is not split, so list the paths.
+- In the Pult (`lib/node/tg-app/*.cjs`): SOURCE is String.raw, so no backtick inside it; never assign `innerHTML` (tg-app.test), use
+  `replaceChildren()`; never name a thing «block» (the words guard); prefix your classes (`.opt` and `.row` collided).
+- The core's build refuses a require by a computed path, so require relative to the code, never from `root`.
+- A .mjs imported in TS takes its JSDoc defaults as types (`notice = null` became `null`), so cast at the call.
+- Run tsc before a build: prebuild does not type-check, and it caught a TS2322 that would have failed the build.
+- `page-window.cjs` is near 250 lines, so a new window gets its own module (reminder-window.cjs, the lag-window.cjs pattern).
+- The diary's vector ids hash the row's text (embed.cjs rowId), so pass the rows unchanged to recall.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
