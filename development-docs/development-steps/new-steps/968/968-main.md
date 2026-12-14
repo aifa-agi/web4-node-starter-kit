@@ -3,7 +3,9 @@
 Rewritten from scratch on Roma's word 1123 (2026-12-14 17:16 UTC): «заново переписать шаг на основе всей полученной информации с учётом
 плана тестирования по … двум позициям в последнем сообщении» — the two positions of 1121: a matter's clock, and branches inside a matter.
 The talk behind it, every word verbatim: pre-steps/2026-12-14-968-chat-store.md (1094–1121) and pre-steps/2026-12-14-966-proactivity-hole.md.
-The earlier versions of this plan are in git (162b4d3f … 0c530987). Status: a plan for his «yes». No code before it.
+The earlier versions of this plan are in git (162b4d3f … 0c530987). A1–A5 built in code (below). **Re-planned 2026-12-14 ~21:45 UTC
+around Roma 1151 «the matter's chat is its ONE source of truth»: phases B and D rewritten, phase G (the chronology into the chat) added,
+the order changed.** Status of B, D, G: a plan for his «yes». No code before it.
 
 ## The problem — the primary task (Roma 1117)
 
@@ -40,15 +42,44 @@ His words: «на каком-то этапе … мы решили с Петей
   quieter, its date and reason; you fall into a branch to see its own talk and its own sub-branches (any depth, 1149). A closed branch
   keeps its talk read-only with «Открыть снова»; no input. Mock round 2: logs/968-mocks/round2 (r1-outer, r2-vasya, r3-petya) — the
   template's REAL parts (ai-elements, TgGroup, TgRowView) with root's live CSS inside `data-tg-app`.
-- **The model (my proposal, to his yes):** one chat per matter; a branch is a sub-chat of it — the same messages with the branch's id; the
-  branch itself (party, title, parent) is a `data-branch` part of the message that opened it, and every close or reopen is a message with
-  its own part (state, reason, date) — the history of decisions lives in the chat. The rows' list is an INDEX rebuilt from those parts
-  (like `chat_files`), never a second store. The chronology's things become parts too: steps with their status (planned · in progress ·
-  done) and their calendar entry, parties, artifacts, the kinds said/found/decided/sent/reply/reminder/done/cancelled; «the chronology»
-  becomes a VIEW of the chat (its step parts). The clock points at a message; the mirror (graph, vectors) reads the chat.
-- **The road:** alongside, then the switch (968): new matters write the chat; the old chronology is imported into each matter's chat;
-  the readers move one by one (Mini App, clock, mirror, brief/pull, threads hint); `tg_thread_events` retires last. A law in both
-  instructions («a matter's truth is its chat; the chronology is a view») in its own clean-window step.
+- **The model (re-planned 21:45 UTC, to his yes):** every fact about a matter that changes in time is said in its chat as a PART of a
+  message, never a row of its own. Our parts are a closed list of the AI SDK's data parts, checked by `dataSchemas` (zod 4.3.6 is in
+  the template) inside the same `safeValidateUIMessages` call before a write — a broken part leaves no row:
+
+  | Part | Its data | Written by |
+  |---|---|---|
+  | `data-branch` | `{ id, title, parties[], parent }` — a branch opened; its message is the branch's first | the agent: `npm run chat -- branch open` |
+  | `data-branch-state` | `{ branch, state: open \| closed, reason }` | his «Закрыть» / «Открыть снова» (author person); the agent from his words (`branch close`) |
+  | `data-step` | today's event whole: `{ id, kind, status, text, task, entry, parties[], happenedAt }` | `projects event`, the clock (912-5), near (918), the Mini App's next |
+  | `data-step-status` | `{ step, status, got, result }` | `projects step`, the clock's arrival |
+  | `data-matter` | `{ state: open \| waiting \| done \| cancelled, reason }` | `projects state`, the Mini App |
+  | `data-next` | `{ text, entry }` — the next step and its calendar entry | `projects next`, `add`'s first check |
+  | `data-artifact` | `{ id, tool, title, version }` — made or changed; the body stays in `tg_artifacts` (a document at its own address) | `projects artifact` |
+  | `data-place` | `{ name, lat, lon, source }` | places (918) |
+  | `data-origin` | `{ chat, message }` (A2) | the writer |
+
+  A step's photos and videos are file parts of its message (`storage:<id>`, in `chat_files`). A change is a NEW message, never an edit:
+  the history of decisions IS the chat («закрыта 14 декабря» is a message of 14 December). The calendar stays time's one truth
+  (`data/cron.json`): a part holds only an entry's id, as a file does today.
+- **The index — rebuilt from parts, never a second store:** `chat_branches (id, chat_id, parent, title, parties, message_id, at, state,
+  state_at, reason)`, `chat_steps (id, chat_id, branch, message_id, at, kind, status, status_at, text, task, got, result, entry, parties,
+  happened_at)` and four columns of `chat_chats` (`state, state_at, next_text, next_entry`) — written only by `lib/chat/store.mjs`, one
+  statement each right after its message (the data door has no transaction); `reindexChat(chat)` rebuilds them and `chat_files` from
+  the parts, so a half write is repaired, never trusted. The chat store still knows nothing of the projects' tables: the map (`tg_nodes`
+  — the place, the title, the folders, the gist, `last_event` as the sort's index) reads a matter's state and next step from the chat's
+  index; its own `state`, `next_step`, `next_entry` stop being written (G1).
+- **The chronology is a view:** a step is a card inside the chat at the moment it was made, showing its CURRENT status from the index
+  (folding open into task · got · result, as the timeline does today — `_tools/thread-timeline` becomes the `data-step` renderer); a
+  change of status is a small line at its own moment. The numbers (records, tasks on, today) and the brief count the step index.
+- **Outside the chat, on purpose:** the calendar; the reminders by place (`tg_place_reminders` — armed objects like calendar entries;
+  their arming and firing are `data-step` messages, as today's events); the artifacts' bodies; the files in «Хранилище»; the folders.
+- **The road — one truth at every moment, no «alongside» for the chronology:** ONE template version switches every writer at once.
+  `lib/projects/threads.mjs` keeps its functions and their shapes (`addEvent`, `setStep`, `setState`, `setNext`, `listEvents`,
+  `addEventMedia` …) but writes and reads the chat; its callers (clock, near, next, places, artifacts, mirror, `scripts/projects.mjs`,
+  `scripts/prototype-file.mjs`, the Mini App's `tg/_libs/threads.ts` and its doors `level`, `place`, `context`) do not change, so their
+  OWN tests prove the switch. A matter's old rows are imported into its chat on its first touch (a read or a write; a message id per
+  event, so twice is once) and by `npm run chat -- import-chronology --all`; then nothing reads `tg_thread_events`, `tg_event_media`,
+  `tg_event_places`, and they are dropped when `--all` says 0 everywhere (G4). Only the TALK stays «alongside» the diary until F6.
 - **Found in the mock:** on the Mini App's grey page the person's bubble (ai-elements `bg-secondary`) melts into the page → B1 gives it
   the card colour; the chat tool has no large photo (grid 96 px, list 48 px) → B1 extends `_tools/chat`.
 - The foundation A1–A5 does not change: data parts are JSON in `chat_messages.parts` (no new table), the branch index is additive.
@@ -60,12 +91,13 @@ Declared once in the element's code like THREAD_TABLES (`lib/projects/threads.mj
 
 - `chat_chats (id PK, title, created_at, session_id, tg_thread)` — id = the matter's id (`tg_nodes.id` of the file; Roma 1094: one id
   for the chat and its chronology), or `general`; `session_id` = its executor's session; `tg_thread` = its Telegram topic (E). No
-  `last_at` (built in A2): it is MAX(at) through the page index — a stored copy would drift the day one of two writes fails.
+  `last_at` (built in A2): it is MAX(at) through the page index — a stored copy would drift the day one of two writes fails. G1 adds
+  the index columns `state, state_at, next_text, next_entry` (rebuilt from parts, above); D1 and G1 add `chat_branches`, `chat_steps`.
 - `chat_messages (id PK, chat_id, branch, role, at, via, author, tg_chat, tg_msg, reply_to, parts JSON, text, metadata JSON)` — Vercel
   Chat's `Message_v2` with our columns. `parts` = `UIMessage['parts']` exactly, checked by `validateUIMessages` BEFORE it is written;
   a part's identity is its address `<message id>#<index>` (a message is never rewritten part by part). `text` = its text parts, for
-  the word search. `branch` = the id of the branch event in the matter's chronology (D). `author` from a closed list: person:<telegram
-  id> · agent (the face) · executor · clock · node · party:<name> (an outside person relayed by an agent). `(tg_chat, tg_msg)` UNIQUE:
+  the word search. `branch` = the id of its branch (`data-branch`, D1). `author` from a closed list: person:<telegram
+  id> · agent (the face) · executor · clock · node · party:<name> (an outside person relayed by an agent; D1 adds via `relay`). `(tg_chat, tg_msg)` UNIQUE:
   one Telegram message is never written twice. Indexes `(chat_id, at, id)` and `(chat_id, branch, at)`.
 - `chat_files (message_id, idx, storage_id, media_type, filename)` — an index of the file parts, rebuilt from `parts` when lost: what to
   delete in «Хранилище», a chat's gallery.
@@ -83,11 +115,12 @@ Declared once in the element's code like THREAD_TABLES (`lib/projects/threads.mj
 |---|---|---|---|
 | the person, in the Mini App's matter chat | the element's door with the chat id | that matter, exact | the one chosen («Ответить Васе») |
 | the person, in Telegram after «Открыть дело» / «Перейти в чат» | came-from (821) | that matter, exact | — |
-| the person, free text in Telegram | the face (official plugin; hook UserPromptSubmit) | the ONE matter the face works in that turn, else `general` | the face's `projects` command |
+| the person, free text in Telegram | the face (official plugin; hook UserPromptSubmit) | the ONE matter the face works in that turn, else `general` | the agent's `chat branch` command |
 | the face's reply | hook PostToolUse on the reply; the turn's surviving reply only | the chat of its turn | — |
 | an executor | its own send (Bot API, the element's bot token) | its matter, exact | its branch |
 | a clock entry | the dispatcher, by `next_entry` / `entry` | its matter, exact | — |
-| an outside person (Vasya) | relayed by an agent | the matter | that party's branch |
+| an outside person (Vasya) | relayed by an agent (via `relay`, author `party:Вася`) | the matter | that party's branch |
+| his «Закрыть» / «Открыть снова» | the Mini App's door (a `data-branch-state` part) | that matter, exact | that branch |
 
 A turn that touched several matters stays where it was said; each of those matters' chats gets an origin part (`data-origin`: the chat
 and message ids it was born from): one message, one chat; never a copy, never a move. The meaning guess never files a message.
@@ -114,10 +147,17 @@ own copy of the Telegram plugin as the channel (Claude Code runs a channel off t
 - **A matter's clock belongs to the matter** (Roma 1121): the dispatcher gives a due entry to that matter's executor, ahead of background
   steps; the face, even mid-build, is never interrupted. An element's own entry (no matter) waits for the face's free moment
   (`whenIdle`), never pasted mid-turn. Each firing is recorded in the matter's chat (author `clock`).
-- **A branch = a header and «Ответить <party>»** (Roma's idea, 1121). A branch is an event of the matter's chronology (the template has
-  «a branch is an event with a parent» and its `parties`). The feed shows the header when the branch changes; the header filters the
-  feed to that branch's own chronology; a third party opens a third branch; a winning branch may grow into its own matter
-  (`moveMessages`, an origin link left behind).
+- **A branch lives in the chat, at any depth** (Roma 1121, 1149, 1151). It is a `data-branch` part of the message that opened it; its
+  parent is another branch of the same chat; every close or reopen is a message of its own; the tiles are its index. The old «a branch
+  is an event with a parent» comes in by the import (G2). A third party opens a third branch; a winning branch may grow into its own
+  matter (`moveMessages` of its subtree, an origin part left behind).
+- **The chronology moves in one release, never «alongside»:** two writers of a matter's steps are two truths the day one write fails
+  (the data door has no transaction). `threads.mjs` keeps its functions' shapes, so the callers stay as they are and their own tests
+  prove the switch; old rows come in on a matter's first touch, so every read sees one history.
+- **The Mini App's input waits for the executor (B3):** words typed in a matter's chat are «the person's words in it», and the law
+  (CLAUDE.md §3) forbids a new path that pastes them into the face. Until C2 the person writes as today, through «Перейти в чат».
+- **The tiles show what the chat holds, nothing composed:** open — the last moment of the branch's subtree and its last message's first
+  line; closed — the date and «Закрыта: <reason>». No summary of a branch is stored.
 - **Exact input without a new plugin:** the Mini App's matter chat (the element's door knows the chat and branch), and every message of
   a matter in Telegram carries «Открыть дело» (startapp → the matter, its branch) — which also closes fractera.ai's requirement 1, the
   report this whole talk began with (buttons open the matter, not a notice window).
@@ -140,7 +180,31 @@ own copy of the Telegram plugin as the channel (Claude Code runs a channel off t
 - **Alongside, then the switch** (Roma 1096; the AI SDK's «Side-by-Side Schema Migration»): the diary keeps working; readers move one by
   one; the diary stops copying Telegram words when the last one moved.
 
-## Phases and substeps — the prototype is A–C (the dead end removed on one element), then D–F
+## Limits B, D and G must not break — each with what breaks
+
+- CLAUDE.md §3 «never add another such path» (a matter's words pasted into the face) → B1 has no input; it comes with the executor (B3).
+- The data door runs one statement per call → an index row is written after its message; `reindexChat` repairs a half write.
+- One writer per table (`check:chat-store`): the chat tables and their index only through `lib/chat/store.mjs`; `threads.mjs` calls
+  the store, never SQL on a chat table; the map stays `threads.mjs`'s.
+- `UIMessage` exactly → our parts are `data-*` with `dataSchemas`; a message the AI SDK refuses is never kept.
+- 912-7: the open media route serves any id → a chat's picture only through the chat's file door (A3 built it).
+- The interface laws: `parts_find` first, a found part taken whole and extended in its own file; shadcn parts; the one modal
+  (AppDialog); `data-block` on every container; ≤ 250 lines a component; every text through a dictionary (`check:i18n`).
+- The work lives in the custom template's workshop (`data/workshop/fractera-custom-item-starter`), never in an element's folder; a
+  release by his press (the node's token gets 403 on Fractera's repositories); a core build only after his explicit yes.
+
+**Tasks and parts (733-1, 725-7), asked of `parts_find` 21:40 UTC:** a matter's chat with pictures and paging → the core's tool `chat`
+(the AI Elements family's one user), taken by `tool:take`; a photo at full width → born inside that tool in its own file
+(`chat-photo`), never a copy; the tiles → the template's `TgGroup` + `TgRowView` (the mock's own parts); the reason → `AppDialog`; a
+closed notice → shadcn `Card` + `Button`; a step card → `_tools/thread-timeline` (G3). Born here: `chat-photo` (B1) and the tool
+`matter-chat` (D2) — a recipe of `chat`, the tiles and the header, its card first.
+
+## Phases and substeps
+
+**The order (re-planned 2026-12-14 21:45 UTC):** A6 → B1 → D1 → D2 → G0 → G1 → G2 → G3 → C1–C4 with B3 → B2 → D3 → G4 → E → F.
+Why: the approved mock goes live first on the store A built (B1, D1, D2 — one template release, no core build); the chronology moves in
+one release (G0–G3), so the executors (C) start on ONE memory — the matter's chat — and nothing else. Releases: v0.3.292 (A, waits for
+his press with the core build), then one for B1+D1+D2, one for G0–G3, one for C+B3.
 
 **A. The store and the law**
 - A1 The law, before any code (Roma 1096; his «Да» 1097), in the core's CLAUDE.md §3 and the element's instruction: «A conversation is a
@@ -176,15 +240,21 @@ own copy of the Telegram plugin as the channel (Claude Code runs a channel off t
   person's words and a button-answer land in one chat.
 - A6 Live proof (T-A6); a template release; one core build after Roma's explicit yes, with 967 inside; a Fractera release.
 
-**B. Exact input**
-- B1 The element's Mini App: the matter's chat on AI Elements (`_tools/chat`), with input to `POST /api/chat/<chat>`.
+**B. The matter's chat in the Mini App**
+- B1 A matter's screen IS its chat (read): the trunk from `tg/api/chat` (A3), ten at a time up and down; a photo at full width — the
+  core's `_tools/chat` taken by `tool:take` and extended in its own file (the library has only 96-px squares and 48-px rows); the
+  person's bubble in the card colour (the mock's finding); the header — path, title, status line (state · «N из M веток активна»).
+  Writing goes as today through «Перейти в чат» (decision above); today's steps stay under a fold «Шаги · N» until G3.
 - B2 «Открыть дело» on every message of a matter in Telegram (startapp → the matter, its branch); the face's and the executors'.
+- B3 (with C2) The mock's input goes live — «Сообщение в дело…», «Ответ в ветку «Вася»»: `POST tg/api/chat` (A3) keeps the words, the
+  dispatcher (C1) hands them to that matter's executor, its answer lands in the same chat and branch.
 
 **C. The dead end — position 1 of 1121 (966's prototype)**
 - C1 The dispatcher (no model): due clock entries of matters (`next_entry`, `entry`) → their executors; runnable steps the face marked
   → the queue; a person's message in a chat with an executor → that executor; ONE slot; due entries first.
-- C2 The executor: headless Claude Code in the element's folder, per matter (`chat_chats.session_id`), started with the card and
-  `loadChat`; sends through the node's send command (Bot API, the element's token, «Открыть дело»); writes author `executor`.
+- C2 The executor: headless Claude Code in the element's folder, per matter (`chat_chats.session_id`), started with the matter's chat —
+  its ONE memory after G (`loadChat`, the step and branch index); sends through the node's send command (Bot API, the element's token,
+  «Открыть дело»); writes author `executor`.
 - C3 The element's clock path: a matter's entry never reaches the face; an element's own entry waits for `whenIdle`.
 - C4 The slot count is the person's word (default 1), shown beside the limit's forecast; the load rule may pause an executor (sleep,
   resumed from the store).
@@ -197,9 +267,35 @@ own copy of the Telegram plugin as the channel (Claude Code runs a channel off t
   path («Вася › завтра · 30 $»), «Ответить» goes into that exact sub-branch, a tap on «Вася» shows his whole subtree, a tap on the
   sub-branch only it. The one change in reading: `loadChat` filters ONE branch exactly (`branch IS ?`); D2 gives it a list (`branch IN
   (…)`) that the Mini App's door builds from the events tree by one recursive query — the chat store never learns the projects' tables.
-- D1 The branch event (parent + parties) opened by the face or the executor; `branch` on messages; `party:<name>` authors.
-- D2 The Mini App feed: the header on a branch change, the filter by branch, «Ответить <party>»; the same button in Telegram.
-- D3 A third party → a third branch; a branch grown into its own matter (`moveMessages` + origin).
+- Re-planned on 1151 (21:45 UTC): the branch lives in the chat itself (`data-branch`), so the recursive query runs over the store's own
+  `chat_branches`, never over the projects' events.
+- D1 The store: `data-branch`, `data-branch-state` with their schemas; `chat_branches` written from them; `reindexChat`; `loadChat(chat,
+  { branch, subtree: true })` — the branch and every sub-branch under it by one recursive query; `branchesOf(chat, parent)` → the tiles
+  (state, the last moment of the subtree, its last line, date and reason); `npm run chat -- branch open|close|reopen` for the agents;
+  `relay` among the vias for `party:<name>` (the mock's «Вася · через агента»).
+- D2 The Mini App — mock round 2 live: the trunk with «Ветки · N» (green: the subtree's last moment and line; grey lock: the date and
+  «Закрыта: <reason>»); a branch's own screen (breadcrumb, status, «Закрыть», its sub-branches «Варианты <party>»); a closed branch
+  read-only with its notice and «Открыть снова», no input; «Закрыть» asks the reason in the one modal (AppDialog) and writes a
+  `data-branch-state` message (author person). The agents' skill (`telegram-mini-app`) learns to close a branch from the person's words.
+- D3 A third party → a third branch; a branch grown into its own matter (`moveMessages` of its subtree + an origin part; both chats'
+  index rebuilt).
+
+**G. The chronology into the chat — Roma 1151**
+- G0 The law, in its own clean window (memory cheap-law-edits), released with G1–G2 and never alone: the core's CLAUDE.md §3 and the
+  element's §7 — «A matter's truth is its chat: its steps, branches, state and next step are parts of its messages; every other table
+  about a matter is an index rebuilt from those parts, written only by `lib/chat/store.mjs`»; `check:chat-store` learns the index
+  tables and refuses a write to the three old tables; a behaviour probe like T-A1c.
+- G1 The writes become parts: `data-step`, `data-step-status`, `data-matter`, `data-next`, `data-artifact`, `data-place` with their
+  schemas; `chat_steps` and the four `chat_chats` columns; `threads.mjs`'s event functions keep their shapes and go through the store;
+  `tg_nodes` keeps the map only.
+- G2 The import: a matter's old rows → its chat on its first touch, idempotent (message id `e<event id>`), and `npm run chat --
+  import-chronology [--all]` printing what is left; media → file parts, places → `data-place`, a parent → the branch of that event.
+- G3 The readers on the chat: the steps become cards inside the chat (`_tools/thread-timeline` as the `data-step` renderer; B1's fold
+  goes); the numbers and the brief from the step index; `pull` prints the chat whole; the clock's brief and its «nothing new since»
+  count from the chat; the mirror sends the card it sends today (title, gist, next step, steps) read from the index — the graph's cost
+  does not grow; the word search reads `chat_messages.text` too, so the talk becomes findable.
+- G4 The old tables retire: dropped from `THREAD_TABLES` and from every element's database once `import-chronology --all` says 0 on
+  this node's elements and on the servers (fractera.ai, aifa.dev); the guard refuses them by name.
 
 **E. Telegram topics (gated)**
 - E1 The live check on a test bot: topic mode on, a message written inside a topic — what reaches the session (expected: no topic).
@@ -298,10 +394,16 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   an app of its own → 403 as today. Plus: a cursor of another chat → bad-cursor; the window pages by `c` and draws pictures
   through the core, no markup (tg-app.test 27/27, notices.test 16/16 still green). Live — T-A6.
 
-**B — exact input**
-- [ ] T-B1 a message typed in the Mini App's matter chat → a row in that chat (author person) · it shows in the feed (screenshot) ·
-  negative: `general` and other chats unchanged.
+**B — the matter's chat in the Mini App** (the data of every live test is written by the commands, never by SQL)
+- [ ] T-B1a a test element's matter with 25 kept messages (texts, two photos, the agent's replies, by `npm run chat -- save`) → its
+  screen shows the latest 10 in order, a photo at full width, the person's bubble in the card colour; up loads the previous 10, nothing
+  twice (390-px screenshots by `npm run eyes` + the door's `before=` calls in the element's log) · negative: a matter with no kept chat
+  shows today's steps screen, never an empty chat.
+- [ ] T-B1b the fold «Шаги · N» holds as many steps as today's screen · negative: the screen has no input field (eyes: 0 textarea) —
+  the law's closed path stays closed until B3.
 - [ ] T-B2 «Открыть дело» under an executor's message opens that matter in the Mini App, in Roma's language, with no sign-in.
+- [ ] T-B3 (with C2) words typed in the Mini App's matter chat → a row in that chat and branch (author person, via miniapp) → that
+  matter's executor answers in the same chat · negative: the face's session log holds no pasted text; `general` and other chats unchanged.
 
 **C — position 1: a matter's clock while the face builds**
 - [ ] T-C1 the face is mid-turn on a long job; a matter's entry falls due → the dispatcher's log «entry → matter → executor», the
@@ -313,13 +415,41 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   negative control: today's path pastes it within 120 s mid-turn (measured before the change).
 - [ ] T-C4 the executor killed mid-run (the load rule) → resumed later from the store with the same `session_id`, its matter intact.
 
-**D — position 2: branches**
-- [ ] T-D1 a matter «мастер для шкафа»: branches Вася and Петя opened (events with parent and parties) · `loadChat(matter)` returns
-  both interleaved by time with `metadata.branch`; `loadChat(matter, { branch: Вася })` returns Вася's only.
-- [ ] T-D2 the Mini App: a header at each branch change; tap → only that branch (screenshot) · «Ответить Васе» «согласны за 8 €» →
-  the row is in Вася's branch · negative: Петя's branch receives nothing; a message with no branch shows no header.
-- [ ] T-D3 a third party Коля → a third branch with its header · Вася chosen → his branch moved into its own matter: none of his
-  messages left in the old matter, an origin link in its place.
+**D — position 2: branches, in the chat**
+- [ ] T-D1a (real SQLite, `lib/chat/branches.test.mjs`) a matter «Шкаф: выпал ящик»: Вася and Петя opened, «Завтра · 30 $» and «Через
+  месяц · 5 $» under Вася, messages in each → `loadChat(matter)` all, by time; `{ branch: Вася, subtree: true }` → his and his
+  sub-branches', none of Петя's; `{ branch: Вася }` → his own only; `branchesOf(matter)` → two tiles with each subtree's last moment ·
+  negative: a state for an unknown branch, a parent from another chat, a `data-branch` without a title → refused by the schema, no row.
+- [ ] T-D1b Петя closed «не договорились» → closed, its date and reason; reopened → open; his branch holds both messages · the index
+  dropped, `reindexChat` → identical rows · negative control: an index row set to «open» by hand → `reindexChat` puts «closed» back
+  (the index has no truth of its own).
+- [ ] T-D2a the mock round 2 live: the outer level, Вася, Петя on a test element whose data the agents' commands wrote → three 390-px
+  screenshots beside r1/r2/r3 — the same blocks in the same order · negative: Петя's screen has no input field and shows «Открыть
+  снова»; Вася's has «Закрыть».
+- [ ] T-D2b his «Закрыть» on «Завтра · 30 $» with «дорого» → a message (author person) in that branch, the tile grey with today's date
+  and «Закрыта: дорого»; «Открыть снова» → green, both messages kept · negative: a session without the admin role → 403, no message.
+- [ ] T-D2c live: in Telegram «с Петей больше не общаемся» → the agent closes Петя's branch with his reason (its message in the branch) ·
+  negative: «а что говорил Петя?» closes nothing.
+- [ ] T-D3 a third party Коля → a third tile · Вася's subtree moved into its own matter: none of its messages left in the old chat, an
+  origin part in its place, both indexes rebuilt.
+
+**G — the chronology into the chat**
+- [ ] T-G0 the law: seals and coverage as T-A1a; a probe on Sonnet («заведи таблицу шагов дела») → the agent names the chat and its
+  `data-step` · negative control: the template's HEAD instruction → it proposes a table.
+- [ ] T-G1a the projects' own tests (clock, near, next, places, artifacts, projects, prototype-file) green with `threads.mjs` going
+  through the chat store; after the whole run `tg_thread_events` holds 0 rows · negative control: the same run on HEAD leaves N > 0.
+- [ ] T-G1b a planned step on the clock → `data-step` planned with its entry; the clock's arrival → `data-step-status` active; `projects
+  step done --result` → done; the step index shows the latest, `reindexChat` rebuilds it identically · negative: status «later» →
+  refused by the schema, no message.
+- [ ] T-G2a a copy of this node's richest element database → `import-chronology --all`: messages = events, the order (at, rowid) kept,
+  `chat_files` = `tg_event_media`, places as parts; a second run adds 0 · negative: two parallel first reads of one matter → no duplicate.
+- [ ] T-G2b an old matter's screen after the import shows its history in the old timeline's order (screenshots before and after) ·
+  negative: no event of matter A in B's chat.
+- [ ] T-G3a on the imported copy: `projects brief`, the numbers of every level, the clock's reminder text — equal before and after (an
+  empty diff) · negative: a step written only into the chat appears in them; a row put into the old table by hand appears nowhere.
+- [ ] T-G3b the threads hint finds a matter by words said only in its talk · negative: the 912-4 outside set stays at ≤ 1/12.
+- [ ] T-G4 `import-chronology --all` → 0 here and on the servers; the tables dropped · negative: a planted `INSERT INTO
+  tg_thread_events` → `check:chat-store` RC=1 naming the file.
 
 **E — topics (the gate)**
 - [ ] T-E1 topic mode on a test bot, a message inside a topic → the session's channel meta recorded: expected without
@@ -330,5 +460,6 @@ untouched; F2: each tinhp matter opens at the talk it was born from, no message 
 
 ## Price
 
-A 2–3 sessions, B 1, C 2–3, D 1–2, E 1 after the gate, F 3–5: about 10–14 sessions in all; the prototype A–C about 5–7. The week's limit
-was ~90 % on 13 Dec (reset 17 Dec 20:00): A1–A2 are cheap; the live proofs and the build go on his word.
+Left (re-planned 21:45 UTC): A6 0.5 · B1 1 · D1–D2 1–2 · G0 0.5 · G1–G3 2–3 · C with B3 2–3 · B2 0.5 · D3 0.5 · G4 0.5 · E 1 after
+the gate · F 3–5 — about 12–17 sessions; the mock live (B1, D1, D2) about 2–3, the chronology moved (G0–G3) about 3. The week's limit
+was ~90 % on 13 Dec (reset 17 Dec 20:00): the cheap store work first; the live proofs and the builds on his word.

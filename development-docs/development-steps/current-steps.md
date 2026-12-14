@@ -49,13 +49,15 @@ the run card 671d3762 re-sent (release + build, waits for his press). Roma 1151:
 states at every level, the chronology moves into the chat (his words and my model in 968-main.md «The chat is the matter's ONE source
 of truth»); mock round 2 sent (logs/968-mocks/round2) and APPROVED — Roma 1156 (21:30 UTC): «Вот теперь это действительно потрясающий
 красиво». The window was 53 % (525 K), reset by my choice before the re-plan.**
-**NEXT ACTION (fresh window) — re-plan 968 around «the matter's chat is its one source of truth»:** rewrite 968-main.md's phases B/D
-and add the phase «the chronology into the chat» (steps with status and calendar entry, parties, artifacts, the event kinds → data parts;
-the chronology a view; the branch index rebuilt from parts; branch states open/closed with date and reason at any depth; closing by
-his button and by the agent from his words), each substep with its T-checklist (two planes, a negative); then a SHORT Telegram summary
-(phases in a few lines) and his yes before code. The law into both instructions is its own step (memory cheap-law-edits). Read first:
-968-main.md «The chat is the matter's ONE source of truth» and «D. Branches»; the template's lib/projects/threads.mjs (tg_thread_events,
-addEvent) and lib/chat/store.mjs. **If woken by the core build's end instead** (he pressed card 671d3762): skill core-build-return,
+**968 RE-PLANNED (2026-12-14 ~21:45 UTC, fresh window after the reset):** 968-main.md now holds the model (a closed list of `data-*`
+parts with zod `dataSchemas`; the index `chat_branches`, `chat_steps`, 4 columns of `chat_chats`, rebuilt by `reindexChat`), phases B
+(B1 read-only chat screen, B2, B3 the input WITH the executor — §3 forbids a new path into the face), D (D1 store, D2 the mock live,
+D3), the new G (G0 law in a clean window, G1 writes → parts through a `threads.mjs` facade, G2 import on first touch + `--all`, G3
+readers, G4 retire the old tables) and the order A6 → B1 → D1 → D2 → G0–G3 → C+B3 → B2 → D3 → G4 → E → F, with T-B/T-D/T-G checklists.
+**NEXT ACTION:** his yes on the plan card (sent after the summary in Telegram); I dropped the run card 671d3762 so the plan card shows
+(one per asker) — RE-SEND the run card right after his plan answer (script `logs/968-release-template-and-core-build.sh`, unchanged).
+After the yes: B1 in the workshop — load `interface-design`, `use-primitives`, `use-shadcn` first (the hook refuses interface files
+otherwise); `tool:take chat`, then `chat-photo` in its own file. **If woken by the core build's end instead:** skill core-build-return,
 `npm run where`, the release/pin lines of `logs/run-*.log`, then T-A6 (a test element must take v0.3.292 first — ask him which).**
 **NEXT ACTION — 968-A6, the live proof, which needs ONE press by Roma:** release custom v0.3.292 (workshop eaffc4c, b372f27, c962585,
 6789ad8) + pin + rollout to the custom elements + the core build (967 + A4 + A5). Load skills `before-a-build` and `release-template`
