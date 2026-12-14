@@ -47,8 +47,16 @@ library has no large photo (grid = 96-px squares, list = 48-px rows) → B1 exte
 core build (template + tool:take). Roma 1149 «Превосходно» + branches of any depth (yes: an event's parent is any event of the file);
 the run card 671d3762 re-sent (release + build, waits for his press). Roma 1151: THE MATTER'S CHAT IS ITS ONE SOURCE OF TRUTH — branch
 states at every level, the chronology moves into the chat (his words and my model in 968-main.md «The chat is the matter's ONE source
-of truth»); mock round 2 sent (logs/968-mocks/round2). NEXT: his corrections to round 2; then re-plan 968 B/D (+ a new phase «the
-chronology into the chat») with a checklist; the law into both instructions in a clean window.**
+of truth»); mock round 2 sent (logs/968-mocks/round2) and APPROVED — Roma 1156 (21:30 UTC): «Вот теперь это действительно потрясающий
+красиво». The window was 53 % (525 K), reset by my choice before the re-plan.**
+**NEXT ACTION (fresh window) — re-plan 968 around «the matter's chat is its one source of truth»:** rewrite 968-main.md's phases B/D
+and add the phase «the chronology into the chat» (steps with status and calendar entry, parties, artifacts, the event kinds → data parts;
+the chronology a view; the branch index rebuilt from parts; branch states open/closed with date and reason at any depth; closing by
+his button and by the agent from his words), each substep with its T-checklist (two planes, a negative); then a SHORT Telegram summary
+(phases in a few lines) and his yes before code. The law into both instructions is its own step (memory cheap-law-edits). Read first:
+968-main.md «The chat is the matter's ONE source of truth» and «D. Branches»; the template's lib/projects/threads.mjs (tg_thread_events,
+addEvent) and lib/chat/store.mjs. **If woken by the core build's end instead** (he pressed card 671d3762): skill core-build-return,
+`npm run where`, the release/pin lines of `logs/run-*.log`, then T-A6 (a test element must take v0.3.292 first — ask him which).**
 **NEXT ACTION — 968-A6, the live proof, which needs ONE press by Roma:** release custom v0.3.292 (workshop eaffc4c, b372f27, c962585,
 6789ad8) + pin + rollout to the custom elements + the core build (967 + A4 + A5). Load skills `before-a-build` and `release-template`
 first; write the run card script on the pattern of `logs/945-release-templates-and-core-build.sh` (`TEMPLATE_GITHUB_TOKEN="$(gh auth
