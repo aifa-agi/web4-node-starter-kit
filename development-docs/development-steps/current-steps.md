@@ -15,7 +15,7 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Roma re-logged Claude today (the session's account e-mail
 changed); the weekly limit was ~90 % on 13 Dec (reset 17 Dec 20:00): spend carefully, and run `npm run session -- context` if in doubt.
 
-**NEXT ACTION — 968's plan is WRITTEN and sent to Roma (16:40 UTC) with one card «План 968 — начинаю с шага 1?»; wait for his
+**NEXT ACTION — 968's plan is WRITTEN and sent to Roma (16:20 UTC, Telegram 1111–1112 with the plan file) with one card b0009012 «План 968 — начинаю с шага 1?»; wait for his
 answer.** The plan: new-steps/968/968-main.md (the three tables chat_chats → chat_messages → chat_parts, what is taken whole and from
 where, the decisions, 968-1…10, the MVP = 968-1…6). The intake with all his words: pre-steps/2026-12-14-968-chat-store.md. His «да» →
 start 968-1 (the law in both instructions + the guard `check:chat-store`), then 968-2 in the custom template's workshop
@@ -24,7 +24,7 @@ start 968-1 (the law in both instructions + the guard `check:chat-store`), then 
   the scheme only, never its code. vercel/chatbot (Apache-2.0) — its queries' logic whole; its paging compares time only (we use
   `(at, id)`). The hooks that see both directions: UserPromptSubmit (the channel tag with chat_id, message_id, ts, image_path or
   attachment_file_id) and PostToolUse on the reply (progress.cjs onPost: tool_input + sent ids).
-- **Cards dropped at 16:35 so the 968 card shows** (one card per asker): a1c9a771 (962-5b «Что нового» plan), aa30309f (965 version
+- **Cards dropped at 16:17 so the 968 card shows** (one card per asker): a1c9a771 (962-5b «Что нового» plan), aa30309f (965 version
   line), be8fa4f0 (966 plan — now after 968). Re-ask them one at a time after his 968 answer: 965 first, then 962-5b; 966 after 968-2.
 
 **967 — the reminder's screen in the Pult is BUILT IN CODE and waits only for Roma's explicit yes to the core build** (asked 1079 and
@@ -32,7 +32,7 @@ start 968-1 (the law in both instructions + the guard `check:chat-store`), then 
 - The screen: a fixed header, a feed of the element's Telegram talk from the node's diary (opened where the matter was talked about,
   10 at a time up and down), a 2×2 grid Desktop · Telegram Mini App / Отложить · Выполнено, and a sheet of six times.
 - Everything is in pre-steps/2026-12-14-notice-card-four-buttons.md: the history, the state and the live-proof plan.
-- Before the build: ask «Ухожу на сборку, 15–20 минут — можно?» and wait for his word. Decided 16:40 (in the 968 plan): 967 rides in
+- Before the build: ask «Ухожу на сборку, 15–20 минут — можно?» and wait for his word. Decided 16:18 (in the 968 plan): 967 rides in
   the MVP's build (968-6), one build instead of two; if he wants 967 sooner, build it on his word alone.
 - After the build: the live proof, then a Fractera release (1.3.44) so fractera.ai gets it; aifa.dev is still behind.
 
