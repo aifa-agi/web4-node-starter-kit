@@ -165,6 +165,13 @@ own copy of the Telegram plugin as the channel (Claude Code runs a channel off t
   resumed from the store).
 
 **D. Branches — position 2 of 1121**
+- Roma 1149 (21:14 UTC, on the 390-px mock, logs/968-mocks): «Превосходно. А если внутри ветки Вася будет продолжаться разветвления …
+  завтра но за 30 $ либо через месяц но за пять … рекурсивные углубление у нас ровно такой же как … на первый уровень было бы
+  замечательно». Yes, by the model: a branch is a step event with a parent, and the parent may be ANY event of the same file (template
+  lib/projects/threads.mjs addEvent — no depth limit, checked). So a sub-branch is the same thing one level down: its header shows the
+  path («Вася › завтра · 30 $»), «Ответить» goes into that exact sub-branch, a tap on «Вася» shows his whole subtree, a tap on the
+  sub-branch only it. The one change in reading: `loadChat` filters ONE branch exactly (`branch IS ?`); D2 gives it a list (`branch IN
+  (…)`) that the Mini App's door builds from the events tree by one recursive query — the chat store never learns the projects' tables.
 - D1 The branch event (parent + parties) opened by the face or the executor; `branch` on messages; `party:<name>` authors.
 - D2 The Mini App feed: the header on a branch change, the filter by branch, «Ответить <party>»; the same button in Telegram.
 - D3 A third party → a third branch; a branch grown into its own matter (`moveMessages` + origin).
