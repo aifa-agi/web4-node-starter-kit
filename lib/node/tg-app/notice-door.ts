@@ -5,6 +5,7 @@
 // the push and the card again. The element's own calendar is never written here: moving its matter's entry is the element's act (967, stage 2).
 import "server-only"
 import noticesStore from "@/lib/node/notices.cjs"
+import noticeTalk from "@/lib/node/notice-talk.cjs"
 import { addReminder } from "@/lib/main-agent-cron/reminders.mjs"
 
 type Out = { ok: true; minutes: number } | { ok: false; reason: string; status: number }
@@ -29,4 +30,18 @@ export function snoozeAction(id: string, minutes: unknown, lang: string): Out {
   ;(noticesStore as { seen: (r: string, id: string) => unknown }).seen(ROOT, id)
   console.log(`[node/tg-app] notice ${id} put off ${m} min → ${at} (${r.id})`)
   return { ok: true, minutes: m }
+}
+
+// 967-2 (Roma 1075, 1080, 1082): the talk behind a reminder — the person's and the agent's Telegram words of that element from the node's
+// diary, opened where the matter was talked about, 10 at a time up (`before`) or down (`after`); another owner's talk is refused.
+type TalkOut = { ok: true; lines: { t: string; who: string; text: string }[]; more?: boolean; newer?: boolean; found?: string } | { ok: false; reason: string; status: number }
+export async function talkAction(id: string, before: unknown, after: unknown): Promise<TalkOut> {
+  const n = (noticesStore as { read: (r: string) => (Notice & { at: string })[] }).read(ROOT).find((x) => x.id === id) ?? null
+  if (!n) return { ok: false, reason: "gone", status: 410 }
+  if (n.kind !== "reminder") return { ok: false, reason: "not-a-reminder", status: 409 }
+  const cur = (v: unknown) => (typeof v === "string" && v ? v : null)
+  const r = (await (noticeTalk as { talk: (root: string, n: unknown, o: unknown) => Promise<Record<string, unknown>> }).talk(ROOT, n, { before: cur(before), after: cur(after) })) as
+    { ok: boolean; reason?: string; lines?: { t: string; who: string; text: string }[]; more?: boolean; newer?: boolean; found?: string }
+  if (!r.ok) return { ok: false, reason: r.reason ?? "refused", status: r.reason === "own-app" ? 403 : 400 }
+  return { ok: true, lines: r.lines ?? [], ...(r.more != null ? { more: r.more } : {}), ...(r.newer != null ? { newer: r.newer } : {}), ...(r.found ? { found: r.found } : {}) }
 }
