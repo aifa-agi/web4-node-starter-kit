@@ -8,27 +8,29 @@ His picture, 1094: «идентификатор чата плюс идентиф
 
 ## The architecture (the part he cares about)
 
-Three tables in the element's OWN space of «Данные» (SQLite), declared once in the element's code like THREAD_TABLES
-(`lib/projects/threads.mjs`), put into `lib/db/index.ts` SCHEMA, with one writer file. No Drizzle, no new engine, no second owner.
+Tables in the element's OWN space of «Данные» (SQLite, its own database file — 654-1), declared once in the element's code like
+THREAD_TABLES (`lib/projects/threads.mjs`), put into `lib/db/index.ts` SCHEMA, with one writer file. No Drizzle, no new engine.
+**Changed after the critical review (Roma 1119, below): the parts live as JSON inside the message row, as in the AI SDK's own docs and
+Vercel Chat — not in a separate parts table.**
 
-- `chat_chats (id PK, title, created_at, last_at, session_id)` — id = the matter's id (`tg_nodes.id` of the file): one id for the chat and its
-  chronology (Roma 1094). Talk with no matter goes to the element's chat `general`.
-- `chat_messages (id PK, chat_id, role, at, via, author, tg_chat, tg_msg, reply_to, metadata JSON)` — id from the AI SDK's
-  `generateId`; role user | assistant | system; via telegram | miniapp; `(tg_chat, tg_msg)` UNIQUE, so one Telegram message is never
-  written twice; index `(chat_id, at, id)` for the feed.
-- `chat_parts (id PK, message_id, ord, type, text, media_type, filename, storage_id, url, data JSON, provider_metadata JSON)` — one row
-  per UIMessage part, its own id; type = text | file | reasoning | source-url | source-document | data-<name> | tool-<name>; typed
-  columns for the kinds we use, JSON for the rest; CHECK: a text part has text, a file part has media_type and storage_id or url;
-  index `(message_id, ord)`.
+- `chat_chats (id PK, title, created_at, last_at, session_id)` — id = the matter's id (`tg_nodes.id` of the file): one id for the chat
+  and its chronology (Roma 1094). Talk with no matter goes to the element's chat `general`.
+- `chat_messages (id PK, chat_id, role, at, via, author, tg_chat, tg_msg, reply_to, parts JSON, text, metadata JSON)` — the UIMessage
+  row of Vercel Chat's `Message_v2` with our columns: id from the AI SDK's `generateId`; role user | assistant | system; via telegram |
+  miniapp; `parts` = `UIMessage['parts']` exactly, checked by `validateUIMessages` BEFORE it is written; `text` = its text parts joined,
+  for the word search; `(tg_chat, tg_msg)` UNIQUE, so one Telegram message is never written twice; index `(chat_id, at, id)`.
+  A part's identity is its address `<message id>#<index>`: a message is never rewritten part by part, so the address holds.
+- `chat_files (message_id, idx, storage_id, media_type, filename)` — an index of the file parts only, rebuilt from `parts` when lost:
+  it finds the storage objects to delete and a chat's gallery without reading JSON.
 - Text lives in the database (both Vercel references keep it there: it is the feed and the word search). Photos, voice, documents and
   the agent's pictures live in the element's «Хранилище», private; the part keeps the storage id. The browser gets a file only through
   the element's door with an access check (912-7 measured: the open media route serves anyone holding the id).
-- `loadChat(chatId, { around | before | after: messageId, limit = 10 }) → UIMessage[]`: one JOIN, assembled to the AI SDK's own shape
-  `{ id, role, metadata: { at, via, author, tg }, parts }`, checked by `validateUIMessages`. AI Elements draw it as it is, and
-  `convertToModelMessages` gives it to a model as it is (966's executors). The cursor is `(at, id)`: Vercel's paging compares the time
-  only and skips messages with an equal time.
-- `saveMessage(chatId, UIMessage, { via, author, tg })` — the message and its parts in one transaction; `moveMessages(ids, chatId)` —
-  «перенеси в другое дело»; `deleteMessage(id)` — its parts and their storage objects with it.
+- `loadChat(chatId, { around | before | after: messageId, limit = 10 }) → UIMessage[]`: one query, `{ id, role, metadata: { at, via,
+  author, tg }, parts }`, checked by `validateUIMessages`. AI Elements draw it as it is, and `convertToModelMessages` gives it to a
+  model as it is. The cursor is `(at, id)`: Vercel's paging compares the time only and skips messages with an equal time.
+- `saveMessage(chatId, UIMessage, { via, author, tg })` — ONE statement (the data door runs one statement per call: no transaction in
+  the template's client), then the file index; `moveMessages(ids, chatId)` — «перенеси в другое дело»; `deleteMessage(id)` — with its
+  storage objects.
 
 ## Taken whole, and from where
 
@@ -40,10 +42,12 @@ Three tables in the element's OWN space of «Данные» (SQLite), declared o
    of `getChatsByUserId` applied to messages, and `convertToUIMessages`. Later its `api/files/upload` (to «Хранилище» instead of Blob)
    and `hooks/use-messages` with `components/chat/messages.tsx` for the Mini App's scroll. The logic is taken whole; the dialect is ours
    (SQL through our door instead of Drizzle/Postgres). SOURCE.md carries its Apache-2.0 notice.
-4. **The parts table** — the scheme of the AI SDK team's example «Persist Messages with AI SDK» (vercel-labs/ai-sdk-persistence-db,
-   233 stars): chats → messages → parts with an id, an order, typed columns by prefix, CHECK constraints, and the indexes
-   (chat, time) and (message, order). Its repository has NO licence (GitHub: none; package.json: none), so its code is not copied; the
-   mapping UIMessage ↔ rows is ours, about 60 lines.
+4. **The Telegram channel plugin** (claude-plugins-official/telegram 0.0.7, Apache-2.0): our own copy, before 966, adds two fields it
+   does not pass today — the message the person quoted (`reply_to_message`) and edits (`edited_message`).
+- **Considered and NOT taken: the separate parts table** of vercel-labs/ai-sdk-persistence-db (233 stars, a demo, no licence). Against
+  it: the AI SDK's own docs (25-migration-guide-5-0-data.mdx: `parts: jsonb().$type<UIMessage['parts']>()`) and Vercel's production
+  chat keep parts as JSON; a message + its parts in two tables is two statements over a one-statement door (a half-written message);
+  every new part kind of the AI SDK would be a schema change (that demo adds columns per tool).
 
 ## Decisions (mine, with why)
 
@@ -93,7 +97,8 @@ neighbour) is pasted into its ONE live session (bridge.cjs deliver(), pasteWhenR
   @ai-sdk/sandbox-vercel» (02-harness-agent.mdx:18), a cloud sandbox outside the node, so the shape is taken, not the package: our
   executor is a local Claude Code session keyed by the chat id, resumed by our own `--resume` (708, lib/agent-kit/resume.cjs).
 - **What the chat gives the parallel process:** each matter's memory (an executor starts from the matter's card and `loadChat`, with no
-  other matter in it); exact routing of the person's answer (a Telegram quote → `(tg_chat, tg_msg)` → the chat → its executor); one
+  other matter in it); exact routing of the person's answer (a Telegram quote → `(tg_chat, tg_msg)` → the chat → its executor —
+  only with our copy of the channel plugin: today's passes no quote, see the review); one
   failure domain per matter (an executor killed by RAM, a limit or a reset loses nothing and resumes from the store); a visible feed
   of each matter's progress (`data-*` parts drawn by AI Elements).
 - **What the chat does not do:** stop the mixing — while the bridge pastes everything into one window, the window is one (966's
@@ -108,6 +113,28 @@ neighbour) is pasted into its ONE live session (bridge.cjs deliver(), pasteWhenR
 - **The order changes:** 968's prototype (968-1…6) → at once 966's prototype (its own plan: the dispatcher without a model, an executor
   per runnable matter, the face as router) → then 968-7…12. The dead end is the primary task; 968's later steps wait for it.
 
+## The critical review (Roma 1119: «Давай максимально критично нашей лучшее решение из того что мы раньше рассматривали»)
+
+The direction holds against everything considered, on facts: the Bot API exposes no history (we must keep messages ourselves); the
+AI SDK hangs an agent session on a chat; the element's own space gives the owner and the one-move deletion. Lost on facts: a matter
+tag in the diary (no ids, parts or files); Vercel Chat as the base (four second stores, a rewrite); Drizzle per element (a second owner
+of tables); a project element per matter (1.0 GB folder, 99–141 s birth, a bot each — the ladder's top, for a matter with its own
+face); Claude Code subagents inside the face (their result lands in the same window; the law forbids them); the AI SDK harness (a cloud
+sandbox). Weak points found in MY plan, each fixed:
+
+1. **The parts table → JSON parts** (above): atomic over a one-statement door, no schema change per AI SDK release, taken whole.
+2. **My 1118 claim «a quote finds its matter» was wrong for today's plugin.** Its inbound meta (server.ts:970–985) is chat_id,
+   message_id, user, user_id, ts, image_path, attachment_*: no quoted message; its handlers (server.ts:738–882) take no
+   `edited_message`. Fix: our copy of the plugin (Apache-2.0) with both, before 966; 968's MVP routes by came-from and the turn.
+3. **Parallel is not «all at once».** Every executor spends the same subscription (the week was ~90 % on 13 Dec): the dispatcher
+   starts with ONE background slot — matters run one after another, each in its own clean window, so the mixing ends already; more
+   slots are the person's decision (money), with the limit's forecast beside it.
+4. **One bot has one listener:** Telegram serves a bot's updates to one getUpdates consumer (a second one gets 409 Conflict).
+   Executors only SEND; one receiver routes — by code first (came-from, the quote, the matter whose open question waits for an
+   answer), the face only when unclear.
+5. **The general chat may swallow most of the talk** (the filing is conservative): measured on tinhp's import (968-8) — the share of
+   messages that landed in matters; low → the face files more by its own `projects` command.
+
 ## Substeps
 
 968-1 The law, before any code (Roma 1096: «если мы изначально в самом начале не зафиксируем требования»; his «Да» 1097): «A
@@ -115,9 +142,10 @@ neighbour) is pasted into its ONE live session (bridge.cjs deliver(), pasteWhenR
       door; no second message store» in the core's CLAUDE.md §3 and the element's instruction; the template guard `check:chat-store`
       (the tables' shape, the only writer, `loadChat` passes `validateUIMessages`).
 968-2 Template: `lib/chat/tables.mjs` (CHAT_TABLES) and `lib/chat/store.mjs` (saveMessage, loadChat, moveMessages, deleteMessage,
-      deleteChat, deleteByAuthor, the mapping). Tests: every part kind round-trips through `validateUIMessages`, paging with equal
-      times, a Telegram message written twice stays one, CHECK refuses a broken part, a deleted chat leaves no row, part or file.
-      Measured: one page at 100 000 messages in a chat (target under 20 ms).
+      deleteChat, deleteByAuthor, the file index). Tests: every part kind round-trips through `validateUIMessages`, paging with equal
+      times, a Telegram message written twice stays one, a broken message is refused before it is written, a deleted chat leaves no
+      row or file. Measured: one page at 100 000 messages in a chat (target under 20 ms); 8 parallel writers × 100 messages (nothing
+      lost, the order kept).
 968-3 Template: the writer `npm run chat -- save` for the hooks; the doors `GET /api/chat/<chat>` (around, before, after, limit) and
       `GET /api/chat/file/<part>` (access checked), both `// @api`.
 968-4 Core: the turn hooks write — the person's Telegram text and photo, the agent's reply with its files; the chat by came-from, the
