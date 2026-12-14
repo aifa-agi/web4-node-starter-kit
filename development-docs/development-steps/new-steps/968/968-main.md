@@ -291,14 +291,27 @@ his press with the core build), then one for B1+D1+D2, one for G0–G3, one for 
 - G1a Artifacts (Roma 1162, 21:45 UTC: «чтобы модель никогда не могла промахнуться с чтением и записью интуитивно без лишних
   запросов»). Today (read 21:55): a write with `--id` OVERWRITES the body (no history; `version` is the renderer's semver); without
   `--id` it makes a second artifact; the brief lists none, so the agent must ask `artifacts` and `artifact-show` first; the chat holds no
-  trace of an artifact unless a reply carried its button; the address carries the matter's group and item. The model taken — Vercel
+  trace of an artifact unless a reply carried its button. (The address carrying the matter's group and item is NOT a miss: a matter
+  never moves — `scripts/projects.mjs` has no move; corrected to Roma 22:05 UTC.) The model taken — Vercel
   Chat (vercel/chatbot, Apache-2.0): `Document` keyed `(id, createdAt)`, a row per save; `createDocument` returns `{ id, title, kind }`
   INTO the conversation; `editDocument` by an exact `old_string` (refused when absent); `updateDocument` a full rewrite. Ours: a version
   per write (`tg_artifacts` keyed `(id, v)`, the renderer's semver renamed `tool_version`); every write a message of the matter's chat
   with `data-artifact { id, v, title, tool, change }`; `npm run projects -- artifact edit <id> --old "<exact>" --new "<…>" [--all]` —
   the contract of Claude Code's own Edit tool, refused when the string is absent or not unique; a full rewrite by `--body-file`; the
-  brief lists the matter's artifacts (id, title, v, address); the address by id only — `/<lang>/tg/a/<id>`, a version `…/v/<n>` — and
-  the old addresses redirect there, so links already sent keep working.
+  brief lists the matter's artifacts (id, title, v, address).
+  **Its place — under discussion with Roma (2026-12-14 21:59 UTC).** 1165: «А где получается ты хочешь создать это в дереве компонентов
+  сейчас? Отдельно раздел артефакты?»; 1166: «Я не уверен что это должно быть частью Telegram мини app потому что некоторые проекты могут
+  быть публичными как ты знаешь в пользователь вправе сделать либо публичным либо приватным это хороший pattern люди к нему привыкли».
+  My proposal (to his word): no menu section; an artifact is a page of the element's SITE, outside `tg/`, one address per record —
+  `/<lang>/artifacts/<id>` (a version `…/v/<n>`), one route template; a switch «Приватный / Публичный» on the artifact (Vercel Chat
+  keeps the same two-state `visibility` on its chats; Notion's «publish to web» with indexing as a sub-switch, off by default). The page
+  is cached per id and revalidated on each write: a public artifact's text is in its HTML (`check:seo-html`), a private one's never
+  enters the cache — its shell asks the locked door after sign-in; inside the Mini App the same address opens with the Mini App's
+  ticket (`fractera-telegram`, 24 h, on the element's domain — `app/api/tg/session/route.ts`). The matter's CHAT stays private (it
+  holds third parties' words — Вася's); the artifact is what is published. The artifact screen moves out of
+  `widget-dynamic-tg-projects/artifact.client.tsx` into that route; the chat draws a `data-artifact` part as a card «📄 <title> · v<n>»
+  that opens it; the kinds' renderers (`_tools/artifact-markdown`, `artifact-design`, `flow-view`) stay as they are; the old Mini App
+  addresses redirect. Open question to him: the switch per artifact or per whole project.
 - G2 The import: a matter's old rows → its chat on its first touch, idempotent (message id `e<event id>`), and `npm run chat --
   import-chronology [--all]` printing what is left; media → file parts, places → `data-place`, a parent → the branch of that event.
 - G3 The readers on the chat: the steps become cards inside the chat (`_tools/thread-timeline` as the `data-step` renderer; B1's fold
@@ -453,8 +466,9 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   step done --result` → done; the step index shows the latest, `reindexChat` rebuilds it identically · negative: status «later» →
   refused by the schema, no message.
 - [ ] T-G1c artifacts: a create → v1 and a `data-artifact` message; an edit by an exact string → v2, v1 intact at `…/v/1`; an absent or
-  doubled string → refused, no version; the brief names the artifact's id and v2; an old address → redirected to `/tg/a/<id>` ·
-  negative control: today's `--id` write leaves no v1 (shown in the test, not shipped).
+  doubled string → refused, no version; the brief names the artifact's id and v2; its address shows v2 and the versions, `…/v/1` shows
+  v1; made public → its text is in the page's HTML for a visitor with no session · negative control: today's `--id` write leaves no v1
+  (shown in the test, not shipped); a private artifact's address with no session → none of its text in the HTML, the door 401.
 - [ ] T-G1d a behaviour probe on Sonnet with the brief of a matter holding a plan artifact: «поправь в плане цену 30 → 25 $» → one
   `artifact edit` with the id from the brief, no `artifacts` or `artifact-show` call (its tool calls counted) · negative control: the
   same on today's template → it lists and reads first, then rewrites the whole body.
