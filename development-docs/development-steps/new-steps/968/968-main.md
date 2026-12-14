@@ -312,6 +312,19 @@ his press with the core build), then one for B1+D1+D2, one for G0–G3, one for 
   `widget-dynamic-tg-projects/artifact.client.tsx` into that route; the chat draws a `data-artifact` part as a card «📄 <title> · v<n>»
   that opens it; the kinds' renderers (`_tools/artifact-markdown`, `artifact-design`, `flow-view`) stay as they are; the old Mini App
   addresses redirect. Open question to him: the switch per artifact or per whole project.
+  **Roma 1168–1169 (22:04–22:05 UTC), decided:** «Толкьо наверное …app/[lang]/artifacts/<id>, верно? И стандартизирует арте факты
+  это статические страницы они могут иметь встроенные виджеты которые будут возвращать динамический код верно? Стандартизирует эту
+  часть»; «Если да то помню о том что в соответствующем месте нужно ставить readme.md для агента чтобы он под капотом интуитивно
+  понимал о чем речь». The standard (my answer 1170): the address `/<lang>/artifacts/<id>` (a version `…/<id>/v/<n>`); on disk
+  `app/[lang]/(publicLayer)/artifacts/[...slug]/page.tsx` — the group is invisible in the address and gives the page the site's shell
+  and the guards `check:static`, `check:seo-html`; a new branch is a line of `scripts/check-routes.mjs`'s closed list with his decision
+  as its reason. A static page: the body rendered on the server once per version, cached by the artifact's tag, revalidated by a write.
+  Live parts are islands of `artifacts/_widgets/dynamic/<name>/`: the body names one in a fenced block ```` ```widget <name> ```` with
+  JSON props; the static page renders its placeholder, the island hydrates and reads its own data through its own door; an unknown
+  name is shown as plain code and never runs. A private artifact: the same shell, its body only through the locked door after sign-in,
+  never cached. README.md in `artifacts/` (what an artifact is, the address, versions, visibility, the body's format, how to embed)
+  and in `artifacts/_widgets/dynamic/` (the contract of a new island). The Mini App's artifact screen retires; the Mini App opens the
+  same page.
 - G2 The import: a matter's old rows → its chat on its first touch, idempotent (message id `e<event id>`), and `npm run chat --
   import-chronology [--all]` printing what is left; media → file parts, places → `data-place`, a parent → the branch of that event.
 - G3 The readers on the chat: the steps become cards inside the chat (`_tools/thread-timeline` as the `data-step` renderer; B1's fold
