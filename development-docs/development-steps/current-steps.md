@@ -16,7 +16,7 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 changed); the weekly limit was ~90 % on 13 Dec (reset 17 Dec 20:00): spend carefully, and run `npm run session -- context` if in doubt.
 
 **NEXT ACTION — 968's plan is WRITTEN and sent to Roma (16:20 UTC, Telegram 1111–1112 with the plan file) with one card b0009012 «План 968 — начинаю с шага 1?»; wait for his
-answer.** Updated after his 1114–1115 (0126e320): 968-7 deletion across five stores, 968-8 the past from session logs; answered 1116.
+answer.** Updated after his 1114–1115 (0126e320): 968-7 deletion across five stores, 968-8 the past from session logs; answered 1116. After 1117 (e4942f48): the chat is the unit of parallelism (AI SDK harness sessionId = chatId); what 966 needs is fixed in 968; ORDER: 968-1…6 → 966 prototype → 968-7…12; answered 1118.
 The plan: new-steps/968/968-main.md (the three tables chat_chats → chat_messages → chat_parts, what is taken whole and from
 where, the decisions, 968-1…12, the MVP = 968-1…6). The intake with all his words: pre-steps/2026-12-14-968-chat-store.md. His «да» →
 start 968-1 (the law in both instructions + the guard `check:chat-store`), then 968-2 in the custom template's workshop
