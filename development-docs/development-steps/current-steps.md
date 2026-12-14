@@ -33,6 +33,11 @@ reminder-window.cjs (cursor `c`, pictures via the core). Tests: test:chat-keep 1
 tg-app 27/27, notices 16/16, tsc RC=0. Template workshop 6789ad8 (on top of A1–A3): `projects reply --open` keeps its answer
 (keepReply) and prints «chat <id>», read by the core's turn rule; template prebuild RC=0. A5 corrected before code: no kept chat →
 the diary, never `general` (the store holds only new talk during «alongside»).
+**Core commit 81d97eb7; workshop 6789ad8 + 2789734 (the tree manifest — the release regenerates it and would have STOPPED on the stale one;
+34 template tests green with the clock 3 days ahead). The run card script is written: `logs/968-release-template-and-core-build.sh`
+(bash -n ok, no local tag v0.3.292, gh signed in). The card «Выполнить» went to Roma 2026-12-14 ~21:30 UTC — wait for his press;
+while it waits or runs, commit nothing to the core (skill before-a-build). After the build wakes me: `npm run where`, the build's
+result, then T-A6.**
 **NEXT ACTION — 968-A6, the live proof, which needs ONE press by Roma:** release custom v0.3.292 (workshop eaffc4c, b372f27, c962585,
 6789ad8) + pin + rollout to the custom elements + the core build (967 + A4 + A5). Load skills `before-a-build` and `release-template`
 first; write the run card script on the pattern of `logs/945-release-templates-and-core-build.sh` (`TEMPLATE_GITHUB_TOKEN="$(gh auth
