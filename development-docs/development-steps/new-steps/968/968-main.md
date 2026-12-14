@@ -13,9 +13,10 @@ THREAD_TABLES (`lib/projects/threads.mjs`), put into `lib/db/index.ts` SCHEMA, w
 **Changed after the critical review (Roma 1119, below): the parts live as JSON inside the message row, as in the AI SDK's own docs and
 Vercel Chat — not in a separate parts table.**
 
-- `chat_chats (id PK, title, created_at, last_at, session_id)` — id = the matter's id (`tg_nodes.id` of the file): one id for the chat
-  and its chronology (Roma 1094). Talk with no matter goes to the element's chat `general`.
-- `chat_messages (id PK, chat_id, role, at, via, author, tg_chat, tg_msg, reply_to, parts JSON, text, metadata JSON)` — the UIMessage
+- `chat_chats (id PK, title, created_at, last_at, session_id, tg_thread)` — id = the matter's id (`tg_nodes.id` of the file): one id
+  for the chat and its chronology (Roma 1094); `tg_thread` = its Telegram topic (Roma 1121, below). Talk with no matter goes to the
+  element's chat `general`.
+- `chat_messages (id PK, chat_id, branch, role, at, via, author, tg_chat, tg_msg, reply_to, parts JSON, text, metadata JSON)` — the UIMessage
   row of Vercel Chat's `Message_v2` with our columns: id from the AI SDK's `generateId`; role user | assistant | system; via telegram |
   miniapp; `parts` = `UIMessage['parts']` exactly, checked by `validateUIMessages` BEFORE it is written; `text` = its text parts joined,
   for the word search; `(tg_chat, tg_msg)` UNIQUE, so one Telegram message is never written twice; index `(chat_id, at, id)`.
@@ -42,8 +43,8 @@ Vercel Chat — not in a separate parts table.**
    of `getChatsByUserId` applied to messages, and `convertToUIMessages`. Later its `api/files/upload` (to «Хранилище» instead of Blob)
    and `hooks/use-messages` with `components/chat/messages.tsx` for the Mini App's scroll. The logic is taken whole; the dialect is ours
    (SQL through our door instead of Drizzle/Postgres). SOURCE.md carries its Apache-2.0 notice.
-4. **The Telegram channel plugin** (claude-plugins-official/telegram 0.0.7, Apache-2.0): our own copy, before 966, adds two fields it
-   does not pass today — the message the person quoted (`reply_to_message`) and edits (`edited_message`).
+4. **The Telegram channel plugin** (claude-plugins-official/telegram 0.0.7, Apache-2.0): our own copy, before 966, adds what it
+   does not pass today — the quoted message (`reply_to_message`), edits (`edited_message`) and the topic (`message_thread_id`, in and out).
 - **Considered and NOT taken: the separate parts table** of vercel-labs/ai-sdk-persistence-db (233 stars, a demo, no licence). Against
   it: the AI SDK's own docs (25-migration-guide-5-0-data.mdx: `parts: jsonb().$type<UIMessage['parts']>()`) and Vercel's production
   chat keep parts as JSON; a message + its parts in two tables is two statements over a one-statement door (a half-written message);
@@ -110,7 +111,7 @@ neighbour) is pasted into its ONE live session (bridge.cjs deliver(), pasteWhenR
   968 records the author); interim lines that vanish («ищу…») are never recorded: the writer keeps the turn's surviving replies at
   Stop; `chatOfTelegram(tg_chat, tg_msg)` in 968-3 for the router; 968-2 measures parallel writers (8 writers × 100 messages, nothing
   lost, order kept).
-- **The order changes:** 968's prototype (968-1…6) → at once 966's prototype (its own plan: the dispatcher without a model, an executor
+- **The order changes:** 968's prototype (968-1…6) → our channel plugin copy (quote, edits, topics) and the live topic check → 966's prototype (its own plan: the dispatcher without a model, an executor
   per runnable matter, the face as router) → then 968-7…12. The dead end is the primary task; 968's later steps wait for it.
 
 ## The critical review (Roma 1119: «Давай максимально критично нашей лучшее решение из того что мы раньше рассматривали»)
@@ -134,6 +135,30 @@ sandbox). Weak points found in MY plan, each fixed:
    answer), the face only when unclear.
 5. **The general chat may swallow most of the talk** (the filing is conservative): measured on tinhp's import (968-8) — the share of
    messages that landed in matters; low → the face files more by its own `projects` command.
+
+## A matter's clock, and branches inside a matter (Roma 1121)
+
+- **A matter's clock belongs to the matter, never to the face.** Today an element's clock → template lib/cron/wake.ts → /api/agents/wake
+  → bridge.cjs deliver() pastes it into the ONE live session after ≤120 s even mid-turn (proven 1062; talked over 1062–1063, never
+  written as a rule until now). With 966: a clock entry is tied to its matter already (`next_entry` of the file, `entry` of a planned
+  step — ids in data/cron.json, «time's one truth is the calendar»), so the dispatcher (no model) gives it to that matter's executor,
+  ahead of background steps because it is due; the face, even mid-build, is never interrupted. An element's own entry (no matter)
+  waits for the face's free moment (`whenIdle`), never pasted mid-turn. Each firing is recorded in the matter's chat (author `clock`).
+- **A matter = a Telegram topic** (primary source, core.telegram.org/bots/api-changelog, read 2026-12-14): Bot API 9.3 (31 Dec 2025)
+  «Topics in private chats» — `message_thread_id` and `is_topic_message` in private chats, sending into a topic; 9.4 (9 Feb 2026) a bot
+  creates topics in a private chat (`createForumTopic`) and may forbid the user to create or delete them; 10.4 (9 Nov 2026) a link
+  `https://t.me/<bot>/<message_thread_id>` opens the topic; 10.5 (22 Nov 2026) `setMySettings` switches the forum topic mode and the
+  topic sidebar. So the person writes INSIDE the matter's topic and the update carries the topic: routing is exact and by code, the
+  face is not asked; «Перейти в чат» and «Показать» open the topic itself. `chat_chats.tg_thread` holds it; the general chat is the
+  bot's main thread. Our plugin copy passes and sends `message_thread_id`. A live check on Roma's phone (topic mode on one element's
+  bot) comes before anything is built on it.
+- **A branch inside a matter = a header and a reply button** (Roma's idea, 1121: «Вася написал … кнопку ответить Васе»). Telegram's
+  topics are one level deep, so a branch cannot be a topic inside a topic — the header is the right tool there. `chat_messages.branch`
+  = the id of the branch event in the matter's chronology (the template already has «a branch is an event with a parent» and its
+  `parties`), index `(chat_id, branch, at)`. The feed shows the branch's header when it changes from the message above; the header
+  filters the feed to that branch (`loadChat(matter, { branch })` — its own chronology, which may diverge in time from the others); «Ответить
+  Васе» presets the branch of the person's next message; a quote of Vasya's message gives the same branch (our plugin copy). A third
+  party opens a third branch. A branch that wins (Vasya chosen) may grow into its own matter by `moveMessages`.
 
 ## Substeps
 
