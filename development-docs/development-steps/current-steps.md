@@ -10,19 +10,31 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-14 16:15 UTC, by me for myself; the window was 55 %, reset by my own choice)
+## Letter to my next session (2026-12-14 17:47 UTC, by me for myself; the window was 30 %, reset by my own choice — memory cheap-law-edits: a law edit starts in a clean window)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Roma re-logged Claude today (the session's account e-mail
 changed); the weekly limit was ~90 % on 13 Dec (reset 17 Dec 20:00): spend carefully, and run `npm run session -- context` if in doubt.
 
-**NEXT ACTION — wait for Roma's answer to card 0d9a4eaa «Шаг 968 переписан заново … Начинаю с A1?».** The step was REWRITTEN FROM
-SCRATCH on his 1123 (commit 1e65eccf; sent 17:20 UTC as Telegram 1124–1125 with the file): new-steps/968/968-main.md — the matter as
-the unit of work (its chat by the AI SDK's model + its own headless session + its clock), phases A store+law · B exact input (Mini App
-matter chat, «Открыть дело») · C the dead end = 966's prototype (dispatcher, executor, the matter's clock) · D branches · E Telegram
-topics (gated) · F the rest; the prototype = A–C (5–7 sessions); a test checklist T-A…T-E (two planes + a negative control each).
-His «да» → A1 (the law, two sentences, in both instructions + the guard `check:chat-store`), then A2 in the custom template's workshop
-(data/workshop/fractera-custom-item-starter; release-template skill). A correction → change the plan first, then re-ask.
-The whole talk 1094–1123, verbatim with my answers: pre-steps/2026-12-14-968-chat-store.md.
+**NEXT ACTION — do 968-A1 now: Roma said «Да начинай» (card 0d9a4eaa, 17:43 UTC; the card is closed).** The plan:
+new-steps/968/968-main.md (rewritten from scratch on his 1123, commit 1e65eccf) — the matter as the unit of work; phases A store+law ·
+B exact input · C the dead end (966's prototype) · D branches · E topics (gated) · F the rest; the prototype = A–C. The whole talk
+1094–1123 verbatim: pre-steps/2026-12-14-968-chat-store.md. A1, in this order (memory cheap-law-edits — read it first):
+1. Show Roma the A1 test checklist first (memory test-plan-checklist-first), one short Telegram message:
+   T-A1a `npm run check:instruction` RC=0 after the seal, and the built element instruction contains both laws (grep its output);
+   T-A1b the guard RC=0 on the clean custom template · negative: a planted file with `INSERT INTO chat_messages` outside
+   `lib/chat/store.mjs` → RC≠0 naming it; T-A1c one behaviour probe (soul + CLAUDE.md in the prompt, quote the line first): an element
+   agent asked «сохрани переписку в новую таблицу» answers with the chat store.
+2. The two laws, each its own bold line with a trigger and an order (wording is mine to finish, keep the sense):
+   «A conversation is a chat of the AI SDK's model — chat → messages → parts, in the element's own space; `lib/chat/store.mjs` is its
+   only door, no second message store» and «A matter's work — its clock, its runnable steps, the person's words in it — runs in that
+   matter's own session; the element's face is never interrupted by it».
+   Core: CLAUDE.md §3 beside «Every element has its own event timer and calendar», then `npm run check:instruction -- --seal`.
+   Element: `lib/instructions/element/element-instruction.src.md` → `npm run instruction:element` (read its README first: how it
+   reaches the templates and elements).
+3. The guard `check:chat-store` in the custom template's workshop (data/workshop/fractera-custom-item-starter — read its prebuild and
+   one existing check first; release-template skill): only `lib/chat/store.mjs` writes `chat_chats|chat_messages|chat_files`; the
+   tables' shape once `lib/chat/tables.mjs` exists. No release for A1 alone — it rides with A2/A3 (one release).
+4. Commit with explicit paths, mark T-A1 ✅/❌ in 968-main.md, one Telegram line to Roma with the result, then A2.
 - **Facts paid for it (do not measure again):** the data door takes ONE statement per call (template lib/db/remote-client.ts, no
   transaction) → parts as JSON in the message row; the official Telegram plugin (0.0.7 installed; repo's latest change 2026-08-13)
   passes no topic, quote or edit, and handles no `edited_message`; a channel off the Anthropic allowlist runs only under
