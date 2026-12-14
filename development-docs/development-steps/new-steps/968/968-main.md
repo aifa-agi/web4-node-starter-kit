@@ -266,10 +266,23 @@ his press with the core build), then one for B1+D1+D2, one for G0–G3, one for 
 - B4-5 = B4-2;
 - B4-6 the agent says it plainly when a talk becomes a matter: «Сейчас рекомендую перейти в обсуждение во вкладке этого дела — нажмите
   кнопку ниже», with the button under that very message (`projects reply --open <file>`; the skills proactivity / telegram-mini-app).
-- Seen by me on his screenshots: the Mini App speaks ENGLISH to him («Steps», «Dec 14 at 11:22 PM», «Upkeep · in work») — check the
-  Mini App's language for a Russian person.
-- Mock round 3 (390 px, the template's real parts, on the b1/d2 bench): the strip «Шаги | Артефакты», the 18-px talk, a photo preview, the
-  input, the agent's «перейти в обсуждение» message with its button — to his yes before code.
+- B4-7 (seen by me on his screenshots: «Steps», «Dec 14 at 11:22 PM», «Upkeep · in work»). Cause found 2026-12-14 23:58: the template's
+  `scripts/projects.mjs:120` builds every matter link with `LANG = --lang ?? the FIRST supported language` (`en`), never the person's
+  (`data/services/<id>/channel/telegram/person.json` → `ru`); the menu button opens a bare `<site>/tg` (core `lib/node/tg-menu.cjs:64`)
+  and the element's proxy picks Accept-Language there (the phone's system language). Fix in the B4 release: projects.mjs takes the
+  person's language from `$TELEGRAM_STATE_DIR/person.json` when the element supports it; the core's menu button opens `/<lang>/tg`
+  with the same rule.
+- Mock round 3 — SENT 2026-12-14 23:56 UTC (Telegram 1217–1222, card cec2ef77 «правки или да»): bench `logs/968-mock3` (entry3.tsx,
+  chat-media.mock.tsx = the proposed chat tool 1.2.0 media renderer, build.mjs with the `@/` plugin and the chat-photo redirect,
+  tw3.mjs with `@source` of the bench, the theme `config/design/design-minimal-001.css` linked AFTER template.css — without it every
+  token is empty, shot3.mjs). Shots: r3-0 Telegram (the agent's plain sentence, the button «💬 <title>» under it), r3-1 the matter as it
+  opens (scrolled to the newest; the strip sticky at top 0–56 px, the input at 695–844), r3-2 its top, r3-3 «Шаги» (Sheet from below,
+  86 dvh, the real ThreadTimeline with the next contact), r3-4 «Артефакты» (Sheet, TgRowView rows). Measured: text 18 px (--fs-lead),
+  meta 14 px (--fs-small), no «(photo)», media IMG + chat-video + chat-document, no console errors. Decisions in it (mine): the strip is a
+  ButtonGroup of two ghost Buttons on the card colour with an inset separator (`self-center data-[orientation=vertical]:h-5` — the
+  primitive forces `!m-0`), an amber dot of the timeline's `active` tone on «Шаги» while a next contact is planned, a 16-px fade under
+  the strip, the sheets open without auto-focus (`onOpenAutoFocus` prevented — a focus ring looked like a pressed button); in the
+  matter's feed the agent's Telegram message keeps «нажмите кнопку ниже» without the button (said to him).
 
 **C. The dead end — position 1 of 1121 (966's prototype)**
 - C1 The dispatcher (no model): due clock entries of matters (`next_entry`, `entry`) → their executors; runnable steps the face marked

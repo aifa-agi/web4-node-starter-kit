@@ -29,17 +29,20 @@ fuel at 23:20 — 5 h 26 %, 7 d 3 % (resets 21 Dec). The old account's week was 
   «(photo)» without files ❌ and an album split (tg 10–12 → general) ❌ → FIXED in core 940a83bb (the element's own inbox
   data/services/<id>/channel/telegram/inbox; unanswered turns join the turn that answers; tests incl. the old shape failing). The
   window guard ignored `projects reply` (dqtfc told the core 23:30) → fixed 6f27d1f9. All pushed to workbench; the hooks run from the
-  core's files — live without a build. Checklist l27d02ffc step 2 card d914a03f still OPEN: one more photo/album to @roma_2_bb55_bot.
+  core's files — live without a build. Checklist l27d02ffc step 2 (one more photo/album to @roma_2_bb55_bot): its card d914a03f was
+  dropped 23:55 to keep one card open — re-ask it after cec2ef77.
 - **Roma 1209 (23:38): six corrections of the live screen — verbatim in 968-main.md «B4».** My answer (1212) said them back and the
   decision: mock round 3 first; the input needs the matter's own session (§3) → ORDER NOW: mock round 3 → C (executor + the input) → G.
 
-**NEXT ACTION (fresh window):** mock round 3 on the bench (copy logs/968-d2-bench/entry2.tsx + shot2.mjs + tw.mjs; bundle with
-esbuild aliases @=workshop, streamdown→shim, next/link→link-shim; html = logs/968-mocks/round2/index.html with the template.css link;
-Chrome channel 'chrome'), 390-px shots of: (1) the matter's level with the narrow strip «Шаги | Артефакты» on top, the talk at 18 px, a
-photo as a real preview (no «(photo)»), the agent's message «Сейчас рекомендую перейти в обсуждение во вкладке этого дела — нажмите
-кнопку ниже» with its button, the input at the bottom; (2) «Шаги» opened; (3) «Артефакты» opened. Send to Roma, his corrections, then
-code (B4 into the template + the chat tool's text size prop) and C's plan. Load interface-design, use-primitives, use-shadcn first.
-Also: check why the Mini App speaks English to him (dqtfc's /en/…?). Then the second live photo proof (card d914a03f).
+**Mock round 3 SENT 23:56 (Telegram 1217–1222, five 390-px shots; bench logs/968-mock3 — 968-main.md «B4» says how to rebuild it);
+card cec2ef77 «правки или да» waits. d914a03f (the second live photo) DROPPED to keep one card — re-ask after his answer. B4-7 found:
+the English Mini App = projects.mjs links take the first supported language, the menu button a bare /tg (968-main.md «B4-7»).**
+
+**NEXT ACTION:** his answer on cec2ef77 → corrections into the bench and new shots; his «да» → code: the core's chat tool 1.2.0 (a size
+prop: text --fs-lead, meta --fs-small; the media renderer of chat-media.mock.tsx — video by `<video preload="metadata" src="…#t=0.1">`,
+the «(photo)» text hidden beside a file) taken into the template; TgFile: the strip + the two Sheets (the fold «Шаги · N» goes), the input
+waits for C; B4-6 into the skills proactivity / telegram-mini-app (template) with the exact sentence; B4-7 — then C's plan. Load
+interface-design, use-primitives, use-shadcn first. Then re-ask the live photo proof (the old d914a03f words).
 
 **Open threads:** 965 (the version line in the Mini Apps; mock at 1039, waits for his yes) · 966 (proactivity hole — now phase C) ·
 967 is BUILT and live since 22:21 — its live proof + Fractera release 1.3.44 (fractera.ai, aifa.dev behind) · the letter for
