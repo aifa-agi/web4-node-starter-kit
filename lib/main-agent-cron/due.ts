@@ -21,6 +21,8 @@ export type CronSchedule = {
   /** 630: когда напоминание поставлено (третье время оригинального календаря шага 148-1: сказано · должно · сработало). */
   saidAt?: string
   time: string; repeat: CronRepeat; start: string; until?: string; enabled: boolean
+  /** 967-1: a notice put off from the Pult comes back under its element's name. */
+  notice?: { from: string; who: string | null }
 }
 export type CronPlan = { repeatsPaused: boolean; events: CronEvent[]; schedules: CronSchedule[] }
 

@@ -31,6 +31,7 @@ import { resetAction } from "@/lib/node/tg-app/reset-door"
 import { updateAction } from "@/lib/node/tg-app/update-door"
 import { reportAction } from "@/lib/node/tg-app/report-door"
 import { lagAction } from "@/lib/node/tg-app/lag-door"
+import { snoozeAction } from "@/lib/node/tg-app/notice-door"
 import cardCancel from "@/lib/node/card-cancel.cjs"
 import { systemAction } from "@/lib/node/tg-app/system-door"
 import elementAdminAsk from "@/lib/node/element-admin-ask.cjs"
@@ -127,6 +128,11 @@ export async function POST(req: NextRequest) {
     // 947-2 (Roma 452): «Понятно» on a repeating signal takes all its messages out of the chat
     if (n?.group?.length) await (noticeRetract as { retract: (r: string, items: unknown[]) => Promise<unknown> }).retract(ROOT, n.group).catch(() => null)
     return n ? NextResponse.json({ ok: true }, { headers: HEADERS }) : no("gone", 410)
+  }
+  // 967-1 (Roma 1064): «Отложить» on a reminder — it comes back at the chosen minute under its element's name
+  if (action === "snooze") {
+    const out = snoozeAction(id, (body as { minutes?: unknown } | null)?.minutes, lang)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
   }
   // 940-2 (Roma 119/121): «Отменить» on a card — gone at once; the main agent is woken, an element hears it in its sleeping bot's queue
   if (action === "cancel") {

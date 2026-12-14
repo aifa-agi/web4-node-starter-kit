@@ -63,5 +63,48 @@ t('only the last 50 are kept', () => {
   assert.equal(n.open(tmp)[0].text, 'n59')
 })
 
+// 967-1 (Roma, Telegram 1064): a reminder's card — «Отложить» with six times, «Выполнено», its words without a bare address
+const { addReminder, listReminders } = await import(join(ROOT, 'lib', 'main-agent-cron', 'reminders.mjs'))
+const win = createRequire(import.meta.url)(join(ROOT, 'lib', 'node', 'tg-app', 'page-window.cjs'))
+t('967-1: «Отложить» times — six, each a minute on this computer\'s clock (negative: 45 minutes, a string → refused)', () => {
+  const now = new Date(2026, 11, 14, 15, 20, 45)
+  assert.deepEqual(n.SNOOZE, [30, 60, 240, 1440, 10080, 43200])
+  assert.equal(n.snoozeAt(30, now), '2026-12-14 15:50')
+  assert.equal(n.snoozeAt(240, now), '2026-12-14 19:20')
+  assert.equal(n.snoozeAt(1440, now), '2026-12-15 15:20')
+  assert.equal(n.snoozeAt(43200, now), '2027-01-13 15:20', 'a month is 30 days')
+  assert.equal(n.snoozeAt(45, now), null)
+  assert.equal(n.snoozeAt('30', now), null)
+})
+t('967-1: the window offers the same six times the door accepts', () => {
+  assert.ok(win.SOURCE.includes(`var SNOOZE=[${n.SNOOZE.join(',')}]`))
+})
+t('967-1: find gives an open notice only (negative: a closed one, an unknown id → null)', () => {
+  const a = n.add(tmp, { kind: 'reminder', from: 'tinhp', who: 'Личный штаб', text: 'Узнать у ядра' })
+  assert.equal(n.find(tmp, a.id).who, 'Личный штаб')
+  n.seen(tmp, a.id)
+  assert.equal(n.find(tmp, a.id), null)
+  assert.equal(n.find(tmp, 'ffffffff'), null)
+})
+t('967-1: a reminder put off keeps its element and name for the minute it comes back (negative: a bad element id is not kept)', () => {
+  const at = n.snoozeAt(30)
+  const r = addReminder(tmp, { at, text: 'Узнать у ядра', notice: { from: 'tinhp', who: 'Личный штаб' } })
+  assert.equal(r.ok, true)
+  const e = listReminders(tmp).find((x) => x.id === r.id)
+  assert.deepEqual(e.notice, { from: 'tinhp', who: 'Личный штаб' })
+  assert.equal(e.message, 'Узнать у ядра')
+  const bad = addReminder(tmp, { at, text: 'x', notice: { from: '../core', who: 'x' } })
+  assert.equal(listReminders(tmp).find((x) => x.id === bad.id).notice, undefined)
+})
+t('967-1: the card\'s words lose a bare address and keep the rest', () => {
+  const src = win.SOURCE
+  const body = src.slice(src.indexOf('function plainText'), src.indexOf('function seenBtn'))
+  const plainText = new Function(`${body}; return plainText`)()
+  const text = 'Узнать у ядра, кто «Дизайн»\n💬 «SEO элемента «Дизайн»: первые шаги» — https://tinhp.fractera.ai/en/tg/projects/product/fractera/mxn9ur214f8a69f7'
+  assert.equal(plainText(text), 'Узнать у ядра, кто «Дизайн»\n💬 «SEO элемента «Дизайн»: первые шаги»')
+  assert.equal(plainText('https://a.b/c'), '', 'a line of a bare address alone goes')
+  assert.equal(plainText('Выпить воды'), 'Выпить воды')
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===NOTICES_FAILED=== ${passed} passed` : `===NOTICES_OK=== ${passed} passed`)

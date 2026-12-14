@@ -36,7 +36,9 @@ const EVENTS: Record<string, (s: CronSchedule) => Promise<Result>> = {
     const text = s.message?.trim()
     if (!text) return { ok: false, detail: "no message text" }
     const root = process.cwd()
-    const r = await sendNotice(root, { kind: "reminder", from: "build", who: noticeWords(noticeLang(root)).main, text })
+    // 967-1: a notice put off from the Pult («Отложить») comes back as it was — under its element's name, with its buttons
+    const src = s.notice && typeof s.notice.from === "string" ? s.notice : null
+    const r = await sendNotice(root, { kind: "reminder", from: src?.from ?? "build", who: src?.who ?? noticeWords(noticeLang(root)).main, text })
     return { ok: r.ok, detail: r.detail }
   },
 }
