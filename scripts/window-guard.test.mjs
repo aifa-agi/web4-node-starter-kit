@@ -163,6 +163,10 @@ t('962 a Telegram turn answered only in the terminal is unanswered', () => {
 })
 t('962 negative: a Telegram reply, a terminal turn, another meta line', () => {
   assert.equal(g.unanswered(g.turnOf([tgMsg('929'), replied('929'), said('ok')])), false)
+  // ✗ 2026-12-14 («Рома 2»): an element's answer with buttons by its own command is a Telegram answer · a read of projects is not
+  const ran = (command) => ({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', name: 'Bash', input: { command } }] } })
+  assert.equal(g.unanswered(g.turnOf([tgMsg('929'), ran('npm run projects -- reply "Завёл дело" --chat 929 --open k9matter'), said('ok')])), false)
+  assert.equal(g.unanswered(g.turnOf([tgMsg('929'), ran('npm run projects -- brief k9matter'), said('ok')])), true)
   assert.equal(g.unanswered(g.turnOf([tgMsg('929'), replied('929'), user('из терминала'), said('ok')])), false)
   assert.equal(g.unanswered(g.turnOf([user('из терминала'), said('ok'), { type: 'user', isMeta: true, message: { role: 'user', content: 'meta' } }])), false)
 })
