@@ -35,9 +35,13 @@ tg-app 27/27, notices 16/16, tsc RC=0. Template workshop 6789ad8 (on top of A1�
 the diary, never `general` (the store holds only new talk during «alongside»).
 **Core commit 81d97eb7; workshop 6789ad8 + 2789734 (the tree manifest — the release regenerates it and would have STOPPED on the stale one;
 34 template tests green with the clock 3 days ahead). The run card script is written: `logs/968-release-template-and-core-build.sh`
-(bash -n ok, no local tag v0.3.292, gh signed in). The card «Выполнить» went to Roma 2026-12-14 ~21:30 UTC — wait for his press;
-while it waits or runs, commit nothing to the core (skill before-a-build). After the build wakes me: `npm run where`, the build's
-result, then T-A6.**
+(bash -n ok, no local tag v0.3.292, gh signed in). The card bfcb89b9 went out and was DROPPED on Roma's 1142 (20:57 UTC): «как можем
+уходить на сборку если я ещё не видел чат который ты хочешь в итоге сделать … Реальный живой чат будет существовать в проектах? И чат
+без возможности создания новых сообщений будет существовать в уведомлениях если пользователи нажимают на кнопку подробнее верно?»
+My answer: the live chat (B1, ai-elements, attachments, branches D2) is NOT built — only its foundation; yes to both places (the live
+chat with input in the element's Mini App Projects, per matter; read-only in the Pult's 967 window). My miss: the 967 bubble with a
+picture (A5) was never shown — memory mock-before-release. NEXT: on his yes, a 390-px mock from real ai-elements markup of the live
+chat (attachments, a branch header, «Ответить Васе», input) + the 967 window with a picture; ONE build only after his yes to it.**
 **NEXT ACTION — 968-A6, the live proof, which needs ONE press by Roma:** release custom v0.3.292 (workshop eaffc4c, b372f27, c962585,
 6789ad8) + pin + rollout to the custom elements + the core build (967 + A4 + A5). Load skills `before-a-build` and `release-template`
 first; write the run card script on the pattern of `logs/945-release-templates-and-core-build.sh` (`TEMPLATE_GITHUB_TOKEN="$(gh auth
