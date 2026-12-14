@@ -44,7 +44,11 @@ picture (A5) was never shown — memory mock-before-release. His «Да» 1144 �
 s2-vasya, s3-pult-967 + the sources; the live chat is the REAL ai-elements parts bundled by esbuild with the core's live CSS, the 967
 window is the real page.cjs on the bench `npm run tg-app:preview`, which now carries a picture line and a talkFile stub). Findings: the
 library has no large photo (grid = 96-px squares, list = 48-px rows) → B1 extends `_tools/chat` with an inline photo; B1/D2 need NO
-core build (template + tool:take). Asked: approve the mock → the A6 build first (foundation + 967), then B1/D2 in the template. Waits.**
+core build (template + tool:take). Roma 1149 «Превосходно» + branches of any depth (yes: an event's parent is any event of the file);
+the run card 671d3762 re-sent (release + build, waits for his press). Roma 1151: THE MATTER'S CHAT IS ITS ONE SOURCE OF TRUTH — branch
+states at every level, the chronology moves into the chat (his words and my model in 968-main.md «The chat is the matter's ONE source
+of truth»); mock round 2 sent (logs/968-mocks/round2). NEXT: his corrections to round 2; then re-plan 968 B/D (+ a new phase «the
+chronology into the chat») with a checklist; the law into both instructions in a clean window.**
 **NEXT ACTION — 968-A6, the live proof, which needs ONE press by Roma:** release custom v0.3.292 (workshop eaffc4c, b372f27, c962585,
 6789ad8) + pin + rollout to the custom elements + the core build (967 + A4 + A5). Load skills `before-a-build` and `release-template`
 first; write the run card script on the pattern of `logs/945-release-templates-and-core-build.sh` (`TEMPLATE_GITHUB_TOKEN="$(gh auth
