@@ -54,7 +54,7 @@ parts with zod `dataSchemas`; the index `chat_branches`, `chat_steps`, 4 columns
 (B1 read-only chat screen, B2, B3 the input WITH the executor — §3 forbids a new path into the face), D (D1 store, D2 the mock live,
 D3), the new G (G0 law in a clean window, G1 writes → parts through a `threads.mjs` facade, G2 import on first touch + `--all`, G3
 readers, G4 retire the old tables) and the order A6 → B1 → D1 → D2 → G0–G3 → C+B3 → B2 → D3 → G4 → E → F, with T-B/T-D/T-G checklists.
-**NEXT ACTION:** his yes on the plan card (sent after the summary in Telegram); I dropped the run card 671d3762 so the plan card shows
+**NEXT ACTION:** his yes on the plan card 9a8e1b30 (21:50 UTC, after the summary 1160 in Telegram); I dropped the run card 671d3762 so the plan card shows
 (one per asker) — RE-SEND the run card right after his plan answer (script `logs/968-release-template-and-core-build.sh`, unchanged).
 After the yes: B1 in the workshop — load `interface-design`, `use-primitives`, `use-shadcn` first (the hook refuses interface files
 otherwise); `tool:take chat`, then `chat-photo` in its own file. **If woken by the core build's end instead:** skill core-build-return,
