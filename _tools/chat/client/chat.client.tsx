@@ -20,7 +20,9 @@ import {
   PromptInputTextarea,
   PromptInputTools,
 } from "@/components/ai-elements/prompt-input";
+import type { ReactNode } from "react";
 import { ChatAttachments } from "./chat-attachments.client";
+import { ChatPhotos, splitPhotos } from "./chat-photo.client";
 import type { ChatMessage, ChatSendPayload, ChatUi } from "../types/chat";
 
 // ЧАТ — ЕДИНСТВЕННАЯ РЕАЛИЗАЦИЯ ПЕРЕПИСКИ В ПРОЕКТЕ (шаг 80-4).
@@ -39,6 +41,10 @@ import type { ChatMessage, ChatSendPayload, ChatUi } from "../types/chat";
 // отправленное наружу; опрос склада, курсор и обновление — дело потребителя.
 // Поэтому один и тот же островок годится и журналу службы, и будущему
 // мессенджеру, и образцу в каталоге секций.
+//
+// 1.1.0 (узел 968-B1, лента дела в Mini App): `photos="large"` рисует картинки с адресом во всю ширину пузыря (chat-photo);
+// `top` и `bottom` — места внутри ленты для того, что принадлежит потребителю (кнопка «Показать раньше» сверху, ряды веток снизу);
+// `userClassName` — поверхность пузыря человека, когда фон страницы с ним сливается. Без этих свойств лента та же, что была.
 
 export default function Chat({
   messages,
@@ -46,6 +52,10 @@ export default function Chat({
   onSend,
   status,
   className,
+  photos = "tiles",
+  top,
+  bottom,
+  userClassName,
 }: {
   messages: ChatMessage[];
   ui: ChatUi;
@@ -54,6 +64,14 @@ export default function Chat({
   /** Состояние отправки, когда потребитель его знает. */
   status?: ChatStatus;
   className?: string;
+  /** «large» — картинки с адресом во всю ширину пузыря; «tiles» — квадратами библиотеки, как было. */
+  photos?: "tiles" | "large";
+  /** Над сообщениями, внутри ленты: например «Показать раньше». */
+  top?: ReactNode;
+  /** Под сообщениями, внутри ленты: например ряды веток. */
+  bottom?: ReactNode;
+  /** Поверхность пузыря человека (токеном потребителя). */
+  userClassName?: string;
 }) {
   const withComposer = typeof onSend === "function";
 
@@ -66,6 +84,7 @@ export default function Chat({
     >
       <Conversation className="min-h-0 flex-1">
         <ConversationContent>
+          {top}
           {messages.length === 0 ? (
             <ConversationEmptyState
               title={ui.emptyTitle}
@@ -73,20 +92,23 @@ export default function Chat({
               data-chat-empty=""
             />
           ) : (
-            messages.map(message => (
-              <Message from={message.from} key={message.id} data-chat-row="">
-                <MessageContent>
-                  <ChatMeta message={message} ui={ui} />
-                  {message.text ? (
-                    <p className="whitespace-pre-wrap break-words">{message.text}</p>
-                  ) : null}
-                  {message.attachments?.length ? (
-                    <ChatAttachments items={message.attachments} ui={ui} />
-                  ) : null}
-                </MessageContent>
-              </Message>
-            ))
+            messages.map(message => {
+              const split = photos === "large" ? splitPhotos(message.attachments) : { photos: [], rest: message.attachments ?? [] };
+              return (
+                <Message from={message.from} key={message.id} data-chat-row="">
+                  <MessageContent className={message.from === "user" ? userClassName : undefined}>
+                    <ChatMeta message={message} ui={ui} />
+                    <ChatPhotos photos={split.photos} />
+                    {message.text ? (
+                      <p className="whitespace-pre-wrap break-words">{message.text}</p>
+                    ) : null}
+                    {split.rest.length ? <ChatAttachments items={split.rest} ui={ui} /> : null}
+                  </MessageContent>
+                </Message>
+              );
+            })
           )}
+          {bottom}
         </ConversationContent>
         <ConversationScrollButton />
       </Conversation>
