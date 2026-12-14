@@ -45,3 +45,17 @@ export async function talkAction(id: string, before: unknown, after: unknown): P
   if (!r.ok) return { ok: false, reason: r.reason ?? "refused", status: r.reason === "own-app" ? 403 : 400 }
   return { ok: true, lines: r.lines ?? [], ...(r.more != null ? { more: r.more } : {}), ...(r.newer != null ? { newer: r.newer } : {}), ...(r.found ? { found: r.found } : {}) }
 }
+
+// 968-A5: a picture of the reminder's chat — the core asks the element's door with its own key and gives the Pult the bytes, so the key
+// never reaches the browser; only a message of that reminder's chat (notice-talk.cjs talkFile).
+type FileOut = { ok: true; type: string; data: string } | { ok: false; reason: string; status: number }
+const FILE_STATUS: Record<string, number> = { "own-app": 403, "bad-file": 400, gone: 404, "too-big": 413, "no-agent": 400 }
+export async function talkFileAction(id: string, c: unknown, i: unknown): Promise<FileOut> {
+  const n = (noticesStore as { read: (r: string) => (Notice & { at: string })[] }).read(ROOT).find((x) => x.id === id) ?? null
+  if (!n) return { ok: false, reason: "gone", status: 410 }
+  if (n.kind !== "reminder") return { ok: false, reason: "not-a-reminder", status: 409 }
+  const r = (await (noticeTalk as { talkFile: (root: string, n: unknown, c: unknown, i: unknown) => Promise<Record<string, unknown>> }).talkFile(ROOT, n, c, i)) as
+    { ok: boolean; reason?: string; type?: string; data?: string }
+  if (!r.ok || !r.type || !r.data) return { ok: false, reason: r.reason ?? "refused", status: FILE_STATUS[r.reason ?? ""] ?? 502 }
+  return { ok: true, type: r.type, data: r.data }
+}

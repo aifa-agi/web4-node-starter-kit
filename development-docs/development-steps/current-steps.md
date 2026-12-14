@@ -24,18 +24,20 @@ media route refuses chat files. Whole template prebuild RC=0, check:types RC=0.
 **The template release goes by ROMA'S PRESS, not mine** (skill release-template: on the owner's node the node's token gets 403 on
 Fractera's repositories — `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` in his run card, pattern `logs/945-release-templates-and-core-build.sh`).
 So ONE card later: release custom v0.3.292 + pin + the core build (967 + A4 + A5) — one press, his explicit yes to the build.
-**NEXT ACTION — code 968-A4, then A5 (core, no build), on Roma's word after the 5-hour window resets (it was 97 % at 18:21 UTC,
-reset 20:20 UTC).** The design and the T-A4/T-A5 checklist are DONE and shown (968-main.md, «A4 Core (decided …)» and «A4 — the writer»).
-The one fact that changed the letter: walled hooks run through the relay AS THE NODE'S USER, so the writer runs the element's
-`scripts/chat.mjs save` through `asElement` (lib/hosting/element-wall.cjs; dry tests `FRACTERA_ELEMENT_DRY=1`), never directly.
-Where things are (read, do not re-search): the diary writer lib/agent-kit/memory/record.cjs (fromUser/CHANNEL, the mark .read.json);
-the turn rule lib/agent-kit/progress.cjs (`sentIds`, `asksPerson`, keepLastOfTurn); hooks assembled in the canonical bridge
-`app/[lang]/(architectLayer)/architect/kits/_agent-kit/core/server/bridge.cjs` ~L316–345 (progressHooks async:true timeout 30; copies
-by `agent-kit:update`); the relay list lib/agent-kit/hook-relay-run.cjs (planOf, NAMES, BY_FILE); came-from lib/agent-kit/came-from.cjs
-(`data/services/<id>/tg-context.json`, 30 min); the projects verbs in the template's scripts/projects.mjs header (writes: add, event,
-near); the feed lib/node/notice-talk.cjs (talk, rowsOf, page) + lib/node/tg-app/reminder-window.cjs (matterLink, `talk` cursors = times
-today) + notice-door.ts talkAction; the element key lib/node/element-call-key.cjs `keyFor(id)`; the door's contract — template
-lib/chat/doors.mjs pageOf (chat, around|before|after, limit, branch|trunk; → {ok, chat, messages, before, after}).
+**968-A4 and A5 BUILT IN CODE (2026-12-14 20:40–21:20 UTC, Roma's «погнали» 1137 after the window reset); T-A4a–d, T-A5a–c ✅ with
+evidence in 968-main.md.** Core: lib/agent-kit/memory/chat-keep.cjs (the writer: Stop async + SessionEnd, runs the element's
+`scripts/chat.mjs save` AS the element via `asElement`), modes.cjs memoryHooks, hook-relay-run.cjs name `chat-keep` (+ the 818-3
+transcript refusal), record.cjs reads `attachment.queued_command` (a DIARY HOLE found in a live log: every Telegram message sent
+while an agent worked was lost), notice-talk.cjs storePage/talkFile, notice-door.ts talkFileAction, the route's `talkFile`,
+reminder-window.cjs (cursor `c`, pictures via the core). Tests: test:chat-keep 12/12, test:notice-chat 6/6 (both in prebuild),
+tg-app 27/27, notices 16/16, tsc RC=0. Template workshop 6789ad8 (on top of A1–A3): `projects reply --open` keeps its answer
+(keepReply) and prints «chat <id>», read by the core's turn rule; template prebuild RC=0. A5 corrected before code: no kept chat →
+the diary, never `general` (the store holds only new talk during «alongside»).
+**NEXT ACTION — 968-A6, the live proof, which needs ONE press by Roma:** release custom v0.3.292 (workshop eaffc4c, b372f27, c962585,
+6789ad8) + pin + rollout to the custom elements + the core build (967 + A4 + A5). Load skills `before-a-build` and `release-template`
+first; write the run card script on the pattern of `logs/945-release-templates-and-core-build.sh` (`TEMPLATE_GITHUB_TOKEN="$(gh auth
+token)"`); ask «Ухожу на сборку, 15–20 минут — можно?» in the same card; nothing builds before his explicit yes. Then T-A6a/b on a test
+element (Roma writes text + a photo about a matter; its chat holds one message with both; the Pult's feed shows them; «ищу…» absent).
 - **Facts paid for it (do not measure again):** the data door takes ONE statement per call (template lib/db/remote-client.ts, no
   transaction) → parts as JSON in the message row; the official Telegram plugin (0.0.7 installed; repo's latest change 2026-08-13)
   passes no topic, quote or edit, and handles no `edited_message`; a channel off the Anthropic allowlist runs only under

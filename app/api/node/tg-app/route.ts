@@ -31,7 +31,7 @@ import { resetAction } from "@/lib/node/tg-app/reset-door"
 import { updateAction } from "@/lib/node/tg-app/update-door"
 import { reportAction } from "@/lib/node/tg-app/report-door"
 import { lagAction } from "@/lib/node/tg-app/lag-door"
-import { snoozeAction, talkAction } from "@/lib/node/tg-app/notice-door"
+import { snoozeAction, talkAction, talkFileAction } from "@/lib/node/tg-app/notice-door"
 import cardCancel from "@/lib/node/card-cancel.cjs"
 import { systemAction } from "@/lib/node/tg-app/system-door"
 import elementAdminAsk from "@/lib/node/element-admin-ask.cjs"
@@ -138,6 +138,12 @@ export async function POST(req: NextRequest) {
   if (action === "talk") {
     const b = body as { before?: unknown; after?: unknown } | null
     const out = await talkAction(id, b?.before, b?.after)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
+  }
+  // 968-A5: a picture of that talk, from the element's chat store through the core
+  if (action === "talkFile") {
+    const b = body as { c?: unknown; i?: unknown } | null
+    const out = await talkFileAction(id, b?.c, b?.i)
     return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
   }
   // 940-2 (Roma 119/121): «Отменить» on a card — gone at once; the main agent is woken, an element hears it in its sleeping bot's queue
