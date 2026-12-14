@@ -28,6 +28,31 @@ matter and no session per matter. The diary is one stream of words with no matte
 - **One listener.** A bot has one poller (Telegram serves updates to one getUpdates consumer; the node's own idle poller already
   steps aside for the plugin, telegram.cjs). It stays the official plugin in the face.
 
+## The chat is the matter's ONE source of truth (Roma 1151, 2026-12-14 21:20 UTC — fixed as the project's vector)
+
+His words: «на каком-то этапе … мы решили с Петей вообще не общаться … ветку … должны закрыть и на первом уровне переход в ветку Пети
+должен был уже отмечен как закрыт например 14 декабря … Васе мы продолжаем общение по этому внешнему уровне должна быть описано что
+зелёная метка Вася последнее сообщение 14 декабря 15:30. Проваливаемся и можем увидеть например у Васи что один из рядов закрыли … а по
+другому варианту продолжаем диалог … хочу зафиксировать этот вектор развития проекта мне кажется многократно более интересным чем
+хронологическая последовательность … с целью соблюдения правила одного источника истины я намерен требовать … переход к подобному чату
+как единственному главному источнику истины … если что-то … в хронологической ленте … должно переехать сюда самое время об этом подумать».
+- **A branch has a state at every level:** open — a green tile, the time of the last message in its subtree; closed — a grey lock tile,
+  quieter, its date and reason; you fall into a branch to see its own talk and its own sub-branches (any depth, 1149). A closed branch
+  keeps its talk read-only with «Открыть снова»; no input. Mock round 2: logs/968-mocks/round2 (r1-outer, r2-vasya, r3-petya) — the
+  template's REAL parts (ai-elements, TgGroup, TgRowView) with root's live CSS inside `data-tg-app`.
+- **The model (my proposal, to his yes):** one chat per matter; a branch is a sub-chat of it — the same messages with the branch's id; the
+  branch itself (party, title, parent) is a `data-branch` part of the message that opened it, and every close or reopen is a message with
+  its own part (state, reason, date) — the history of decisions lives in the chat. The rows' list is an INDEX rebuilt from those parts
+  (like `chat_files`), never a second store. The chronology's things become parts too: steps with their status (planned · in progress ·
+  done) and their calendar entry, parties, artifacts, the kinds said/found/decided/sent/reply/reminder/done/cancelled; «the chronology»
+  becomes a VIEW of the chat (its step parts). The clock points at a message; the mirror (graph, vectors) reads the chat.
+- **The road:** alongside, then the switch (968): new matters write the chat; the old chronology is imported into each matter's chat;
+  the readers move one by one (Mini App, clock, mirror, brief/pull, threads hint); `tg_thread_events` retires last. A law in both
+  instructions («a matter's truth is its chat; the chronology is a view») in its own clean-window step.
+- **Found in the mock:** on the Mini App's grey page the person's bubble (ai-elements `bg-secondary`) melts into the page → B1 gives it
+  the card colour; the chat tool has no large photo (grid 96 px, list 48 px) → B1 extends `_tools/chat`.
+- The foundation A1–A5 does not change: data parts are JSON in `chat_messages.parts` (no new table), the branch index is additive.
+
 ## The data — in the element's own space of «Данные» (its own database file, 654-1)
 
 Declared once in the element's code like THREAD_TABLES (`lib/projects/threads.mjs`), put into `lib/db/index.ts` SCHEMA; one writer file
