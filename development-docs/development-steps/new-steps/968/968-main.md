@@ -249,6 +249,28 @@ his press with the core build), then one for B1+D1+D2, one for G0–G3, one for 
 - B3 (with C2) The mock's input goes live — «Сообщение в дело…», «Ответ в ветку «Вася»»: `POST tg/api/chat` (A3) keeps the words, the
   dispatcher (C1) hands them to that matter's executor, its answer lands in the same chat and branch.
 
+**B4. Roma's corrections of the LIVE screen (2026-12-14 23:38 UTC, Telegram 1209 with three screenshots of «LOCAL-Рома 2»), verbatim:**
+«Я тебе добавлю свои дефекты: во-первых слишком мелкий шрифт увеличиваем его на четыре пикселя. И не вижу возможности для начала
+переписки; Вложения должны содержать реальное превью а не текст фото или ещё что-либо пить в своей презентации ты мне показывал реально ;
+Артефакты и шаги должны видимо быть в реальной видимости предлагаю предложить мне для рассмотрения элемент дизайнов в котором вверху есть
+не очень широкая полоска состоящая из двух кнопок слева шаги справа артефакт.; Ну и конечно же ты показывал мне стандартное поле для ввода
+текста оно должно существовать в этом скриншоте; И ещё когда пользователь начинает ввести переписку о таких вещах как поломка как мы с
+тобой говорили если это переписка дальше чем стандартный вопрос ответа переходит в режим проекта нужно прямо пользователю утвердительно
+говорить сейчас рекомендуется перейти в обсуждение а вкладки этого проекта для этого нажмите кнопку ниже.»
+- B4-1 the chat's text +4 px (the chat tool's 14 px → 18 px on the matter's screen; a prop of the tool, not a hand class);
+- B4-2 the input on the screen (the mock's PromptInput) — wired with the executor (C2): the law of §3 sends a matter's words to the
+  matter's own session; so the ORDER changes: mock round 3 → C (the executor with the input live) → G (decided by me 23:45, said to him);
+- B4-3 real previews: a photo as the picture, a video as its frame, a document as a card — never the word «(photo)» beside a file part
+  (the placeholder text is hidden when the message holds a file); the writer fix 940a83bb makes new photos real files;
+- B4-4 a narrow strip on top with two buttons — «Шаги» left, «Артефакты» right — instead of the fold under the talk; first a MOCK for his review;
+- B4-5 = B4-2;
+- B4-6 the agent says it plainly when a talk becomes a matter: «Сейчас рекомендую перейти в обсуждение во вкладке этого дела — нажмите
+  кнопку ниже», with the button under that very message (`projects reply --open <file>`; the skills proactivity / telegram-mini-app).
+- Seen by me on his screenshots: the Mini App speaks ENGLISH to him («Steps», «Dec 14 at 11:22 PM», «Upkeep · in work») — check the
+  Mini App's language for a Russian person.
+- Mock round 3 (390 px, the template's real parts, on the b1/d2 bench): the strip «Шаги | Артефакты», the 18-px talk, a photo preview, the
+  input, the agent's «перейти в обсуждение» message with its button — to his yes before code.
+
 **C. The dead end — position 1 of 1121 (966's prototype)**
 - C1 The dispatcher (no model): due clock entries of matters (`next_entry`, `entry`) → their executors; runnable steps the face marked
   → the queue; a person's message in a chat with an executor → that executor; ONE slot; due entries first.
