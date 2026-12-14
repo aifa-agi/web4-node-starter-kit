@@ -54,7 +54,7 @@ His words: «на каком-то этапе … мы решили с Петей
   | `data-step-status` | `{ step, status, got, result }` | `projects step`, the clock's arrival |
   | `data-matter` | `{ state: open \| waiting \| done \| cancelled, reason }` | `projects state`, the Mini App |
   | `data-next` | `{ text, entry }` — the next step and its calendar entry | `projects next`, `add`'s first check |
-  | `data-artifact` | `{ id, tool, title, version }` — made or changed; the body stays in `tg_artifacts` (a document at its own address) | `projects artifact` |
+  | `data-artifact` | `{ id, v, title, tool, change }` — a version made; its body stays in `tg_artifacts` (a document at its own address, G1a) | `projects artifact`, `artifact edit` |
   | `data-place` | `{ name, lat, lon, source }` | places (918) |
   | `data-origin` | `{ chat, message }` (A2) | the writer |
 
@@ -288,6 +288,17 @@ his press with the core build), then one for B1+D1+D2, one for G0–G3, one for 
 - G1 The writes become parts: `data-step`, `data-step-status`, `data-matter`, `data-next`, `data-artifact`, `data-place` with their
   schemas; `chat_steps` and the four `chat_chats` columns; `threads.mjs`'s event functions keep their shapes and go through the store;
   `tg_nodes` keeps the map only.
+- G1a Artifacts (Roma 1162, 21:45 UTC: «чтобы модель никогда не могла промахнуться с чтением и записью интуитивно без лишних
+  запросов»). Today (read 21:55): a write with `--id` OVERWRITES the body (no history; `version` is the renderer's semver); without
+  `--id` it makes a second artifact; the brief lists none, so the agent must ask `artifacts` and `artifact-show` first; the chat holds no
+  trace of an artifact unless a reply carried its button; the address carries the matter's group and item. The model taken — Vercel
+  Chat (vercel/chatbot, Apache-2.0): `Document` keyed `(id, createdAt)`, a row per save; `createDocument` returns `{ id, title, kind }`
+  INTO the conversation; `editDocument` by an exact `old_string` (refused when absent); `updateDocument` a full rewrite. Ours: a version
+  per write (`tg_artifacts` keyed `(id, v)`, the renderer's semver renamed `tool_version`); every write a message of the matter's chat
+  with `data-artifact { id, v, title, tool, change }`; `npm run projects -- artifact edit <id> --old "<exact>" --new "<…>" [--all]` —
+  the contract of Claude Code's own Edit tool, refused when the string is absent or not unique; a full rewrite by `--body-file`; the
+  brief lists the matter's artifacts (id, title, v, address); the address by id only — `/<lang>/tg/a/<id>`, a version `…/v/<n>` — and
+  the old addresses redirect there, so links already sent keep working.
 - G2 The import: a matter's old rows → its chat on its first touch, idempotent (message id `e<event id>`), and `npm run chat --
   import-chronology [--all]` printing what is left; media → file parts, places → `data-place`, a parent → the branch of that event.
 - G3 The readers on the chat: the steps become cards inside the chat (`_tools/thread-timeline` as the `data-step` renderer; B1's fold
@@ -441,6 +452,12 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
 - [ ] T-G1b a planned step on the clock → `data-step` planned with its entry; the clock's arrival → `data-step-status` active; `projects
   step done --result` → done; the step index shows the latest, `reindexChat` rebuilds it identically · negative: status «later» →
   refused by the schema, no message.
+- [ ] T-G1c artifacts: a create → v1 and a `data-artifact` message; an edit by an exact string → v2, v1 intact at `…/v/1`; an absent or
+  doubled string → refused, no version; the brief names the artifact's id and v2; an old address → redirected to `/tg/a/<id>` ·
+  negative control: today's `--id` write leaves no v1 (shown in the test, not shipped).
+- [ ] T-G1d a behaviour probe on Sonnet with the brief of a matter holding a plan artifact: «поправь в плане цену 30 → 25 $» → one
+  `artifact edit` with the id from the brief, no `artifacts` or `artifact-show` call (its tool calls counted) · negative control: the
+  same on today's template → it lists and reads first, then rewrites the whole body.
 - [ ] T-G2a a copy of this node's richest element database → `import-chronology --all`: messages = events, the order (at, rowid) kept,
   `chat_files` = `tg_event_media`, places as parts; a second run adds 0 · negative: two parallel first reads of one matter → no duplicate.
 - [ ] T-G2b an old matter's screen after the import shows its history in the old timeline's order (screenshots before and after) ·
@@ -460,6 +477,6 @@ untouched; F2: each tinhp matter opens at the talk it was born from, no message 
 
 ## Price
 
-Left (re-planned 21:45 UTC): A6 0.5 · B1 1 · D1–D2 1–2 · G0 0.5 · G1–G3 2–3 · C with B3 2–3 · B2 0.5 · D3 0.5 · G4 0.5 · E 1 after
+Left (re-planned 21:45 UTC, G1a added 21:55): A6 0.5 · B1 1 · D1–D2 1–2 · G0 0.5 · G1–G3 with G1a 3–4 · C with B3 2–3 · B2 0.5 · D3 0.5 · G4 0.5 · E 1 after
 the gate · F 3–5 — about 12–17 sessions; the mock live (B1, D1, D2) about 2–3, the chronology moved (G0–G3) about 3. The week's limit
 was ~90 % on 13 Dec (reset 17 Dec 20:00): the cheap store work first; the live proofs and the builds on his word.
