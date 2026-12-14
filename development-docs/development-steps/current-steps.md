@@ -40,8 +40,11 @@ the diary, never `general` (the store holds only new talk during «alongside»).
 без возможности создания новых сообщений будет существовать в уведомлениях если пользователи нажимают на кнопку подробнее верно?»
 My answer: the live chat (B1, ai-elements, attachments, branches D2) is NOT built — only its foundation; yes to both places (the live
 chat with input in the element's Mini App Projects, per matter; read-only in the Pult's 967 window). My miss: the 967 bubble with a
-picture (A5) was never shown — memory mock-before-release. NEXT: on his yes, a 390-px mock from real ai-elements markup of the live
-chat (attachments, a branch header, «Ответить Васе», input) + the 967 window with a picture; ONE build only after his yes to it.**
+picture (A5) was never shown — memory mock-before-release. His «Да» 1144 → the mock was made and sent (logs/968-mocks: s1-all,
+s2-vasya, s3-pult-967 + the sources; the live chat is the REAL ai-elements parts bundled by esbuild with the core's live CSS, the 967
+window is the real page.cjs on the bench `npm run tg-app:preview`, which now carries a picture line and a talkFile stub). Findings: the
+library has no large photo (grid = 96-px squares, list = 48-px rows) → B1 extends `_tools/chat` with an inline photo; B1/D2 need NO
+core build (template + tool:take). Asked: approve the mock → the A6 build first (foundation + 967), then B1/D2 in the template. Waits.**
 **NEXT ACTION — 968-A6, the live proof, which needs ONE press by Roma:** release custom v0.3.292 (workshop eaffc4c, b372f27, c962585,
 6789ad8) + pin + rollout to the custom elements + the core build (967 + A4 + A5). Load skills `before-a-build` and `release-template`
 first; write the run card script on the pattern of `logs/945-release-templates-and-core-build.sh` (`TEMPLATE_GITHUB_TOKEN="$(gh auth
