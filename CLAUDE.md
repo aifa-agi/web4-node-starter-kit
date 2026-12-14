@@ -188,6 +188,14 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   administration panel, other elements are not visible in it.
 - Every element has its own event timer and calendar (its «Cron» pages): it does its task without telling you; a reminder said to
   an element lives in that element's calendar.
+- **Every conversation is a chat of the AI SDK's model, and its element's `lib/chat/store.mjs` is its only door** (the owner,
+  2026-12-14, Telegram 1096: «изначально … зафиксируем требования работать именно в таком формате»): whatever keeps, reads or shows
+  talk — Telegram words, a Mini App chat, a feed, a matter's history — goes chat → messages → parts (`UIMessage`) in the element's own
+  space through that door; a second message store, in an element or in the core, is a defect. The diary stays alongside until its last
+  reader moves.
+- **A matter's work runs in that matter's own session** (the owner, 2026-12-14, Telegram 1121): its clock entry, its runnable steps and
+  the person's words in it go to an agent session keyed by the matter's chat; the element's interactive agent, the one its person talks
+  to, is never interrupted by them. Today's bridge still pastes them into it (step 968 removes that); never add another such path.
 - Payments. Web2: Stripe keys live only in the Stripe element. Web3: the node's wallet — create or inherit (`/api/node/wallet`); the
   elements of the project share it, an app of its own may have its own.
 - The element's description and its A2A card are the element's data; the description reaches the core by the element's command

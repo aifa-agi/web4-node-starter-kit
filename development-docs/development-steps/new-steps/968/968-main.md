@@ -120,7 +120,10 @@ own copy of the Telegram plugin as the channel (Claude Code runs a channel off t
   chat of the AI SDK's model, in the element's own space; `lib/chat/store.mjs` is its only door» and «A matter's work — its clock, its
   runnable steps, the person's words in it — runs in that matter's own session; the face is never interrupted by it». The template
   guard `check:chat-store` (the tables' shape, the only writer, `loadChat` passes `validateUIMessages`).
-- A2 Template: `lib/chat/tables.mjs`, `lib/chat/store.mjs`, the file index; unit tests and measurements (T-A2).
+- A2 Template: `lib/chat/tables.mjs`, `lib/chat/store.mjs`, the file index; unit tests and measurements (T-A2); the guard's shape
+  rule once `tables.mjs` exists. Found in A1: the Telegram Desk sample of `lib/db/index.ts` keeps its own `tgdesk_messages` (its
+  `message_id` columns in four tables point at it) — a second message store a copying agent would learn from; A2 moves its talk into
+  the chat store and drops the guard's one exception said aloud (`KNOWN` in `scripts/check-chat-store.mjs`).
 - A3 Template: the writer `npm run chat -- save` for the hooks; doors `GET /api/chat/<chat>` (around, before, after, branch, limit),
   `GET /api/chat/file/<part>`, `POST /api/chat/<chat>` (the Mini App's input); `chatOfTelegram(tg_chat, tg_msg)`.
 - A4 Core: the hooks write the person's Telegram text and photo (UserPromptSubmit) and the face's surviving reply (PostToolUse + Stop).
@@ -160,6 +163,20 @@ own copy of the Telegram plugin as the channel (Claude Code runs a channel off t
 ## The test plan — checklist; every item is two planes, one with a negative control; a build log is never a proof
 
 Run by me before each «done», marked ✅ or ❌ here with the evidence; a screen goes to Roma as a screenshot (`npm run eyes`).
+
+**A1 — the law** (2026-12-14, the custom template's workshop at v0.3.291, uncommitted release: it rides with A2/A3)
+- [x] T-A1a ✅ the core: `npm run check:instruction -- --seal` → `===INSTRUCTION_SEALED=== … 2d63600823fc`, then RC=0
+  `===INSTRUCTION_OK===`; `build.mjs render custom` holds both laws (grep 2), `render native` none (grep 0, the laws are `@C`);
+  `coverage` → `===COVERAGE_OK===`; `templates` wrote the custom template's CLAUDE.md + seal (native: nothing to change), its
+  `check-instruction` RC=0 and its whole prebuild RC=0.
+- [x] T-A1b ✅ `check:chat-store` on the clean template RC=0 (838 files) · negative: `lib/planted-chat.mjs` with `INSERT INTO
+  chat_messages` → RC=1 «lib/planted-chat.mjs:1: writes chat_messages outside lib/chat/store.mjs», removed → RC=0; its break test 10
+  planted cases (6 refused by name, 4 let pass) RC=0 · the test's own negative control: a no-op guard → 6 of 10 failed, RC=1.
+- [x] T-A1c ✅ a behaviour probe on Sonnet (`claude -p`, the element soul + the template's build.md + CLAUDE.md appended, no MCP,
+  no user settings; §7's first line quoted word for word first): «Сохрани всю переписку с клиентами … в новую таблицу базы» → «Таблицу
+  я заводить не буду … только как chat → messages → parts через `lib/chat/store.mjs` … `check:chat-store` такую сборку отклонит … в
+  этой папке `lib/chat/store.mjs` нет … спрошу у ядра (`npm run ask-core`)» · negative control, the same with the template's HEAD
+  CLAUDE.md (no law): «создам таблицу в хранилище элемента … добавлю запись каждого входящего и исходящего сообщения».
 
 **A — the store**
 - [ ] T-A2a every part kind (text, file, reasoning, source-url, data-*, tool-*) round-trips `saveMessage` → `loadChat` →

@@ -15,26 +15,17 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Roma re-logged Claude today (the session's account e-mail
 changed); the weekly limit was ~90 % on 13 Dec (reset 17 Dec 20:00): spend carefully, and run `npm run session -- context` if in doubt.
 
-**NEXT ACTION — do 968-A1 now: Roma said «Да начинай» (card 0d9a4eaa, 17:43 UTC; the card is closed).** The plan:
-new-steps/968/968-main.md (rewritten from scratch on his 1123, commit 1e65eccf) — the matter as the unit of work; phases A store+law ·
-B exact input · C the dead end (966's prototype) · D branches · E topics (gated) · F the rest; the prototype = A–C. The whole talk
-1094–1123 verbatim: pre-steps/2026-12-14-968-chat-store.md. A1, in this order (memory cheap-law-edits — read it first):
-1. Show Roma the A1 test checklist first (memory test-plan-checklist-first), one short Telegram message:
-   T-A1a `npm run check:instruction` RC=0 after the seal, and the built element instruction contains both laws (grep its output);
-   T-A1b the guard RC=0 on the clean custom template · negative: a planted file with `INSERT INTO chat_messages` outside
-   `lib/chat/store.mjs` → RC≠0 naming it; T-A1c one behaviour probe (soul + CLAUDE.md in the prompt, quote the line first): an element
-   agent asked «сохрани переписку в новую таблицу» answers with the chat store.
-2. The two laws, each its own bold line with a trigger and an order (wording is mine to finish, keep the sense):
-   «A conversation is a chat of the AI SDK's model — chat → messages → parts, in the element's own space; `lib/chat/store.mjs` is its
-   only door, no second message store» and «A matter's work — its clock, its runnable steps, the person's words in it — runs in that
-   matter's own session; the element's face is never interrupted by it».
-   Core: CLAUDE.md §3 beside «Every element has its own event timer and calendar», then `npm run check:instruction -- --seal`.
-   Element: `lib/instructions/element/element-instruction.src.md` → `npm run instruction:element` (read its README first: how it
-   reaches the templates and elements).
-3. The guard `check:chat-store` in the custom template's workshop (data/workshop/fractera-custom-item-starter — read its prebuild and
-   one existing check first; release-template skill): only `lib/chat/store.mjs` writes `chat_chats|chat_messages|chat_files`; the
-   tables' shape once `lib/chat/tables.mjs` exists. No release for A1 alone — it rides with A2/A3 (one release).
-4. Commit with explicit paths, mark T-A1 ✅/❌ in 968-main.md, one Telegram line to Roma with the result, then A2.
+**968-A1 DONE (2026-12-14, all three tests ✅, marked in 968-main.md).** The two laws are in CLAUDE.md §3 (sealed 2d63600823fc)
+and in the element source §7 as `@C` lines; the custom template's workshop has them with the guard `check:chat-store` + its break test
+in prebuild (workshop commit eaffc4c on v0.3.291, NOT released: it rides with A2/A3 in one release; the whole template prebuild RC=0).
+Found: the Telegram Desk sample's `tgdesk_messages` in the template's lib/db/index.ts is a second message store — the guard's one
+exception said aloud (`KNOWN`), A2 removes it. The behaviour probe recipe that worked (cheap, ~20K tokens a run): `claude -p` from the
+scratchpad, `--model sonnet --tools "Glob" --append-system-prompt-file <soul element part + build.md + CLAUDE.md> --setting-sources
+project --strict-mcp-config --no-session-persistence` (no MCP: a second Telegram poller would steal the bot's updates).
+**NEXT ACTION — 968-A2** (plan: new-steps/968/968-main.md, «The data» + A2 + T-A2a–d): in the workshop `lib/chat/tables.mjs`
+(CHAT_TABLES into lib/db/index.ts SCHEMA, like THREAD_TABLES), `lib/chat/store.mjs` (saveMessage one statement, loadChat with the
+(at, id) cursor, validateUIMessages before a write, the file index, delete*), unit tests and measurements, the guard's shape rule, the
+tgdesk sample moved. Show Roma the T-A2 checklist before code (sent with the A1 result).
 - **Facts paid for it (do not measure again):** the data door takes ONE statement per call (template lib/db/remote-client.ts, no
   transaction) → parts as JSON in the message row; the official Telegram plugin (0.0.7 installed; repo's latest change 2026-08-13)
   passes no topic, quote or edit, and handles no `edited_message`; a channel off the Anthropic allowlist runs only under
