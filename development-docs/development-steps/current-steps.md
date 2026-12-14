@@ -34,6 +34,8 @@ db26831c).** Live proofs: eyes door as dqtfc (own key via element-call-key) → 
 element (an agent's merge on its subscription) and the card seen in a real element Mini App. RELEASED Fractera 1.3.42 = Fractera main = fork main = 5579ff4f
 (logs/962-release-1342.sh). Now the servers update ONCE (1.3.41+1.3.42); the 134 checks (fractera.ai's script) later.
 
+**964 (14 Dec, fractera.ai's reports 10:06/10:07 UTC in Fractera's mailbox — pull: creator-inbox ask(root,'pull'), NOT `creator inbox status`):** its update 1.3.40→1.3.42 rolled back on scripts/skill-classes.test.mjs — the test copied the person's own skill next-design-page and judged it strict. Fix: copy only git-tracked skills, cases 4-5 the same copy (old+probe red, new+probe green). RELEASED Fractera 1.3.43 = both mains = 1551ff9a. creator fixed ×2 → lib/node/creator-fixed.json (rides the next release); mailbox ack got 503 at 10:3x (fractera.ai «The site is updating») — ack again later. Debt: the main agent's listing 38419 of 38500 — 81 chars left, shorten descriptions before the next core skill.
+
 **NEXT, in order:**
 1. Card «обнови fractera.ai до 1.3.42» (dropped ab14fd3b; one update brings 1.3.41+1.3.42) → then aifa.dev the same way. Before/after a walled element bot «привет».
 2. On fractera.ai (by its main agent, a letter through Roma): delete its crutch `watch.mjs`; `npm run retired-names -- keep-old tiho3 tiho3`
