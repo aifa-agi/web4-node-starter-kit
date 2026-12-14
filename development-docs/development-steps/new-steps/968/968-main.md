@@ -5,7 +5,7 @@ Rewritten from scratch on Roma's word 1123 (2026-12-14 17:16 UTC): «занов�
 The talk behind it, every word verbatim: pre-steps/2026-12-14-968-chat-store.md (1094–1121) and pre-steps/2026-12-14-966-proactivity-hole.md.
 The earlier versions of this plan are in git (162b4d3f … 0c530987). A1–A5 built in code (below). **Re-planned 2026-12-14 ~21:45 UTC
 around Roma 1151 «the matter's chat is its ONE source of truth»: phases B and D rewritten, phase G (the chronology into the chat) added,
-the order changed.** Status of B, D, G: a plan for his «yes». No code before it.
+the order changed.** **ACCEPTED — Roma 1173 (2026-12-14 22:11 UTC), on the plan card 9a8e1b30 and the talk 1162–1172 about artifacts (G1a): «Ну что стартуем давай с тобой сделаем шикарные грандиозные вещь лучше всех хотя видимо этап у нас проект с тобой не знающая аналогов».** Open inside G1a: the private/public switch per artifact or per project (my leaning: per artifact).
 
 ## The problem — the primary task (Roma 1117)
 
