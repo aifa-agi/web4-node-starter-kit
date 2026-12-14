@@ -24,14 +24,18 @@ media route refuses chat files. Whole template prebuild RC=0, check:types RC=0.
 **The template release goes by ROMA'S PRESS, not mine** (skill release-template: on the owner's node the node's token gets 403 on
 Fractera's repositories — `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"` in his run card, pattern `logs/945-release-templates-and-core-build.sh`).
 So ONE card later: release custom v0.3.292 + pin + the core build (967 + A4 + A5) — one press, his explicit yes to the build.
-**NEXT ACTION — 968-A4 and A5 in the core, code only, no build:** show Roma the T-A4/T-A5 checklist first (write it into 968-main.md).
-A4: the node's hooks of an element session write into the element's store by running ITS `npm run chat -- save` (cwd = the element;
-an element without `scripts/chat.mjs` is skipped, the diary keeps working alongside): the person's Telegram text + `image_path`
-(UserPromptSubmit; chat = the matter of `⟦came from …⟧` / the threads hint, else `general`), the agent's surviving reply (the
-reply tool's PostToolUse gives «sent (id: N)», saved at Stop — only the turn's last reply). Read first: lib/agent-kit/modes.cjs
-(memoryHooks, how the diary is written without a model), the 639/911 «only the last reply stays» code. A5: the Pult's 967 feed
-(lib/node/tg-app/reminder-window.cjs, notice-talk.rowsOf) reads the element's `GET /api/chat` with the element's own key (how the
-core makes it: lib/neighbour / element-key), the diary as the fallback for an element without the door.
+**NEXT ACTION — code 968-A4, then A5 (core, no build), on Roma's word after the 5-hour window resets (it was 97 % at 18:21 UTC,
+reset 20:20 UTC).** The design and the T-A4/T-A5 checklist are DONE and shown (968-main.md, «A4 Core (decided …)» and «A4 — the writer»).
+The one fact that changed the letter: walled hooks run through the relay AS THE NODE'S USER, so the writer runs the element's
+`scripts/chat.mjs save` through `asElement` (lib/hosting/element-wall.cjs; dry tests `FRACTERA_ELEMENT_DRY=1`), never directly.
+Where things are (read, do not re-search): the diary writer lib/agent-kit/memory/record.cjs (fromUser/CHANNEL, the mark .read.json);
+the turn rule lib/agent-kit/progress.cjs (`sentIds`, `asksPerson`, keepLastOfTurn); hooks assembled in the canonical bridge
+`app/[lang]/(architectLayer)/architect/kits/_agent-kit/core/server/bridge.cjs` ~L316–345 (progressHooks async:true timeout 30; copies
+by `agent-kit:update`); the relay list lib/agent-kit/hook-relay-run.cjs (planOf, NAMES, BY_FILE); came-from lib/agent-kit/came-from.cjs
+(`data/services/<id>/tg-context.json`, 30 min); the projects verbs in the template's scripts/projects.mjs header (writes: add, event,
+near); the feed lib/node/notice-talk.cjs (talk, rowsOf, page) + lib/node/tg-app/reminder-window.cjs (matterLink, `talk` cursors = times
+today) + notice-door.ts talkAction; the element key lib/node/element-call-key.cjs `keyFor(id)`; the door's contract — template
+lib/chat/doors.mjs pageOf (chat, around|before|after, limit, branch|trunk; → {ok, chat, messages, before, after}).
 - **Facts paid for it (do not measure again):** the data door takes ONE statement per call (template lib/db/remote-client.ts, no
   transaction) → parts as JSON in the message row; the official Telegram plugin (0.0.7 installed; repo's latest change 2026-08-13)
   passes no topic, quote or edit, and handles no `edited_message`; a channel off the Anthropic allowlist runs only under

@@ -130,8 +130,19 @@ own copy of the Telegram plugin as the channel (Claude Code runs a channel off t
   `tgdesk_facts (message_id TEXT PK …)` keeps what the product understood, its lessons in the comment; no exception left.
 - A3 Template: the writer `npm run chat -- save` for the hooks; doors `GET /api/chat/<chat>` (around, before, after, branch, limit),
   `GET /api/chat/file/<part>`, `POST /api/chat/<chat>` (the Mini App's input); `chatOfTelegram(tg_chat, tg_msg)`.
-- A4 Core: the hooks write the person's Telegram text and photo (UserPromptSubmit) and the face's surviving reply (PostToolUse + Stop).
-- A5 Core: the Pult's 967 feed reads the element's door instead of the diary.
+- A4 Core (decided 2026-12-14 18:30 UTC, changed from the letter on a fact): ONE writer hook at Stop (async) and SessionEnd reads the
+  session log from its own mark, like the diary — the person's Telegram text + `image_path` and the turn's surviving replies — and runs
+  the element's own `scripts/chat.mjs save` AS THE ELEMENT (`asElement`: on a server the helper's `run` as fe-<id>, no node environment;
+  at home the same user). Never as the node's user: the relay runs hooks as the node's user, so the letter's «run ITS npm run chat» would
+  hand the element's code the node's rights (threads.cjs's lock «the hook never runs the element's code»). The turn's chat: a fresh
+  came-from (821) naming a matter → it; else the ONE file the face WROTE in that turn (`projects add|event|near …`, reads don't count);
+  else `general` — never by meaning. Survival = the 639/911 rule from progress.cjs (`sentIds`, `asksPerson`): per turn and chat the
+  newest reply, every reply with files, every reply that asks. Not UserPromptSubmit: the chat is known only at the turn's end, and the
+  diary proved Stop + SessionEnd lose nothing. No `scripts/chat.mjs` → skipped; the diary keeps writing alongside. Relay name `chat`.
+- A5 Core: the 967 feed asks the element's `GET /api/chat` on loopback with its own key (`lib/node/element-call-key.cjs keyFor`): the
+  chat = the matter of the reminder's first link (the window's own `matterLink` parse — no template change), else `general`; pages by
+  message ids (an opaque cursor the window passes back); a picture part through a new Pult action streaming the element's
+  `/api/chat/file` (the browser never holds the key); no door, an old template or an empty chat → the diary, as today.
 - A6 Live proof (T-A6); a template release; one core build after Roma's explicit yes, with 967 inside; a Fractera release.
 
 **B. Exact input**
@@ -218,6 +229,26 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   broken inputs 400 and no person 401, one row in all.
   **Built 2026-12-14, workshop c962585**; the whole template prebuild RC=0, check:types RC=0 (the A2A card guard asked for the doors in
   its `private` list — done).
+
+**A4 — the writer in the core** (shown to Roma before code, 2026-12-14)
+- [ ] T-A4a a fake session log + a stub element whose `scripts/chat.mjs` records its argv: a person's Telegram message (text + photo)
+  and three replies («ищу…», a question, the summary) → calls for the message (`--tg chat:msg`, `--file`, `--author person:<id>`,
+  `--at` = its ts), the question and the summary; none for «ищу…» · negative control: the rule off → «ищу…» is written too.
+- [ ] T-A4b the chat: fresh came-from naming a matter → it; one `projects event <id>` → that id; two files written → `general`; only
+  reads (`brief`, `pull`) → `general` · negative: a came-from 31 minutes old is ignored.
+- [ ] T-A4c the mark: the same Stop twice → no second call; a turn cut by an API error (no Stop) is written at the next Stop; SessionEnd
+  writes the last turn.
+- [ ] T-A4d the wall, dry (`FRACTERA_ELEMENT_DRY=1`): a walled element → the helper's `run <id> … -- node scripts/chat.mjs save …` with
+  no DATA_SECRET, SETTINGS_SECRET or node environment · negative: no `scripts/chat.mjs` → no call; another folder's transcript → refused
+  (818-3); the relay's fixed list gains `chat` only.
+
+**A5 — the feed reads the element's door**
+- [ ] T-A5a a fake element door on loopback: a reminder whose first link ends in a matter id → the first page from that chat (the latest
+  10), up by `before=<id>`, down by `after=<id>`, nothing twice; a link naming no kept chat → `general`.
+- [ ] T-A5b fallbacks: no door, a 404 of an old template, an empty chat → the diary page as today (tg-app.test 27/27, notices.test 16/16
+  still green) · negative: a 401 (wrong key) is logged and falls back, never shown as an empty talk.
+- [ ] T-A5c a picture part streams only for a message of that notice's chat and element · negative: another element's message id → 404;
+  an app of its own → 403 as today.
 
 **B — exact input**
 - [ ] T-B1 a message typed in the Mini App's matter chat → a row in that chat (author person) · it shows in the feed (screenshot) ·
