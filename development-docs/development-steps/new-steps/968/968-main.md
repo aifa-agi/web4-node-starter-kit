@@ -443,6 +443,14 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   through the core, no markup (tg-app.test 27/27, notices.test 16/16 still green). Live — T-A6.
 
 **B — the matter's chat in the Mini App** (the data of every live test is written by the commands, never by SQL)
+- [~] B1 BUILT IN CODE 2026-12-14 22:30–23:10 UTC (core 40449fdc: the chat tool 1.1.0; workshop ff6dc05 + e2162d3; template prebuild RC=0)
+  and PROVEN ON THE BENCH (logs/968-b1-bench: the template's REAL TgFile bundled by esbuild, its two doors stubbed, the template's CSS
+  compiled by its own Tailwind, Chrome headless at 390 px): first page = messages 16–25 in order, 1 photo at the bubble's width, the
+  person's bubble on the card colour (computed lab(100 0 0) — the page's grey melted it before the fix), «Шаги · 3»; «Показать
+  раньше» twice → 20, then 25, none twice, the button gone, door calls `limit=10`, `before=m0015`, `before=m0005`; 0 textarea; no
+  console error · negative: a 404 chat → `data-tg-talk="empty"`, today's screen whole (numbers, «Артефакты», «Хронология»), no fold.
+  Two defects found on the bench and fixed before Roma saw it: the bubble's base `bg` lost to the library's `group-[.is-user]` variant;
+  an inner scroll box opened the feed at its top. Bench limits: the stub is not the live door (the live part is T-B1a after the release).
 - [ ] T-B1a a test element's matter with 25 kept messages (texts, two photos, the agent's replies, by `npm run chat -- save`) → its
   screen shows the latest 10 in order, a photo at full width, the person's bubble in the card colour; up loads the previous 10, nothing
   twice (390-px screenshots by `npm run eyes` + the door's `before=` calls in the element's log) · negative: a matter with no kept chat
