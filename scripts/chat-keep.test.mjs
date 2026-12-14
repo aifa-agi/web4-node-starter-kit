@@ -36,7 +36,8 @@ const a = process.argv.slice(2)
 appendFileSync(${JSON.stringify(CALLS)}, JSON.stringify({ args: a, env: Object.keys(process.env) }) + '\\n')
 console.log(JSON.stringify({ id: 'm-' + a[a.indexOf('--tg') + 1], chatId: a[a.indexOf('--chat') + 1], stored: true }))
 `)
-const INBOX = join(W, 'claude', 'channels', 'telegram', 'inbox')
+// the node's real layout (968-A6 live): the plugin's state of an element is data/services/<id>/channel/telegram/
+const INBOX = join(NODE, 'data', 'services', 'shop', 'channel', 'telegram', 'inbox')
 mkdirSync(INBOX, { recursive: true })
 const PHOTO = join(INBOX, '1765700000-AgAD.jpg')
 writeFileSync(PHOTO, Buffer.from([0xff, 0xd8, 0xff, 0xe0]))
@@ -48,7 +49,7 @@ const ts = () => new Date((clock += 1000)).toISOString()
 const line = (f, o) => appendFileSync(f, `${JSON.stringify(o)}\n`)
 const channel = (msg, at, text, extra = '') => `<channel source="plugin:telegram:telegram" chat_id="42" message_id="${msg}" user="roma" user_id="42" ts="${at}"${extra}>\n${text}\n</channel>`
 const tg = (f, msg, text, extra = '') => { const at = ts(); line(f, { type: 'user', isMeta: true, timestamp: at, message: { role: 'user', content: channel(msg, at, text, extra) } }) }
-const queued = (f, msg, text) => { const at = ts(); line(f, { type: 'attachment', timestamp: at, attachment: { type: 'queued_command', prompt: channel(msg, at, text) } }) }
+const queued = (f, msg, text, extra = '') => { const at = ts(); line(f, { type: 'attachment', timestamp: at, attachment: { type: 'queued_command', prompt: channel(msg, at, text, extra) } }) }
 let use = 0
 const result = (f, u, id) => line(f, { type: 'user', timestamp: ts(), message: { role: 'user', content: [{ tool_use_id: u, type: 'tool_result', content: [{ type: 'text', text: `sent (id: ${id})` }] }] } })
 const reply = (f, id, text, { files, sent = true } = {}) => {
@@ -102,10 +103,10 @@ await t('T-A4a a reply with a file stays though not the newest; a file the eleme
   assert.deepEqual(tgs(), ['42:520', '42:121', '42:122'])
   assert.equal(arg(calls()[1], '--file'), PHOTO)
   const f2 = LOG('a4'); reset()
-  tg(f2, 530, 'фото', ` image_path="${PHOTO}"`)
+  tg(f2, 530, 'фото', ` image_path="${PHOTO}"`); reply(f2, 123, 'Вижу.')
   const seen = []
   const r = run(f2, { spawn: (cmd, args) => { seen.push(args); return args.includes('--file') ? { status: 1, stderr: 'EACCES' } : { status: 0, stdout: '{"id":"m","stored":true}' } } })
-  assert.equal(r.saved, 1); assert.equal(seen.length, 2); assert.ok(!seen[1].includes('--file') && seen[1].includes('фото'))
+  assert.equal(r.saved, 2); assert.equal(seen.length, 3); assert.ok(!seen[1].includes('--file') && seen[1].includes('фото'))
 })
 
 await t('T-A4b the chat: a fresh came-from wins; 31 minutes old it is ignored; two files → general; reads → general; add → its id; reply --open → its chat', () => {
@@ -198,7 +199,7 @@ await t('T-A4d the wall: a walled element\'s save is the helper\'s `run` as fe-s
 await t('T-A4d at home: the same small environment — the element\'s own process never sees the node\'s keys', () => {
   process.env.DATA_SECRET = 'node-secret-must-not-cross'
   const f = LOG('d2'); reset()
-  tg(f, 710, 'дома'); run(f)
+  tg(f, 710, 'дома'); reply(f, 124, 'Да.'); run(f)
   delete process.env.DATA_SECRET
   const [c] = calls()
   assert.ok(c && !c.env.includes('DATA_SECRET') && !c.env.includes('SETTINGS_SECRET'), c && c.env.join(','))
@@ -209,8 +210,40 @@ await t('T-A4d negative: no scripts/chat.mjs → no call; the main agent → no 
   assert.equal(ck.keep({ root: NODE, element: 'auth', transcript: f, sessionId: 'sess-d3-0001' }).skipped, 'no-chat')
   assert.equal(ck.keep({ root: NODE, element: 'build', transcript: f, sessionId: 'sess-d3-0002' }).skipped, 'element')
   assert.equal(calls().length, 0)
-  const f2 = LOG('d4'); tg(f2, 730, 'смотри', ` image_path="${join(NODE, '.env.local.jpg')}"`); run(f2)
+  const f2 = LOG('d4'); tg(f2, 730, 'смотри', ` image_path="${join(NODE, '.env.local.jpg')}"`); reply(f2, 125, 'Смотрю.'); run(f2)
   assert.ok(!calls()[0].args.includes('--file'))
+  // 968-A6: a photo in ANOTHER element's inbox (the right shape, the wrong owner) is dropped too; the words stay
+  const theirs = join(NODE, 'data', 'services', 'auth', 'channel', 'telegram', 'inbox'); mkdirSync(theirs, { recursive: true })
+  const foreign = join(theirs, '1765700001-AgAE.jpg'); writeFileSync(foreign, Buffer.from([0xff, 0xd8]))
+  reset(); const f3 = LOG('d5'); tg(f3, 740, 'чужое', ` image_path="${foreign}"`); reply(f3, 126, 'Нет.'); run(f3)
+  assert.ok(!calls()[0].args.includes('--file')); assert.equal(arg(calls()[0], '--text'), 'чужое')
+})
+
+await t('968-A6 live: an album of four photos — one opens the turn, three queue — and ONE answer with a button: all four in the matter, each with its photo', () => {
+  reset()
+  const f = LOG('album')
+  const shots = [0, 1, 2, 3].map((i) => { const p = join(INBOX, `176570010${i}-Alb${i}.jpg`); writeFileSync(p, Buffer.from([0xff, 0xd8])); return p })
+  tg(f, 910, '(photo)', ` image_path="${shots[0]}"`)
+  queued(f, 911, '(photo)', ` image_path="${shots[1]}"`); queued(f, 912, '(photo)', ` image_path="${shots[2]}"`); queued(f, 913, '(photo)', ` image_path="${shots[3]}"`)
+  bash(f, 'npm run projects -- reply "Посмотрел фото" --chat 42 --open albumfile0001', '===PROJECTS_REPLY=== sent with 1 button(s) · message 914 · chat albumfile0001 — this message is your answer')
+  const r = run(f)
+  const cs = calls().filter((c) => arg(c, '--role') === 'user')
+  assert.equal(cs.length, 4, JSON.stringify(r))
+  assert.deepEqual(cs.map((c) => arg(c, '--chat')), Array(4).fill('albumfile0001'))
+  assert.deepEqual(cs.map((c) => arg(c, '--file')), shots)
+})
+
+await t('968-A6 negative: silent turns at the end wait for their answer (nothing written, the mark held); at SessionEnd they are kept', () => {
+  reset()
+  const f = LOG('album-wait')
+  const p = join(INBOX, '1765700200-Wait.jpg'); writeFileSync(p, Buffer.from([0xff, 0xd8]))
+  tg(f, 920, 'первое'); reply(f, 131, 'Принял.')
+  tg(f, 921, '(photo)', ` image_path="${p}"`); queued(f, 922, '(photo)', ` image_path="${p}"`)
+  run(f, { session: 'sess-album-wait' })
+  assert.deepEqual(calls().filter((c) => arg(c, '--role') === 'user').map((c) => arg(c, '--tg')), ['42:920'], 'only the answered turn')
+  reset()
+  run(f, { session: 'sess-album-wait', event: 'SessionEnd' })
+  assert.deepEqual(calls().filter((c) => arg(c, '--role') === 'user').map((c) => arg(c, '--tg')), ['42:921', '42:922'], 'kept at the end')
 })
 
 await t('T-A4d the relay: the fixed list gains chat-keep, another folder\'s transcript is refused (818-3); the hooks of a session', async () => {
