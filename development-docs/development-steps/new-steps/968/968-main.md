@@ -11,7 +11,7 @@ His picture, 1094: «идентификатор чата плюс идентиф
 Three tables in the element's OWN space of «Данные» (SQLite), declared once in the element's code like THREAD_TABLES
 (`lib/projects/threads.mjs`), put into `lib/db/index.ts` SCHEMA, with one writer file. No Drizzle, no new engine, no second owner.
 
-- `chat_chats (id PK, title, created_at, last_at)` — id = the matter's id (`tg_nodes.id` of the file): one id for the chat and its
+- `chat_chats (id PK, title, created_at, last_at, session_id)` — id = the matter's id (`tg_nodes.id` of the file): one id for the chat and its
   chronology (Roma 1094). Talk with no matter goes to the element's chat `general`.
 - `chat_messages (id PK, chat_id, role, at, via, author, tg_chat, tg_msg, reply_to, metadata JSON)` — id from the AI SDK's
   `generateId`; role user | assistant | system; via telegram | miniapp; `(tg_chat, tg_msg)` UNIQUE, so one Telegram message is never
@@ -80,6 +80,34 @@ Three tables in the element's OWN space of «Данные» (SQLite), declared o
   deep memory cannot forget yet. Dropping an element's whole memory space is one move. Dropping one chat from merged graph entities
   (912-1: a repeated insert replaces an entity's description) is measured before it is promised.
 
+## Why 968 comes first, and what 966 needs from it — fixed now (Roma 1117)
+
+Roma 1117: «в рамках этого задания мы решаем прежде всего первичную основную задачу тупика в параллельном процессе и как теперь чат
+позволяет либо препятствует либо помогает этой задачи». The dead end (966, proven): every task of an element (the person, its clock, a
+neighbour) is pasted into its ONE live session (bridge.cjs deliver(), pasteWhenReady), so matters mix and wait.
+
+- **The AI SDK's own answer is a session per chat.** Its harness model (node_modules/ai/docs/03-ai-sdk-harnesses/07-ui.mdx:99–130):
+  the agent session is created with `sessionId: chatId`, and «persist only the opaque resume state returned by session.detach()» —
+  per chat. So chat = matter (968) and an executor per matter (966) are the AI SDK's model, and a session cannot hang on a chat that
+  does not exist: 968 first. Its Claude Code adapter (`@ai-sdk/harness-claude-code`) «require[s] using real network sandbox like
+  @ai-sdk/sandbox-vercel» (02-harness-agent.mdx:18), a cloud sandbox outside the node, so the shape is taken, not the package: our
+  executor is a local Claude Code session keyed by the chat id, resumed by our own `--resume` (708, lib/agent-kit/resume.cjs).
+- **What the chat gives the parallel process:** each matter's memory (an executor starts from the matter's card and `loadChat`, with no
+  other matter in it); exact routing of the person's answer (a Telegram quote → `(tg_chat, tg_msg)` → the chat → its executor); one
+  failure domain per matter (an executor killed by RAM, a limit or a reset loses nothing and resumes from the store); a visible feed
+  of each matter's progress (`data-*` parts drawn by AI Elements).
+- **What the chat does not do:** stop the mixing — while the bridge pastes everything into one window, the window is one (966's
+  dispatcher and executors do it); the budget — a session is 195–313 MB while running (measured 966) and every session spends the
+  same subscription's limits; one git working tree for code-changing matters (one at a time, or a workshop branch — 966's ladder).
+- **Fixed in 968 now, so 966 needs no migration:** `chat_chats.session_id` (nullable: the executor's Claude Code session, its resume
+  key); `author` from a closed list — person:<telegram id> | agent (the element's face) | executor (of this chat) | clock | node; one
+  assistant voice per chat — when a chat has an executor, the face hands it the person's message instead of answering (966 enforces,
+  968 records the author); interim lines that vanish («ищу…») are never recorded: the writer keeps the turn's surviving replies at
+  Stop; `chatOfTelegram(tg_chat, tg_msg)` in 968-3 for the router; 968-2 measures parallel writers (8 writers × 100 messages, nothing
+  lost, order kept).
+- **The order changes:** 968's prototype (968-1…6) → at once 966's prototype (its own plan: the dispatcher without a model, an executor
+  per runnable matter, the face as router) → then 968-7…12. The dead end is the primary task; 968's later steps wait for it.
+
 ## Substeps
 
 968-1 The law, before any code (Roma 1096: «если мы изначально в самом начале не зафиксируем требования»; his «Да» 1097): «A
@@ -99,7 +127,7 @@ Three tables in the element's OWN space of «Данные» (SQLite), declared o
       message and its two parts with the Telegram ids; (b) the Pult's feed shows the text and the photo at the anchor. Negative control:
       another matter's feed does not show it; the diary's path is unchanged. Then a template release, one core build after Roma's yes
       (967 inside), a Fractera release.
-— the minimal working prototype ends here; then the rest —
+— the minimal working prototype ends here; then 966's prototype (the dead end, the primary task); then the rest —
 968-7 The element's deletion takes its space in every store: «Данные», «Хранилище», «Векторы», the graph, the deep memory, and its
       rows in the node's diary while the diary still copies words. Each store's agent is asked for its «drop the space» door first
       (`npm run task`), the deletion door names each store in its answer, the loss sheet lists them. Proof: an element born and
