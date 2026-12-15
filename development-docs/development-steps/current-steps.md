@@ -28,8 +28,8 @@ ten words each, one question at most, no walls, no cards in talk. The terminal d
   Mini App spun forever. His words: 1491 «Короче полнейший хуйня получилась … потрачено огромное количество времени токенов и сил … пытаюсь
   ввести диалог в чате бесконечная загрузка никакие ответа не приходит», 1494 «Снипет тоже не был создан».
 - **Repair (18:21):** Claude answers again (checked); a one-off task to dqtfc re-started both matters' OWN executors with his unanswered
-  words: the car answered OK 18:21:51 (card in «Рома 2»'s bot); booklets was running — **first action: check its end** (last line of
-  logs/matters-dqtfc.jsonl, ok true?). The covers re-ask only with the first answer after 19:08 (ASK_AGAIN 1 h, covers.mjs).
+  words: BOTH answered as cards in «Рома 2»'s bot — the car 18:21:51, the booklets 18:22:15 (in Russian; moved to tomorrow 10:00, one
+  question to him there). Told him 1498. **First action:** read his answer to «Исправить это прямо сейчас?». The covers re-ask only with the first answer after 19:08 (ASK_AGAIN 1 h, covers.mjs).
 - Told him honestly (1496): what worked, the limit, «заметную часть лимита сожгли мои проверки», his messages re-run by me, the
   snippet after 19:08, the defect is mine; **ASKED: «Исправить это прямо сейчас?» — his answer decides the next step.** Card e34c0d4d
   closed (done by effect). «Позже» and «Удалить» not yet pressed live — say so if asked, never claim them proven.
@@ -41,8 +41,8 @@ a core restart); and say it to the element so its chat shows it in words («Ли
 (2) TEMPLATE Mini App matter chat (`tg/_widgets/dynamic/widget-dynamic-tg-projects/matter-chat.client.tsx`, the chat door's `run`
 answer): never an endless spinner — a failed or waiting run is said in words with its time. Likely the core's matter status door
 (`/api/agents/matter` status) read by the element's chat door. Check the 5-hour reset parse in lib (limits.cjs has `limits/<login>`).
-(3) The first answer of a run in the person's language: the booklets' step run ended in English in its own text — check whether its
-Telegram card was English too (his screenshot or ask him); if yes, stepTask must say «answer in your person's language».
+(3) The booklets' first step run (18:07) ended in English in its own text — check whether its Telegram card was English too; if yes,
+stepTask must say «answer in your person's language» (the later runs answered in Russian).
 Template side = one release (real `npx next build` of the workshop BEFORE release — the lesson); core side = a core build, his yes asked.
 
 **971 — owed to close:** snippet.png curl, the level by eyes, the two-file negative, the test matter mxow59nw16c95b35 cancelled (ask
