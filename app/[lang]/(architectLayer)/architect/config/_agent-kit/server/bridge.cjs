@@ -589,6 +589,10 @@ function matterRunner() {
     launch: matterLaunch,
     spawn: (cmd, args, opts) => require('node:child_process').spawn(cmd, args, opts),
     transcript: (element, job) => Boolean(resume.conversationFile(serviceDir(element), job.session, ownClaudeDir(element))),
+    // 971-4: a cover's model by the weekly remainder of the account this element runs on — its own login or the node's (`limits.cjs`)
+    limits: (element) => {
+      try { return JSON.parse(readFileSync(path.join(process.cwd(), 'data', 'node', 'limits', `${ownClaudeDir(element) ? `own-${element}` : 'node'}.json`), 'utf8')) } catch { return null }
+    },
   })
   return matters
 }

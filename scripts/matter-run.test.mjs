@@ -157,5 +157,64 @@ await t('a core restart: the run it killed goes on first in its own conversation
   assert.deepEqual(idle.restart('dqtfc'), { ok: true, idle: true }, 'nothing left — nothing starts')
 })
 
+// ── 971-4: the cover run ─────────────────────────────────────────────────────────────────────────────────────────────────────
+const NOW = Date.parse('2026-12-15T15:00:00Z')
+const week = (used, over = {}) => ({ at: '2026-12-15T14:30:00Z', login: 'node', sevenDay: { used, resetsAt: '2026-12-16T22:00:00Z' }, ...over })
+
+await t('971-4 the cover\'s model by the weekly REMAINDER: 51 → opus, 50 → sonnet, 20 → sonnet, 19 → haiku; no fresh record → sonnet', () => {
+  const pick = (r) => m.coverModel(r, NOW)
+  assert.deepEqual(pick(week(49)), { model: 'opus', left: 51, basis: 'fresh' })
+  assert.deepEqual([pick(week(50)).model, pick(week(50)).left], ['sonnet', 50])
+  assert.deepEqual([pick(week(80)).model, pick(week(80)).left], ['sonnet', 20])
+  assert.deepEqual([pick(week(81)).model, pick(week(81)).left], ['haiku', 19])
+  assert.deepEqual(pick(null), { model: 'sonnet', left: null, basis: 'none' })
+  assert.equal(pick({ at: '2026-12-15T14:30:00Z', fiveHour: { used: 10 } }).basis, 'none', 'no week in the record')
+  assert.deepEqual(pick(week(5, { at: '2026-12-13T14:00:00Z' })), { model: 'sonnet', left: null, basis: 'none' }, 'older than a day')
+  assert.deepEqual(pick(week(95, { sevenDay: { used: 95, resetsAt: '2026-12-15T10:00:00Z' } })), { model: 'opus', left: 100, basis: 'week-renewed' })
+})
+
+await t('971-4 a cover job: no conversation asked or used — never --session-id or --resume; its own laws; its own queue place', () => {
+  const j = m.jobOf({ chat: 'k9bath', why: 'cover', text: 'draw it', title: 'Ремонт ванной', model: 'haiku', effort: 'max' })
+  assert.equal(j.ok, true)
+  assert.deepEqual([j.job.session, j.job.model, j.job.effort], [null, null, null], 'the model is the core\'s choice at the start')
+  const args = m.runArgs(['--settings', '{}'], { ...j.job, model: 'opus' }, { resume: true })
+  assert.deepEqual(args.slice(-1), ['--no-session-persistence'])
+  assert.ok(!args.includes('--session-id') && !args.includes('--resume'))
+  assert.match(m.taskText(j.job, new Date(2026, 11, 15, 9, 5)), /^⟦node · matter-run · cover · 09:05⟧ The matter «Ремонт ванной» \(k9bath\): its cover is to be drawn\.\ndraw it$/)
+  const dir = join(tmp, 'cover-laws')
+  const laws = readFileSync(m.withLaws(['--x'], j.job, dir).at(-1), 'utf8')
+  assert.ok(laws.startsWith('# You draw the cover of ONE matter — k9bath') && !laws.includes('# You are the executor of ONE matter'))
+  const words = m.jobOf(call('k9bath', U1, 'words', 'а плитка?')).job
+  let q = m.enqueue([], words)
+  q = m.enqueue(q, j.job)
+  assert.deepEqual(q.map((x) => x.why), ['words', 'cover'], 'never merged into the matter\'s run')
+  q = m.enqueue(q, { ...j.job, text: 'draw it again' })
+  assert.deepEqual([q.length, q[1].text], [2, 'draw it'], 'negative: a second cover of the same matter is not queued')
+})
+
+await t('971-4 a cover run: the model by the record at its START, on medium; the record names the remainder; the matter is never «ran»', () => {
+  let record = week(70)
+  const launched = []
+  const { root, r, runs, ended } = runner({ limits: () => record, now: () => NOW, launch: (el, job) => { launched.push(job); return { ok: true, bin: 'c', cwd: '/x', env: {}, args: [] } } })
+  r.submit('dqtfc', call('k9matter', U1, 'words', 'привет'))
+  assert.deepEqual(r.submit('dqtfc', { chat: 'k9matter', why: 'cover', text: 'draw' }), { ok: true, queued: 1 }, 'it waits behind the matter\'s own run')
+  record = week(30)
+  runs[0].end(0)
+  assert.deepEqual([launched[1].why, launched[1].model, launched[1].effort], ['cover', 'opus', 'medium'], '70 % left when it STARTED')
+  assert.deepEqual(runs[1].args.slice(-1), ['--no-session-persistence'])
+  runs[1].say({ type: 'system', subtype: 'init', session_id: 'x' })
+  runs[1].end(0)
+  assert.deepEqual([ended[1].why, ended[1].model, ended[1].weekLeft, ended[1].basis], ['cover', 'opus', 70, 'fresh'])
+  const state = JSON.parse(readFileSync(join(root, 'data', 'services', 'dqtfc', 'matters.json'), 'utf8'))
+  assert.equal(state.ran.k9matter, U1, 'the matter\'s own conversation is still the one to resume — the cover never took its place')
+  const cut = runner({ limits: () => null })
+  cut.r.submit('dqtfc', { chat: 'k9cut', why: 'cover', text: 'draw' })
+  const { spawn } = fakeSpawn()
+  const logs = []
+  const again = m.createRunner({ root: cut.root, spawn, launch: () => ({ ok: true, bin: 'c', cwd: '/x', env: {}, args: [] }), log: (l) => logs.push(l) })
+  assert.deepEqual(again.restart('dqtfc'), { ok: true, idle: true }, 'negative: a cut cover is not resumed — it has no conversation')
+  assert.ok(logs.some((l) => /cover run was cut/.test(l)))
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(`${passed} passed${process.exitCode ? ', FAILED' : ''}`)
