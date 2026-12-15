@@ -66,6 +66,12 @@ ee62b6b) is reused: the window, the press paths, startLater, stepTask.
 (logs/eyes/972-R-three-screens.png: 2 and 3 from the real window with the 4th button «🗑 Удалить» — ghost, last; uncommitted in the
 workshop's widget-dynamic-tg-choice; 1 a markup mock, logs/972-start-choice/many.html's phone, in the scratchpad). Waiting for «согласуем
 → запускаю переделку»; on his yes — 972-R as above, then 972-5.
+**17:17 his «Все согласовали теперь в работу» (1483) → 972-R DONE in code:** workshop ab663e2 (drafts `tg_matter_drafts`, `propose`/
+`drafts`/`reply --open <proposal>`, lib/projects/birth.mjs one birth road, choice-press: work|later|talk|drop, the window with 🗑, the
+door GET ?id / POST {id,do}); core a3145133 (instruction + proactivity sources). Tests choices 5/5, choice-press 6/6, neighbours green,
+tsc 7 files RC=0, bench 10 states 0 errors (logs/972-choice/bench). **Next: 972-5** — the template's WHOLE prebuild (background, RC
+line), the release v0.3.302 by logs/971-release.sh's pattern (carries 160112b), «Рома 2» (dqtfc) takes it, deploy, live with his
+1442 phrase; then summaries 972-R + 972-5 + 972-main, and 971's owed close.
 
 **970 — the router: TALK ONLY, after 972.** His say-back answer (1346–1347) is owed. The provider refused «say your steps aloud» —
 never retry it in any form (provider-rules).
