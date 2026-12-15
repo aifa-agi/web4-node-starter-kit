@@ -46,7 +46,9 @@ artifact's page.pdf → 404; before the core build → 501 «ещё не уме�
 is cached 5 min — the first two requests after the core build got it. Make failures uncacheable without `force-dynamic` (the guard
 `surface-dynamic` refuses it): e.g. no segment config at all on that route (GET handlers are dynamic by default) if the guards allow, or
 answer a failure by a redirect to the page with `?pdf=later`; prove with a 501 then a 200 on the next request; a patch release v0.3.305 →
-offer dqtfc → taken → deploy. (2) The step summaries in completed-steps (972-7, 972-8, 975 with 976, 972-main; 971 owed too), delete their
+offer dqtfc → taken → deploy. **20:40 IN WORK (workshop, uncommitted):** the route's `revalidate`/`dynamicParams`/`generateStaticParams`
+removed (the file `pdfKeep` is the only keeper), `/page.pdf` out of `refreshArtifact`; prebuild+build → logs/977-prebuild.log, 977-build.log
+(want `ƒ` for page.pdf). Live before: `x-nextjs-cache: HIT` on dqtfc's page.pdf — after the deploy it must be absent, a 200 PDF still. (2) The step summaries in completed-steps (972-7, 972-8, 975 with 976, 972-main; 971 owed too), delete their
 plans in the same commits; «Surfaces seen: logs/eyes/975-artifact-article.png, 976-live-phone.png». (3) The core change reaches his servers
 only with the next Fractera release — a card when he is back. (4) 973's plan and 974's rule text — his yes when he is back. Minor: the
 meta line ends with a dangling «·» where «Скопировать» wraps (phone) or is hidden (PDF).
