@@ -26,12 +26,14 @@ committed (b5338cb3: matter.md, two shared skills).
 на «Рома 2»?» Told him: the Mini App keeps the screen, «Открыть» leads to the site's page; GPS is taken out of public photos; Russian is
 closed to search engines on «Рома 2»; NOT proven yet — the agent's offer and the card in a real Telegram.
 
-**NEXT ACTION, on his yes to the release and the deploy:** 1) the manifest is committed; read RC=0 in logs/968-g1a-prebuild-298.log (a
+**HIS YES (10:47 UTC, the card f150d0ef): «Да выпускай» — the release v0.3.298 and «Рома 2», nothing corrected on the screens. RUNNING
+since 10:50: the steps below in order (the release log — logs/968-release-g1a.log).**
+**THE STEPS:** 1) the manifest is committed; read RC=0 in logs/968-g1a-prebuild-298.log (a
 change he asks for → manifest, commit and prebuild again); 2) `bash logs/968-release-g1a.sh` (release custom v0.3.298, pin, workbench,
 the offer to dqtfc — its agent merges); 3) `npm run template -- taken custom dqtfc v0.3.298`, push workbench, `node scripts/deploy-elements.mjs dqtfc` in the background;
 4) live: T-G1a-1 (prove.mjs's checks by the public name https://dqtfc.throughsongs.com — HIS artifact with 4 drawings is private there,
 born without a description: never open it for him), T-G1a-2 (a link of a TEST artifact in a test chat: Telegram's own preview looked at),
-T-G1a-3 (the agent offers: a new matter and an OLD one); 5) the live screen to him, then 970. He said nothing yet → do not release, wait for him.
+T-G1a-3 (the agent offers: a new matter and an OLD one); 5) the live screen to him, then 970. 
 - Tell him at the proof: on «Рома 2» Russian is CLOSED to search engines (its sitemap holds /en only) — the window says it honestly; to
   be found by Google he opens the language in the site's settings (CONFIG, the whole project) — his decision, offer it.
 - (j) his Mini App in English — BUILT AND TESTED, core 2ef9bc17, waits for the next core build (968-main, «As built»); on «Рома 2» his
