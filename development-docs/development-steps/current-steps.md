@@ -37,11 +37,12 @@ Claude account (bolshiyanov.claude.code@…) — said once before (memory claude
   «cover» → no conversation, cover.md, `coverModel` by the weekly remainder; template lib/covers/ + lib/projects/covers.mjs
   (`matterCover`, `askCover`, `keepCover`, `isCoverMedia`), `projects cover`, the trigger in `reply`. CI of 60ba59f — check.
 - **971-5 CLOSED in code** — template 23d099d: `artifactCover` (covers.mjs), `coverPicture(artifactId)` (public.ts). Summary 971-5.md.
-**NEXT ACTION — 971-6** (IN WORK 16:0x UTC): levelOf (tg/_libs/threads.ts) puts `cover` (media id) on a file row; the artifact door
-(tg/api/artifact?media=) serves a cover too (`coverMedia`); TgRowView gets `picture` (ItemMedia variant image); level.client.tsx
-draws `<img>` in the tile. Interface skills ARE loaded in this session.
-- Then 971-7 (prebuild, release by logs/969-release.sh, ONE core
-  build after Roma's explicit yes, dqtfc taken + deployed, the live proof with his screenshot; the test matter cancelled after).
+- **971-6 CLOSED in code** — template b56304f: levelOf `cover`, the locked door serves covers, TgRowView `picture`, level.client.tsx.
+  Bench on the real code: logs/971-covers/bench/ (level.png sent to Roma 1401–1402). Summary 971-6.md. CI 971-4, 971-5 green.
+**NEXT ACTION — 971-7** (plan new-steps/971/971-7.md): `bash logs/971-release.sh` in the background (custom v0.3.300: release, pin,
+workbench, offer to dqtfc) — commit NOTHING to the core while it runs; then dqtfc's agent merges the offer → `npm run template -- taken
+custom dqtfc v0.3.300` → `node scripts/deploy-elements.mjs dqtfc` (background); then ONE core build only after Roma's explicit yes (card
+«Ухожу на сборку, 10–20 минут — можно?»); then the live proof (a test matter on «Рома 2», his screenshot), the test matter cancelled.
 
 **970 — the router: TALK ONLY.** Answered his 1379 with the research (1385–1386): Sonnet 34/34, Opus 34/34, Haiku 31/34 on 34 phrases
 written before the run (logs/970-router-probe2.*); his phrase routed on «Рома 2» (no bathroom matter): drawer + NEW «Ремонт ванной: поиск
