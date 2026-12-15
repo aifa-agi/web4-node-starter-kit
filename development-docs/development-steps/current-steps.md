@@ -27,7 +27,8 @@ before-a-build — a row «behind the Cloudflare copy»; use-testing — a stand
 **971 — THE SHAPE IS AGREED IN TALK; 12:40 UTC asked him «Всё сходится?» on the eight numbered blocks (his 1369, my 1372–1374,
 one-card.png; no skill — a script + a README; 1375: 📅 before line 2; 1380: the head lines never wrap; 1391 «Б» — a cut path drops the
 section's name first, fit-path.mjs); THE PLAN IS WRITTEN — new-steps/971/ (971-main + 971-1…7), sent for his yes ~14:58
-(summary 1393, card c04b5041) — ROMA «Да» 15:02 UTC, card closed. IN WORK: 971-1 first (the model and effort of every answer).** Everything verbatim + mocks + measurements:
+(summary 1393, card c04b5041) — ROMA «Да» 15:02 UTC, card closed. IN WORK: 971-1 CLOSED in code (template 76158b5, core eb752aac →
+workbench); next 971-2 — the card (`lib/projects/feed-card.mjs`, NOT card.mjs: mirror.mjs already exports `cardOf`).** Everything verbatim + mocks + measurements:
 pre-steps/2026-12-15-971-matter-cover.md (his 1322–1365). In short:
 - The cover: a drawn scheme, never a person's photo, one standard (logs/971-covers/draw.mjs = the style, light palette; the rule —
   logs/971-covers/probe/rule2.md, its line «draw the topic, never the channel»). Drawn at the matter's birth (after its first answer — never
