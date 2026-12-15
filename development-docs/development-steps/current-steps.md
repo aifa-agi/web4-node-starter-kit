@@ -85,6 +85,11 @@ receiver instead of the plugin — morphs in place, big and risky. My pick A now
 кейс?» → answered (1443): the template's proactivity skill says nothing of several troubles in one phrase (a gap, near 970); the shape:
 a list for today + place reminder (918), a business matter «буклеты» + place reminder, an «Авто» matter; ONE message «Разложил на 3»
 + ONE button «Разобрать» → the A sheet with each matter's three choices. Offered: he sends the phrase to «Рома 2» to see today's answer.
+**16:31 Roma 1444:** «у одного и того же сообщения кнопки не могут измениться? … пользователь … нажимает кнопку например отложить … следующее
+сообщением приходит текст выберите подходящий для вас вариант кнопок так работать может?» → answered (1445): buttons CAN change; nobody
+HEARS an inline press (the plugin drops it). His way works with REPLY-KEYBOARD buttons (ReplyKeyboardMarkup: the press is his text
+message → the plugin → the face → it answers with the six times as keyboard buttons); cost: a face turn per press, the word shows in the
+chat. Asked ONE question: keyboard buttons or the A sheet?
 **AFTER THE BUILD:** `npm run serve:status` (the new build id) → dqtfc's session ENDED at 15:42 (node: not-started, «его сессии больше
 нет»; the account card 94183f4a was CANCELLED by Roma at 15:43 — the old task was cancelled by the person; never re-ask it) → `npm run template -- offer custom dqtfc` AGAIN (a new card if Claude asks about the account —
 Roma's) → dqtfc merges v0.3.300 → `npm run template --
