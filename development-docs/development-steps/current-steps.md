@@ -10,39 +10,44 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-15 04:20 UTC, by me for myself; before the night core build — it stops every agent, me too)
+## Letter to my next session (2026-12-15 10:00 UTC, by me for myself; reset before the artifact page — a new piece of work, clean window)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He SLEEPS since 02:36; no messages to him until the morning
-report unless something needs his hand. The main session moved to his other Claude account at a limit at ~04:00 (told once on 29 Nov —
-memory claude-second-account-rule; no lecture again).
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). AWAKE, writing (1288 at 09:54). Plain words to him, always.
 
-**His words (keep verbatim):** 1262 «Ты как-то разговариваешь со мной на китайском языке может быть? …» → to him plain words only (a
-field, a button, when, why — ten words each). 1265: the input on real ai-elements with model, effort and voice, «пусть они отработают в
-хвостам режиме пришли экраны» — done, 6 screens sent (1268–1274). 1275: «Я ухожу спать пожалуйста продолжай дальше без меня очевидно
-что я хочу тестировать следующие вариант только в том случае если он будет иметь все новые элементы для выводы и отправки текста».
-The night CORE BUILD: his «Да» at ~02:37 in card 52632a0f (he then pressed «Отменить» on the hanging card at 02:38:56 — read as
-dismissal; 1278 told him I took the yes). What I promised: in the morning only a version where the field really sends text, photo,
-document and voice to the matter's agent, and it answers in the same talk.
+**Live since the night (968 C1+C2+B3+C3; 968-main «Live on dqtfc»):** the core built (3ed0b531), dqtfc on custom v0.3.297. ROMA USED THE
+FIELD himself 09:39 and 09:41: the matter's agent (Opus high) answered in 52 s in the talk AND in HIS Telegram (msg 21) — the last
+unproven part is proven; then made an artifact with 4 drawings in 2 min 46 s ($1.23). Voice: the node's OpenAI key is refused (401); the
+form for a new key waits for him (card 8a11968e) → then `node logs/968-live-bench.mjs <matter url> voice logs/968-b3-bench/real.wav`.
 
-**What is built (968-main «C», phases C1+C2+B3+C3):**
-- CORE, committed d4e3527a + ff4a0825: `lib/agent-kit/matter-run.cjs` (the queue, one slot per element, `--session-id`/`--resume`, the
-  task on stdin, records `logs/matters-<id>.jsonl`, `data/services/<id>/matters.json`) + `matter.md` (the executor's laws, joined to the
-  element's own prompt file by `withLaws`); bridge.cjs `agentArgs` (one assembly for the face and the run), `matterLaunch`, C3 in
-  `deliver`; mount.cjs `__web4AgentMatter`; door `app/api/agents/matter`; the chat tool 1.3.1 (composer). tests 7/7, live probe on
-  dqtfc outside the server (PROBE-OK → KASHTAN by --resume).
-- TEMPLATE (workshop, staged, NOT committed): chat tool 1.3.1 taken; `lib/chat/store.mjs` `sessionOf`; `lib/matters/dispatch.mjs`
-  (+ test); `lib/cron/wake.ts` `runMatterClock` + runner.ts; doors: `tg/api/chat` POST (files → «Хранилище», model/effort kept, dispatch
-  why words), new `tg/api/transcribe`; `matter-field.client.tsx` (pickers, send, «Агент дела работает…», stay at the end) +
-  `matter-chat.client.tsx`, screens.tsx/file.client.tsx; `npm run chat -- file` (a photo for the executor into SERVICE_DATA_DIR/tmp);
-  ui words en+ru; a note in skill telegram-mini-app. Bench logs/968-b3-bench (shot2.mjs): sent → working → answered, 0 errors.
+**His 1288 (verbatim):** «Начало неплохое … –вопросы: – – правильно ли я понимаю что наша текущий архитектура позволяет для каждого чата
+внутри проектов определить свою собственную модель и её усилия? – – Правильно ли я понимаю что дефакто артефакт это кон дельный страница
+доступная по собственному адресу которая встраивается в FRAME с использованием ai-element for frame в раздел чат/вртифакт – Пожелания: – –
+мне пришлось требовать артефакт это неправильно модель должна и изначально предлагая вариант решение рекомендовать создать Artifact в
+котором будет концентрироваться технический результат взаимодействия в чате например текст, документ, медиа контент, функциональный
+инструмент. В этот раз мне пришлось просить и только потому что я знаю о чем я прошу агент не предложил это сделать. – – На странице
+артефакта нет никакого признака что этой страницы артефакта когда я перешёл по ссылке в чат я был бы не мог понять куда я попал и куда
+делась поле чата поэтому эта страница должна достаточно круглый иметь название слова артефакт как заголовок первого уровня и уже потом
+шрифт гораздо меньше название проекта. А кнопка назад должна явно называться вернуться в чат – – должна существовать кнопка открыть
+страницу которая позволит пользователю открыть страницу в отдельном окне потому что насколько я понимаю мы встраиваем артефакт как
+внешнюю страницу, на пустят по крайней мере так должно было бы быть. – – В одном уровне должна быть кнопка скопировать – – и видимо в этой
+же панели управления должно быть кнопка сделать публичным?» (1289 — a photo of 02:10, the old screen; its labels are English «Steps»:
+his Mini App opens under /en — check.)
 
-**DONE and live (04:50 UTC):** the core built (3ed0b531), dqtfc on v0.3.297 (f0930b4f), the live proofs in 968-main «Live on dqtfc»: photo,
-document, text → the matter's own agent → its answer in the same talk; the matter's clock → the executor. The report went to Roma.
+**My answer (to 1288), what I promised:** a SCREEN first, then the build. The page: big «Артефакт», small the matter's name, back =
+«Вернуться в чат», one panel «Открыть · Скопировать · Сделать публичным»; copy = the artifact's text, a public one also «Скопировать
+ссылку»; private by default, the talk never public; artifacts move to the element's SITE `/<lang>/artifacts/<id>` (agreed 1168–1169,
+968-main G1a — read it whole first). ASKED: public per artifact (my pick) or per matter — his answer pending; per artifact until he says.
 
-**NEXT ACTION:** 1) Roma's word on the live field (he writes from his phone: check that the answer ALSO comes to HIS Telegram — not proven
-live yet); 2) his new OpenAI key (card 8a11968e) → prove the voice end to end (`node logs/968-live-bench.mjs <matter url> voice
-logs/968-b3-bench/real.wav`); 3) C4 (slots, the forecast), T-C2/T-C3 live; 4) root + the other custom elements take v0.3.297; 5) the
-next Fractera release for the servers (969 + 968; the wall with a headless run is unproven there).
+**NEXT ACTION:** 1) his answer, if it came; 2) the bench (pattern logs/968-b3-bench: build2/tw2/shot2) — the artifact page with the REAL
+artifact tool and ai-elements' `artifact` part (skill ai-elements references/artifact.md; load interface-design, use-primitives,
+use-shadcn, `parts_find` first), states private/public/copied → 2–3 screens to him; 3) after his yes: G1a's page + the panel, the
+template release, dqtfc, live proof. With it ride two fixes found now:
+- the matter's agent OFFERS an artifact by itself (lib/agent-kit/matter.md). 🛑 A resumed talk keeps its FIRST system prompt
+  (`--system-prompt-snapshot on`): a new law never reaches an old matter — decide: `--system-prompt-snapshot off` for a matter's run
+  (matter-run.cjs runArgs, needs a core build) or the law in the task text (template wordsTask / runMatterClock, no core build).
+- a clock's run ignores the matter's chosen model (runMatterClock sends none): take the last person's metadata.model/effort.
+Then: C4 (slots), T-C2/T-C3 live, root + other custom elements take the version, the Fractera release for the servers (the wall with a
+headless run unproven there).
 
 **Open threads:** root + other custom elements take v0.3.295 (next offer); servers get 969-1 with the next Fractera release (1.3.44 also
 waits: 967) · notice-talk.cjs waits for a core build (rides C's) · the live photo proof on «Рома 2» (checklist l27d02ffc step 2) · 965
