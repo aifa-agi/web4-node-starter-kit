@@ -42,14 +42,10 @@ logs/eyes/976-live-phone.png and the PDF logs/eyes/976-artifact.pdf). He is offl
 it (its facef23, `taken` 217be27), deployed; core 96b6d29b built 20:27; dqtfc switched to Sonnet. Proofs: live page.pdf → 200 application/pdf
 A4 (MediaBox 595.92×842.88), the owner's strip and the presses off the sheet, the cover 2:1 on it; door without a key → 401; an unknown
 artifact's page.pdf → 404; before the core build → 501 «ещё не умеет печатать».
-**Next, in order:** (1) **the wart** (told him I fix it): the template route `[id]/page.pdf` has `revalidate = 300`, so a FAILED answer (501/503)
-is cached 5 min — the first two requests after the core build got it. Make failures uncacheable without `force-dynamic` (the guard
-`surface-dynamic` refuses it): e.g. no segment config at all on that route (GET handlers are dynamic by default) if the guards allow, or
-answer a failure by a redirect to the page with `?pdf=later`; prove with a 501 then a 200 on the next request; a patch release v0.3.305 →
-offer dqtfc → taken → deploy. **20:40 IN WORK (workshop, uncommitted):** the route's `revalidate`/`dynamicParams`/`generateStaticParams`
-removed (the file `pdfKeep` is the only keeper), `/page.pdf` out of `refreshArtifact`; prebuild+build → logs/977-prebuild.log, 977-build.log
-(want `ƒ` for page.pdf). Live before: `x-nextjs-cache: HIT` on dqtfc's page.pdf — after the deploy it must be absent, a 200 PDF still. (2) The step summaries in completed-steps (972-7, 972-8, 975 with 976, 972-main; 971 owed too), delete their
-plans in the same commits; «Surfaces seen: logs/eyes/975-artifact-article.png, 976-live-phone.png». (3) The core change reaches his servers
+**Next, in order:** (1) ✅ **977 DONE 20:42** — the wart (PDF route kept a 501 five minutes) fixed: no segment config on `[id]/page.pdf`,
+v0.3.305 (pin 716b81f0, dqtfc 7b16e17, deployed); live: no `x-nextjs-cache` on page.pdf, the neighbour still MISS/HIT
+(completed-steps/977-main.md). (2) ✅ summaries 972-7, 972-8, 975-main (with 976) written (ddf3b39d); 972-5/972-main wait his live test of 1442; 971 waits his word on
+the test matter. (3) The core change reaches his servers
 only with the next Fractera release — a card when he is back. (4) 973's plan and 974's rule text — his yes when he is back. Minor: the
 meta line ends with a dangling «·» where «Скопировать» wraps (phone) or is hidden (PDF).
 
