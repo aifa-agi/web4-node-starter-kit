@@ -59,6 +59,11 @@ find how the node starts it fresh (`session clear dqtfc` waits for a live sessio
 для дома), card = message 28 of dqtfc's bot; the cover run: opus, weekLeft 89, basis fresh, 31.7 s, $0.51 API-equivalent, ok (logs/matters-dqtfc.jsonl);
 the card picture logs/eyes/971-7-live-card.png (monstera, blue check). Sent to Roma (1425–1426), asked his screenshot. Left: his screenshot;
 snippet.png / level eyes / the two-file negative; cancel the test matter; close 971.
+**16:08 Roma 1429** (photo): «Карточка в первой строке получила перенос на вторую- брак!» — a photo card is as wide as its photo
+(≈245 pt after the emoji on his 393-pt iPhone), PATH_PX 265 → 210, template 8-line fix COMMITTED (see git log), prebuild RC=0.
+1431: «нужно просто запретить перенос» → told him (1432): Telegram has no nowrap tag (core.telegram.org/bots/api#html-style), so the
+line must fit the narrowest bubble. 1433: «Делай но выпускать будем позже вернёмся к серии вопросов про наши задачи» → NOT released;
+logs/971-release-301.sh ready (v0.3.301) for later. Also 1427/1428: the 966→968→971 checklist and report sent.
 **AFTER THE BUILD:** `npm run serve:status` (the new build id) → dqtfc's session ENDED at 15:42 (node: not-started, «его сессии больше
 нет»; the account card 94183f4a was CANCELLED by Roma at 15:43 — the old task was cancelled by the person; never re-ask it) → `npm run template -- offer custom dqtfc` AGAIN (a new card if Claude asks about the account —
 Roma's) → dqtfc merges v0.3.300 → `npm run template --
