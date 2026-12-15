@@ -27,14 +27,17 @@ found: `new-steps/972/972-6-remarks.md`.**
 3. **The badge in an artifact** (1509: «зелёный публичный оранжевый приватный»): `artifact-mode.client.tsx` in the head's `badge` slot;
    its screenshot sent 1517 (logs/eyes/972-6-badge-light.png) with «Бейдж годится? Тогда выпускаю и ставлю на «Рома 2»» — **HIS ANSWER =
    the release.** Bench: logs/972-6-badge-bench.
-**Where it lies:** the custom template's workshop. A REAL next build RC=0 (logs/972-6-build.log); the whole prebuild — logs/972-7-prebuild.sh
-commits by itself when RC=0 (logs/972-7-prebuild.log; `git -C data/workshop/fractera-custom-item-starter log --oneline -1`). Tests: one-card
-4/4 (end to end), covers 10/10, dispatch 7/7, neighbours green, tsc RC=0.
+**Where it lies:** the custom template's workshop, committed **3c70ea5**, NOT pushed (the release pushes). The whole prebuild RC=0
+(logs/972-7-prebuild.log), a REAL next build RC=0 (logs/972-6-build.log), tsc RC=0, one-card 4/4 (end to end), covers 10/10, dispatch 7/7.
 **Next (on his «да» to the badge):** logs/972-release.sh copied to logs/972-7-release.sh with V=v0.3.304 and its message («One matter keeps
 one card in the chat - the last one; the picture is checked at every next step; an artifact says in colour whether it is public or
 private (972-7)») → «Рома 2» takes it → deploy (dqtfc) → live: the next answer in a matter deletes today's duplicate cards; eyes on the
 live badge; one line into the skill telegram-mini-app («the earlier card of a matter leaves the chat by itself — never say «карточка
 выше»»). NO core build in this step. He must close the minimized Mini App windows once («LOCAL-Рома 2 и ещё 2») — old windows run old code.
+
+**First action now:** he is in the chat and two questions of mine wait for him — the badge's screenshot (1517) and «Так?» of 1520 (973).
+His word about the badge → the release below; about 973 → the plan with substeps, then his yes. Neither — answer what he says, warmly.
+Never answer a second time what 1520 said.
 
 **973 — the caring secretary (his question through «Рома 2», 18:40): a TALK, nothing built.** His words, the element's opinion, my answer
 1518 and where it would live — `pre-steps/2026-12-15-973-caring-secretary.md`. Asked: «начал бы с роли и срочности, руку «писать и звонить
