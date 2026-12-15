@@ -39,8 +39,9 @@ iMessage) register; a custom or forked channel needs `--dangerously-load-develop
 (dev/test only) → B is not acceptable for live elements until Anthropic opens channels; told him (1466). KEY FACT: the official plugin (~/.claude/plugins/cache/claude-plugins-official/telegram/0.0.7/server.ts
 l. 738) drops every inline callback except perm:*; `why: 'step'` exists in the template's dispatch.mjs and the core's matter-run.cjs
 but NOTHING sends it — 972-3 builds the sender. NO core build for 972; one template release (v0.3.302) carrying 160112b.
-**First action:** tell Roma one line «пошёл в код 972-1», load the interface skills (interface-design, use-primitives, use-shadcn)
-before any .tsx, read 972-1.md, then code in the workshop data/workshop/fractera-custom-item-starter.
+**972-1 CLOSED in code (17:10 UTC):** workshop 318d032 (not pushed), summary completed-steps/972-1.md; Roma 1469: «стартуй … вариант
+а закончишь его и уже после этого пойдём в работу над маршрутизатором». **Next: 972-2** — the window `tg/choice/<id>`: load the
+interface skills before any .tsx, read 972-2.md, the row from `lib/projects/choices.mjs` (`matterChoice`).
 
 **970 — the router: TALK ONLY, after 972.** His say-back answer (1346–1347) is owed. The provider refused «say your steps aloud» —
 never retry it in any form (provider-rules).
