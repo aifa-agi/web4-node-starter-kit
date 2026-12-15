@@ -51,6 +51,17 @@ lists) AND writes into the matter's chat «Пользователь переду
 message «Хочу сначала обсудить» goes into the matter's chat through lib/chat/store.mjs (inputOf), the executor wakes (why 'words'), the
 window goes to the chat. → **972-3b** after his answer (choice-press.mjs + choice.client.tsx + the skills' line), then **972-5**: one
 template release v0.3.302 (with 160112b), «Рома 2» takes it, live with his phrase 1442.
+**17:03 UTC — WE MISUNDERSTOOD EACH OTHER (his 1478), my say-back 1479 waits for his «да»:** in HIS scheme the «— уточнить» button
+comes BEFORE any matter exists — the agent's answer only PROPOSES matters (a button per proposal; the question «взять в дело?» is
+gone, the buttons are it); the window has FOUR buttons; «В работу / Позже / Обсудить» → the matter is BORN at the press and goes that
+way; «Удалить» → the proposal vanishes, nothing in Projects, the model gets «пользователь отказался от дела «…»». Until the press the
+proposal is a DRAFT kept only for the window. **Redesign on his yes (972-R):** a draft table (choices.mjs: id, project group/item,
+title, text, retold, recommend, chat, at; `--choice` on `reply` takes a DRAFT, not a file: e.g. `projects propose <group>/<item>
+"<title>" --text … --choice … --recommend …` → draft id, `reply --open draft:<id>`); the press births the file from the draft (extract
+`add`'s logic from scripts/projects.mjs into a lib function: addThread + the 10:00 check + the decided step), then work/later/talk as
+built; «Удалить» deletes the draft and keeps a line in the element's chat `general` (keepReply) for the model; the window reads a
+draft; the instruction/skills say: propose with buttons, never ask «взять в дело?» first. Code so far (318d032, c734163, 4bf16b4,
+ee62b6b) is reused: the window, the press paths, startLater, stepTask.
 
 **970 — the router: TALK ONLY, after 972.** His say-back answer (1346–1347) is owed. The provider refused «say your steps aloud» —
 never retry it in any form (provider-rules).
