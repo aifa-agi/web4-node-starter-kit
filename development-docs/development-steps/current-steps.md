@@ -40,8 +40,9 @@ iMessage) register; a custom or forked channel needs `--dangerously-load-develop
 l. 738) drops every inline callback except perm:*; `why: 'step'` exists in the template's dispatch.mjs and the core's matter-run.cjs
 but NOTHING sends it — 972-3 builds the sender. NO core build for 972; one template release (v0.3.302) carrying 160112b.
 **972-1 CLOSED in code (17:10 UTC):** workshop 318d032 (not pushed), summary completed-steps/972-1.md; Roma 1469: «стартуй … вариант
-а закончишь его и уже после этого пойдём в работу над маршрутизатором». **Next: 972-2** — the window `tg/choice/<id>`: load the
-interface skills before any .tsx, read 972-2.md, the row from `lib/projects/choices.mjs` (`matterChoice`).
+а закончишь его и уже после этого пойдём в работу над маршрутизатором». **972-2 CLOSED in code:** workshop c734163,
+the window `/tg/choice/<id>` + GET door, bench logs/972-choice/bench, strip sent (1472). **Next: 972-3** — POST tg/api/choice (work →
+runMatter why 'step', later → work-mode clock entry, talk → chosen), read 972-3.md.
 
 **970 — the router: TALK ONLY, after 972.** His say-back answer (1346–1347) is owed. The provider refused «say your steps aloud» —
 never retry it in any form (provider-rules).
