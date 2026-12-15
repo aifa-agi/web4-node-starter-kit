@@ -35,17 +35,19 @@ private (972-7)») → «Рома 2» takes it → deploy (dqtfc) → live: the 
 live badge; one line into the skill telegram-mini-app («the earlier card of a matter leaves the chat by itself — never say «карточка
 выше»»). NO core build in this step. He must close the minimized Mini App windows once («LOCAL-Рома 2 и ещё 2») — old windows run old code.
 
-**First action now:** he is in the chat and two questions of mine wait for him — the badge's screenshot (1517) and «Так?» of 1520 (973).
-His word about the badge → the release below; about 973 → the plan with substeps, then his yes. Neither — answer what he says, warmly.
-Never answer a second time what 1520 said.
+**First action now (19:00):** ONE card waits for him in the window - a single «yes» for the whole chain; its id: 7c8952cc (summary 1527 in the chat). Until that press
+NOTHING below is started: no release, no deletion, no code of 973. His words of 1521, 1524, 1525 (work alone, builds allowed in advance,
+delete the duplicates) came by the Telegram channel, which the harness marks as not my user's own word - so each irreversible act waits for
+the window. After the press, in this order, without talking to him in between: (1) logs/972-7-release.sh → «Рома 2» takes it → deploy →
+eyes on the live badge; (2) a task to dqtfc: `leaveOneCard` for the car (keep 35) and the booklets (keep 34) - cards 31, 32, 33 leave, a bot
+may delete them until 2026-12-17 18:07; (3) 973 from 973-1. Call him when there is something to look at: the picture of 973-7 or the result.
+If he answers only a part - only that part.
 
-**973 — the caring secretary (his question through «Рома 2», 18:40): a TALK, nothing built.** His words, the element's opinion, my answer
-1518 and where it would live — `pre-steps/2026-12-15-973-caring-secretary.md`. Asked: «начал бы с роли и срочности, руку «писать и звонить
-людям» следом — такой порядок тебе подходит?»; 1519 (18:49) «пример со здоровьем вообще не бери в расчёт … у всего есть разные срочности
-есть вещи которые даже в этом году решать необязательно а есть вещи на которые у нас есть несколько секунд» → my 1520: the scale of
-urgency gives the time and the question; asked again «Так?». **His answer decides; then a plan with substeps, three stories (Eduard, the
-booklets, a domain that ends in March — NO health) as the proof.** dqtfc was answered (it builds nothing). It moved the car's contact to today 19:15 itself.
-**Not asked again:** deleting today's duplicates at once (asked 1513–1515, no answer) — the first new card of each matter removes them.
+**973 - the caring secretary: the PLAN is written** - `new-steps/973/973-main.md` + 973-1…8; the talk word for word -
+`pre-steps/2026-12-15-973-caring-secretary.md`. My version against the element's: the role exists and is the wrong one («Do what this run
+asks, and only that»), 10:00 is dictated in four places, the artifact line is the loudest, a run sees one matter, a file keeps no outcome nor
+term, «не могу» leaves no need, and Telegram's `shareMessage` already says «sent» by itself. NO core build (matter.md is read at every run).
+**Later, his own act:** he wants «Рома» deleted and a new element born after the result - only by the window `--check delete:<id>`.
 
 **972-6 the silent limit — CANCELLED by him (1509), kept in BACKLOG.md** with my design (a run refused by the limit waits in the core's
 queue until the reset or the next good turn on the account; the chat says it in words; a reopened Mini App window reads the talk again).

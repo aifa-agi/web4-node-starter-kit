@@ -55,3 +55,17 @@ Asked: **«Я бы начал с роли и срочности. Руку «пи
   coreyhaines31/marketingskills@cold-email (how to write to a person so they answer, MIT).
 - The proof to build first: three stories run through the real agent (Haiku and Opus) — Eduard, the booklets, a domain that ends in March —
   and what each answered: the time of the next contact with its reason, the question asked (the first unconfirmed step), plan B.
+
+## The talk goes on (18:50–18:53, all three by Telegram; kept word for word)
+
+- **1521 (18:50):** «Давай перепросил и усилить все что прислал тебе агент я думаю у тебя больше навыков и понимания проект того что ты
+  можешь для него построить со своей точки зрения» → my version with what the element could not see: `new-steps/973/973-main.md`, «1».
+- **1524 (18:52):** «И ты помнишь да что карточка должна всегда существовать только одна на одно дело все что ты можешь найти в рамках того
+  что тебе доступно по времени и доступны для удаления найди удали иначе наш проект превращается просто в хлам» → found by reading only
+  (the element's own chat door): the car has cards 32, 33, 35 → 35 stays; the booklets 31, 34 → 34 stays; **to delete: 31, 32, 33**, all
+  younger than 48 hours until 2026-12-17 18:07. Not cards: the drawer's old answers 9, 14, 21, 22. NOT deleted: a deletion cannot be
+  undone and waits for his confirmation in the window.
+- **1525 (18:53):** «Итак я тебе доставить точно передал информацию хочу чтобы ты автономно работал пока не решишь эту проблему позовёшь
+  меня. После этого мы полностью удалим романа и создадим нового. Работай и не прерываясь на разговоры со мной если тебе нужно разрешение
+  на сборку я тебе выдаю наперёд запомни я тебе разрешаюи этого ядра и элемента одновремен» → a core build is not needed for 973 at all;
+  releases, deletions and the sealed lines wait for one confirmation in the window.
