@@ -318,6 +318,11 @@ his press with the core build), then one for B1+D1+D2, one for G0–G3, one for 
 - **Roma 1233 (00:13):** «правильно ли я понимаю что … при прокрутке и кнопка открыть ящик и название проекта и две кнопки шаги и
   артефакты они прокручиваются и уходят вверх?» — answered (1235): only ☰ and the big title go up; the strip sticks, the input stays;
   asked one question: a small one-line title over the strip once the big one is gone — add?
+- **Roma 1236 (00:20):** «когда они заняли свою верхнее позиционирование они превратились из двух в три и кнопка гамбургер стала в левом
+  углу чтобы можно было открыть гамбургер в любом положении … дай скриншот» — built (workshop, after 82f587c): the stuck strip grows ☰
+  on the left (`useStuck`: an IntersectionObserver with rootMargin −1px, stuck = ratio < 1 and top ≤ 0 — the bottom of a short screen
+  never counts); bench: stuck → menu|steps|artifacts, the top → steps|artifacts (negative); sent 1237–1239 (r3c-1, r3c-2). It answers my
+  small-title question of 1235 his way — no small title.
 - **The code of B4 as built (2026-12-15 00:20; committed 00:30 — core cc836355, workshop 82f587c, template prebuild RC=0):** core — chat-keep.cjs PLACEHOLDER (T-B4a + its negative control:
   FAIL on HEAD), notice-talk.cjs linesOf (exported, its test), the chat tool 1.2.0 (chat-photo media, chat-bubbles, `size`, `look`, types
   `day`/`time`), the looks recipe at 1.2.0, tools and parts maps, tg-menu.cjs `elementLang` (tg-app.test 27 ✓ with two negatives);
