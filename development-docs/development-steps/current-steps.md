@@ -44,9 +44,12 @@ core **bf28dd69**, pushed to workbench, offered to «Рома 2» — its agent 
 artifact-markdown 1.1.0, artifact-design 1.0.2, _tools/TOOLS.json, lib/parts/PARTS.json, scripts/artifact-markdown.test.mjs) is committed
 right before the build. Proofs so far: the template's whole prebuild RC=0 and a REAL next build RC=0 (logs/975-verify.log, 975-build.log);
 print.mjs on the live car page → A4, 2 pages, the owner's strip gone; 404 → PRINT_FAILED.
-**Next, in order:** (1) `npm run serve:status`; (2) when «Рома 2» reported its take: `npm run template -- taken custom dqtfc v0.3.304`, then
-`node scripts/deploy-elements.mjs dqtfc` in the background, wait logs/deploy-state.json running:false (a failure: grep «Failed to collect»
-in logs/deploy.log); (3) LIVE: `curl -s -o x.pdf -w "%{http_code} %{content_type}" http://localhost:24692/ru/artifacts/mxp1eg1o3d7d0756/page.pdf`
+**Done before the build (20:21):** «Рома 2» took it (its facef23), `taken` recorded (core 217be27), deployed ok in 167 s (serve:status: dqtfc facef23);
+live already: the article page 200 with «Скачать PDF» (href /ru/artifacts/mxp1eg1o3d7d0756/page.pdf), /ru/artifacts 200, index.md 200
+markdown, cover.png 200; NEGATIVE before the core build: page.pdf → 501 «Этот узел ещё не умеет печатать PDF: нужно его обновление.» — that
+501 may sit in the route's 5-minute cache: the first request after the build can get it stale, the second the PDF (a wart to fix later:
+a failure should not be cached). Core work 96b6d29b, pushed to workbench.
+**Next, in order:** (1) `npm run serve:status`; (3) LIVE: `curl -s -o x.pdf -w "%{http_code} %{content_type}" http://localhost:24692/ru/artifacts/mxp1eg1o3d7d0756/page.pdf`
 → 200 application/pdf, A4 MediaBox 595.92×842.88 (sips → png, look); a private artifact's page.pdf → 404; curl the core door with no key →
 401; eyes on the page (crumbs + «Скачать PDF» right, cover 2:1 only if its matter has a cover), /ru/artifacts, /ru/artifacts/index.md;
 (4) `npm run session -- model sonnet dqtfc`; (5) Telegram: one message with the picture of the live page and the PDF itself as a file; then
