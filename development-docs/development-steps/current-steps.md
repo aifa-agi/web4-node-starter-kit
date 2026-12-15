@@ -42,8 +42,15 @@ but NOTHING sends it — 972-3 builds the sender. NO core build for 972; one tem
 **972-1 CLOSED in code (17:10 UTC):** workshop 318d032 (not pushed), summary completed-steps/972-1.md; Roma 1469: «стартуй … вариант
 а закончишь его и уже после этого пойдём в работу над маршрутизатором». **972-2 CLOSED in code:** workshop c734163,
 the window `/tg/choice/<id>` + GET door, bench logs/972-choice/bench, strip sent (1472). **972-3 CLOSED in code:** workshop 4bf16b4 (the press:
-lib/projects/choice-press.mjs, 5/5 with a fake core). **Next: 972-4** — the agents learn `reply --choice` (skills proactivity shared
-source in the core + telegram-mini-app in the template), read 972-4.md.
+lib/projects/choice-press.mjs, 5/5 with a fake core). **972-4 CLOSED in text:** workshop ee62b6b + core dbc64b11
+(the sealed element instruction + proactivity + telegram-mini-app; the behaviour probe honest in completed-steps/972-4.md).
+**Roma's new wish (1474–1475, 17:00 UTC), TALK — waiting for his answer to my question (1476/1477: «Удалить» = cancel with a way back,
+or erase for good?):** a FOURTH button «Удалить» (he: the person may change their mind) — removes the matter (clocks off, out of the
+lists) AND writes into the matter's chat «Пользователь передумал, дело удалено» so the model knows; «Обсудить» (his: «чат
+предустановленное сообщение: пользователь решил просто обсудить … в ожидании того что пользователь получит ответ от модели») — a ready
+message «Хочу сначала обсудить» goes into the matter's chat through lib/chat/store.mjs (inputOf), the executor wakes (why 'words'), the
+window goes to the chat. → **972-3b** after his answer (choice-press.mjs + choice.client.tsx + the skills' line), then **972-5**: one
+template release v0.3.302 (with 160112b), «Рома 2» takes it, live with his phrase 1442.
 
 **970 — the router: TALK ONLY, after 972.** His say-back answer (1346–1347) is owed. The provider refused «say your steps aloud» —
 never retry it in any form (provider-rules).
