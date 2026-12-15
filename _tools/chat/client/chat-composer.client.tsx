@@ -93,7 +93,7 @@ function Composer({ onSend, status, ui, voice, pickers, className }: Parameters<
         <PromptInputTextarea className="min-h-12 text-[length:var(--fs-body)] md:text-[length:var(--fs-body)]" placeholder={ui.placeholder} ref={area} />
       </PromptInputBody>
       <PromptInputFooter>
-        <PromptInputTools className="gap-0.5">
+        <PromptInputTools className="flex-1 gap-0.5">
           <PromptInputActionMenu>
             <PromptInputActionMenuTrigger aria-label={ui.attach} data-chat-attach="" />
             <PromptInputActionMenuContent>
@@ -188,7 +188,8 @@ function Picker({ p }: { p: ChatPicker }) {
   const now = p.options.find(o => o.value === p.value);
   return (
     <PromptInputSelect disabled={p.disabled} onValueChange={p.onChange} value={p.value}>
-      <PromptInputSelectTrigger aria-label={p.label} className="h-8 gap-1 px-2" data-chat-picker={p.id} size="sm">
+      {/* a long choice shrinks with an ellipsis — it never runs under the send button on a narrow phone */}
+      <PromptInputSelectTrigger aria-label={p.label} className="h-8 min-w-0 gap-1 px-2 [&>[data-slot=select-value]]:block [&>[data-slot=select-value]]:truncate" data-chat-picker={p.id} size="sm">
         <PromptInputSelectValue>{now?.short ?? now?.label ?? p.value}</PromptInputSelectValue>
       </PromptInputSelectTrigger>
       <PromptInputSelectContent align="start" data-chat-picker-list={p.id} position="popper" side="top">

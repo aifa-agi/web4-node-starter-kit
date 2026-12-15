@@ -2,7 +2,7 @@
   "_": "Параметры установки комплекта агента. Пишет npm run agent-kit:add, читают мост и сторож. Руками не править: правьте мастер и повторите npm run agent-kit:update.",
   "service": "stripe",
   "workspace": "web4-item",
-  "version": "d534fce50272b233",
+  "version": "b5aa474ae9e4c478",
   "pages": [
     {
       "template": "claude-code",

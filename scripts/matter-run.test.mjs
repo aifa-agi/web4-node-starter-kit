@@ -2,7 +2,7 @@
 // `--session-id` on the first run and `--resume` after, the task on stdin. A fake spawn and a fake launch; no model, no network.
 import assert from 'node:assert/strict'
 import { EventEmitter } from 'node:events'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -68,26 +68,40 @@ await t('the queue: clock before words before step, then time; the same waiting 
   assert.equal(q.length, 3)
 })
 
-await t('a run: print mode, the stream, the matter\'s preamble; --session-id first, --resume after; never a Telegram channel', () => {
-  const job = m.jobOf(call('k9matter', U1, 'clock')).job
+await t('a run: print mode, the stream, its own conversation; --session-id first, --resume after; never a channel, the task never in the arguments', () => {
+  const job = m.jobOf(call('k9matter', U1, 'clock', 'проверь уголки')).job
   const first = m.runArgs(['--settings', '{}'], job)
-  assert.deepEqual(first.slice(0, 7), ['--settings', '{}', '-p', '--output-format', 'stream-json', '--verbose', '--session-id'])
-  assert.equal(first[7], U1)
-  assert.ok(!first.includes('--resume'))
+  assert.deepEqual(first, ['--settings', '{}', '-p', '--output-format', 'stream-json', '--verbose', '--session-id', U1])
   const again = m.runArgs([], job, { resume: true })
-  assert.deepEqual(again.slice(again.indexOf('--resume'), again.indexOf('--resume') + 2), ['--resume', U1])
+  assert.deepEqual(again.slice(-2), ['--resume', U1])
   assert.ok(!again.includes('--session-id'))
-  const pre = again[again.indexOf('--append-system-prompt') + 1]
-  assert.match(pre, /ONE matter of this element: «matter k9matter» \(its chat k9matter\)\. This run started because its clock entry fell due/)
-  assert.match(pre, /matter-executor/)
-  assert.ok(!first.join(' ').includes('--channels') && !first.includes(job.text), 'no channel; the task never rides in the arguments')
+  assert.ok(![...first, ...again].some((x) => x.includes('--channels') || x.includes('проверь')), 'no channel; the task goes on stdin')
+  const text = m.taskText(job, new Date(2026, 11, 15, 9, 5))
+  assert.equal(text, '⟦node · matter-run · clock · 09:05⟧ The matter «matter k9matter» (k9matter): its clock entry fell due.\nпроверь уголки')
+})
+
+await t('the laws: one file — the element\'s own prompt first, then matter.md with the matter\'s id; nothing of THIS run in it', () => {
+  const dir = join(tmp, 'laws')
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(join(dir, 'base.md'), 'THE SOUL AND THE MODE\n')
+  const job = m.jobOf(call('k9matter', U1, 'words', 'секретное слово')).job
+  const args = m.withLaws(['--model', 'opus', '--append-system-prompt-file', join(dir, 'base.md'), '--effort', 'high'], job, join(dir, 'out'))
+  const file = args[args.indexOf('--append-system-prompt-file') + 1]
+  assert.equal(args.length, 6); assert.notEqual(file, join(dir, 'base.md'))
+  const text = readFileSync(file, 'utf8')
+  assert.ok(text.startsWith('THE SOUL AND THE MODE\n\n# You are the executor of ONE matter'))
+  assert.ok(text.includes('npm run chat -- load --chat k9matter') && !text.includes('{chat}'))
+  assert.ok(!text.includes('секретное') && !/started because|words the person wrote/.test(text), 'a resume sends the first record: no run of its own in it')
+  const bare = m.withLaws(['--model', 'opus'], job, join(dir, 'out2'))
+  assert.equal(bare[bare.length - 2], '--append-system-prompt-file', 'an element with no prompt of its own still gets the laws')
 })
 
 await t('one slot: the second matter waits, starts when the first ends, resumed by its own uuid; the task goes on stdin', async () => {
   const { root, r, runs, ended, logs } = runner()
   assert.deepEqual(r.submit('dqtfc', call('k9matter', U1, 'clock', 'проверь, купил ли уголки')), { ok: true, started: true })
   assert.equal(runs.length, 1)
-  assert.equal(runs[0].stdin, 'проверь, купил ли уголки')
+  assert.match(runs[0].stdin, /^⟦node · matter-run · clock · \d\d:\d\d⟧ The matter «matter k9matter»/)
+  assert.ok(runs[0].stdin.endsWith('\nпроверь, купил ли уголки'))
   assert.equal(runs[0].opts.cwd, '/el/dqtfc')
   assert.deepEqual(r.submit('dqtfc', call('trip01', U2, 'words', 'а билеты?')), { ok: true, queued: 1 })
   assert.equal(runs.length, 1, 'never a second run while the slot is taken')
@@ -132,12 +146,12 @@ await t('a core restart: the run it killed goes on first in its own conversation
   const { runs, spawn } = fakeSpawn()
   const b = m.createRunner({ root: a.root, spawn, launch: () => ({ ok: true, bin: 'c', cwd: '/x', env: {}, args: [] }), transcript: (el, job) => job.chat === 'k9matter', log: () => {} })
   assert.equal(b.restart('dqtfc').started, true)
-  assert.match(runs[0].stdin, /^⟦node · run-cut⟧ The core restarted in the middle of your run/)
+  assert.match(runs[0].stdin, /⟦node · run-cut⟧ The core restarted in the middle of your run/)
   assert.match(runs[0].stdin, /never repeat a message, a payment or a publication/)
   assert.equal(runs[0].args[runs[0].args.indexOf('--resume') + 1], U1, 'its own conversation, resumed')
   assert.deepEqual(b.status('dqtfc').queue.map((x) => x.chat), ['trip01'], 'the queue keeps its matter behind it')
   runs[0].end(0)
-  assert.equal(runs[1].stdin, 'do trip01')
+  assert.ok(runs[1].stdin.endsWith('do trip01'))
   assert.equal(runs[1].args[runs[1].args.indexOf('--session-id') + 1], U2)
   const idle = m.createRunner({ root: join(tmp, 'empty'), spawn, launch: () => ({ ok: true }), log: () => {} })
   assert.deepEqual(idle.restart('dqtfc'), { ok: true, idle: true }, 'nothing left — nothing starts')

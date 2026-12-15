@@ -540,6 +540,7 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
 // session, never pasted into the face. The run is the element's agent with its matter's memory, started by the core with no screen —
 // the same assembly as the face (`agentArgs`), the element's own Claude home, the wall on a server, the memory guard — and never the
 // Telegram channel: the face reads the bot. The queue, the slot and the record live in `lib/agent-kit/matter-run.cjs`.
+const matterRun = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'matter-run.cjs'))
 function matterLaunch(element, job) {
   if (element === MAIN_AGENT) return { ok: false, reason: 'the main agent has no matters' }
   const cwd = serviceDir(element)
@@ -560,7 +561,10 @@ function matterLaunch(element, job) {
   if (!bin) return { ok: false, reason: 'no-claude' }
   const ownEffort = typeof modes.launchEffort === 'function' ? modes.launchEffort(cwd) : null
   const effort = EFFORTS.includes(job.effort) ? job.effort : (ownEffort ?? DEFAULT_EFFORT)
-  const { args } = agentArgs({ service: element, element, mode: 'build', cwd, pass: 'main', viaChannel: false, chosen: job.model, effort, bin, args: [], matter: true })
+  const assembled = agentArgs({ service: element, element, mode: 'build', cwd, pass: 'main', viaChannel: false, chosen: job.model, effort, bin, args: [], matter: true })
+  // the matter's laws join the element's own prompt before the wall copies it into the element's folder
+  let args
+  try { args = matterRun().withLaws(assembled.args, job, path.join(process.cwd(), 'data', 'node', 'agent-prompts')) } catch (err) { return { ok: false, reason: `laws: ${err instanceof Error ? err.message : String(err)}` } }
   if (!walled) return { ok: true, bin, args, env, cwd }
   // 811-5b: behind the wall the run is the element itself (fe-<id>) through the root helper — unproven on a server until one runs it
   const key = require(path.join(process.cwd(), 'lib', 'element-key.cjs')).elementKeyOf(walled.id, process.env.DATA_SECRET ?? '')
@@ -571,7 +575,6 @@ function matterLaunch(element, job) {
   } catch (err) { return { ok: false, reason: `walled: ${err instanceof Error ? err.message : String(err)}` } }
 }
 
-const matterRun = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'matter-run.cjs'))
 let matters = null
 /** The node's runner of matters — one per process; a matter's transcript is looked for in the element's own Claude home. */
 function matterRunner() {
