@@ -64,6 +64,12 @@ snippet.png / level eyes / the two-file negative; cancel the test matter; close 
 1431: «нужно просто запретить перенос» → told him (1432): Telegram has no nowrap tag (core.telegram.org/bots/api#html-style), so the
 line must fit the narrowest bubble. 1433: «Делай но выпускать будем позже вернёмся к серии вопросов про наши задачи» → NOT released;
 logs/971-release-301.sh ready (v0.3.301) for later. Also 1427/1428: the 966→968→971 checklist and report sent.
+**16:13 Roma 1435** (the questions about our tasks begin): «пользователь кидал шесть задач. Агент простаивает ресурс есть, а задача
+такие что ну нужно просто делать и по какой-то причине они отложены в запуск на завтра по какой причине агент решил поставить такие даты»
+→ answered (1436): «tomorrow 10:00» is `add`'s default check (914, his 3748), not the agent's choice; 966 task (1) is NOT built — WHY
+has 'step' (lib/matters/dispatch.mjs, the core's matter-run.cjs) but NOTHING sends it; proposed: on `add` / a closed step with a next
+step that needs no person → runMatter(why: 'step') at once if the slot is free (queued otherwise), the 10:00 check stays; asked ONE
+question: start at once on «возьми в дело» or ask «начинаю сейчас?». TALK — no plan, no code until he answers.
 **AFTER THE BUILD:** `npm run serve:status` (the new build id) → dqtfc's session ENDED at 15:42 (node: not-started, «его сессии больше
 нет»; the account card 94183f4a was CANCELLED by Roma at 15:43 — the old task was cancelled by the person; never re-ask it) → `npm run template -- offer custom dqtfc` AGAIN (a new card if Claude asks about the account —
 Roma's) → dqtfc merges v0.3.300 → `npm run template --
