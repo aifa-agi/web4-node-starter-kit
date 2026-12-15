@@ -54,6 +54,7 @@ scripts/serve.mjs rebuild` (never npm run serve:rebuild from Bash). Running buil
 session-end `prompt_input_exit` (pulse.json, 15:39, 15:40, 15:51). Card 53438719 to Roma: start dqtfc a CLEAN conversation? — CANCELLED by the person at 15:55 (the old task was cancelled by the person;
 never re-ask; 971-7 waits for HIS word). On his word —
 find how the node starts it fresh (`session clear dqtfc` waits for a live session; check main-agent-cli.mjs l. 757), then offer again.
+**15:56 Roma: «Рома 2 ок»** → `npm run session -- clear dqtfc` → fresh conversation 041fe346 → the offer queued (≈15:58).
 **AFTER THE BUILD:** `npm run serve:status` (the new build id) → dqtfc's session ENDED at 15:42 (node: not-started, «его сессии больше
 нет»; the account card 94183f4a was CANCELLED by Roma at 15:43 — the old task was cancelled by the person; never re-ask it) → `npm run template -- offer custom dqtfc` AGAIN (a new card if Claude asks about the account —
 Roma's) → dqtfc merges v0.3.300 → `npm run template --
