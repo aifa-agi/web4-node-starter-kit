@@ -10,117 +10,67 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-15 ~16:45 UTC, by me for myself; reset at ~55 % before 972 — a clean window for the code)
+## Letter to my next session (2026-12-15 ~18:30 UTC, by me for myself; reset at 56 % — the next piece is long)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Warm, fast, in talk mode; he CANCELS cards he doesn't want
-(53438719, 94183f4a today) — in talk give a leaning + one question in a plain reply, no card. The terminal did /login to other Claude
-accounts today (bolshiyanov.claude.code@…, r672442251@…) — said once, never comment again (memory claude-second-account-rule).
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He is ANGRY today (below) — first a human word, then facts in
+ten words each, one question at most, no walls, no cards in talk. The terminal did /login to other Claude accounts today — never comment.
 
-**971 — DONE in code and LIVE except its close:** template v0.3.300 released (b56304f), the core built at 15:51 (aa504e99 — 968 + 971
-inside), «Рома 2» took it (638c76e, taken 1e2d3502, deployed 16:01). LIVE 16:04: the test matter mxow59nw16c95b35 («Тест 971: подобрать
-кашпо для монстеры»), card = message 28 of dqtfc's bot, the cover run opus by weekLeft 89 (logs/matters-dqtfc.jsonl), the card edited
-(logs/eyes/971-7-live-card.png). Roma's screenshot (1429): the card shows the cover, BUT line 1 wrapped → fixed in the template 160112b
-(PATH_PX 265 → 210: a photo card is as wide as its photo; Telegram has no nowrap tag — told him 1432), NOT released by his word (1433:
-«выпускать будем позже») — it rides in 972's release. Still owed for 971's close: snippet.png curl, the level by eyes, the two-file
-negative, the test matter cancelled, 971-7 summary + 971-main summary + delete new-steps/971/ in the same commit.
-Summaries 971-1…6 in completed-steps/. Sent him the 966→968→971 checklist + report (1428): honest — main path live, tails remain.
+**972 — LIVE on «Рома 2» (custom v0.3.303), then broken by the Claude limit. Where it stands:**
+- His scheme (1478–1483, approved): the agent's answer only PROPOSES matters (`projects propose` → a draft → `reply --open <draft>` →
+  «<emoji> <title> — уточнить»); the window `/tg/choice/<id>`: «В работу / Позже / Обсудить» BEAR the matter at the press, «Удалить»
+  drops it (kept in the talk `general`); the buttons are the offer, never «взять в дело?». All in completed-steps/972-R.md.
+- Releases: v0.3.301 (build failed: feed-card's `new URL(widths.json)` in the page graph) → v0.3.302 (widths.mjs) → v0.3.303
+  (`data-tg-head` — the Mini App bar pushed the sheet off the screen); «Рома 2» took e5c87a9, deployed, builtAt 18:01:56. Core pins +
+  taken commits on workbench. Live proofs + owed live test: new-steps/972/972-5.md.
+- **His live test 18:06–18:13 WORKED until the limit** (logs/matters-dqtfc.jsonl): the agent proposed two matters (its message 30);
+  18:07:01 booklets mxp0k4r2c7472e9e «В работу» → step run OK, the card sent; 18:07:37 car mxp0kcsa4fdbcbb8 «Обсудить» → words run OK;
+  18:08:05 «You've hit your 5-hour limit · resets 9:30pm» → both covers (the snippet) and his words 18:09, 18:12, 18:13 FAILED; the
+  Mini App spun forever. His words: 1491 «Короче полнейший хуйня получилась … потрачено огромное количество времени токенов и сил … пытаюсь
+  ввести диалог в чате бесконечная загрузка никакие ответа не приходит», 1494 «Снипет тоже не был создан».
+- **Repair (18:21):** Claude answers again (checked); a one-off task to dqtfc re-started both matters' OWN executors with his unanswered
+  words: the car answered OK 18:21:51 (card in «Рома 2»'s bot); booklets was running — **first action: check its end** (last line of
+  logs/matters-dqtfc.jsonl, ok true?). The covers re-ask only with the first answer after 19:08 (ASK_AGAIN 1 h, covers.mjs).
+- Told him honestly (1496): what worked, the limit, «заметную часть лимита сожгли мои проверки», his messages re-run by me, the
+  snippet after 19:08, the defect is mine; **ASKED: «Исправить это прямо сейчас?» — his answer decides the next step.** Card e34c0d4d
+  closed (done by effect). «Позже» and «Удалить» not yet pressed live — say so if asked, never claim them proven.
 
-**dqtfc fact:** its old conversation 18e0fb8e began under another account → every wake hit Claude's account dialog and the session
-ended (`prompt_input_exit`, data/services/dqtfc/pulse.json); after his «Рома 2 ок» (1421) `npm run session -- clear dqtfc` gave it a
-clean conversation 041fe346. A walled/other-account trap to remember.
+**972-6 — the silent limit (on his yes; a plan with substeps first, then his yes to the core build separately):**
+(1) CORE `lib/agent-kit/matter-run.cjs`: a run that ends with the limit words (`You've hit your … limit · resets <time>`) is dropped
+today. Keep the job: put it back at the queue's head with `notBefore` = the reset minute, run it then (the runner's state file survives
+a core restart); and say it to the element so its chat shows it in words («Лимит Claude до 21:30 — отвечу сразу после»). Covers too.
+(2) TEMPLATE Mini App matter chat (`tg/_widgets/dynamic/widget-dynamic-tg-projects/matter-chat.client.tsx`, the chat door's `run`
+answer): never an endless spinner — a failed or waiting run is said in words with its time. Likely the core's matter status door
+(`/api/agents/matter` status) read by the element's chat door. Check the 5-hour reset parse in lib (limits.cjs has `limits/<login>`).
+(3) The first answer of a run in the person's language: the booklets' step run ended in English in its own text — check whether its
+Telegram card was English too (his screenshot or ask him); if yes, stepTask must say «answer in your person's language».
+Template side = one release (real `npx next build` of the workshop BEFORE release — the lesson); core side = a core build, his yes asked.
 
-**972 — NEXT, his «В работу» (1440) + «Да … вынесли решение в Telegram мини приложение» (1459):** the plan is new-steps/972/
-(main + 972-1…5; his words verbatim in main §1; mocks logs/972-start-choice/{start-choice,sheet,many}.png). Told him (1460, 1464): A
-now — web_app buttons «<emoji> <title> — уточнить» open a ONE-message Mini App window (retold matter, «В работу / Позже / Обсудить»,
-recommended one blue, «Позже» unfolds the six 967 times); B (our own Telegram channel instead of the official plugin, presses in chat)
-is a separate step. 16:42 Roma 1465 doubted («сползаешь в решении которые тебе понятное … плагин может оказаться … более лёгким»)
-→ checked: code.claude.com/docs/en/channels-reference — channels are a research preview, only allowlisted ones (Telegram, Discord,
-iMessage) register; a custom or forked channel needs `--dangerously-load-development-channels` with a confirmation at every start
-(dev/test only) → B is not acceptable for live elements until Anthropic opens channels; told him (1466). KEY FACT: the official plugin (~/.claude/plugins/cache/claude-plugins-official/telegram/0.0.7/server.ts
-l. 738) drops every inline callback except perm:*; `why: 'step'` exists in the template's dispatch.mjs and the core's matter-run.cjs
-but NOTHING sends it — 972-3 builds the sender. NO core build for 972; one template release (v0.3.302) carrying 160112b.
-**972-1 CLOSED in code (17:10 UTC):** workshop 318d032 (not pushed), summary completed-steps/972-1.md; Roma 1469: «стартуй … вариант
-а закончишь его и уже после этого пойдём в работу над маршрутизатором». **972-2 CLOSED in code:** workshop c734163,
-the window `/tg/choice/<id>` + GET door, bench logs/972-choice/bench, strip sent (1472). **972-3 CLOSED in code:** workshop 4bf16b4 (the press:
-lib/projects/choice-press.mjs, 5/5 with a fake core). **972-4 CLOSED in text:** workshop ee62b6b + core dbc64b11
-(the sealed element instruction + proactivity + telegram-mini-app; the behaviour probe honest in completed-steps/972-4.md).
-**Roma's new wish (1474–1475, 17:00 UTC), TALK — waiting for his answer to my question (1476/1477: «Удалить» = cancel with a way back,
-or erase for good?):** a FOURTH button «Удалить» (he: the person may change their mind) — removes the matter (clocks off, out of the
-lists) AND writes into the matter's chat «Пользователь передумал, дело удалено» so the model knows; «Обсудить» (his: «чат
-предустановленное сообщение: пользователь решил просто обсудить … в ожидании того что пользователь получит ответ от модели») — a ready
-message «Хочу сначала обсудить» goes into the matter's chat through lib/chat/store.mjs (inputOf), the executor wakes (why 'words'), the
-window goes to the chat. → **972-3b** after his answer (choice-press.mjs + choice.client.tsx + the skills' line), then **972-5**: one
-template release v0.3.302 (with 160112b), «Рома 2» takes it, live with his phrase 1442.
-**17:03 UTC — WE MISUNDERSTOOD EACH OTHER (his 1478), my say-back 1479 waits for his «да»:** in HIS scheme the «— уточнить» button
-comes BEFORE any matter exists — the agent's answer only PROPOSES matters (a button per proposal; the question «взять в дело?» is
-gone, the buttons are it); the window has FOUR buttons; «В работу / Позже / Обсудить» → the matter is BORN at the press and goes that
-way; «Удалить» → the proposal vanishes, nothing in Projects, the model gets «пользователь отказался от дела «…»». Until the press the
-proposal is a DRAFT kept only for the window. **Redesign on his yes (972-R):** a draft table (choices.mjs: id, project group/item,
-title, text, retold, recommend, chat, at; `--choice` on `reply` takes a DRAFT, not a file: e.g. `projects propose <group>/<item>
-"<title>" --text … --choice … --recommend …` → draft id, `reply --open draft:<id>`); the press births the file from the draft (extract
-`add`'s logic from scripts/projects.mjs into a lib function: addThread + the 10:00 check + the decided step), then work/later/talk as
-built; «Удалить» deletes the draft and keeps a line in the element's chat `general` (keepReply) for the model; the window reads a
-draft; the instruction/skills say: propose with buttons, never ask «взять в дело?» first. Code so far (318d032, c734163, 4bf16b4,
-ee62b6b) is reused: the window, the press paths, startLater, stepTask.
-**17:05 his «Да все правильно» (1480)** → he asked three screens (the chat answer · «Буклеты — уточнить» · «Позже»); SENT 1481–1482
-(logs/eyes/972-R-three-screens.png: 2 and 3 from the real window with the 4th button «🗑 Удалить» — ghost, last; uncommitted in the
-workshop's widget-dynamic-tg-choice; 1 a markup mock, logs/972-start-choice/many.html's phone, in the scratchpad). Waiting for «согласуем
-→ запускаю переделку»; on his yes — 972-R as above, then 972-5.
-**17:17 his «Все согласовали теперь в работу» (1483) → 972-R DONE in code:** workshop ab663e2 (drafts `tg_matter_drafts`, `propose`/
-`drafts`/`reply --open <proposal>`, lib/projects/birth.mjs one birth road, choice-press: work|later|talk|drop, the window with 🗑, the
-door GET ?id / POST {id,do}); core a3145133 (instruction + proactivity sources). Tests choices 5/5, choice-press 6/6, neighbours green,
-tsc 7 files RC=0, bench 10 states 0 errors (logs/972-choice/bench). **Next: 972-5** — the template's WHOLE prebuild (background, RC
-line), the release v0.3.302 by logs/971-release.sh's pattern (carries 160112b), «Рома 2» (dqtfc) takes it, deploy, live with his
-1442 phrase; then summaries 972-R + 972-5 + 972-main, and 971's owed close.
-**17:35 UTC — 972-5 IN PROGRESS:** the template's whole prebuild RC=0 (4 guard fixes, 4f87ee1), **custom v0.3.301 RELEASED** (GitHub),
-pinned in the core bdf44c7 (pushed to workbench), offered to «Рома 2» (dqtfc): its agent says «Файлы v0.3.301 уже в папке, конфликтов
-нет ⏳ Жду, пока закончится prebuild». Summary completed-steps/972-R.md (989bd96d). **Next:** its reply-core → `npm run template --
-taken custom dqtfc v0.3.301`, push, `node scripts/deploy-elements.mjs dqtfc` (its deploy; the element's own build, not the core's),
-then the live proof: Roma writes his 1442 phrase into «Рома 2»'s bot → proposals with «— уточнить» → his presses (the core's log
-`[matters] dqtfc: … started (step|words)`, the file born in Projects, the drop's line); the door's locks by curl (no ticket → 401, a
-foreign Origin → 403). Told Roma 1485.
-**17:40 — the deploy of «Рома 2» with v0.3.301 FAILED** (its running version untouched): «Failed to collect configuration for
-/[lang]/tg … Received an instance of URL» — choices.mjs → feed-card.mjs (`readFileSync(new URL('./widths.json', import.meta.url))`) came
-into the Mini App's PAGE graph through `_libs/threads.ts`, and Turbopack's URL is refused by node:fs. Told Roma 1486. Fix 972-5 in the
-workshop: widths.json → widths.mjs (no file read); a REAL `npx next build` of the workshop RC=0 (/[lang]/tg built), the whole prebuild
-RC=0; **custom v0.3.302 RELEASED**, pinned d94a56d, offered to dqtfc (5 paths) ~17:58. **Next:** its report → `template -- taken
-custom dqtfc v0.3.302`, push workbench, deploy (`node scripts/deploy-elements.mjs dqtfc`, background), then the live test with Roma.
-Lesson for the skill `release-template` (offer it in the review, not written yet): a template change that brings a lib into a page's
-server graph is proven by a real `next build` in the workshop BEFORE the release — tsc, the bench and the prebuild never evaluate it.
-**18:06 — v0.3.303 LIVE on «Рома 2»** (v0.3.302's window pushed below the edge by the Mini App bar → `data-tg-head`; taken e5c87a9,
-deployed .next-b, builtAt 18:01:56). Proven live: locks (public 401/401/307; loopback foreign Origin 403, unknown 404), eyes
-logs/eyes/972-5-live-window-none.png; `session -- clear dqtfc` (fresh instruction). new-steps/972/972-5.md holds it all. Summary to
-Roma 1489, **card e34c0d4d** (his live test: the 1442 phrase into t.me/roma_2_bb55_bot, presses, a screenshot). **Next on his «Я
-выполнил»:** check by effect — the core's log `[matters] dqtfc: … started (step|words)`, `npm run where`/`state -- dqtfc`, his
-screenshot; then `ask-person -- done e34c0d4d`, summaries 972-5 + 972-main (delete new-steps/972/), 971's owed close, offer the review
-(release-template lesson). Then 970 (the router) — talk only, his say-back owed.
-**18:15 — Roma FURIOUS (1491 «полнейший хуйня получилась … бесконечная загрузка никакие ответа не приходит», 1494 «Снипет тоже не был
-создан»).** Cause (logs/matters-dqtfc.jsonl): the start window WORKED — 18:07:01 booklets mxp0k4r2c7472e9e «В работу» → step run OK (the
-card sent), 18:07:37 car mxp0kcsa4fdbcbb8 «Обсудить» → words run OK; 18:08:05 the Claude 5-HOUR LIMIT (both cover runs = the snippet,
-then his words 18:09, 18:12, 18:13 → «You've hit your 5-hour limit · resets 9:30pm», code 1). Defects: (1) core `lib/agent-kit/
-matter-run.cjs`: a limit-failed run is dropped — no retry after the reset, no word to anyone; (2) template Mini App chat: spins forever
-on a failed run. The terminal /login changed the account → Claude answers again (checked). Repair task to dqtfc (18:20): its own
-executors re-started with his unanswered messages (task in the scratchpad repair-task.txt). Card e34c0d4d closed. Told him honestly 1496
-(my tests and builds burned much of the limit), ASKED: fix defects (1)+(2) now? → on his yes: 972-6 (core runner: keep the job, run at the
-reset, a line to the element's chat; template: the chat shows the failure in words) — a core build is needed for (1): ask him separately.
+**971 — owed to close:** snippet.png curl, the level by eyes, the two-file negative, the test matter mxow59nw16c95b35 cancelled (ask
+him), 971-7 + 971-main summaries, delete new-steps/971/. The line fix went out with v0.3.301 (his 1433 «выпускать будем позже» — now done).
 
-**970 — the router: TALK ONLY, after 972.** His say-back answer (1346–1347) is owed. The provider refused «say your steps aloud» —
-never retry it in any form (provider-rules).
-
-**Open threads:** servers get 967, 969-1, 2ef9bc17, 3c0df30b, 971, 972 with the next Fractera release (offer with a card when the talk
-allows) · other custom elements take the template offer · cards to re-ask one at a time: 965 (aa30309f), 962-5b (a1c9a771).
+**972 to close:** 972-5 summary + 972-main summary, delete new-steps/972/ (keep 972-6 in a new folder).
+**970 — the router: TALK ONLY, after 972** (his words 1469 «уже после этого пойдём в работу над маршрутизатором», earlier «Это отдельно
+проект и я хочу его с тобой детально обсуждать прежде чем ты его запустишь»); his say-back (1346–1347) owed. The provider refused «say
+your steps aloud» — never retry it in any form (provider-rules).
+**Offer once, when he is calm (self-review):** one line into the skill `release-template` — a template change that brings a lib into a
+page's server graph is proven by a real `next build` of the workshop BEFORE the release (tsc, the bench and the prebuild never evaluate it).
+**Open threads:** servers get 967, 969-1, 2ef9bc17, 3c0df30b, 971, 972 with the next Fractera release (a card when the talk allows) ·
+other custom elements take the template offer (l30c6cc7e step 3) · cards to re-ask one at a time: 965 (aa30309f), 962-5b (a1c9a771).
 
 **Clues paid (keep):**
 - A core build: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (detached), only after the core prebuild log ends RC=0, only
   after Roma's explicit yes; `npm run serve:status` after. check-steps wants «Surfaces seen: logs/eyes/<…>.png» in a summary naming .tsx.
-- The template: the WHOLE prebuild before every push (check:words reads «block(s)» as a section word); a changed parts.json →
-  `npm run build:parts-map`; new files → `node scripts/tree-manifest.mjs` (no version); git add before prebuild; background + RC line.
-- A narrow type check: a temporary tsconfig in the SCRATCHPAD (extends the workshop's, `incremental: false`) — never in the workshop.
-- A release on this node: logs/971-release.sh pattern (`TEMPLATE_GITHUB_TOKEN="$(gh auth token)"`, release → pin → workbench →
-  offer); after the element's report: `npm run template -- taken custom <id> <v>`, push, `node scripts/deploy-elements.mjs <id>`.
-- The node's hook refuses a foreground Bash ≥ ~90 s and a recursive grep of the core root (use git grep in lib/scripts).
-- zsh: never `path` as a variable; arrays `F=(a b); git add "${F[@]}"`. Playwright: `chromium.launch({ channel: 'chrome' })`.
-- Telegram: `editMessageMedia` must carry the caption again; `sendPhoto` caption ≤ 1024; a photo card is only as wide as its photo.
+- The template: the WHOLE prebuild before every push, git add before it; new files → `node scripts/tree-manifest.mjs` (the release's own
+  prebuild changes it after a new tag — commit it and re-run); a new Mini App door needs THREE lists: `scripts/check-routes.mjs` ALLOWED,
+  `OWN-SERVICE-PROPS/A2A-CARD.json` private, `npm run widgets:ids` for its widget; no `text-…/80` opacity on text (check-contrast).
+- A release: logs/972-release.sh (bump V, the message), then `npm run template -- taken custom <id> <v>`, push workbench,
+  `node scripts/deploy-elements.mjs <id>` in the background; wait on logs/deploy-state.json `running:false`; a failed build's cause is in
+  logs/deploy.log (grep «Failed to collect» and read 60 lines above).
+- A narrow tsc: a scratchpad tsconfig with literal `files` (a `[lang]` glob in `include` matches nothing and says RC=0); check it with
+  `--listFilesOnly`. The bench of a Mini App widget: logs/972-choice/bench (esbuild + Tailwind + Playwright-answered doors).
+- The node's hook refuses a foreground Bash ≥ ~80 s (background + end the turn) and a `cd` into a `[lang]` path before reading (use
+  absolute paths); a Telegram turn must end with a Telegram reply; an answer naming a slash command needs «⟦без окна: …⟧».
+- zsh: never `path` as a variable. Telegram: `editMessageMedia` carries the caption again; a photo card is only as wide as its photo.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
