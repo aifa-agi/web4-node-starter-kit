@@ -53,7 +53,10 @@ Google Fonts (transient), install retried OK but start/address/admin/intake/quiz
 (scratchpad roma2/, `--different … --boundary channel`).
 **23:20 STEP 978 IN WORK** (his «Почини удаление, чтобы чистило хранилища»): plan new-steps/978/978-main.md; 978-1 core fix in
 `scripts/static-copy.mjs` (uncommitted); five store agents tasked — wait their reply-core, then 978-5 (the deletion door calls them).
-The new «Рома 2» = kub97 (birth running, logs/977-create-roma2.log).
+The new «Рома 2» = **kub97** BORN 23:52 (site 200 from the internet; its admin and bot cards from the birth; HQ memory → kub97).
+978-5 core side committed 80763144 (`lib/web4-items/element-spaces.cjs`, the deletion's step 8 «spaces», `npm run spaces`); before the
+doors every store says `no-door` (proven). Next: the five reports → release each native (`template -- rollout native … --with-own-commits`)
+→ `spaces -- orphans` list → his card → core prebuild → his yes → core build → a test element born and deleted.
 **Next, in order:** (1) ✅ **977 DONE 20:42** — the wart (PDF route kept a 501 five minutes) fixed: no segment config on `[id]/page.pdf`,
 v0.3.305 (pin 716b81f0, dqtfc 7b16e17, deployed); live: no `x-nextjs-cache` on page.pdf, the neighbour still MISS/HIT
 (completed-steps/977-main.md). (2) ✅ summaries 972-7, 972-8, 975-main (with 976) written (ddf3b39d); 972-5/972-main wait his live test of 1442; 971 waits his word on
