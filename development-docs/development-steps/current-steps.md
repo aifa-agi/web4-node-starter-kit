@@ -70,6 +70,11 @@ logs/971-release-301.sh ready (v0.3.301) for later. Also 1427/1428: the 966→96
 has 'step' (lib/matters/dispatch.mjs, the core's matter-run.cjs) but NOTHING sends it; proposed: on `add` / a closed step with a next
 step that needs no person → runMatter(why: 'step') at once if the slot is free (queued otherwise), the 10:00 check stays; asked ONE
 question: start at once on «возьми в дело» or ask «начинаю сейчас?». TALK — no plan, no code until he answers.
+**16:16 Roma 1437:** «при заведении дела нужно проанализировать и проконсультироваться с пользователем: – как отремонтировать шкаф?
+Кнопки: – – в работу – – в план – – диалог. … первое сразу же запускают в работу вторая … ставит план на завтра или лучше выпадающие
+список который мы уже делали 30 минут час … несколько часов завтра через неделю. Давай нарисуй мне» → mock logs/972-start-choice/
+start-choice.png (two states: three buttons; «В план» turns the same keyboard into the 967-1 times — words.cjs laterBack), sent
+(1438–1439) with my addition (one line «what I do without you» above the buttons) and ONE question: plan it as the next step? TALK.
 **AFTER THE BUILD:** `npm run serve:status` (the new build id) → dqtfc's session ENDED at 15:42 (node: not-started, «его сессии больше
 нет»; the account card 94183f4a was CANCELLED by Roma at 15:43 — the old task was cancelled by the person; never re-ask it) → `npm run template -- offer custom dqtfc` AGAIN (a new card if Claude asks about the account —
 Roma's) → dqtfc merges v0.3.300 → `npm run template --
