@@ -29,7 +29,7 @@
 
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, appendFileSync, mkdirSync } from 'node:fs'
-import { join, relative, extname } from 'node:path'
+import { dirname, join, relative, extname } from 'node:path'
 import paths from '../lib/web4-items/paths.cjs'
 import power from '../lib/web4-items/element-power.cjs'
 
@@ -317,7 +317,16 @@ function addTree(base, prefix) {
     }
   })(base)
 }
-addTree(join(dir, stamp.dist, 'static'), '/_next/static')
+// 969-1 (Roma 1252, 2026-12-15: a phone's own copy of a page from before the deploy came naked — its CSS and JS were not in the new
+// copy): the files the RUNNING server serves — its standalone static, where the installer put the retired build's files under the new
+// build's (`resolveStart`) — so a page a phone or a tab still holds keeps its look through the copy too. No standalone copy yet — the
+// build's own folder, as before.
+const servedStatic = (() => {
+  const server = Array.isArray(stamp.start?.args) ? stamp.start.args.find((a) => /server\.js$/.test(String(a))) : null
+  const p = server && stamp.dist ? join(dirname(join(stamp.start.cwd || dir, server)), stamp.dist, 'static') : null
+  return p && existsSync(p) ? p : join(dir, stamp.dist, 'static')
+})()
+addTree(servedStatic, '/_next/static')
 addTree(join(dir, 'public'), '')
 
 // ── 3. Страница «не в сети» ─────────────────────────────────────────────────────────────────────────────────────────────────

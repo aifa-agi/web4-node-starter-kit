@@ -28,7 +28,17 @@ limit). Roma 1246 (01:33): «Я снова тут не надолго, отпр�
 - His matter mxnwe1kg13a1194b (/ru/tg/projects/home/upkeep/…) keeps ONE «(photo)» at 23:30: the old writer lost that file (fixed in
   940a83bb); the words are its only trace by the rule. The live proof of a NEW photo (a picture in the chat) still waits for him.
 
-**NEXT ACTION:** C — the plan of the matter's executor with the input (968-main.md «C»: C1 dispatcher, C2 executor = headless Claude
+**NOW (01:55 UTC) — step 969, a live defect before C.** Roma 1252 (01:42, a screenshot of «LOCAL-Рома 2», the matter «Ремонт
+выдвижного ящика комода» at /en/…, no styles, no islands): «А у меня такой ужас». Measured: localhost and the domain serve all 25 files
+of today's page (200); the page HTML goes out as `s-maxage=30, stale-while-revalidate=31535970` (Next's CDN header reaches the phone),
+so his WebView showed its own copy of 23:38 (the old EN button), whose CSS/JS were deleted by the 01:35 deploy (`next build` cleans
+the dist; resolveStart copies only the current static; the Worker uploads only the current). Told him the cause (1255). Fix, both
+halves: 969-1 core — the retired build's static stays served one generation (services-install resolveStart + static-copy reads the
+standalone static); 969-2 template — every HTML document `Cache-Control: private, no-cache` (next.config headers(), `has` accept
+text/html — Next sets its own only when none is set: send-payload.js:60). Fixture of a phone's cache: logs/969-skew (b294 pages + 25
+assets). Then the release v0.3.295 → dqtfc → proofs (wire + eyes on the saved b294 page) → one summary to him. C waits.
+
+**NEXT ACTION after 969:** C — the plan of the matter's executor with the input (968-main.md «C»: C1 dispatcher, C2 executor = headless Claude
 Code per matter keyed by `chat_chats.session_id`, C3 the clock path, C4 slots; B3 the input `POST tg/api/chat` → the executor). The
 law §3 (CLAUDE.md): a matter's words go to the matter's OWN session, the face is never interrupted; «Today's bridge still pastes them
 into it (step 968 removes that)» — find that bridge first. Write the substeps and their test items (two planes, a negative control)

@@ -538,7 +538,7 @@ function copyTree(from, to, cwd) {
   cpSync(from, to, { recursive: true })
 }
 
-function resolveStart(dir, props, distDir = '.next') {
+function resolveStart(dir, props, distDir = '.next', prevDist = null) {
   // 367-4: элемент из репозитория человека несёт запускатель узла (`fractera-start.mjs`), названный в паспорте `runtime.entry`
   // (+ `entryArgs` — режим next / node:<файл> / static:<папка>). Он и есть процесс pm2: окружение читает сам, порт берёт оттуда.
   const entry = props?.runtime?.entry
@@ -550,7 +550,14 @@ function resolveStart(dir, props, distDir = '.next') {
     // Статика — рядом с найденным сервером, а не в корне standalone; папка сборки — та, в
     // которую собирали (280-9: .next-a / .next-b у элементов со сборкой без простоя).
     const staticFrom = join(dir, distDir, 'static')
-    if (existsSync(staticFrom)) copyTree(staticFrom, join(standaloneDir, distDir, 'static'), dir)
+    const staticTo = join(standaloneDir, distDir, 'static')
+    // 969-1 (Roma 1252, 2026-12-15 01:42: «А у меня такой ужас» — his phone showed its own copy of a page from before the deploy, and
+    // that copy's CSS and JS were gone, so the page came naked): the RETIRED build's own static files stay served one generation —
+    // copied first, the new build's over them. A page a phone or a tab still holds keeps its look until the next deploy. Nothing
+    // accumulates: `next build` empties its dist folder (cleanDistDir), so the retired folder holds only its own build's files.
+    const prevFrom = prevDist && prevDist !== distDir ? join(dir, prevDist, 'static') : null
+    if (prevFrom && existsSync(prevFrom)) copyTree(prevFrom, staticTo, dir)
+    if (existsSync(staticFrom)) copyTree(staticFrom, staticTo, dir)
     if (existsSync(join(dir, 'public'))) copyTree(join(dir, 'public'), join(standaloneDir, 'public'), dir)
     return { cmd: 'node', args: [relative(dir, join(standaloneDir, 'server.js')).split('\\').join('/')], cwd: dir }
   }
@@ -1228,7 +1235,8 @@ for (const entry of registry.services) {
   // 🛑 И ВТОРОЕ, ЧЕГО NEXT НЕ ДЕЛАЕТ САМ: статику в standalone он не копирует.
   // Без этого страницы рисуются, а КАЖДЫЙ стиль и скрипт отдают 404 — снаружи
   // это выглядит «сломалась вёрстка», а не «не доделана упаковка».
-  const start = resolveStart(dir, props, builtDist ?? currentDist(stamp))
+  // 969-1: the folder of the build this pass retires — its static stays served one generation (resolveStart).
+  const start = resolveStart(dir, props, builtDist ?? currentDist(stamp), builtDist ? retiredDists.find((r) => r.id === entry.id)?.name ?? null : null)
   // 576-1: прогретая новая сборка живёт до снимка копии ниже и останавливается после него.
   let warm = builtDist && start ? await warmUp(start, props.health?.path) : null
   if (warm) say(`  ${warm.note}`)

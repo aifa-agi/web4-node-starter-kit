@@ -80,7 +80,8 @@ t('811-6: the installer copies the start\'s static and public files AS the eleme
   assert.match(src, /function copyTree\(from, to, cwd\) \{\n  if \(wall\.asElement\(ROOT, cwd, 'cp', \[\]\)\.wrapped\) \{\n    const r = run\('cp', \['-R', `\$\{from\}\/\.`, to\], cwd/)
   const body = src.slice(src.indexOf('function resolveStart('), src.indexOf('// ── Сам обход'))
   assert.doesNotMatch(body, /cpSync\(/, 'resolveStart copies only through copyTree')
-  assert.equal((body.match(/copyTree\(/g) ?? []).length, 2)
+  // 969-1: three — the retired build's static, the new build's static over it, public
+  assert.equal((body.match(/copyTree\(/g) ?? []).length, 3)
 })
 t('873-2: the update\'s return runs git and the standalone copy inside an element\'s folder AS the element, as the installer does', () => {
   const src = readFileSync(join(here, '..', 'lib', 'deploy', 'node-return.cjs'), 'utf8')
