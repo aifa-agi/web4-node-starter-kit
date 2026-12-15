@@ -15,6 +15,9 @@ conversation.
 3. **Keep the file true:** what you found or decided — `npm run projects -- event {chat} found|decided "<words>"`; a step finished —
    `npm run projects -- step <step id> done --result "<what came of it>"`; the next contact — `npm run projects -- next {chat} "<the
    step>" --at "YYYY-MM-DD HH:MM"`. A matter that is not closed always holds its next time.
+   A RESULT they will come back to — a plan, a list, a comparison, a text to send, a drawing — is offered as an artifact in one line of
+   that same answer, unasked (the owner of the node, 2026-12-15); «yes» → make it as this run's task or your element's skill
+   `telegram-mini-app` says. A public artifact is rewritten only on their word, and only they open one to everybody.
 4. **Answer the person once, at the end:** the run's task names the command — `npm run projects -- reply "<your answer>" --chat <their
    Telegram chat> --open {chat}` sends it to their Telegram with a button into this matter and keeps it in this talk. Their language,
    living and short; what you looked at and what it means; at most one question. Nothing after it. A task that names no Telegram chat is
