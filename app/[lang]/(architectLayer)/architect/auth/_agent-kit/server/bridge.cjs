@@ -413,6 +413,8 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
   const assembled = agentArgs({ service, element, mode, cwd, pass, viaChannel, ultra, chosen, effort, bin, args })
   args = assembled.args
   const { model, effortArg } = assembled
+  // 971-1: the session knows its own model and effort — every answer it keeps carries them (`lib/agent-kit/run-model.cjs`)
+  env = runModel().withRunModel(env, model, effortArg)
   // 620: смена модели командой сессии — тот же разговор на другой модели. 708: продолжение — записанный разговор этой службы
   // (`--resume <номер>`); записи нет (сессия старше 708) — прежний `--continue`. Новая сессия (не рабочая) получает свой номер.
   const known = continueLast && mode !== 'work' ? resume.resumable(process.cwd(), element, cwd, ownHome) : null
@@ -541,6 +543,7 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
 // the same assembly as the face (`agentArgs`), the element's own Claude home, the wall on a server, the memory guard — and never the
 // Telegram channel: the face reads the bot. The queue, the slot and the record live in `lib/agent-kit/matter-run.cjs`.
 const matterRun = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'matter-run.cjs'))
+const runModel = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'run-model.cjs'))
 function matterLaunch(element, job) {
   if (element === MAIN_AGENT) return { ok: false, reason: 'the main agent has no matters' }
   const cwd = serviceDir(element)
@@ -562,6 +565,8 @@ function matterLaunch(element, job) {
   const ownEffort = typeof modes.launchEffort === 'function' ? modes.launchEffort(cwd) : null
   const effort = EFFORTS.includes(job.effort) ? job.effort : (ownEffort ?? DEFAULT_EFFORT)
   const assembled = agentArgs({ service: element, element, mode: 'build', cwd, pass: 'main', viaChannel: false, chosen: job.model, effort, bin, args: [], matter: true })
+  // 971-1: the run knows its own model and effort — the answer it keeps carries them (`lib/agent-kit/run-model.cjs`)
+  env = runModel().withRunModel(env, assembled.model, assembled.effortArg)
   // the matter's laws join the element's own prompt before the wall copies it into the element's folder
   let args
   try { args = matterRun().withLaws(assembled.args, job, path.join(process.cwd(), 'data', 'node', 'agent-prompts')) } catch (err) { return { ok: false, reason: `laws: ${err instanceof Error ? err.message : String(err)}` } }
