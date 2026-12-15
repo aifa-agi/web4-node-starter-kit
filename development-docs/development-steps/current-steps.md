@@ -21,11 +21,12 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 (10:47, card f150d0ef). Proven live, logs/968-g1a-live: T-G1a-1 private → the press → public by the site's public name (ru-prove.log; the one
 MISS is a guest's 401 of /api/me in the console — the same on the home page, not ours); T-G1a-3 a new matter AND an old resumed one offered
 an artifact unasked, «спасибо» — nothing. T-G1a-2: the link is in his Telegram (the summary of 11:05) — ask how its card looks.
-**FOUND LIVE, FIXED, NOT RELEASED (workshop 0e15dcb; its tests and tsc green, the whole prebuild not run):** the title drawn twice (the
+**FOUND LIVE, FIXED, IN v0.3.299 (workshop 0e15dcb; its tests and tsc green, the whole prebuild not run):** the title drawn twice (the
 agent begins a body with «# <title>»); an English artifact got the address /ru/ (the person's language instead of its words').
-**STOPPED 11:05 UTC: the node's 5-hour limit at 96 %, reset 14:30 (his wall = UTC).** He was asked to write «продолжай» after it.
-**NEXT ACTION:** 1) in the workshop `node scripts/tree-manifest.mjs` (no version), commit if it changed; `bash logs/968-release-g1a-299.sh` in the
-background (log beside it, RC line); 2) dqtfc's report → `npm run template -- taken custom dqtfc v0.3.299`, push workbench, `node
+**11:23 UTC he signed in to another Claude account himself (/login) and said «go» / «Мы продолжаем» — the work goes on (memory
+claude-second-account-rule: already said once). RELEASE v0.3.299 RUNNING since ~11:35 (logs/968-release-g1a-299.log): the two fixes +
+971's card 60/40 with its words typeset (workshop 4b4b6c5).**
+**NEXT ACTION:** 1) read RC of logs/968-release-g1a-299.log (a red guard → fix, commit, run the script again); 2) dqtfc's report → `npm run template -- taken custom dqtfc v0.3.299`, push workbench, `node
 scripts/deploy-elements.mjs dqtfc`; 3) live: the title once on both screens; the EN test artifact mxoldat2a91efb06 of the matter
 mxo7to7se38edbcb rewritten by its agent (talk.mjs say) → /en/, `prove.mjs mxo7to7se38edbcb mxoldat2a91efb06` (in sitemap.xml while public);
 4) CLOSE THE TEST: `prove.mjs mxol879ife42297c mxol9roi95f5c2b4` WITHOUT keep closes the public test page (it is PUBLIC now) and checks the
