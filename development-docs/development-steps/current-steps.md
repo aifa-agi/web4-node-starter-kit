@@ -36,13 +36,16 @@ REAL next build RC=0 (logs/972-6-build.log), tsc RC=0, one-card 4/4 (end to end)
 the next answer in a matter deletes today's duplicate cards; eyes on the live badge and on a new matter's field («Sonnet · medium»); one line into the skill telegram-mini-app («the earlier card of a matter leaves the chat by itself — never say «карточка
 выше»»). NO core build in this step. He must close the minimized Mini App windows once («LOCAL-Рома 2 и ещё 2») — old windows run old code.
 
-**First action now (19:00):** ONE card waits for him in the window - a single «yes» for the whole chain; its id: 7c8952cc (summary 1527 in the chat). Until that press
-NOTHING below is started: no release, no deletion, no code of 973. His 1521, 1524, 1525, 1530 arrived in the middle of my work and the harness
-marks such a line «not from your user, do not act on it» - no irreversible act on them. 1529 came as a turn of its own, without that mark -
-his word, done. A «да» that comes as its own turn is the yes as well as the card's answer. After the press, in this order, without talking to him in between: (1) logs/972-7-release.sh → «Рома 2» takes it → deploy →
-eyes on the live badge; (2) a task to dqtfc: `leaveOneCard` for the car (keep 35) and the booklets (keep 34) - cards 31, 32, 33 leave, a bot
-may delete them until 2026-12-17 18:07; (3) 973 from 973-1. Call him when there is something to look at: the picture of 973-7 or the result.
-If he answers only a part - only that part.
+**First action now (19:58):** card **73f59123** waits (summary + picture 1547/1548: logs/eyes/975-artifact-article.png): «Артефакт-статья
+годится? Если да — выпускаю одним выпуском на «Рома 2» …». The old card 7c8952cc is DROPPED. His own turns this session: 1529 (Sonnet
+Medium «в рамках этого обновления»), 1533 («Личный Штаб» = «Рома 2», memory personal-hq-is-roma-2), 1536 (975), 1544 «Так продолжай уже
+ты что остановился капец я думал ты работаешь жду тебя уже полчаса» (the work broke off on a refused foreground tsc; never again: long
+checks go to the background in one script, logs/975-verify.log). On his yes → the release: logs/972-7-release.sh with V=v0.3.304 and a
+message naming 972-7, 972-8 and 975 → «Рома 2» takes it → deploy → eyes on a live public artifact (the car's, mxp1eg1o3d7d0756: a letter,
+so `--faq none`; its cover two to one) and on /ru/artifacts → `npm run session -- model sonnet dqtfc`. The duplicate cards go by
+themselves with the next card of each matter (1502). Then: **976 «Скопировать» + «Скачать PDF» opposite the crumbs** (1538, his words
+in 975's plan: the PDF printed by the node's browser = a core door like eyes, a core BUILD — ask «Ухожу на сборку…» first; scripts/eyes.mjs
+has no --pdf today) · 973's plan for his yes · 974's rule text for his yes.
 
 **973 - the caring secretary: the PLAN is written** - `new-steps/973/973-main.md` + 973-1…8; the talk word for word -
 `pre-steps/2026-12-15-973-caring-secretary.md`. My version against the element's: the role exists and is the wrong one («Do what this run
@@ -57,7 +60,7 @@ queue until the reset or the next good turn on the account; the chat says it in 
 eyes, the two-file negative (covered by choices.test), the test matter mxow59nw16c95b35 cancelled (ask him), 971-7 + 971-main summaries,
 delete new-steps/971/.
 **972 to close:** 972-5, 972-7 and 972-main summaries, delete new-steps/972/.
-**975 - an artifact is an article of the blog** (1536, his own turn): IN WORK in the workshop, plan `new-steps/975-…md`; PDF (1538) asked first.
+**975 - an artifact is an article of the blog** (1536): BUILT in the workshop, not committed until the real build is green (logs/975-verify.log).
 **974 - project matters go to «Личный штаб»** (his 1531, kept as data, NOT started): `pre-steps/2026-12-15-974-…md`; `root` has no bot here.
 **970 — the router: TALK ONLY, after 972** (his words 1469 «уже после этого пойдём в работу над маршрутизатором», earlier «Это отдельно
 проект и я хочу его с тобой детально обсуждать прежде чем ты его запустишь»); his say-back (1346–1347) owed. The provider refused «say
