@@ -10,49 +10,30 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-15 10:00 UTC, by me for myself; reset before the artifact page — a new piece of work, clean window)
+## Letter to my next session (2026-12-15 ~10:50 UTC, by me for myself; reset before the release of the artifact's page — a clean window)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). AWAKE, writing (1288 at 09:54). Plain words to him, always.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). AWAKE all morning. Plain words to him, always.
 
-**Live since the night (968 C1+C2+B3+C3; 968-main «Live on dqtfc»):** the core built (3ed0b531), dqtfc on custom v0.3.297. ROMA USED THE
-FIELD himself 09:39 and 09:41: the matter's agent (Opus high) answered in 52 s in the talk AND in HIS Telegram (msg 21) — the last
-unproven part is proven; then made an artifact with 4 drawings in 2 min 46 s ($1.23). Voice: his new OpenAI key (10:20 UTC) works — spoken into the
-live field of dqtfc, the words appeared as text (door 200, no errors; not sent).
+**Live on «Рома 2» (dqtfc, custom v0.3.297):** the matter's own agent, the field with text, photo, document and — since his new OpenAI key
+(10:20 UTC) — the voice (proven: spoken into the live field, the words stood as text). He used the field himself at 09:39 and 09:41.
 
-**His 1288 (verbatim):** «Начало неплохое … –вопросы: – – правильно ли я понимаю что наша текущий архитектура позволяет для каждого чата
-внутри проектов определить свою собственную модель и её усилия? – – Правильно ли я понимаю что дефакто артефакт это кон дельный страница
-доступная по собственному адресу которая встраивается в FRAME с использованием ai-element for frame в раздел чат/вртифакт – Пожелания: – –
-мне пришлось требовать артефакт это неправильно модель должна и изначально предлагая вариант решение рекомендовать создать Artifact в
-котором будет концентрироваться технический результат взаимодействия в чате например текст, документ, медиа контент, функциональный
-инструмент. В этот раз мне пришлось просить и только потому что я знаю о чем я прошу агент не предложил это сделать. – – На странице
-артефакта нет никакого признака что этой страницы артефакта когда я перешёл по ссылке в чат я был бы не мог понять куда я попал и куда
-делась поле чата поэтому эта страница должна достаточно круглый иметь название слова артефакт как заголовок первого уровня и уже потом
-шрифт гораздо меньше название проекта. А кнопка назад должна явно называться вернуться в чат – – должна существовать кнопка открыть
-страницу которая позволит пользователю открыть страницу в отдельном окне потому что насколько я понимаю мы встраиваем артефакт как
-внешнюю страницу, на пустят по крайней мере так должно было бы быть. – – В одном уровне должна быть кнопка скопировать – – и видимо в этой
-же панели управления должно быть кнопка сделать публичным?» (1289 — a photo of 02:10, the old screen; its labels are English «Steps»:
-his Mini App opens under /en — check.)
+**968-G1a-1, the artifact's own page — BUILT AND PROVEN ON THE STAND, NOT RELEASED.** His wishes 1288 and 1295 verbatim, the plan, «As built»
+and the tests: 968-main, G1a-1. His yes to build it: 1307 «Отлично! Движемся поэтапно.» The workshop (data/workshop/
+fractera-custom-item-starter, main, a52ee7b, not pushed): every guard RC=0, the stand 45/45 (private → his press →
+public → closed again). The core's part is committed (b5338cb3: matter.md, two shared skills).
+**ASKED HIM (10:46 UTC, Telegram 1311–1314 with three live screens; card f150d0ef with a field):** «выпускаю новой версией шаблона и ставлю
+на «Рома 2»?» Told him: the Mini App keeps the screen, «Открыть» leads to the site's page; GPS is taken out of public photos; Russian is
+closed to search engines on «Рома 2»; NOT proven yet — the agent's offer and the card in a real Telegram.
 
-**My answer (to 1288), what I promised:** a SCREEN first, then the build. The page: big «Артефакт», small the matter's name, back =
-«Вернуться в чат», one panel «Открыть · Скопировать · Сделать публичным»; copy = the artifact's text, a public one also «Скопировать
-ссылку»; private by default, the talk never public; artifacts move to the element's SITE `/<lang>/artifacts/<id>` (agreed 1168–1169,
-968-main G1a — read it whole first). ASKED: public per artifact (my pick) or per matter — his answer pending; per artifact until he says.
-
-**His 1295 (10:00 UTC) — plan first: the new entities, then what makes it work; a public artifact is made for search and for a link that
-looks good in Telegram (title, description, snippet).** DONE: the plan = 968-main G1a-1 (whole, with tests T-G1a-1…3), the screens
-logs/968-g1a-bench (build.mjs, tw.mjs, shot.mjs, tg-card.mjs; render-pic.mjs = the renderer's change). **HIS YES — 1307 (10:18 UTC), on the plan, the screens and the
-order «first the artifact's page, then the router»: «Отлично! Движемся поэтапно.»** Card 4dcd21fb closed. NO release and NO deploy of
-dqtfc without his separate yes (I told him so, 1308).
-**G1a-1 BUILT in the workshop (uncommitted until the stand is green; 10:38 UTC), points (a)–(i):** the store `tg_artifact_pages`
-(description, lang, public_at — a table, not columns: two executors create it) · lib/artifacts/{public.ts,text.mjs,picture.mjs} · the branch
-`(publicLayer)/artifacts/` (page, index.md, snippet.png, READMEs) · components/artifacts (card, use-copy) · the Mini App's screen with the
-panel · `tg/api/artifact` GET ?id, POST {id, public} (only from a page: Origin) · the media route (public pictures re-drawn without EXIF/GPS)
-· renderSnippet `picture` · sitemap, llms · `projects artifact --description` · a clock keeps the chosen model · the offer in every run's task,
-matter.md, skills (proactivity + use-route-parameters sources in the core, uncommitted there too).
-**My design change to tell him:** inside Telegram the artifact stays a SCREEN of the Mini App (with ☰), «Открыть» leads to its own page on the
-site; one page for both would flash the site's header in Telegram. **Stand:** logs/968-g1a-bench/stand (build.sh, run.sh → seed.mjs,
-prove.mjs; ports 4996/4997; `server.pid`). **Then:** look at its screenshots → prebuild in the background → commit → the live screen to him
-→ ask for the release and the deploy of «Рома 2» (one question) → T-G1a-1…3 live. Open: (j) his Mini App in English.
+**NEXT ACTION, on his yes to the release and the deploy:** 1) `node scripts/tree-manifest.mjs v0.3.298` in the workshop, commit, the prebuild
+in the background (RC=0); 2) `bash logs/968-release-g1a.sh` (release custom v0.3.298, pin, workbench, the offer to dqtfc — its agent
+merges); 3) `npm run template -- taken custom dqtfc v0.3.298`, push workbench, `node scripts/deploy-elements.mjs dqtfc` in the background;
+4) live: T-G1a-1 (prove.mjs's checks by the public name https://dqtfc.throughsongs.com — HIS artifact with 4 drawings is private there,
+born without a description: never open it for him), T-G1a-2 (a link of a TEST artifact in a test chat: Telegram's own preview looked at),
+T-G1a-3 (the agent offers: a new matter and an OLD one); 5) the live screen to him, then 970. He said nothing yet → do not release; write (j) in the core (code and test only, no build) and wait for him.
+- Tell him at the proof: on «Рома 2» Russian is CLOSED to search engines (its sitemap holds /en only) — the window says it honestly; to
+  be found by Google he opens the language in the site's settings (CONFIG, the whole project) — his decision, offer it.
+- (j) his Mini App in English: cause and the exact fix for the next core build — 968-main, «As built».
 
 **970 — the router of matters (Roma 1303, 10:06 UTC), a SEPARATE step, under discussion, after G1a-1:** one phrase in the element's main
 feed about two matters → a card per matter (name, description, the artifact's picture, «Перейти в чат») and «если неправильно, уточни».

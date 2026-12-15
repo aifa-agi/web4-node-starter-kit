@@ -517,6 +517,20 @@ store (it keeps today's alarm road, guarded by C3).
   оптимизированной для поискового продвижения то есть должен существовать сниппет, заголовок описание потому что если пользователь
   будет делиться ссылкой это должен быть красивой с снимок например в ленте Telegram который хочется открыть у которого из названия
   понятно про что это.» The screens: logs/968-g1a-bench (1-private, 2-ask, 3-public, 3b-menu, 4-guest, 5-telegram).
+  The wishes this substep answers —
+  **His 1288 (verbatim):** «Начало неплохое … –вопросы: – – правильно ли я понимаю что наша текущий архитектура позволяет для каждого чата
+  внутри проектов определить свою собственную модель и её усилия? – – Правильно ли я понимаю что дефакто артефакт это кон дельный страница
+  доступная по собственному адресу которая встраивается в FRAME с использованием ai-element for frame в раздел чат/вртифакт – Пожелания: – –
+  мне пришлось требовать артефакт это неправильно модель должна и изначально предлагая вариант решение рекомендовать создать Artifact в
+  котором будет концентрироваться технический результат взаимодействия в чате например текст, документ, медиа контент, функциональный
+  инструмент. В этот раз мне пришлось просить и только потому что я знаю о чем я прошу агент не предложил это сделать. – – На странице
+  артефакта нет никакого признака что этой страницы артефакта когда я перешёл по ссылке в чат я был бы не мог понять куда я попал и куда
+  делась поле чата поэтому эта страница должна достаточно круглый иметь название слова артефакт как заголовок первого уровня и уже потом
+  шрифт гораздо меньше название проекта. А кнопка назад должна явно называться вернуться в чат – – должна существовать кнопка открыть
+  страницу которая позволит пользователю открыть страницу в отдельном окне потому что насколько я понимаю мы встраиваем артефакт как
+  внешнюю страницу, на пустят по крайней мере так должно было бы быть. – – В одном уровне должна быть кнопка скопировать – – и видимо в этой
+  же панели управления должно быть кнопка сделать публичным?» (1289 — a photo of 02:10, the old screen; its labels are English «Steps»:
+  his Mini App opens under /en — check.)
   **New entities (five; no new store):**
   1. the branch `app/[lang]/(publicLayer)/artifacts/` — `[id]/page.tsx` and `[id]/snippet.png/route.ts`, a twin `[id]/index.md`; its
      three folders with READMEs and its own README (1169); lines of `check-routes.mjs`.
@@ -746,7 +760,7 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   doubled string → refused, no version; the brief names the artifact's id and v2; its address shows v2 and the versions, `…/v/1` shows
   v1; made public → its text is in the page's HTML for a visitor with no session · negative control: today's `--id` write leaves no v1
   (shown in the test, not shipped); a private artifact's address with no session → none of its text in the HTML, the door 401.
-- [ ] T-G1a-1 page: public → `curl` with no session shows its text, title, description, og:image in the HTML and 200 for the snippet
+- [~] T-G1a-1 (the stand ✅ 2026-12-15 10:43, logs/968-g1a-bench/stand/prove.log, 45/45 with every negative; live on dqtfc after his yes) page: public → `curl` with no session shows its text, title, description, og:image in the HTML and 200 for the snippet
   and its picture; the address is in sitemap.xml · negative: private → none of its words (the title too) in the HTML, the picture 404,
   the door 401, not in the sitemap; public → private → all of it again.
 - [ ] T-G1a-2 share: the link sent by a test bot → Telegram's own preview carries the title, description and picture (the message's
