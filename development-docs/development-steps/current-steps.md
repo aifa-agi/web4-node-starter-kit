@@ -25,8 +25,8 @@ before-a-build — a row «behind the Cloudflare copy»; use-testing — a stand
 (967, 969-1, (j), 3c0df30b, the custom pins) — offer it to Roma with its card when the talk allows (rule: a release is never held back).
 
 **971 — THE SHAPE IS AGREED IN TALK; 12:40 UTC asked him «Всё сходится?» on the eight numbered blocks (his 1369, my 1372–1374,
-one-card.png; no skill — a script + a README; 1375: 📅 before line 2; 1380: the head lines never wrap — asked «А или Б?» on the path
-fit, path-375.png); his yes → ITS PLAN for his yes.** Everything verbatim + mocks + measurements:
+one-card.png; no skill — a script + a README; 1375: 📅 before line 2; 1380: the head lines never wrap; 1391 «Б» — a cut path drops the
+section's name first, fit-path.mjs); NEXT ACTION: ITS PLAN for his yes (told him 14:49).** Everything verbatim + mocks + measurements:
 pre-steps/2026-12-15-971-matter-cover.md (his 1322–1365). In short:
 - The cover: a drawn scheme, never a person's photo, one standard (logs/971-covers/draw.mjs = the style, light palette; the rule —
   logs/971-covers/probe/rule2.md, its line «draw the topic, never the channel»). Drawn at the matter's birth (after its first answer — never
