@@ -28,6 +28,17 @@ delay (a sick heart — «звони 112 сейчас» in the first line, no ca
 Asked: **«Я бы начал с роли и срочности. Руку «писать и звонить людям» сделал бы следом, отправка только с твоим «да». Такой порядок тебе
 подходит?» — his answer decides.**
 
+## The talk goes on
+
+- **1519 (18:49), his correction, verbatim:** «Подожди пример со здоровьем вообще не бери в расчёт это я просто хотел агента показать что у
+  всего есть разные срочности есть вещи которые даже в этом году решать необязательно а есть вещи на которые у нас есть несколько секунд
+  это всё о чем следует знать то что касается здоровья агент и так всегда правильно отвечает это настройки модели» → no health case in the
+  design or its proof; the thing is the SCALE OF URGENCY, from seconds to «not even this year».
+- **My say-back (1520, 18:5x):** the agent itself puts a matter on that scale, and the time AND the question of the next contact come from
+  it (the car on the parking lot — in 20 minutes, «дозвонился до Эдуарда?»; the booklets — tomorrow when the printer opens; a domain that
+  ends in March — in February, never earlier); in doubt between two terms it takes the nearer and says why in one phrase; his correction is
+  remembered. Asked: «Начинаю с роли и этой шкалы, руку … беру следом. Так?»
+
 ## Where it would live (measured by reading, not decided)
 
 - The laws an agent reads: the core's `lib/agent-kit/matter.md` (the executor of a matter; a conversation keeps the system prompt it was
@@ -42,5 +53,5 @@ Asked: **«Я бы начал с роли и срочности. Руку «пи
 - Skills looked at (`skills_find`, two searches): the checked catalog has no «caring secretary»; the nearest by its method —
   anthropics/knowledge-work-plugins@incident-response (severity classes with their response times, Apache-2.0) and
   coreyhaines31/marketingskills@cold-email (how to write to a person so they answer, MIT).
-- The proof to build first: three stories run through the real agent (Haiku and Opus) — Eduard, the heart, the booklets — and what each
-  answered: the first line, the time of the next contact with its reason, the question asked, plan B.
+- The proof to build first: three stories run through the real agent (Haiku and Opus) — Eduard, the booklets, a domain that ends in March —
+  and what each answered: the time of the next contact with its reason, the question asked (the first unconfirmed step), plan B.

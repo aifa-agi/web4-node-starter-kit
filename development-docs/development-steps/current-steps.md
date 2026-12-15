@@ -38,8 +38,10 @@ live badge; one line into the skill telegram-mini-app («the earlier card of a m
 
 **973 — the caring secretary (his question through «Рома 2», 18:40): a TALK, nothing built.** His words, the element's opinion, my answer
 1518 and where it would live — `pre-steps/2026-12-15-973-caring-secretary.md`. Asked: «начал бы с роли и срочности, руку «писать и звонить
-людям» следом — такой порядок тебе подходит?» **His answer decides; then a plan with substeps, the three stories (Eduard, the heart, the
-booklets) as the proof.** dqtfc was answered (it builds nothing). It moved the car's contact to today 19:15 itself.
+людям» следом — такой порядок тебе подходит?»; 1519 (18:49) «пример со здоровьем вообще не бери в расчёт … у всего есть разные срочности
+есть вещи которые даже в этом году решать необязательно а есть вещи на которые у нас есть несколько секунд» → my 1520: the scale of
+urgency gives the time and the question; asked again «Так?». **His answer decides; then a plan with substeps, three stories (Eduard, the
+booklets, a domain that ends in March — NO health) as the proof.** dqtfc was answered (it builds nothing). It moved the car's contact to today 19:15 itself.
 **Not asked again:** deleting today's duplicates at once (asked 1513–1515, no answer) — the first new card of each matter removes them.
 
 **972-6 the silent limit — CANCELLED by him (1509), kept in BACKLOG.md** with my design (a run refused by the limit waits in the core's
