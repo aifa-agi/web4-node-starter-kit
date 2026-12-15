@@ -34,3 +34,15 @@ reads, were English - no defect, nothing to change in stepTask.
    whole project · ☐ Haiku in the chat, Opus on the card · ☐ the snippet not drawn · ☐ time, tokens and strength) + ✅ one phrase → two
    matters works; each with «Понял» and «Будет»; asked «Всё верно? Тогда беру в работу.» **His answer = the approval of the plan.**
    My promise in item 7: ONE release and ONE core build for all of it, the proofs without a model.
+
+5. **1509 (18:32)** «Подожди я от неё предыдущее задание потому что единственная проблема которая сейчас себя проявляет по факту это только
+   отсутствие картинки в сниппет по прошествии какого-то времени все в принципе стало работать у меня щас из всего предыдущего сообщения
+   отмечает две вещи: – отсутствие картинки в Сниппет – в артефакт сложно понять в каком я нахожусь в режиме в приватном или в публичную
+   добавь бейдж пусть он явно подсвечивает цветной зелёный публичный оранжевый приватный» - photo: the car's artifact «Текст для Эдуарда»,
+   public, its state a grey line «Публичный · …/artifacts/mx…». **The checklist of seven is CANCELLED by him; two things stay.**
+   *Found:* the covers of both matters were refused by the limit at 18:08; `needsCover` asks again only with an answer an hour later
+   (covers.mjs ASK_AGAIN_S), so his 18:30 answer asked for none.
+6. **1510 (18:33)** «И как я тебе сказал сейчас моя лента представляет себя бесконечную череду карточек вообще непонятно зачем оно нужна ты
+   мне просто скажи ты можешь удалять сам те сообщения которые дублируются?» - answered: yes, within 48 hours, the answers stay inside the
+   matter. **THREE things now:** (1) one card per matter, (2) the picture, (3) the badge green/orange, its screenshot before the release.
+   Asked: «Удалить уже накопившиеся дубли прямо сейчас?» (a deletion in his chat - only on his yes).
