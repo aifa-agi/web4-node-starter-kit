@@ -17,7 +17,7 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Live since the night (968 C1+C2+B3+C3; 968-main «Live on dqtfc»):** the core built (3ed0b531), dqtfc on custom v0.3.297. ROMA USED THE
 FIELD himself 09:39 and 09:41: the matter's agent (Opus high) answered in 52 s in the talk AND in HIS Telegram (msg 21) — the last
 unproven part is proven; then made an artifact with 4 drawings in 2 min 46 s ($1.23). Voice: the node's OpenAI key is refused (401); the
-form for a new key waits for him (card 8a11968e) → then `node logs/968-live-bench.mjs <matter url> voice logs/968-b3-bench/real.wav`.
+form for a new key waits for him (card fbfe804e, queued behind the plan card 4dcd21fb) → then `node logs/968-live-bench.mjs <matter url> voice logs/968-b3-bench/real.wav`.
 
 **His 1288 (verbatim):** «Начало неплохое … –вопросы: – – правильно ли я понимаю что наша текущий архитектура позволяет для каждого чата
 внутри проектов определить свою собственную модель и её усилия? – – Правильно ли я понимаю что дефакто артефакт это кон дельный страница
@@ -40,7 +40,7 @@ his Mini App opens under /en — check.)
 
 **His 1295 (10:00 UTC) — plan first: the new entities, then what makes it work; a public artifact is made for search and for a link that
 looks good in Telegram (title, description, snippet).** DONE: the plan = 968-main G1a-1 (whole, with tests T-G1a-1…3), the screens
-logs/968-g1a-bench (build.mjs, tw.mjs, shot.mjs, tg-card.mjs; render-pic.mjs = the renderer's change). **NEXT ACTION:** his yes to the
+logs/968-g1a-bench (build.mjs, tw.mjs, shot.mjs, tg-card.mjs; render-pic.mjs = the renderer's change). **NEXT ACTION:** his yes (card 4dcd21fb) to the
 screens and the plan (a card) → G1a-1 in its order, in the workshop data/workshop/fractera-custom-item-starter. Both fixes found on
 15 Dec (the agent offers; a clock's run keeps the model) are its points (h) and (i).
 Then: C4 (slots), T-C2/T-C3 live, root + other custom elements take the version, the Fractera release for the servers (the wall with a
