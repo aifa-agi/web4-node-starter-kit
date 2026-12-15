@@ -33,7 +33,10 @@ clean conversation 041fe346. A walled/other-account trap to remember.
 (main + 972-1…5; his words verbatim in main §1; mocks logs/972-start-choice/{start-choice,sheet,many}.png). Told him (1460, 1464): A
 now — web_app buttons «<emoji> <title> — уточнить» open a ONE-message Mini App window (retold matter, «В работу / Позже / Обсудить»,
 recommended one blue, «Позже» unfolds the six 967 times); B (our own Telegram channel instead of the official plugin, presses in chat)
-is a separate step of days. KEY FACT: the official plugin (~/.claude/plugins/cache/claude-plugins-official/telegram/0.0.7/server.ts
+is a separate step. 16:42 Roma 1465 doubted («сползаешь в решении которые тебе понятное … плагин может оказаться … более лёгким»)
+→ checked: code.claude.com/docs/en/channels-reference — channels are a research preview, only allowlisted ones (Telegram, Discord,
+iMessage) register; a custom or forked channel needs `--dangerously-load-development-channels` with a confirmation at every start
+(dev/test only) → B is not acceptable for live elements until Anthropic opens channels; told him (1466). KEY FACT: the official plugin (~/.claude/plugins/cache/claude-plugins-official/telegram/0.0.7/server.ts
 l. 738) drops every inline callback except perm:*; `why: 'step'` exists in the template's dispatch.mjs and the core's matter-run.cjs
 but NOTHING sends it — 972-3 builds the sender. NO core build for 972; one template release (v0.3.302) carrying 160112b.
 **First action:** tell Roma one line «пошёл в код 972-1», load the interface skills (interface-design, use-primitives, use-shadcn)

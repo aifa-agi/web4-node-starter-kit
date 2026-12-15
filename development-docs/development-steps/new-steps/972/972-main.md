@@ -16,7 +16,8 @@ Address: the custom template's workshop (main → one release with the held v0.3
 - **1440:** «именно так я это и видел. В работу». **The blocker (my check):** the official Telegram plugin (server.ts l. 738) answers and
   drops every inline press but its own `perm:*`; one poller per bot → nobody hears an inline press. **1446:** «вывести Telegram
   приложение в котором нет ничего кроме этого одного единственного сообщения … Мне кажется это простое и понятное решение» = web_app
-  buttons opening a one-message window.
+  buttons opening a one-message window. **1465** (doubt) → checked the primary source: Claude Code channels are a research preview,
+  only allowlisted channels register; a forked plugin needs `--dangerously-load-development-channels` (dev only) → B waits for Anthropic.
 - **1442 (several troubles in one phrase):** «Нужно сходить в магазин купить хлеб молоко сметану, да обратном пути заехать в типографию
   заказать буклеты и посмотреть что там барахлит в машине». **1456:** «ты здесь увидел один ответ и два дела … для каждого из ответов …
   кнопку … уточнить подробности? Пользователь нажимает … открываются окно в нём переработанный Самаре этого вопроса и три варианта ответа
