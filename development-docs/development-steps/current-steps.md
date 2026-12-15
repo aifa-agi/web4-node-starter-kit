@@ -40,16 +40,15 @@ his Mini App opens under /en — check.)
 
 **His 1295 (10:00 UTC) — plan first: the new entities, then what makes it work; a public artifact is made for search and for a link that
 looks good in Telegram (title, description, snippet).** DONE: the plan = 968-main G1a-1 (whole, with tests T-G1a-1…3), the screens
-logs/968-g1a-bench (build.mjs, tw.mjs, shot.mjs, tg-card.mjs; render-pic.mjs = the renderer's change). **NEXT ACTION:** his yes (card 4dcd21fb) to the
-screens and the plan (a card) → G1a-1 in its order, in the workshop data/workshop/fractera-custom-item-starter. Both fixes found on
-15 Dec (the agent offers; a clock's run keeps the model) are its points (h) and (i).
-Then: C4 (slots), T-C2/T-C3 live, root + other custom elements take the version, the Fractera release for the servers (the wall with a
-headless run unproven there).
+logs/968-g1a-bench (build.mjs, tw.mjs, shot.mjs, tg-card.mjs; render-pic.mjs = the renderer's change). **HIS YES — 1307 (10:18 UTC), on the plan, the screens and the
+order «first the artifact's page, then the router»: «Отлично! Движемся поэтапно.»** Card 4dcd21fb closed. **NOW:** G1a-1 in its order, in
+the workshop data/workshop/fractera-custom-item-starter; a live screen of the bench to him when it works; NO release and NO deploy of
+dqtfc without his separate yes. Both fixes found on 15 Dec (the agent offers; a clock's run keeps the model) are its points (h) and (i).
 
 **970 — the router of matters (Roma 1303, 10:06 UTC), a SEPARATE step, under discussion, after G1a-1:** one phrase in the element's main
 feed about two matters → a card per matter (name, description, the artifact's picture, «Перейти в чат») and «если неправильно, уточни».
 Words, facts, probes, mock: pre-steps/2026-12-15-970-matter-router.md. Asked him: a surely known matter hears its words at once (my
-pick) or after his press; no plan and no code before he has talked it over. 1303 is NOT his yes to G1a-1: that is the card 4dcd21fb.
+pick) or after his press; no plan and no code before he has talked it over. 1307 «Отлично!» answers it too, but names no choice: say my pick again in its plan.
 
 **Open threads:** root + other custom elements take v0.3.295 (next offer); servers get 969-1 with the next Fractera release (1.3.44 also
 waits: 967) · notice-talk.cjs waits for a core build (rides C's) · the live photo proof on «Рома 2» (checklist l27d02ffc step 2) · 965
