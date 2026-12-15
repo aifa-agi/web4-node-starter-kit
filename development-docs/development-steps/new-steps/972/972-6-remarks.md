@@ -46,3 +46,13 @@ reads, were English - no defect, nothing to change in stepTask.
    мне просто скажи ты можешь удалять сам те сообщения которые дублируются?» - answered: yes, within 48 hours, the answers stay inside the
    matter. **THREE things now:** (1) one card per matter, (2) the picture, (3) the badge green/orange, its screenshot before the release.
    Asked: «Удалить уже накопившиеся дубли прямо сейчас?» (a deletion in his chat - only on his yes).
+
+7. **1512 (18:33)** «Даже ты мне сказал что карточки не были нарисованы только потому что у меня кончился лимит. Ну и что это же не
+   оправдание сейчас у меня лимит есть я продолжаю общение а карточке всё равно не рисуется значит если мы попали в такую ситуацию значит
+   карточки должны на любом следующем шаге проверить существуют или нет картинки а потом отрисовать верно?» - **his rule, taken as it is:
+   at EVERY next step of a matter check whether the picture exists, and draw it when it does not** (my «once an hour» goes).
+   *Done at once (18:35-18:36):* a one-off task to dqtfc asked both covers again: the car (card 35) and the booklets (card 34) drawn by
+   Opus, ~30 s, $0.5 each; I looked at both; the public artifact mxp1eg1o3d7d0756's snippet.png shows the car too.
+   *Found on the way:* the link picture's address `snippet.png?v=<artifact.updated_at>` (app artifacts/[id]/page.tsx:31) does not change
+   when the COVER arrives later, and the public page is not drawn anew then - a messenger that saw the link before keeps the picture-less
+   preview. Fix with the rest: v = the newer of the two stamps, the page refreshed when a cover is kept.
