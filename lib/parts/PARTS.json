@@ -901,11 +901,11 @@
         "en": "Design artifact",
         "ru": "Артефакт дизайна"
       },
-      "version": "1.0.1",
+      "version": "1.0.2",
       "parts": [
         {
           "id": "tool-artifact-markdown",
-          "version": "1.0.1"
+          "version": "1.1.0"
         }
       ],
       "scope": "any",
@@ -953,14 +953,14 @@
         "en": "Markdown artifact",
         "ru": "Артефакт Markdown"
       },
-      "version": "1.0.1",
+      "version": "1.1.0",
       "parts": [],
       "scope": "any",
       "what": {
         "en": "Draws the result of a case as a document: headings, paragraphs, lists with task boxes, quotes, tables, plain code listings, links and pictures of the element's own storage. The kit's first artifact kind — the page a file of the Mini App's Projects opens under «Артефакты».",
         "ru": "Рисует итог дела документом: заголовки, абзацы, списки с галочками задач, цитаты, таблицы, простые блоки кода, ссылки и картинки из собственного хранилища элемента. Первый вид артефакта в комплекте — страница, которую файл Проектов мини-приложения открывает под «Артефакты»."
       },
-      "how": "Its default export takes the props every artifact tool takes: { artifact: { id, tool, version, title, body, updatedAt }, lang, mediaUrl?, className? }. The body is Markdown (GitHub flavour, remark-gfm); a picture is written as ![words](media:<the storage's id>) and drawn from mediaUrl(id) — the element's own locked door, so the tool never knows the storage. Raw HTML is dropped, an address other than http(s), mail, phone, this site's own path or media: becomes empty, a picture of another site is never loaded — its words stay. Text goes through the project's primitives (H2–H4, P, Table, Checkbox, Separator), so the owner's palette and type scale reach it. Not used by anything yet but the custom template's Projects.",
+      "how": "Its default export takes the props every artifact tool takes: { artifact: { id, tool, version, title, body, updatedAt }, lang, mediaUrl?, className?, article? }. `article` draws it as the text of a page of its own: sections are h2, their parts h3, each with the address `headingsOf(body)` (types/artifact-markdown.ts) gives a table of contents. The body is Markdown (GitHub flavour, remark-gfm); a picture is written as ![words](media:<the storage's id>) and drawn from mediaUrl(id) — the element's own locked door, so the tool never knows the storage. Raw HTML is dropped, an address other than http(s), mail, phone, this site's own path or media: becomes empty, a picture of another site is never loaded — its words stay. Text goes through the project's primitives (H2–H4, P, Table, Checkbox, Separator), so the owner's palette and type scale reach it. Not used by anything yet but the custom template's Projects.",
       "words": {
         "en": [
           "artifact-markdown",
@@ -992,7 +992,7 @@
         "components/ui/typography",
         "lib/utils"
       ],
-      "bodyHash": "2abf80ef47f400ed"
+      "bodyHash": "f19fb9628fa83779"
     },
     {
       "id": "tool-block-task",

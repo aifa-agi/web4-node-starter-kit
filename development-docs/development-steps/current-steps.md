@@ -36,23 +36,22 @@ REAL next build RC=0 (logs/972-6-build.log), tsc RC=0, one-card 4/4 (end to end)
 the next answer in a matter deletes today's duplicate cards; eyes on the live badge and on a new matter's field («Sonnet · medium»); one line into the skill telegram-mini-app («the earlier card of a matter leaves the chat by itself — never say «карточка
 выше»»). NO core build in this step. He must close the minimized Mini App windows once («LOCAL-Рома 2 и ещё 2») — old windows run old code.
 
-**First action now (20:08):** his «yes» (card b39bf21e, 20:00, in the card's window) = the CORE BUILD for the PDF, after the code is checked.
-Card 73f59123 («годится?») — the old task was cancelled by the person (19:56); his 1551 instead: «На первом экране в правом углу на одном
-уровне с хлебными крошками я требовала тебя разместить кнопку скачать PDF формате A4 то есть по сути копия широкой версии– где?» → **976**
-built: core `scripts/print.mjs` (Playwright, A4, 1280 px layout, screen design; hides fixed layers, `data-quick-nav`, `data-awaiting-start`,
-`[data-print="hide"]`), core door `app/api/node/print` (the eyes' rules: own key, own path; in `lib/node/element-doors.mjs` and
-`scripts/node-key-split.test.mjs`); template `[id]/page.pdf/route.ts` (asks the door, keeps the sheet in SERVICE_DATA_DIR/artifact-pdf,
-`pdfKeep`), «Скачать PDF» opposite the crumbs (PageHeader `aside`, StandardContentPage `crumbsAside`). Proven by hand: print.mjs on the
-live car artifact → A4 2 pages 186 KB, the owner's strip gone; a 404 page → PRINT_FAILED, no file.
-**Running (20:07):** core prebuild → logs/976-core-prebuild.log (RC line at its end); template checks + real build → logs/975-verify.log.
-**Then, in this order:** (1) both green → commit the workshop (975 + 976) and the core (explicit paths: scripts/print.mjs,
-app/api/node/print, lib/node/element-doors.mjs, scripts/node-key-split.test.mjs, _tools/artifact-markdown, _tools/artifact-design/tool.json,
-_tools/TOOLS.json, lib/parts/PARTS.json, scripts/artifact-markdown.test.mjs, docs); (2) `bash logs/972-7-release.sh` (v0.3.304, its message
-names 972-7, 972-8, 975, 976) → `npm run template -- taken custom dqtfc v0.3.304` → push workbench → `node scripts/deploy-elements.mjs dqtfc`
-in the background, wait logs/deploy-state.json running:false; (3) the letter, then the core build `node scripts/spawn-free.mjs scripts/serve.mjs
-rebuild` (it stops me; I come back with «the core build has finished»); (4) live: GET http://localhost:24692/ru/artifacts/mxp1eg1o3d7d0756/page.pdf
-→ %PDF, A4; eyes on the page (crumbs + «Скачать PDF», cover); /ru/artifacts list; `npm run session -- model sonnet dqtfc`; a picture to him.
-The core change reaches his servers only with the next Fractera release (open thread). Then 973's plan and 974's rule for his yes.
+**First action now (20:16) — after the core build returns:** his word in the terminal 20:12 «давай, выпускай и уходи на сборку» (and the
+card b39bf21e «yes»). **1558 (20:15): «Продолжай без остановки не ищи и не спрашивай меня я без связи»** — go through to the live proof
+alone, ONE Telegram message at the end (the picture + the PDF), no card, no question. DONE: template **custom v0.3.304** released (workshop d9ca78d: 975 + 976; a2b24cf 972-8; 3c70ea5 972-7), pinned in the
+core **bf28dd69**, pushed to workbench, offered to «Рома 2» — its agent took the 67 paths at 20:14 («No overlaps»). The core's own work
+(976 printer: scripts/print.mjs, app/api/node/print, lib/node/element-doors.mjs, scripts/node-key-split.test.mjs; the tools
+artifact-markdown 1.1.0, artifact-design 1.0.2, _tools/TOOLS.json, lib/parts/PARTS.json, scripts/artifact-markdown.test.mjs) is committed
+right before the build. Proofs so far: the template's whole prebuild RC=0 and a REAL next build RC=0 (logs/975-verify.log, 975-build.log);
+print.mjs on the live car page → A4, 2 pages, the owner's strip gone; 404 → PRINT_FAILED.
+**Next, in order:** (1) `npm run serve:status`; (2) when «Рома 2» reported its take: `npm run template -- taken custom dqtfc v0.3.304`, then
+`node scripts/deploy-elements.mjs dqtfc` in the background, wait logs/deploy-state.json running:false (a failure: grep «Failed to collect»
+in logs/deploy.log); (3) LIVE: `curl -s -o x.pdf -w "%{http_code} %{content_type}" http://localhost:24692/ru/artifacts/mxp1eg1o3d7d0756/page.pdf`
+→ 200 application/pdf, A4 MediaBox 595.92×842.88 (sips → png, look); a private artifact's page.pdf → 404; curl the core door with no key →
+401; eyes on the page (crumbs + «Скачать PDF» right, cover 2:1 only if its matter has a cover), /ru/artifacts, /ru/artifacts/index.md;
+(4) `npm run session -- model sonnet dqtfc`; (5) Telegram: one message with the picture of the live page and the PDF itself as a file; then
+the summaries (972-7, 972-8, 975, 976) and the next: 973's plan for his yes, 974's rule. The core change reaches his servers only with the
+next Fractera release (open thread).
 
 **973 - the caring secretary: the PLAN is written** - `new-steps/973/973-main.md` + 973-1…8; the talk word for word -
 `pre-steps/2026-12-15-973-caring-secretary.md`. My version against the element's: the role exists and is the wrong one («Do what this run
