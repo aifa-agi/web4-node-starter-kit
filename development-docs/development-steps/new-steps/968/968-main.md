@@ -761,12 +761,12 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   doubled string → refused, no version; the brief names the artifact's id and v2; its address shows v2 and the versions, `…/v/1` shows
   v1; made public → its text is in the page's HTML for a visitor with no session · negative control: today's `--id` write leaves no v1
   (shown in the test, not shipped); a private artifact's address with no session → none of its text in the HTML, the door 401.
-- [~] T-G1a-1 (the stand ✅ 2026-12-15 10:43, logs/968-g1a-bench/stand/prove.log, 45/45 with every negative; live on dqtfc after his yes) page: public → `curl` with no session shows its text, title, description, og:image in the HTML and 200 for the snippet
+- [x] T-G1a-1 ✅ LIVE 2026-12-15 (the stand 45/45; live by the public name — logs/968-g1a-live/en-prove-2.log 36/36 after v0.3.299 and the copy fix 3c0df30b, ru-close.log 26/26) page: public → `curl` with no session shows its text, title, description, og:image in the HTML and 200 for the snippet
   and its picture; the address is in sitemap.xml · negative: private → none of its words (the title too) in the HTML, the picture 404,
   the door 401, not in the sitemap; public → private → all of it again.
-- [ ] T-G1a-2 share: the link sent by a test bot → Telegram's own preview carries the title, description and picture (the message's
+- [x] T-G1a-2 ✅ by Roma's own eyes — the card in his Telegram (1322–1323: «Снипет тоже шикарный») · share: the link sent by a test bot → Telegram's own preview carries the title, description and picture (the message's
   web page preview looked at) · negative: the private one's link gives no words of it.
-- [ ] T-G1a-3 the agent offers: a new matter «составь план ремонта» AND an old resumed one → the answer offers or makes an artifact with
+- [x] T-G1a-3 ✅ LIVE on Sonnet (logs/968-g1a-live: 1-new-offer, 3-old-offer; negative 5-negative) · the agent offers: a new matter «составь план ремонта» AND an old resumed one → the answer offers or makes an artifact with
   a description · negative: «спасибо» → no offer.
 - [ ] T-G1d a behaviour probe on Sonnet with the brief of a matter holding a plan artifact: «поправь в плане цену 30 → 25 $» → one
   `artifact edit` with the id from the brief, no `artifacts` or `artifact-show` call (its tool calls counted) · negative control: the

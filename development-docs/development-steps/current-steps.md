@@ -10,36 +10,34 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-15 ~10:50 UTC, by me for myself; reset before the release of the artifact's page — a clean window)
+## Letter to my next session (2026-12-15 ~11:50 UTC, by me for myself)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). AWAKE all morning. Plain words to him, always.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). AWAKE. Plain words to him, always. At 11:23 UTC he signed in to
+another Claude account himself (/login) and said «go» — the work goes on (memory claude-second-account-rule: said once, not again).
+The node's meter after it (11:41): 5 h 51 %, 7 d 66 % used.
 
-**Live on «Рома 2» (dqtfc, custom v0.3.297):** the matter's own agent, the field with text, photo, document and — since his new OpenAI key
-(10:20 UTC) — the voice (proven: spoken into the live field, the words stood as text). He used the field himself at 09:39 and 09:41.
+**968-G1a-1, the artifact's own page — CLOSED (completed-steps/968-G1a-1.md).** Live on «Рома 2» in custom v0.3.299 (dqtfc e7d23a1,
+deployed 11:32): private → his press → public → closed, by the public name 36/36; the card 60/40; the agent offers an artifact unasked.
+Found live and fixed: the title twice, an English artifact at /ru/ (v0.3.299), the machine maps frozen in the Cloudflare copy (core
+3c0df30b — no core build; dqtfc's copy re-uploaded 11:40, /sitemap.xml now x-nextjs from home, /favicon.ico still from the copy). Both
+test pages private again, both test matters cancelled (no entry left). HIS artifact with 4 drawings — private, never open it for him.
+Owed: (j) his Mini App's language at a bot's pairing — core 2ef9bc17, its live proof rides the next core build.
+**For the next «разбор» (proposals, not applied):** before-a-build — a row «behind the Cloudflare copy»; use-testing — a stand's data written
+by the agent's own command on a real run; the template's `projects artifact` — say «the page moved to /en/» on a language change.
+**The servers** (fractera.ai, aifa.dev) get all of it only with the next Fractera release (967, 969-1, (j), 3c0df30b and the custom pins wait)
+— the rule «a Fractera release is never held back»: offer it to Roma with its card once 970's talk allows.
 
-**968-G1a-1, the artifact's own page — LIVE on «Рома 2» since 10:56 UTC (custom v0.3.298 = 26a0e5a, dqtfc 91954d1).** His yes: «Да выпускай»
-(10:47, card f150d0ef). Proven live, logs/968-g1a-live: T-G1a-1 private → the press → public by the site's public name (ru-prove.log; the one
-MISS is a guest's 401 of /api/me in the console — the same on the home page, not ours); T-G1a-3 a new matter AND an old resumed one offered
-an artifact unasked, «спасибо» — nothing. T-G1a-2: the link is in his Telegram (the summary of 11:05) — ask how its card looks.
-**FOUND LIVE, FIXED, IN v0.3.299 (workshop 0e15dcb; its tests and tsc green, the whole prebuild not run):** the title drawn twice (the
-agent begins a body with «# <title>»); an English artifact got the address /ru/ (the person's language instead of its words').
-**11:23 UTC he signed in to another Claude account himself (/login) and said «go» / «Мы продолжаем» — the work goes on (memory
-claude-second-account-rule: already said once). v0.3.299 RELEASED 11:41 UTC (= 4b4b6c5: the two fixes + 971's card 60/40
-with its words typeset), pinned (core 2955af21), offered to dqtfc — its agent merges.**
-**NEXT ACTION:** 1) done; 2) dqtfc's report → `npm run template -- taken custom dqtfc v0.3.299`, push workbench, `node
-scripts/deploy-elements.mjs dqtfc`; 3) live: the title once on both screens; the EN test artifact mxoldat2a91efb06 of the matter
-mxo7to7se38edbcb rewritten by its agent (talk.mjs say) → /en/, `prove.mjs mxo7to7se38edbcb mxoldat2a91efb06` (in sitemap.xml while public);
-4) CLOSE THE TEST: `prove.mjs mxol879ife42297c mxol9roi95f5c2b4` WITHOUT keep closes the public test page (it is PUBLIC now) and checks the
-negatives; both test matters → cancelled (pattern logs/968-live-close.mjs) BEFORE 16 Dec 10:00, else their reminders reach Roma;
-5) tell him; offer once: Russian is closed to search engines on «Рома 2» (CONFIG) — his decision; then 970.
-- HIS artifact with 4 drawings is private there — never open it for him. Known limit: «Скопировать ссылку» at localhost gives a localhost
-  address (on his phone it is right) — with the next change of that screen.
-- (j) his Mini App in English — BUILT AND TESTED, core 2ef9bc17, waits for the next core build; on «Рома 2» it is right already.
+**971 — the drawn cover of every matter, the same picture in its snippet: DECIDED, waits for its plan.** Roma 1325 (the scheme always, never
+a person's photo, one standard of the project), 1335 («Выглядит абсолютно восхитительно фиксируемых для проекта»), 1340 + 1344 (the model by
+the weekly remainder: > 50 % Opus, 20–50 % Sonnet, < 20 % Haiku; each with the examples, then looks at its card and redraws once), 1345 («с
+обложками зафиксировались»). The style — logs/971-covers (draw.mjs: six subjects, light palette = my pick, he named none), the rule —
+logs/971-covers/probe/rule.md, the measurements — pre-steps/2026-12-15-971-matter-cover.md. Already live: the card 60/40 with typeset
+words (v0.3.299). Next: its plan (substeps) for his yes — after 970's talk or when he asks.
 
-**971 — a schematic cover for every matter, the same picture in its snippet (Roma 1322–1323, 11:07 UTC), under discussion:** words, what I
-answered, facts: pre-steps/2026-12-15-971-matter-cover.md. DECIDED (1325): the drawn scheme always, never a person's photo, one standard
-for every snippet of the project. After the fixes: a mock of several covers drawn by Sonnet. His 60/40: PICTURE_WIDTH 500 → 480 in lib/snippet/render.mjs
-(check the words' column) rides in v0.3.299 BEFORE step 1 of the next action above.
+**MAIN FLOW, his 1345 (11:44 UTC):** «давай возвращаться к основному потоку я если честно забыл уже куда мы сейчас пришли мы уже пришли к работе
+над маршрутизаторам? Это отдельно проект и я хочу его с тобой детально обсуждать прежде чем ты его запустишь». So: 970 is next — TALK ONLY,
+in detail, no plan card and no code until he says so (9 Dec lesson: while he talks a design over, no card «беру в работу?»). Start by saying
+his scheme back hop by hop (the 2363 lesson), then one question at a time.
 
 **970 — the router of matters (Roma 1303, 10:06 UTC), a SEPARATE step, under discussion, after G1a-1:** one phrase in the element's main
 feed about two matters → a card per matter (name, description, the artifact's picture, «Перейти в чат») and «если неправильно, уточни».
