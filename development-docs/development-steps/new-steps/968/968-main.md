@@ -366,7 +366,7 @@ closes; nothing else pastes a matter into the face (the Mini App has no input ye
 - **Code speaks only to its own agent:** the door takes `service = from` = the element itself, as the alarm door does; an element can
   start only its own executor.
 
-- **C3 (core, first — the smallest, and it closes today's mid-turn paste for every alarm):** bridge.cjs `deliver()` gives the busy
+- **C3 (core, with C1's build — it closes today's mid-turn paste for every alarm):** bridge.cjs `deliver()` gives the busy
   guard (`turnRunning`) to an element's own caller too (`from === element`): its alarm is pasted after the face's turn ends, never
   inside it (30 min at most, then «not pasted: the turn ran» back to the clock's journal `data/cron-runs.jsonl`). The main agent's
   rule (850-3) unchanged. Files: bridge.cjs (+ its copies by `agent-kit:update`), a unit test of `deliver`'s guard.
@@ -390,7 +390,9 @@ closes; nothing else pastes a matter into the face (the Mini App has no input ye
   core's `matters.json`; the Mini App shows «дел в работе: n · очередь: m» beside the limit's forecast (`lib/agent-kit/limits.cjs`);
   the load rule (element-power) may stop a running executor (SIGTERM; its uuid stays; the queue resumes it with `--resume`).
 
-**Order and releases:** C3 → C1 → C2 → B3 → C4. One core build (bridge.cjs lives in the core's server) after Roma's explicit yes
+**Order and releases:** C1 → C2 → B3 → C3 → C4 — the input first (Roma, dqtfc's Telegram 16, 2026-12-15 02:11, on the live screen:
+«уже третий раз переделываешь … где же сейчас область ввода текста, загрузки изображений?» — B3 carries text AND photos); C3 rides the
+same core build as C1. One core build (bridge.cjs lives in the core's server) after Roma's explicit yes
 («Ухожу на сборку…»), one template release (v0.3.296) taken by «Рома 2», deployed, proven live; then the servers with a Fractera
 release. Price: C3 0.5 · C1 1 · C2 1 · B3 0.5 · C4 0.5 — about 3–4 sessions; every executor run spends the element's subscription.
 
@@ -600,7 +602,7 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   matter's executor answers in the same chat · negative: the face's session log holds no pasted text; `general` and other chats unchanged.
 
 **C — position 1: a matter's clock while the face builds**
-- [ ] T-C3 (first) an element's own alarm while the face's turn runs (a test turn that works ~3 min) → pasted after the turn ends:
+- [ ] T-C3 an element's own alarm while the face's turn runs (a test turn that works ~3 min) → pasted after the turn ends:
   the paste's time in the face's journal > the turn's end, the clock's journal line «pasted» · negative control, measured BEFORE the
   change on the same bench: today's road pastes it within 120 s, inside the turn (the journal shows the text between the turn's start
   and end) · unit: `deliver` with a busy session never writes to the pty, with an idle one writes once.

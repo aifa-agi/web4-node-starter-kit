@@ -39,7 +39,7 @@ elements take v0.3.295 at the next offer; the servers get 969-1 with the next Fr
 bridge.cjs deliver() pastes an element's alarm within 120 s with no busy guard; the executor = a headless `claude -p` run by the core per
 matter, `--session-id`/`--resume` from chat_chats.session_id, door POST /api/agents/matter, one slot; order C3 → C1 → C2 → B3 → C4; one
 core build on his yes, template v0.3.296; tests T-C1…T-C4 with negatives). Card to Roma «В работу?» sent with this commit — on his yes
-start C3 (the smallest: the busy guard for an element's own alarm; measure the negative control BEFORE the change). Load
+start C1 (the input first — Roma, dqtfc 16, 02:11: «где же сейчас область ввода текста, загрузки изображений?»; order C1 → C2 → B3 → C3 → C4). Load
 interface-design, use-primitives, use-shadcn before any interface file (B3).
 
 **Open threads:** the live photo proof on «Рома 2» (re-ask as checklist l27d02ffc step 2 when he is free) · 965 (the version line
