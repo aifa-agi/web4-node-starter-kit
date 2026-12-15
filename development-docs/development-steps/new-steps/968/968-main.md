@@ -419,7 +419,7 @@ Rides along: 969-1 (the retired build's static one generation), notice-talk.cjs,
   `agents/wake` for the face in the core's log (logs/968-live-clock.log).
 - T-C2b PASSED: every later run `resume true`, the talk remembered.
 - Voice: the sound reached OpenAI; the NODE's OpenAI key is refused (401 bad-key, also by `npm run transcribe`), the field says so in
-  words — the transcription itself waits for a new key (card 8a11968e).
+  words. CLOSED 2026-12-15 10:24 UTC: Roma's new key → the same bench (`NO_SEND=1`), door 200, the spoken words stand in the field, 0 errors.
 - NOT live yet: the answer in the person's Telegram (tested from this computer, where nobody's Telegram is known — it stayed in the
   talk by the rule), T-C2 two matters in one minute (unit + the probe's queue), T-C3 an own alarm behind a running turn, a server's wall.
 - Defect found before the first live run: the executor was given the FIRST person of the bot's list; dqtfc's bot admits two and Roma is

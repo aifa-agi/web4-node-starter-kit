@@ -16,8 +16,8 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 **Live since the night (968 C1+C2+B3+C3; 968-main «Live on dqtfc»):** the core built (3ed0b531), dqtfc on custom v0.3.297. ROMA USED THE
 FIELD himself 09:39 and 09:41: the matter's agent (Opus high) answered in 52 s in the talk AND in HIS Telegram (msg 21) — the last
-unproven part is proven; then made an artifact with 4 drawings in 2 min 46 s ($1.23). Voice: the node's OpenAI key is refused (401); the
-form for a new key waits for him (card fbfe804e, queued behind the plan card 4dcd21fb) → then `node logs/968-live-bench.mjs <matter url> voice logs/968-b3-bench/real.wav`.
+unproven part is proven; then made an artifact with 4 drawings in 2 min 46 s ($1.23). Voice: his new OpenAI key (10:20 UTC) works — spoken into the
+live field of dqtfc, the words appeared as text (door 200, no errors; not sent).
 
 **His 1288 (verbatim):** «Начало неплохое … –вопросы: – – правильно ли я понимаю что наша текущий архитектура позволяет для каждого чата
 внутри проектов определить свою собственную модель и её усилия? – – Правильно ли я понимаю что дефакто артефакт это кон дельный страница
