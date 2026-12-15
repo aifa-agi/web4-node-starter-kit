@@ -26,7 +26,8 @@ before-a-build — a row «behind the Cloudflare copy»; use-testing — a stand
 
 **971 — THE SHAPE IS AGREED IN TALK; 12:40 UTC asked him «Всё сходится?» on the eight numbered blocks (his 1369, my 1372–1374,
 one-card.png; no skill — a script + a README; 1375: 📅 before line 2; 1380: the head lines never wrap; 1391 «Б» — a cut path drops the
-section's name first, fit-path.mjs); NEXT ACTION: ITS PLAN for his yes (told him 14:49).** Everything verbatim + mocks + measurements:
+section's name first, fit-path.mjs); THE PLAN IS WRITTEN — new-steps/971/ (971-main + 971-1…7), sent for his yes ~14:58
+with a card; no code before his answer.** Everything verbatim + mocks + measurements:
 pre-steps/2026-12-15-971-matter-cover.md (his 1322–1365). In short:
 - The cover: a drawn scheme, never a person's photo, one standard (logs/971-covers/draw.mjs = the style, light palette; the rule —
   logs/971-covers/probe/rule2.md, its line «draw the topic, never the channel»). Drawn at the matter's birth (after its first answer — never
