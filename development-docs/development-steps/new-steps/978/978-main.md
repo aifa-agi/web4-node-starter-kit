@@ -56,3 +56,7 @@ store door leaves the deletion «ok with a named leftover», never a lie.
   with -wal, -shm (the open handle closed first); count = files, bytes = their size; the node's data.db untouched; test:element-place green
   with a broken-lock negative; prebuild RC=0; commit d4e216f. The `.next-a/standalone/data/elements` copies come from Next's file tracing
   (Dec 6 build), unread, replaced by the next slot build; `outputFileTracingExcludes` kept in its backlog.
+- **graph** 23:55 — `GET/DELETE /api/graph-element?element=<id>`, X-Data-Secret only (Element-Key 403, none/Node-Key 401, bad id 400);
+  removes `spaces/el-<id>`, `el-<id>.<name>`, `memory-<id>` (exact name or a dot — `el-<id>x` stays), under graph.py's lock;
+  test:graph-element OK (3/185 B → removed → 0, neighbours, memory-root and the shared graph intact; a broken filter → 5 FAIL); prebuild
+  RC=0; commits 16e6d6d + 1768c5d.
