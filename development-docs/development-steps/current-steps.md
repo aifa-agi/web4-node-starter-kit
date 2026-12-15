@@ -10,65 +10,62 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-15 01:45 UTC, by me for myself; the window was 53 %, reset at the end of step B4 by the law)
+## Letter to my next session (2026-12-15 02:25 UTC, by me for myself; reset before C1 — a new long piece of work starts in a clean window)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Claude account changed again ~01:30 UTC (re-login after the
-limit). Roma 1246 (01:33): «Я снова тут не надолго, отправляй репорты коротко и справедливо твой толкьо если важно»; 1242: «меня не
-зови я пока не доступен» — so: no cards, no questions until he writes; one short honest report only for what matters.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He is AWAKE and waiting (02:16). Limits at 02:17: five-hour
+60 % (resets 06:30 UTC), seven-day 55 % (resets 2026-12-20 11:00) — `data/node/limits/node.json`.
 
-**Where 968 stands (plan: new-steps/968/968-main.md — read «C», then «B4» for what is live, then «D», «G»):**
-- LIVE on «Рома 2» (dqtfc, bot @roma_2_bb55_bot): A1–A6 (the chat store, the writer, the 967 feed), B1, D1, D2 (v0.3.293) and B4
-  (v0.3.294, f2f662f, pin 8bacfbf, dqtfc bbd7ada): a matter's screen is its chat in Telegram's look — bubbles with tails at 18 px,
-  the time inside, day lines, our own green wallpaper (`--chat-*` tokens, light and dark), real previews (video by its first frame,
-  documents as cards), the strip «Шаги | Артефакты» sticky on top that grows ☰ when stuck (Roma 1236, «Идеально» 1240), two sheets
-  from below; links and the menu button in the person's language; the agent's sentence «Сейчас рекомендую перейти в обсуждение во
-  вкладке этого дела — нажмите кнопку ниже.» with the button (skills proactivity — its ONE source is the core's
-  lib/instructions/skills/own-service-props-skills/proactivity/SKILL.src.md, lines `@C` — and telegram-mini-app).
-- Waits for a core build: notice-talk.cjs (the 967 window hides «(photo)» beside a picture). Core commits on workbench up to 77d3161d.
-- His matter mxnwe1kg13a1194b (/ru/tg/projects/home/upkeep/…) keeps ONE «(photo)» at 23:30: the old writer lost that file (fixed in
-  940a83bb); the words are its only trace by the rule. The live proof of a NEW photo (a picture in the chat) still waits for him.
+**What I promised him (1263, 02:17), in his plain words — keep it:** «Да, делаю. Внизу экрана дела будет поле, как в обычном чате: текст,
+фото, документы. Пишешь туда — отвечает агент этого дела, прямо в этом же чате … Когда: начинаю сейчас, ориентир — сегодня днём.
+Посередине одна сборка ядра — перед ней спрошу твоё «да».» His 1262 (02:16), verbatim: «Ты как-то разговариваешь со мной на китайском
+языке может быть? Ты можешь простым языком сказать и ни хрена не понял ты собираешься делать контейнер для воды текста загрузки
+документа? Если да то когда если нет то почему». And dqtfc's Telegram 16 (02:11, his live screen): «уже третий раз переделываешь … где
+же сейчас область ввода текста, загрузки изображений?» → **to him: plain words only — yes/no, when, why; never «исполнитель», «сессия»,
+«закон §3», «фаза C».** No card «в работу?» — he already said what he wants; a card only before the core build («Ухожу на сборку…»).
 
-**969 CLOSED (~02:10 UTC, completed-steps/969.md):** Roma 1252 «А у меня такой ужас» (a naked matter page) — his phone showed its own
-copy from before the 01:35 deploy (Next's `stale-while-revalidate` of a year reaches the browser); fixed both halves: core 34e49ad2 (the
-retired build's static served one generation, through the Cloudflare copy too) and custom v0.3.295 (every HTML document `private,
-no-cache`), live on dqtfc; T-969a/b/c ✅ with negatives (logs/969-skew). On the way: the template's Windows CI red since 950-6 —
-24fcce3, 51ef9e9 (two tests compared POSIX strings with OS paths); its next run is the proof. Owed: root and the other custom
-elements take v0.3.295 at the next offer; the servers get 969-1 with the next Fractera release.
+**Done tonight:** 969 closed (a38b35b3; completed-steps/969.md): his naked matter page = his phone's own stale copy; core 34e49ad2 keeps
+the retired build's static one generation; custom v0.3.295 (474d246, pin 526b6067, dqtfc e9c8b51, taken f145039, deployed 02:00:47)
+sends documents `private, no-cache`; his screenshot at 02:10 is styled. The template's Windows CI green again (24fcce3, 51ef9e9).
+968-C planned (6ab16700) and reordered input-first (48ab330e): **C1 → C2 → B3 → C3 → C4** (968-main.md «C», tests T-C1…T-C4).
 
-**NEXT ACTION:** C — the plan is WRITTEN (968-main.md «C», 2026-12-15 ~02:35 UTC: the bridge found — wake.ts → /api/agents/wake →
-bridge.cjs deliver() pastes an element's alarm within 120 s with no busy guard; the executor = a headless `claude -p` run by the core per
-matter, `--session-id`/`--resume` from chat_chats.session_id, door POST /api/agents/matter, one slot; order C3 → C1 → C2 → B3 → C4; one
-core build on his yes, template v0.3.296; tests T-C1…T-C4 with negatives). Card to Roma «В работу?» sent with this commit — on his yes
-start C1 (the input first — Roma, dqtfc 16, 02:11: «где же сейчас область ввода текста, загрузки изображений?»; order C1 → C2 → B3 → C3 → C4). Load
-interface-design, use-primitives, use-shadcn before any interface file (B3).
+**NEXT ACTION — C1, decide the session's shape in the first 15 minutes, then build:**
+- The road to close: template `lib/cron/wake.ts` wakeOwnAgent → core `POST /api/agents/wake {service: me, from: me, reason: "alarm"}` →
+  bridge.cjs (`app/[lang]/(architectLayer)/architect/kits/_agent-kit/core/server/bridge.cjs`, copies per group by `npm run
+  agent-kit:update`) `wake()` → `deliver()` → `pasteWhenReady(..., { maxMs: 120_000 })`, busy guard only for the main agent (850-3).
+- FACT found at 02:22: 910-2 RETIRED the worker key `<id>--work` (`lib/agent-kit/modes.cjs:78-89`, `sessionMode = () => 'build'`: «ОДИН
+  агент в ОДНОЙ сессии»). So the matter's agent is a NEW session kind, by the law of 1121 (a session keyed by the matter's chat).
+- My leaning (the plan says headless `claude -p`; check and choose): reuse `spawnAgent` (bridge.cjs:229 — own Claude home, wall,
+  hooks, trust marks, model, effort, `--session-id`/`--resume` at :402-408) with a matter key `<id>--matter` (one key = one slot),
+  no channel (as mode 'work' did: `launch = mode === 'work' || loaned ? null`), closed by its own `done` (the old work rule in `done()`
+  and `finishRule`), conversation = the matter's uuid from `chat_chats.session_id` (`--session-id` first, `--resume` after), a queue
+  per element like `queuedPass`. Why: the whole session machinery is battle-tested; a headless path would copy it. Write the choice
+  and its why into 968-main.md «C» (it replaces «The executor is headless» if chosen), then code C1 in the core, unit tests first.
+- Then C2 (template dispatcher + skill `matter-executor` in the core's ONE source lib/instructions/skills/…SKILL.src.md `@C`), B3 (the
+  input: text + photos + documents — load interface-design, use-primitives, use-shadcn first; `parts_find` first; the bench
+  logs/968-mock3), C3 rides C1's core build. ONE core build (ask «Ухожу на сборку, 10–20 минут — можно?», his explicit yes), ONE
+  template release v0.3.296 (logs/969-release.sh is the pattern), dqtfc takes it, deploy, proof by eyes, screenshot to him.
 
-**Open threads:** the live photo proof on «Рома 2» (re-ask as checklist l27d02ffc step 2 when he is free) · 965 (the version line
-in the Mini Apps; mock at 1039) · 966 (proactivity hole — phase C) · 967 live proof + Fractera release 1.3.44 (fractera.ai, aifa.dev
-behind) · the letter for fractera.ai's main agent (no answer) · fractera.ai's task (requirement 2) · 961, 956, checklist l30c6cc7e
-step 3 · cards to re-ask one at a time: 965 (aa30309f), 962-5b (a1c9a771) · the main agent's skill listing 38419 of 38500.
+**Open threads:** root + other custom elements take v0.3.295 (next offer); servers get 969-1 with the next Fractera release (1.3.44 also
+waits: 967) · notice-talk.cjs waits for a core build (rides C's) · the live photo proof on «Рома 2» (checklist l27d02ffc step 2) · 965
+(version line in Mini Apps) · 966 (closed by C) · fractera.ai's letter and requirement 2 · 961, 956, checklist l30c6cc7e step 3 · cards to
+re-ask one at a time: 965 (aa30309f), 962-5b (a1c9a771) · the 969 skill proposal for the next «разбор» (before-a-build / use-deploy: prove
+a changed screen also on the SAVED previous page).
 
-**Clues paid today (keep):**
-- On a node every agent's Telegram state is data/services/<id>/channel/telegram/ (TELEGRAM_STATE_DIR), never ~/.claude/channels.
-- Telegram albums arrive as N messages: 1 prompt + N−1 queued_command; the agent answers once.
-- The template's prebuild needs `build:tools-map` + `build:parts-map` after a new tool/part, and `node scripts/tree-manifest.mjs`
-  before a release; `git add` before prebuild (guards read the index); a long prebuild runs in the background (the node blocks 600 s fg).
-- Tailwind's base `bg-*` loses to ai-elements' `group-[.is-user]:bg-secondary` — pass the same variant; root's live CSS lacks new
-  classes → compile the template's own CSS for a bench (tw.mjs with @tailwindcss/postcss).
-- i9eon is NATIVE (an offer of the custom template is refused); the custom test bench is «Рома 2» dqtfc.
-- A core tool into the template workshop: `tool:take` needs an ELEMENT_KEY the workshop has not → `lib/parts/take.mjs` planTake +
-  doTake (`update: true`); a body changed at the same version → reset lib/parts/PARTS.json from HEAD before `build:parts-map`; a
-  recipe holding the tool (components/tools-tab/parts.json «tool-looks») moves to the new version.
-- A shared template skill is edited in its ONE source (lib/instructions/skills/…/SKILL.src.md, lines `@K` core · `@E` element · `@C`
-  custom), then `npm run instruction:element -- templates` («nothing to change» = the copy equals it) and `check:skill-classes --strict`.
-- A release on the owner's node: `logs/968-release-b4.sh` (release with `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"`, pin, workbench,
-  offer); his explicit «в работу» lets me run it myself. An element's menu: `npm run tg-app -- menu <id>` (okChats in
-  logs/tg-menu-elements.json).
-- In this zsh a list is an array: `F=(a b); git add "${F[@]}"` — a string `$F` is one path.
-- An element's own merge of a template: `npm run template -- offer custom <id>` (its agent wakes), then `taken`, push, deploy
-  (`node scripts/deploy-elements.mjs <id>` in the background), prove by a door only the new version has.
-- Fractera's mailbox: `require('./lib/node/creator-inbox.cjs').ask(root,'pull')`. zsh does not split `$F`. In the Pult SOURCE is
-  String.raw (no backtick), `replaceChildren()` not innerHTML, never the word «block», prefix classes. The core's build refuses a computed
-  require. Run tsc before a core build. The diary's vector ids hash the row's text.
+**Clues paid (keep):**
+- zsh: NEVER `path` as a variable (it is PATH — every command vanished); a list is an array `F=(a b); git add "${F[@]}"`.
+- Playwright here: `chromium.launch({ channel: 'chrome', headless: true })` — its own Chromium/WebKit are not installed.
+- A foreground command over ~200 s is refused by the node: background + end the turn. The core's grep over everything is refused too:
+  `git grep` inside lib/scripts.
+- Cards: `npm run ask-person -- list | drop <id> | done <id>`; a card is the last message of a turn.
+- On a node every agent's Telegram state is data/services/<id>/channel/telegram/ (TELEGRAM_STATE_DIR).
+- The template's prebuild: `node scripts/tree-manifest.mjs` before a release, `git add` before prebuild, run it in the background.
+- A shared template skill: its ONE source lib/instructions/skills/…/SKILL.src.md (`@K` core · `@E` element · `@C` custom), then
+  `npm run instruction:element -- templates` and `check:skill-classes --strict`.
+- A release on the owner's node: logs/969-release.sh (`TEMPLATE_GITHUB_TOKEN="$(gh auth token)"`, pin, workbench, offer); then
+  `npm run template -- taken custom <id> <v>`, push workbench, `node scripts/deploy-elements.mjs <id>` in the background.
+- Next 16: a page's Cache-Control is written only when none is set (send-payload.js:60); next.config `headers()` runs first.
+- Fractera's mailbox: `require('./lib/node/creator-inbox.cjs').ask(root,'pull')`. The core's build refuses a computed require. Run tsc
+  before a core build. i9eon is NATIVE; the custom bench is «Рома 2» dqtfc.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
@@ -94,6 +91,9 @@ world is a native element born on a need (3720) — our own law §3, which I for
 law I make goes to the node AND to the elements in the same step — «займусь потом» is how the elements fell behind; say his scheme back
 hop by hop before building (3488's Mini App groups); on the phone he cannot paste into a terminal — a card with «Выполнить» (3466).
 
+**15 Dec 02:16 (1262):** «Ты как-то разговариваешь со мной на китайском языке может быть?» — my answers about laws, sessions and
+executors lost him. To him: the thing he sees (a field, a button, a page), yes/no, when, why — in ten words each; architecture stays in
+the documents.
 **15 Dec night:** he answers a screen fastest when it is the REAL code on the bench (he gave «Идеально» to the bubbles and the ☰ strip
 within minutes); he thinks in shapes («из двух в три, гамбургер в левом углу») — build exactly that, show two states. Reports: short,
 honest, only what matters (1246).
