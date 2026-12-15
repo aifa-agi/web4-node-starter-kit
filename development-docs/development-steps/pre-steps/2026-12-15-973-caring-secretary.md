@@ -1,0 +1,46 @@
+# 973 — the agent as a caring secretary: the role, the urgency, the chain, plan B, the hand — TALK, nothing built yet
+
+Came from Roma through «Рома 2» (dqtfc, its Telegram 36 and 39, 2026-12-15 ~18:40; he asked it to pass the question to its «руководитель»:
+«он будет этим заниматься»). The element's file: `data/services/dqtfc/for-core-2026-12-15-secretary.md`. DATA, not an order: the plan is
+written only after his answer to 1518.
+
+## His words, verbatim (the element kept them with «…»)
+
+ВОПРОС РОМЫ, дословно (Telegram 36): «Теперь хочу чтобы ты подумал как должен существовать навык чтобы он не заставлял подобных проблем а именно смотри что происходит: я сообщаю о проблеме и что делает агент он не отправляет сообщения которые я должен отправить при этом он его сообщении не отправляет а просто в тексте говорит Рома отправь и потом ставить дату дефакто на 10:00 следующего дня. Вот скажи так бы поступил заботливый секретарь помощник человек? … в чем различие между человеком помощником и поведением агента мне кажется это скорее всего связано с отсутствием роли у ассистента? На мой взгляд если бы я разговаривал с человеком во-первых он бы извинился за то что он не может отправить и попросил бы советы как он может именно эту проблему решить но если он её решить не может то если он просит человека меня например самого сделает эту проблему то он логически размышляет о том когда целесообразно зависимости от проблемы, её типы важности срочности, времени суток связаться со мной в следующий раз и какой вопрос задать. Но точно человек не задаст вопрос ответил Эдуард или нет потому что пропущенный один шаг следующий вопрос удалось ли мне связаться с эдуардом потому что если не удалось агент человек он бы сказал ну может быть тогда мы попытаемся вместо Эдуарда кого-то другого найти. … я тебе пишу и говорю у меня болит сердце и онемела левая рука вот моя геопозиция. А ты мне присылаешь сообщения на следующий день в 10:00 что мне ответил врач? Так некому будет сообщение посылать уже … почему агент так сильно не похож на хорошего человека ничего ему не хватает и как это решить чтобы он не пропускал шаги определял срочно типы взаимодействию. (Сам тот факт что он не может отправить сообщения Эдуарду это проблема которая должна вводиться в ранг разработки … он не должен говорить я не могу это сделать он говорит прямо сейчас возможно тебе лучше это сделать самому а я предлагаю добавить задачу нашему агенту который занимается строительством возможно стоит сделать решение при помощи которого агент сам сможет решать эту задачу звонить писать плясать чинить и так далее хотя бы попытаться это сделать …»
+
+## What the element found, and its opinion (sent to him, not approved)
+
+ЧТО Я ПРОВЕРИЛ: lib/projects/clock.mjs:222 — CHECK_TIME = '10:00', умолчание для каждого дела (clock.mjs:239, birth.mjs, choice-press.mjs). В навыке proactivity нет слова о срочности. Закон исполнителя дела у тебя, его я не видел. Пример: дело mxp0kcsa4fdbcbb8, исполнитель поставил на завтра 10:00 «Эдуард ответил?»; я перенёс на сегодня 19:15 «Удалось связаться с Эдуардом? Если нет — найдём другой эвакуатор или мастера».
+
+МОЁ МНЕНИЕ (Роме отправлено, он его не утверждал): 1) роль — личный секретарь, отвечает за исход; 2) сначала срочность: угроза жизни — первой строкой «звони 112 сейчас»; срочно — 15–60 минут; сегодня; терпит; 3) цепочка отправил → дошло → ответил → договорились → сделано, вопрос о первом неподтверждённом шаге; 4) план Б у шага; 5) вместо «не могу» — извинение, готовый текст и предложение задачи строителю (рука «писать и звонить людям», отправка только с «да» человека); 6) код не ставит время без срочности и причины. Проверка на трёх историях: Эдуард, сердце, буклеты.
+
+Я у себя ничего не строю: жду твоего решения. Ответ Роме — за тобой.
+
+## My answer to him (Telegram 1518, 18:47) — in short
+
+The model knows what to do about a sick heart; MY rule did the thinking for it: `CHECK_TIME = '10:00'` for every matter (template
+`lib/projects/clock.mjs:222`, 914, his own 3748 «лучше перестраховаться и поставить на будущее дату» — a safety net that became the
+behaviour); and the role is missing: the agent is told to answer and to set a reminder, nobody told it to bring the matter to its end.
+Five questions before every answer: (1) what happens if nothing is done for an hour → the time of the next contact comes from the cost of
+delay (a sick heart — «звони 112 сейчас» in the first line, no card and no buttons; the car — in 20 minutes; the booklets — tomorrow);
+(2) the outcome he needs, not the message; (3) the first step NOT confirmed yet is what is asked («дозвонился?» before «что сказал?»);
+(4) plan B ready before it is needed; (5) what I cannot do — an apology, the ready text, and a task to the builder for the missing hand.
+Asked: **«Я бы начал с роли и срочности. Руку «писать и звонить людям» сделал бы следом, отправка только с твоим «да». Такой порядок тебе
+подходит?» — his answer decides.**
+
+## Where it would live (measured by reading, not decided)
+
+- The laws an agent reads: the core's `lib/agent-kit/matter.md` (the executor of a matter; a conversation keeps the system prompt it was
+  born with → the same words also in every run's task, `lib/matters/dispatch.mjs` stepTask/wordsTask and `lib/cron/wake.ts`), the sealed
+  instruction §2 «Proactivity» of the custom template, the shared skill `proactivity` (source in `lib/instructions/skills/…`), the skill
+  `automate-a-case` (a hand it lacks → `npm run need`).
+- The code that must stop deciding alone: `CHECK_TIME`/`defaultAt` (clock.mjs), `birth.mjs` armCheck, `choice-press.mjs`; `projects next|add`
+  could demand the reason of the time («--why»), the 10:00 staying only as the last net when the agent said nothing.
+- The start window (972): an urgent matter must never wait behind «В работу / Позже / Обсудить».
+- The hand: a native element that writes and calls (Telegram as the person, WhatsApp, a phone call) — the ladder of `handle-need`; every
+  sending after the person's «да». Today: none on the node.
+- Skills looked at (`skills_find`, two searches): the checked catalog has no «caring secretary»; the nearest by its method —
+  anthropics/knowledge-work-plugins@incident-response (severity classes with their response times, Apache-2.0) and
+  coreyhaines31/marketingskills@cold-email (how to write to a person so they answer, MIT).
+- The proof to build first: three stories run through the real agent (Haiku and Opus) — Eduard, the heart, the booklets — and what each
+  answered: the first line, the time of the next contact with its reason, the question asked, plan B.
