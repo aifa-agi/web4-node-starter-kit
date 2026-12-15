@@ -544,6 +544,22 @@ store (it keeps today's alarm road, guarded by C3).
   after «приватный»; «Открыть» of a private one in a browser asks to sign in.
   **Order:** 1 store + media + door (tests) · 2 page + snippet + metadata · 3 Mini App links + agent's law · 4 template release, dqtfc,
   live proof. Price: 2–3 sessions, one template release, dqtfc's deploy; (i) may need a core build — it rides with the next one.
+  **As built (2026-12-15, the workshop; Roma's yes 1307) — where it differs from the plan above, and why:**
+  - entity 2 is a TABLE, `tg_artifact_pages (artifact, description, lang, public_at, updated_at)`, not two columns: the server and the
+    agent's command both create the tables, and `CREATE TABLE IF NOT EXISTS` never adds a column; `lang` — an artifact has one language,
+    its other-language address names it as the original and is `noindex`.
+  - entity 4 is the existing door `tg/api/artifact` (GET ?id, POST { id, public }), not a new one; the POST answers only a page of this
+    very site (`Origin`), so neither the agent's command line nor a foreign form can publish.
+  - (e) the Mini App KEEPS its artifact screen at its old address, redrawn as he asked (H1 «Артефакт», «Вернуться в чат», the panel of
+    three); «Открыть» leads to the artifact's own page on the site. One page for both would show the site's header for a moment inside
+    Telegram and lose ☰; his own picture (1288) is «встраиваем артефакт как внешнюю страницу».
+  - found on the way: a phone's photo carries its GPS point — a public picture is drawn again without metadata, ≤ 1600 px
+    (`lib/artifacts/picture.mjs`); an answer that opens only an artifact was kept in `general` — now in its matter; a site or a language
+    closed to search engines — the window says so instead of promising Google (dqtfc today: Russian is closed, its sitemap holds /en only).
+  - (j) cause found: his photo 1289 is from 02:10, dqtfc's new bot had no `person.json` until 04:39, so links took the first language
+    (en). Fix for the next core build: telegram.cjs, at the pairing (near `applyMenu(token, [sender], personLang(service))`) — no file yet →
+    write one from Telegram's `from.language_code`, else `personLang(service)`.
+  - Stand: logs/968-g1a-bench/stand (a data stand with the two doors the template calls, the built template, seed.mjs, prove.mjs).
 - G2 The import: a matter's old rows → its chat on its first touch, idempotent (message id `e<event id>`), and `npm run chat --
   import-chronology [--all]` printing what is left; media → file parts, places → `data-place`, a parent → the branch of that event.
 - G3 The readers on the chat: the steps become cards inside the chat (`_tools/thread-timeline` as the `data-step` renderer; B1's fold
