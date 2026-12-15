@@ -28,7 +28,12 @@ limit). Roma 1246 (01:33): «Я снова тут не надолго, отпр�
 - His matter mxnwe1kg13a1194b (/ru/tg/projects/home/upkeep/…) keeps ONE «(photo)» at 23:30: the old writer lost that file (fixed in
   940a83bb); the words are its only trace by the rule. The live proof of a NEW photo (a picture in the chat) still waits for him.
 
-**NOW (01:55 UTC) — step 969, a live defect before C.** Roma 1252 (01:42, a screenshot of «LOCAL-Рома 2», the matter «Ремонт
+**NOW (02:01 UTC) — step 969 (plan: new-steps/969-a-deploy-never-leaves-a-naked-page.md), a live defect before C.** Core 34e49ad2
+(969-1), custom v0.3.295 released (474d246) and pinned (526b6067), dqtfc took it (e9c8b51, its prebuild RC=0), taken f145039, the
+deploy RUNS (logs/969-deploy-dqtfc.log); before it (logs/969-skew/before.txt): the b294 build-id marker 200 local+domain, a made-up id
+404, the page `s-maxage=30, stale-while-revalidate=31535970`. Next: T-969a/b on the wire, `node logs/969-skew/eyes.mjs`, the summary to
+him. Also found: the template's Windows CI red since 950-6 (2026-12-11) — design-studio.test.mjs compared POSIX strings with `join`;
+fixed 24fcce3 (pushed to the template's main, its CI run proves it). Roma 1252 (01:42, a screenshot of «LOCAL-Рома 2», the matter «Ремонт
 выдвижного ящика комода» at /en/…, no styles, no islands): «А у меня такой ужас». Measured: localhost and the domain serve all 25 files
 of today's page (200); the page HTML goes out as `s-maxage=30, stale-while-revalidate=31535970` (Next's CDN header reaches the phone),
 so his WebView showed its own copy of 23:38 (the old EN button), whose CSS/JS were deleted by the 01:35 deploy (`next build` cleans
