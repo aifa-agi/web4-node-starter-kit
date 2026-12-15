@@ -15,6 +15,7 @@ import supervision from "@/lib/web4-items/supervision.cjs"
 import elementAdmin from "@/lib/web4-items/element-admin-role.cjs"
 import { stripElementAdminRole } from "@/lib/auth/element-admin"
 import invites from "@/lib/node/invites.cjs"
+import spaces from "@/lib/web4-items/element-spaces.cjs"
 
 // УДАЛЕНИЕ РОЖДЁННОГО WEB4 ЭЛЕМЕНТА НАСОВСЕМ (узел, шаг 325-5). Решение владельца 2026-09-27: «Удалить насовсем».
 //
@@ -241,6 +242,16 @@ export async function deleteElement(id: string): Promise<{ ok: boolean; steps: S
   }
   steps.push({ step: "folder", ok: !existsSync(dir), detail: existsSync(dir) ? "busy" : undefined })
   void rm(TRASH_DIR, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 }).catch(() => { /* дочистится следующим удалением */ })
+
+  // 8. 978 (Roma, 2026-12-15: «Почини удаление, чтобы чистило хранилища»): its place in every store of the node — each store forgets it by
+  // its own door (`element-spaces.cjs`). A store that is off or answers no gives a named leftover in the detail, and the deletion stays done:
+  // the element is gone either way, and `npm run spaces -- orphans` finds what is left.
+  try {
+    const gone = await spaces.forget(ROOT, id)
+    steps.push({ step: "spaces", ok: true, detail: spaces.line(gone) })
+  } catch (e) {
+    steps.push({ step: "spaces", ok: true, detail: `left: all (${String(e)})` })
+  }
 
   return { ok: steps.every((s) => s.ok), steps }
 }

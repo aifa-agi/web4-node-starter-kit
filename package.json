@@ -264,7 +264,8 @@
     "test:terminal-auth": "node scripts/terminal-auth.test.mjs",
     "test:updating-page": "node scripts/updating-page.test.mjs",
     "test:static-copy-routes": "node scripts/static-copy-routes.test.mjs",
-    "test:own-only": "node scripts/own-only.test.mjs"
+    "test:own-only": "node scripts/own-only.test.mjs",
+    "spaces": "node scripts/element-spaces.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.55",
