@@ -105,6 +105,35 @@ await t('847: the bot names the element by its name for people (name.json, as th
   assert.equal((src.match(/shortName\(named\(/g) || []).length, 2, 'only personName itself and the line for the main agent (it needs the id) keep the address')
 })
 
+await t('968-G1a-1 (j): a bot connected by its link alone learns its person\'s language at the admission — before its Mini App button is set', async () => {
+  // ✗ 2026-12-15, Roma 1289, dqtfc: the bot came by its link (no page, no factory) and had no person.json for five hours — an element reads
+  // only its own file, so the Mini App opened in the site's first language (English) while its person wrote Russian.
+  const main = 'data/services/build/channel/telegram'
+  put(`${main}/access.json`, JSON.stringify({ allowFrom: ['111'] }))
+  put(`${main}/person.json`, JSON.stringify({ lang: 'ru', source: 'agent' }))
+  telegram.setAdmitted(null)
+  const admit = async (id, from, text) => {
+    const at = `data/services/${id}/channel/telegram`
+    put(`${at}/.token.node`, 'TELEGRAM_BOT_TOKEN=123456789:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n')
+    put(`${at}/activation.json`, JSON.stringify({ createdAt: Date.now(), nonce: NONCE }))
+    const file = () => { try { return JSON.parse(readFileSync(join(tmp, at, 'person.json'), 'utf8')) } catch { return null } }
+    let atButton = 'the button was never set'
+    globalThis.__web4TgMenu = { refreshElement: async () => { atButton = file()?.lang ?? null }, ensureElement: async () => null }
+    updates = [{ update_id: 9, message: { message_id: 9, chat: { id: from.id, type: 'private' }, from, text: text ?? `/start ${NONCE}` } }]
+    await telegram.idleTick(id)
+    await settle()
+    delete globalThis.__web4TgMenu
+    return { file: file(), atButton }
+  }
+  const same = await admit('el968a', { id: 111, first_name: 'Roma', language_code: 'en' })
+  assert.deepEqual([same.file?.lang, same.file?.source, same.atButton], ['ru', 'telegram', 'ru'], 'the main agent\'s person — the language they speak there, not their phone\'s')
+  assert.equal((await admit('el968b', { id: 222, first_name: 'Ada', language_code: 'de' })).file?.lang, 'de', 'another person — their own Telegram\'s')
+  assert.equal((await admit('el968c', { id: 222, first_name: 'Ada' })).file?.lang, 'ru', 'Telegram named none — the value the core answered before')
+  put('data/services/el968d/channel/telegram/person.json', JSON.stringify({ lang: 'uk', source: 'page' }))
+  assert.deepEqual((await admit('el968d', { id: 222, first_name: 'Ada', language_code: 'de' })).file, { lang: 'uk', source: 'page' }, 'a language already kept stays')
+  assert.equal((await admit('el968e', { id: 333, first_name: 'X', language_code: 'de' }, '/start not-the-nonce')).file, null, 'negative: a stranger writes nothing')
+})
+
 // ✗ Windows CI 2026-11-28 (run 46084052366): EBUSY — Windows never removes a folder that is the process's working folder; leave it first
 process.chdir(ROOT)
 rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })

@@ -645,6 +645,7 @@ async function idleTick(service) {
       if (!acc.allowFrom.map(String).includes(sender)) acc.allowFrom.push(sender)
       writeSecret(accessFile(service), JSON.stringify(acc, null, 2))
       rmSync(activationFile(service), { force: true })
+      firstPersonLang(service, sender, msg.from.language_code)
       activated = true
     } else if (!access(service).allowed.includes(sender)) {
       // Чужим узел не отвечает: список допущенных — единственная граница бота.
@@ -788,6 +789,7 @@ function connected(service) {
 // Значение, а не догадка: `person.json` в папке бота — `{ lang, source, at }`. Источники: `page` — язык страницы, где бота
 // подключали (страница шлёт его вместе с системными текстами); `agent` — свой агент увидел, что человек пишет на другом языке, и
 // сообщил дверью `POST /api/agents/person-lang`. Страница не перекрывает выбор агента: человек уже перешёл на свой язык.
+// `factory`, `invite` — фабрика ботов и приглашение; `telegram` — допуск по ссылке, когда языка ещё нет (`firstPersonLang`).
 // Нет файла — прежняя догадка по кириллице системных текстов (бот, подключённый до 411).
 
 const personFile = (service) => path.join(stateDir(service), 'person.json')
@@ -813,6 +815,19 @@ function setPersonLang(service, lang, source) {
   mkdirSync(stateDir(service), { recursive: true })
   writeFileSync(personFile(service), JSON.stringify({ lang: code, source, at: new Date().toISOString() }, null, 2))
   return { ok: true, lang: code }
+}
+
+/**
+ * 968-G1a-1 (j) (✗ 2026-12-15, Roma 1289: his Mini App opened in English). A bot connected by its link alone — no page, no factory — had no
+ * `person.json` until its agent first reported a language (dqtfc: 23:17 → 04:39), and an element reads only its own file, so its links took
+ * the site's first language. The admission writes one: the person the main agent already talks to keeps the language they speak there;
+ * anyone else — their own Telegram's (`from.language_code`); neither known — the value `personLang` gave before. A kept language stays.
+ */
+function firstPersonLang(service, sender, telegramLang) {
+  if (typeof readJson(personFile(service), null)?.lang === 'string') return null
+  const known = service !== 'build' && access('build').allowed.includes(String(sender)) && typeof readJson(personFile('build'), null)?.lang === 'string'
+  const theirs = String(telegramLang ?? '').trim().toLowerCase()
+  try { return setPersonLang(service, !known && LANG_CODE.test(theirs) ? theirs : personLang(service), 'telegram') } catch { return null } // the admission never fails on it
 }
 
 /**
