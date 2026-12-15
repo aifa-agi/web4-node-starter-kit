@@ -10,77 +10,67 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-15 ~12:35 UTC, by me for myself; reset at 56 % before the plan of 971 — a clean window)
+## Letter to my next session (2026-12-15 ~15:20 UTC, by me for myself; reset at 44 % before 971-4 — a clean window for the covers)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). AWAKE, delighted today («Ну ты дружище просто бог», 1359). Plain
-words to him. At 11:23 UTC he signed in to another Claude account himself (/login) and said «go» — said once before (memory
-claude-second-account-rule), never again. The node's meter at 11:41: 5 h 51 %, 7 d 66 % used (34 % left → covers by Sonnet today).
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Warm and quick today. At 12:3x the terminal ran /login to ANOTHER
+Claude account (bolshiyanov.claude.code@…) — said once before (memory claude-second-account-rule), never again.
 
-**968-G1a-1 — CLOSED** (completed-steps/968-G1a-1.md): the artifact's page live on «Рома 2» in custom v0.3.299, proven 36/36 by the public
-name; fixes found live: the title twice, an English artifact at /ru/ (v0.3.299), the machine maps frozen in the Cloudflare copy (core
-3c0df30b, no core build — dqtfc's copy re-uploaded). Test pages private, test matters cancelled. HIS artifact with 4 drawings — never open it.
-Owed: (j) his Mini App's language at a bot's pairing (core 2ef9bc17) — live with the next core build. For the next «разбор» (proposals):
-before-a-build — a row «behind the Cloudflare copy»; use-testing — a stand's data written by the agent's own command; the template's
-`projects artifact` — say «the page moved to /en/» when the language changes. The servers get all of it only with the next Fractera release
-(967, 969-1, (j), 3c0df30b, the custom pins) — offer it to Roma with its card when the talk allows (rule: a release is never held back).
+**971 — IN WORK since Roma's «Да» (card c04b5041, 15:02 UTC).** The plan: new-steps/971/ (971-main + 971-1…7; his words verbatim in
+971-main §1, §8). The talk: pre-steps/2026-12-15-971-matter-cover.md. His words this session, verbatim: 1369 «напиши мне из чего состоит
+карточка … я хочу окончательно быть уверенным» (answered: one-card.png, eight blocks; no skill — a script + README); 1375 «Для второй записи
+нам не хватает эмоджи календарь» (📅); 1380 «пункт номер один … два … три не могут переноситься … 40% символов приходится на последний
+элемент»; 1391 «Б» (a cut path drops the section's NAME first); «Да» to the plan.
+- **971-1 CLOSED in code** — template 76158b5 (`lib/chat/run-model.mjs`; keepReply/chat save keep `metadata.model/effort`), core eb752aac
+  (`lib/agent-kit/run-model.cjs`; the bridge MASTER is `app/[lang]/(architectLayer)/architect/kits/_agent-kit/core/server/bridge.cjs` →
+  `npm run agent-kit:update -- <group>` for all 13 groups; KEEP_ENV in `lib/agent-kit/walled-session.cjs` — a new FRACTERA_* env for a run
+  MUST go there or it dies on a server). Summary completed-steps/971-1.md.
+- **971-2 CLOSED in code** — template 1ddae4d: `lib/projects/feed-card.mjs` (NOT card.mjs — mirror.mjs exports `cardOf`), `widths.json`,
+  `README.md` (the standard), `telegram.mjs` sendCard/editCard, `scripts/projects.mjs` reply → `matterCard(id, { text, gist, run })`
+  (the photo = `renderSnippet` with `picture: null` — 971-4 puts the cover there), `file.client.tsx` `?sheet=artifacts`. Eyes:
+  logs/971-feed-card/real-card.png. Summary 971-2.md.
+- **971-3 CLOSED in code** — template 244ebdb, core 554afaaa: `--gist` asked in matter.md, proactivity (shared source), telegram-mini-app,
+  wake.ts, dispatch.mjs (+ its test). Summary 971-3.md.
+- CI three-os of the template: 971-1 success; 971-2/971-3 were running at 15:14 — check `gh run list -R Fractera/fractera-custom-item-starter -L 4`.
+- Core commits sit on local main and on origin `workbench` (never push origin main before the release — memory origin-is-fork-not-fractera).
 
-**971 — THE SHAPE IS AGREED IN TALK; 12:40 UTC asked him «Всё сходится?» on the eight numbered blocks (his 1369, my 1372–1374,
-one-card.png; no skill — a script + a README; 1375: 📅 before line 2; 1380: the head lines never wrap; 1391 «Б» — a cut path drops the
-section's name first, fit-path.mjs); THE PLAN IS WRITTEN — new-steps/971/ (971-main + 971-1…7), sent for his yes ~14:58
-(summary 1393, card c04b5041) — ROMA «Да» 15:02 UTC, card closed. IN WORK: 971-1, 971-2, 971-3 CLOSED in code (template 76158b5,
-1ddae4d, 244ebdb; core eb752aac, 554afaaa → workbench); NEXT 971-4 — the cover at the birth (template lib/covers + `projects cover` +
-tg_node_covers + the trigger in reply + editCard; core runner job `cover`, the model by data/node/limits). Live only after 971-7.** Everything verbatim + mocks + measurements:
-pre-steps/2026-12-15-971-matter-cover.md (his 1322–1365). In short:
-- The cover: a drawn scheme, never a person's photo, one standard (logs/971-covers/draw.mjs = the style, light palette; the rule —
-  logs/971-covers/probe/rule2.md, its line «draw the topic, never the channel»). Drawn at the matter's birth (after its first answer — never
-  making him wait), old matters at their first answer. The model by the weekly REMAINDER of the account the element runs on: > 50 % Opus,
-  20–50 % Sonnet, < 20 % Haiku (1340, 1344); each draws with three example covers, then LOOKS at its own card (Read) and redraws once
-  (probes: Sonnet ≈ 30 s / $0.37, Opus 1–5 min / $0.5–1, Haiku ≈ 40 s / $0.02).
-- The card in the element's GENERAL Telegram feed, on every answer of the agent about one matter — ONE message, sendPhoto with the caption
-  ABOVE the photo (`show_caption_above_media`, caption ≤ 1024, read in core.telegram.org/bots/api): «<section emoji> <b>section › item</b>» ·
-  «<i>Создан dd.mm.yy · шагов N</i>» · «✨ <b>Model</b> · effort» · a blockquote (Telegram's stripe, as the ⏰ notice) with ONE gist paragraph
-  the answering agent writes itself in the same answer (none → the first four lines + «…», ≈ 96 characters inside a quote; never a 1–2-letter
-  word before «…») · the matter's snippet (cover + title, 60/40 — live since v0.3.299) · buttons «💬 В Проекты» (the matter's chat — the full
-  answer) and «📄 В артефакты» (only with an artifact: one → it, several → the list). Emoji: 💼 business, 📣 audience, 📚 knowledge, ❤️ life.
-  The caption goes through `keepTogether` (lib/snippet/typeset.mjs). The agreed mock: logs/971-feed-card/mock4.mjs → summary-line.png.
-- Every answer of a matter keeps its model and effort in its message metadata (today only the PERSON's message has them — `matterModel`,
-  lib/matters/dispatch.mjs; the executor's `chat save` has none; the core's run log has them) — Roma 1360: «станет позже понятно почему».
-- The router (970) will reuse the same card.
-**The plan:** new-steps/971/971-main.md by use-development-steps §4 (his words, what is reused, limits, observable results, substeps with
-two-plane proofs, order, the template + core + dqtfc), then the substeps in 15–20 words each + my decisions + what is NOT in it → his yes
-(card, `ask-person --answer`), no code before it. Weigh: one template release for all of it, dqtfc's merge and deploy, then the live proof.
+**NEXT ACTION — 971-4 (plan file new-steps/971/971-4.md):**
+- Template: `lib/covers/rule.md` (from logs/971-covers/probe/rule2.md), three examples `lib/covers/examples/*.svg` (from logs/971-covers:
+  drawer.svg, trip.svg, laptops.svg or the probe's bath-op.svg), `README.md`; table `tg_node_covers (node TEXT PRIMARY KEY, media, model,
+  drawn_at)` in `THREAD_TABLES` (lib/projects/threads.mjs); `npm run projects -- cover <id> --svg <file>` → sharp → the element's storage
+  (`storageFor`), the row, prints the snippet PNG path to look at, then `editCard` of the matter's last card (find its tg message in the
+  chat store: the last assistant message with `metadata.tg` of that matter); `matterCard` uses the cover; the trigger in `reply`: no cover
+  and no cover job → `runMatter(sql, { chat, why: 'cover', … })` once (a mark so it is not resubmitted).
+- Core: `lib/agent-kit/matter-run.cjs` — WHY gets `cover` (the template's `WHY` in dispatch.mjs too); a cover job is a run WITHOUT
+  persistence (`--no-session-persistence`, never `--session-id`/`--resume` of the matter); its task: read `npm run projects -- brief`,
+  draw by lib/covers/rule.md with the examples, `npm run projects -- cover <id> --svg <file>`, look at the PNG (Read), redraw once. The
+  model by the weekly REMAINDER of the element's login: `data/node/limits/<login>.json` (`sevenDay.used_percentage`; login `node` or
+  `own-<id>`, lib/agent-kit/limits.cjs): > 50 % left Opus, 20–50 % Sonnet, < 20 % Haiku, all medium; no fresh record → Sonnet; the run's
+  record logs the remainder and the model. Tests: the picker's bounds (51/50/20/19/none), the trigger's negative (a cover or a job → none).
+- Then 971-5 (snippet.png takes the matter's cover), 971-6 (TgRowView `media` in level.client.tsx — the interface skills use-primitives and
+  use-shadcn were loaded THIS session; a fresh one loads them again before a .tsx), 971-7 (prebuild, release by logs/969-release.sh, ONE core
+  build after Roma's explicit yes, dqtfc taken + deployed, the live proof with his screenshot; the test matter cancelled after).
 
-**970 — the router: TALK ONLY; 1379 answered with a research (1385–1386: Sonnet 34/34, Opus 34/34, Haiku 31/34; the provider REFUSED
-«say your steps aloud» — never retry it), the mock router-1379.png.** His 1345: «Это отдельно проект и я хочу его с тобой детально обсуждать прежде чем ты его запустишь». I said
-his scheme back hop by hop (1346–1347, with the mock) and asked «Я правильно понял?» — no answer yet (he moved to 971). Wait for it.
+**970 — the router: TALK ONLY.** Answered his 1379 with the research (1385–1386): Sonnet 34/34, Opus 34/34, Haiku 31/34 on 34 phrases
+written before the run (logs/970-router-probe2.*); his phrase routed on «Рома 2» (no bathroom matter): drawer + NEW «Ремонт ванной: поиск
+мастера» (router-1379.png). The provider REFUSED «say your steps aloud» (stop_reason refusal, 6/6) — never retry it in any form
+(skill provider-rules). His say-back answer (1346–1347) is still owed; wait for him.
 
-**970 — the router of matters (Roma 1303, 10:06 UTC), a SEPARATE step, under discussion, after G1a-1:** one phrase in the element's main
-feed about two matters → a card per matter (name, description, the artifact's picture, «Перейти в чат») and «если неправильно, уточни».
-Words, facts, probes, mock: pre-steps/2026-12-15-970-matter-router.md. Asked him: a surely known matter hears its words at once (my
-pick) or after his press; no plan and no code before he has talked it over. 1307 «Отлично!» answers it too, but names no choice: say my pick again in its plan.
-
-**Open threads:** root + other custom elements take v0.3.295 (next offer); servers get 969-1 with the next Fractera release (1.3.44 also
-waits: 967) · notice-talk.cjs waits for a core build (rides C's) · the live photo proof on «Рома 2» (checklist l27d02ffc step 2) · 965
-(version line in Mini Apps) · 966 (closed by C) · fractera.ai's letter and requirement 2 · 961, 956, checklist l30c6cc7e step 3 · cards to
-re-ask one at a time: 965 (aa30309f), 962-5b (a1c9a771) · the 969 skill proposal for the next «разбор» (before-a-build / use-deploy: prove
-a changed screen also on the SAVED previous page).
+**Open threads:** root + other custom elements take the next template offer; servers get 967, 969-1, (j) 2ef9bc17, 3c0df30b and 971 with
+the next Fractera release (offer it with a card when the talk allows) · notice-talk.cjs rides the next core build · cards to re-ask one at a
+time: 965 (aa30309f), 962-5b (a1c9a771).
 
 **Clues paid (keep):**
-- zsh: NEVER `path` as a variable (it is PATH — every command vanished); a list is an array `F=(a b); git add "${F[@]}"`.
-- Playwright here: `chromium.launch({ channel: 'chrome', headless: true })` — its own Chromium/WebKit are not installed.
-- A foreground command over ~200 s is refused by the node: background + end the turn. The core's grep over everything is refused too:
-  `git grep` inside lib/scripts.
+- The node's hook refuses a foreground Bash with timeout ≥ ~90 s («leave the person unheard») — background + go on; a refused call also
+  drops the heredoc file it would have written (write files in a separate call).
+- zsh: NEVER `path` as a variable; a list is an array `F=(a b); git add "${F[@]}"`. Playwright: `chromium.launch({ channel: 'chrome' })`.
+- A background «exit code 0» is the wrapper's: read the RC line inside the log.
 - Cards: `npm run ask-person -- list | drop <id> | done <id>`; a card is the last message of a turn.
-- On a node every agent's Telegram state is data/services/<id>/channel/telegram/ (TELEGRAM_STATE_DIR).
-- The template's prebuild: `node scripts/tree-manifest.mjs` before a release WITHOUT a version (✗ 15 Dec: a version given by hand stopped
-  the release — it writes «after <the last tag>» itself), `git add` before prebuild, run it in the background.
-- A shared template skill: its ONE source lib/instructions/skills/…/SKILL.src.md (`@K` core · `@E` element · `@C` custom), then
-  `npm run instruction:element -- templates` and `check:skill-classes --strict`.
-- A release on the owner's node: logs/969-release.sh (`TEMPLATE_GITHUB_TOKEN="$(gh auth token)"`, pin, workbench, offer); then
-  `npm run template -- taken custom <id> <v>`, push workbench, `node scripts/deploy-elements.mjs <id>` in the background.
-- Next 16: a page's Cache-Control is written only when none is set (send-payload.js:60); next.config `headers()` runs first.
-- Fractera's mailbox: `require('./lib/node/creator-inbox.cjs').ask(root,'pull')`. The core's build refuses a computed require. Run tsc
-  before a core build. i9eon is NATIVE; the custom bench is «Рома 2» dqtfc.
+- The template's prebuild: `node scripts/tree-manifest.mjs` before a release WITHOUT a version; `git add` before prebuild; background.
+- A shared template skill: its ONE source lib/instructions/skills/…/SKILL.src.md, then `npm run instruction:element -- templates` and
+  `check:skill-classes --strict` (the main agent's listing is 38419 of 38500 — tight).
+- A release on the owner's node: logs/969-release.sh (`TEMPLATE_GITHUB_TOKEN="$(gh auth token)"`), then `npm run template -- taken custom
+  <id> <v>`, push workbench, `node scripts/deploy-elements.mjs <id>` in the background. i9eon is NATIVE; the custom bench is «Рома 2» dqtfc.
+- Telegram: `editMessageMedia` must carry the caption again; `sendPhoto` caption ≤ 1024; `show_caption_above_media`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
