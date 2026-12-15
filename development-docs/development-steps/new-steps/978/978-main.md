@@ -30,7 +30,6 @@ refusal said aloud, never silent. The core never opens a store's files itself (Â
 | 978-2 | data: `DELETE /db/elements/<id>` drops `data/elements/<id>.db` (+ -wal, -shm); refuses a living id | data's agent (task) |
 | 978-3 | storage: forget the files and rows owned by `<id>`; vectors: forget `<id>`'s collections | their agents (tasks) |
 | 978-4 | graph: forget spaces `el-<id>`, `el-<id>.*`, `memory-<id>`; memory: its `--<id>` files | their agents (tasks) |
-
 | 978-5 | the deletion door calls the five doors, its sheet shows what each store held; a test with a fake element | core |
 | 978-6 | the old orphans: `npm run spaces -- orphans` lists them (no model); wiped only after Roma's yes to the list | core + his card |
 | 978-7 | one core build (his yes first), the natives' releases, live proof | core |
