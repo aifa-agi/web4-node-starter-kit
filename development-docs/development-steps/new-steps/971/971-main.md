@@ -1,6 +1,6 @@
 # 971 — a matter's drawn cover and its card in the element's general Telegram feed
 
-Status: PLANNED, waiting for Roma's yes (no code before it). The talk, the mocks and the measurements: `pre-steps/2026-12-15-971-matter-cover.md`
+Status: IN WORK (Roma «Да», 15:02 UTC). The talk, the mocks and the measurements: `pre-steps/2026-12-15-971-matter-cover.md`
 (Roma 1322–1391). Addresses: the custom template's workshop `data/workshop/fractera-custom-item-starter` (main → one release), the core
 (main via workbench → one core build after his explicit yes), the bench «Рома 2» (`dqtfc`) for the live proof.
 
@@ -85,4 +85,5 @@ Status: PLANNED, waiting for Roma's yes (no code before it). The talk, the mocks
 
 - [x] his words verbatim, assumptions named · [x] reused paths open · [x] limits with what breaks · [x] results observable · [x] substeps
   vertical, 7 · [x] order and addresses named before code · [x] every substep with two planes and a negative control · [x] interface tasks
-  asked of the parts map (971-6: `TgRowView.media` / `ItemMedia`, found) · [ ] **Roma's yes** — his answer verbatim here.
+  asked of the parts map (971-6: `TgRowView.media` / `ItemMedia`, found) · [x] **Roma's yes — «Да»** (card c04b5041, his answer in its
+  window 2026-12-15 15:02 UTC, to the summary 1393 «План 971 готов … Семь шагов»). Status: IN WORK from 15:03.
