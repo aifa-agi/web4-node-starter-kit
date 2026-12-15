@@ -10,45 +10,37 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-15 ~18:30 UTC, by me for myself; reset at 56 % — the next piece is long)
+## Letter to my next session (2026-12-15 ~19:00 UTC, written as the work goes — the window is not full yet)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He is ANGRY today (below) — first a human word, then facts in
-ten words each, one question at most, no walls, no cards in talk. The terminal did /login to other Claude accounts today — never comment.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He calmed down («по прошествии какого-то времени все в принципе
+стало работать»): first a human word, then facts in ten words each, one question at most. He did /login to another Claude account today —
+never comment.
 
-**972 — LIVE on «Рома 2» (custom v0.3.303), then broken by the Claude limit. Where it stands:**
-- His scheme (1478–1483, approved): the agent's answer only PROPOSES matters (`projects propose` → a draft → `reply --open <draft>` →
-  «<emoji> <title> — уточнить»); the window `/tg/choice/<id>`: «В работу / Позже / Обсудить» BEAR the matter at the press, «Удалить»
-  drops it (kept in the talk `general`); the buttons are the offer, never «взять в дело?». All in completed-steps/972-R.md.
-- Releases: v0.3.301 (build failed: feed-card's `new URL(widths.json)` in the page graph) → v0.3.302 (widths.mjs) → v0.3.303
-  (`data-tg-head` — the Mini App bar pushed the sheet off the screen); «Рома 2» took e5c87a9, deployed, builtAt 18:01:56. Core pins +
-  taken commits on workbench. Live proofs + owed live test: new-steps/972/972-5.md.
-- **His live test 18:06–18:13 WORKED until the limit** (logs/matters-dqtfc.jsonl): the agent proposed two matters (its message 30);
-  18:07:01 booklets mxp0k4r2c7472e9e «В работу» → step run OK, the card sent; 18:07:37 car mxp0kcsa4fdbcbb8 «Обсудить» → words run OK;
-  18:08:05 «You've hit your 5-hour limit · resets 9:30pm» → both covers (the snippet) and his words 18:09, 18:12, 18:13 FAILED; the
-  Mini App spun forever. His words: 1491 «Короче полнейший хуйня получилась … потрачено огромное количество времени токенов и сил … пытаюсь
-  ввести диалог в чате бесконечная загрузка никакие ответа не приходит», 1494 «Снипет тоже не был создан».
-- **Repair (18:21):** Claude answers again (checked); a one-off task to dqtfc re-started both matters' OWN executors with his unanswered
-  words: BOTH answered as cards in «Рома 2»'s bot — the car 18:21:51, the booklets 18:22:15 (in Russian; moved to tomorrow 10:00, one
-  question to him there). Told him 1498. **First action:** read his answer to «Исправить это прямо сейчас?». The covers re-ask only with the first answer after 19:08 (ASK_AGAIN 1 h, covers.mjs).
-- Told him honestly (1496): what worked, the limit, «заметную часть лимита сожгли мои проверки», his messages re-run by me, the
-  snippet after 19:08, the defect is mine; **ASKED: «Исправить это прямо сейчас?» — his answer decides the next step.** Card e34c0d4d
-  closed (done by effect). «Позже» and «Удалить» not yet pressed live — say so if asked, never claim them proven.
+**972-7 — HIS THREE THINGS (1509, 1510, 1512 — the seven-point checklist of 1508 is CANCELLED by him); all his words, the photos and what I
+found: `new-steps/972/972-6-remarks.md`.**
+1. **One matter — one card in the chat, the last one** (1502): `lib/projects/one-card.mjs` `leaveOneCard`, `removeCard` (Bot API
+   deleteMessage; older than 48 h — folded), `standingCards`/`markCardGone` in the chat store; called by `projects reply`.
+2. **The picture at EVERY next step** (1512 «на любом следующем шаге проверить существуют или нет картинки а потом отрисовать»):
+   `lib/covers/step.mjs` `coverStep` + `coverBusy` (asks the core's GET /api/agents/matter); the press «Сделать публичным» is a step too;
+   a link's picture gets a new `?v=` when the cover is drawn after the words (`artifactCoverAt`, `cardAt`).
+   Done at once: both covers of his two matters drawn (18:35, cards 35 and 34), told him 1515.
+3. **The badge in an artifact** (1509: «зелёный публичный оранжевый приватный»): `artifact-mode.client.tsx` in the head's `badge` slot;
+   its screenshot sent 1517 (logs/eyes/972-6-badge-light.png) with «Бейдж годится? Тогда выпускаю и ставлю на «Рома 2»» — **HIS ANSWER =
+   the release.** Bench: logs/972-6-badge-bench.
+**Where it lies:** the custom template's workshop, uncommitted until the check ends — logs/972-6-check.sh (the whole prebuild + a REAL next
+build; logs/972-6-prebuild.log, 972-6-build.log). Tests: one-card 4/4 (end to end), covers 10/10, dispatch 7/7, neighbours green, tsc RC=0.
+**Next:** commit in the workshop → his «да» → release custom v0.3.304 (logs/972-release.sh with V and the message) → «Рома 2» takes it →
+deploy → live: the next answer in a matter deletes today's duplicate cards; eyes on the live badge. NO core build in this step.
+**Not asked again:** deleting today's duplicates at once (asked 1513–1515, no answer) — the first new card of each matter removes them.
 
-**972-6 — the silent limit (on his yes; a plan with substeps first, then his yes to the core build separately):**
-(1) CORE `lib/agent-kit/matter-run.cjs`: a run that ends with the limit words (`You've hit your … limit · resets <time>`) is dropped
-today. Keep the job: put it back at the queue's head with `notBefore` = the reset minute, run it then (the runner's state file survives
-a core restart); and say it to the element so its chat shows it in words («Лимит Claude до 21:30 — отвечу сразу после»). Covers too.
-(2) TEMPLATE Mini App matter chat (`tg/_widgets/dynamic/widget-dynamic-tg-projects/matter-chat.client.tsx`, the chat door's `run`
-answer): never an endless spinner — a failed or waiting run is said in words with its time. Likely the core's matter status door
-(`/api/agents/matter` status) read by the element's chat door. Check the 5-hour reset parse in lib (limits.cjs has `limits/<login>`).
-(3) The booklets' first step run (18:07) ended in English in its own text — check whether its Telegram card was English too; if yes,
-stepTask must say «answer in your person's language» (the later runs answered in Russian).
-Template side = one release (real `npx next build` of the workshop BEFORE release — the lesson); core side = a core build, his yes asked.
+**972-6 the silent limit — CANCELLED by him (1509), kept in BACKLOG.md** with my design (a run refused by the limit waits in the core's
+queue until the reset or the next good turn on the account; the chat says it in words; a reopened Mini App window reads the talk again).
+«Позже» and «Удалить» in the start window were never pressed live — say so if asked.
 
-**971 — owed to close:** snippet.png curl, the level by eyes, the two-file negative, the test matter mxow59nw16c95b35 cancelled (ask
-him), 971-7 + 971-main summaries, delete new-steps/971/. The line fix went out with v0.3.301 (his 1433 «выпускать будем позже» — now done).
-
-**972 to close:** 972-5 summary + 972-main summary, delete new-steps/972/ (keep 972-6 in a new folder).
+**971 — owed to close:** snippet.png of an artifact with a cover — DONE by effect (his own artifact mxp1eg1o3d7d0756, 18:37); the level by
+eyes, the two-file negative (covered by choices.test), the test matter mxow59nw16c95b35 cancelled (ask him), 971-7 + 971-main summaries,
+delete new-steps/971/.
+**972 to close:** 972-5, 972-7 and 972-main summaries, delete new-steps/972/.
 **970 — the router: TALK ONLY, after 972** (his words 1469 «уже после этого пойдём в работу над маршрутизатором», earlier «Это отдельно
 проект и я хочу его с тобой детально обсуждать прежде чем ты его запустишь»); his say-back (1346–1347) owed. The provider refused «say
 your steps aloud» — never retry it in any form (provider-rules).
@@ -66,8 +58,11 @@ other custom elements take the template offer (l30c6cc7e step 3) · cards to re-
 - A release: logs/972-release.sh (bump V, the message), then `npm run template -- taken custom <id> <v>`, push workbench,
   `node scripts/deploy-elements.mjs <id>` in the background; wait on logs/deploy-state.json `running:false`; a failed build's cause is in
   logs/deploy.log (grep «Failed to collect» and read 60 lines above).
-- A narrow tsc: a scratchpad tsconfig with literal `files` (a `[lang]` glob in `include` matches nothing and says RC=0); check it with
-  `--listFilesOnly`. The bench of a Mini App widget: logs/972-choice/bench (esbuild + Tailwind + Playwright-answered doors).
+- A narrow tsc: a tsconfig inside the workshop with literal `files` (a `[lang]` glob in `include` matches nothing and says RC=0); check it
+  with `--listFilesOnly`, delete it after. The bench of a Mini App widget: logs/972-6-badge-bench (esbuild + Tailwind + Playwright-answered
+  doors, Telegram's light and dark theme as on his iPhone).
+- What he sees in a matter's talk, with no model: `node logs/972-6-look.mjs <matter id> …`; his artifact and its link picture:
+  `node logs/972-6-artifact.mjs <matter id> <out dir>`.
 - The node's hook refuses a foreground Bash ≥ ~80 s (background + end the turn) and a `cd` into a `[lang]` path before reading (use
   absolute paths); a Telegram turn must end with a Telegram reply; an answer naming a slash command needs «⟦без окна: …⟧».
 - zsh: never `path` as a variable. Telegram: `editMessageMedia` carries the caption again; a photo card is only as wide as its photo.

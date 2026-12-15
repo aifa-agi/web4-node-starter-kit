@@ -74,3 +74,20 @@ Cost: one step; the live proof needs the person's own sign-in (a card), the rest
   second node's elements most likely fail to start; the installer neither sees nor says it (a family Mac with two accounts). Cost: a
   port probe of the registry's element ports in `install.sh`/`install.ps1` before the base (one line to the window: «на этом компьютере
   уже работает узел другого пользователя»), or element ports chosen free at install; a test with a stand-in listener on 24681.
+
+## 🔶 A matter's run refused by the Claude limit is dropped in silence (972-6, cancelled by Roma 2026-12-15, Telegram 1509)
+
+His words that evening: 1491 «пытаюсь ввести диалог в чате бесконечная загрузка никакие ответа не приходит», then 1509 «Подожди я от[меняю]
+предыдущее задание потому что единственная проблема которая сейчас себя проявляет по факту это только отсутствие картинки в сниппет по
+прошествии какого-то времени все в принципе стало работать» — so it is NOT built; offer it again when he meets it next.
+What works: `lib/agent-kit/matter-run.cjs` runs and logs every matter; a face's own limit is said in the bot (`stop-line.cjs`), the reset is
+read (`pulse.cjs` resetOf), the account's state is kept (`claude-state.cjs`). 972-7 makes up a COVER at the matter's next step.
+What is missing: a run that ends «You've hit your 5-hour limit · resets 9:30pm» is thrown away with the person's words in it (logs/
+matters-dqtfc.jsonl, 18:08–18:13); the Mini App's field shimmers up to 15 minutes and says nothing; a window minimized in Telegram and
+opened again shows the talk as it was (no re-reading on return).
+The design (two hours of reading, do not repeat): core — on a refused result note the state (`claude-state.note`), put the job back with its
+own model, `hold { kind, until }` in `matters.json`, one timer at the reset + 2 min, an `fs.watch` of `data/node/claude-state` so a switched
+account wakes it at once, the person's own words always try once (a refused try costs nothing), a cut run told «go on, never repeat an
+outward act»; the GET door gives `hold` and the last failure; `stop-line` once per outage. Template — the chat door's `?run=1` asks the core,
+the field says «работаю · лимит до 21:30, отвечу сам · ошибка» instead of guessing, the talk re-reads on `visibilitychange` / Telegram's
+`visibility_changed`. Cost: one core build (his yes), one template release, about half a day.
