@@ -10,53 +10,36 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-14 23:50 UTC, by me for myself; the window was 57 %, reset by my choice before a new design round)
+## Letter to my next session (2026-12-15 01:45 UTC, by me for myself; the window was 53 %, reset at the end of step B4 by the law)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Roma re-logged Claude at ~23:55 UTC 14 Dec (a NEW account):
-fuel at 23:20 — 5 h 26 %, 7 d 3 % (resets 21 Dec). The old account's week was ~44 %.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Claude account changed again ~01:30 UTC (re-login after the
+limit). Roma 1246 (01:33): «Я снова тут не надолго, отправляй репорты коротко и справедливо твой толкьо если важно»; 1242: «меня не
+зови я пока не доступен» — so: no cards, no questions until he writes; one short honest report only for what matters.
 
-**Where 968 stands (plan: new-steps/968/968-main.md — read «B4», then «D. Branches», «G»):**
-- A1–A5 released: custom v0.3.292 (tag 1371f5f8) + the core build 8b788d81 (967 + A4/A5 inside) — Roma's press 22:15.
-- B1 (a matter's screen IS its chat: core chat tool 1.1.0 = 40449fdc — large photos, top/bottom slots, userClassName; template
-  matter-chat.client.tsx), D1 (branches in the chat: data-branch / data-branch-state + zod dataSchemas, index chat_branches rebuilt by
-  reindexChat, `npm run chat -- branch open|close|reopen`, `branches`), D2 (mock round 2 on the screen: tiles, a branch's screen by
-  hash #b=<id>, «Закрыть» with the reason in AppDialog, «Открыть снова»; skill telegram-mini-app 3b-5) — workshop ff6dc05, e2162d3,
-  ab44608, 4b99e05, 7f98e5f; RELEASED custom v0.3.293 (tag 16b84e0f, Roma's press 23:10), pinned f8a2410, taken by «Рома 2» dqtfc
-  (its commit 7e35691; core 018110a), DEPLOYED (builtAt 23:13:55; local tiles door answers, outside 401). Bench proofs with
-  screenshots: logs/968-b1-bench, logs/968-d2-bench (real TgFile, stub doors, the template's own Tailwind via tw.mjs, Chrome 390 px).
-- LIVE (T-A6 first run, matter mxnwe1kg13a1194b «Ремонт выдвижного ящика комода» on dqtfc, bot @roma_2_bb55_bot — new, made in the
-  factory 23:19, the old one was revoked 11 Dec): his text (tg 8) + the agent's button answer (tg 9) in the matter ✅; photos kept as
-  «(photo)» without files ❌ and an album split (tg 10–12 → general) ❌ → FIXED in core 940a83bb (the element's own inbox
-  data/services/<id>/channel/telegram/inbox; unanswered turns join the turn that answers; tests incl. the old shape failing). The
-  window guard ignored `projects reply` (dqtfc told the core 23:30) → fixed 6f27d1f9. All pushed to workbench; the hooks run from the
-  core's files — live without a build. Checklist l27d02ffc step 2 (one more photo/album to @roma_2_bb55_bot): its card d914a03f was
-  dropped 23:55 to keep one card open — re-ask it after cec2ef77.
-- **Roma 1209 (23:38): six corrections of the live screen — verbatim in 968-main.md «B4».** My answer (1212) said them back and the
-  decision: mock round 3 first; the input needs the matter's own session (§3) → ORDER NOW: mock round 3 → C (executor + the input) → G.
+**Where 968 stands (plan: new-steps/968/968-main.md — read «C», then «B4» for what is live, then «D», «G»):**
+- LIVE on «Рома 2» (dqtfc, bot @roma_2_bb55_bot): A1–A6 (the chat store, the writer, the 967 feed), B1, D1, D2 (v0.3.293) and B4
+  (v0.3.294, f2f662f, pin 8bacfbf, dqtfc bbd7ada): a matter's screen is its chat in Telegram's look — bubbles with tails at 18 px,
+  the time inside, day lines, our own green wallpaper (`--chat-*` tokens, light and dark), real previews (video by its first frame,
+  documents as cards), the strip «Шаги | Артефакты» sticky on top that grows ☰ when stuck (Roma 1236, «Идеально» 1240), two sheets
+  from below; links and the menu button in the person's language; the agent's sentence «Сейчас рекомендую перейти в обсуждение во
+  вкладке этого дела — нажмите кнопку ниже.» with the button (skills proactivity — its ONE source is the core's
+  lib/instructions/skills/own-service-props-skills/proactivity/SKILL.src.md, lines `@C` — and telegram-mini-app).
+- Waits for a core build: notice-talk.cjs (the 967 window hides «(photo)» beside a picture). Core commits on workbench up to 77d3161d.
+- His matter mxnwe1kg13a1194b (/ru/tg/projects/home/upkeep/…) keeps ONE «(photo)» at 23:30: the old writer lost that file (fixed in
+  940a83bb); the words are its only trace by the rule. The live proof of a NEW photo (a picture in the chat) still waits for him.
 
-**Mock round 3 SENT 23:56 (Telegram 1217–1222, five 390-px shots; bench logs/968-mock3 — 968-main.md «B4» says how to rebuild it);
-card cec2ef77 «правки или да» waits. d914a03f (the second live photo) DROPPED to keep one card — re-ask after his answer. B4-7 found:
-the English Mini App = projects.mjs links take the first supported language, the menu button a bare /tg (968-main.md «B4-7»).**
+**NEXT ACTION:** C — the plan of the matter's executor with the input (968-main.md «C»: C1 dispatcher, C2 executor = headless Claude
+Code per matter keyed by `chat_chats.session_id`, C3 the clock path, C4 slots; B3 the input `POST tg/api/chat` → the executor). The
+law §3 (CLAUDE.md): a matter's words go to the matter's OWN session, the face is never interrupted; «Today's bridge still pastes them
+into it (step 968 removes that)» — find that bridge first. Write the substeps and their test items (two planes, a negative control)
+into 968-main.md BEFORE code; Roma agrees the plan when he writes (one short card then, not before). Load interface-design,
+use-primitives, use-shadcn before any interface file; the bench for screens is logs/968-mock3 (build4.mjs, tw3.mjs, shot4.mjs —
+`http://bench.local` served by Playwright routes, real media through the stubbed doors).
 
-**Roma said «да» to round 3 (23:54, cec2ef77 closed), then asked for Telegram's look (1225) — built into the same chat tool 1.2.0
-(`look="bubbles"`) and sent as the real code on the bench (1227–1231, card 0d29940d); he asked (1233) whether the head scrolls away —
-answered 1235 with one question (a small one-line title over the sticky strip?). The whole B4 code is built, tested and committed:
-core cc836355 (pushed to workbench), workshop 82f587c (template prebuild RC=0 after `widgets:ids` gave the strip's ButtonGroup its
-data-block); NOT released — waits for his answers (968-main.md «The code of B4 as built»).**
-
-**B4 is LIVE (2026-12-15 01:38):** custom v0.3.294 (f2f662f) released by me on Roma's «В работу, меня не зови» (1242), pinned 8bacfbf,
-taken by dqtfc (bbd7ada, taken 242e426c), deployed; T-B4a–d ✅ (968-main.md test plan), three live shots sent (1248–1251). Roma 1246:
-«отправляй репорты коротко и справедливо … только если важно». One old «(photo)» stays in his matter (the file the old writer lost).
-Waits for a core build: notice-talk.cjs. The element bot's other allowed id 90413601 never started the new bot («user not found»).
-
-**NEXT ACTION:** C — the plan of the matter's executor with the input (968-main.md «C»; the law §3: a matter's words go to the matter's
-own session, never the face): plan with substeps and its test items BEFORE code, to Roma as a short card when he is available. When he is
-free: the live photo proof (one photo to @roma_2_bb55_bot → a picture in the matter's chat) — re-ask as a checklist step card.
-
-**Open threads:** 965 (the version line in the Mini Apps; mock at 1039, waits for his yes) · 966 (proactivity hole — now phase C) ·
-967 is BUILT and live since 22:21 — its live proof + Fractera release 1.3.44 (fractera.ai, aifa.dev behind) · the letter for
-fractera.ai's main agent (no answer) · fractera.ai's task (requirement 2 open) · 961, 956, the checklist l30c6cc7e step 3 · cards to
-re-ask one at a time: 965 (aa30309f dropped), 962-5b (a1c9a771 dropped) · the debt: the main agent's skill listing 38419 of 38500.
+**Open threads:** the live photo proof on «Рома 2» (re-ask as checklist l27d02ffc step 2 when he is free) · 965 (the version line
+in the Mini Apps; mock at 1039) · 966 (proactivity hole — phase C) · 967 live proof + Fractera release 1.3.44 (fractera.ai, aifa.dev
+behind) · the letter for fractera.ai's main agent (no answer) · fractera.ai's task (requirement 2) · 961, 956, checklist l30c6cc7e
+step 3 · cards to re-ask one at a time: 965 (aa30309f), 962-5b (a1c9a771) · the main agent's skill listing 38419 of 38500.
 
 **Clues paid today (keep):**
 - On a node every agent's Telegram state is data/services/<id>/channel/telegram/ (TELEGRAM_STATE_DIR), never ~/.claude/channels.
@@ -66,6 +49,15 @@ re-ask one at a time: 965 (aa30309f dropped), 962-5b (a1c9a771 dropped) · the d
 - Tailwind's base `bg-*` loses to ai-elements' `group-[.is-user]:bg-secondary` — pass the same variant; root's live CSS lacks new
   classes → compile the template's own CSS for a bench (tw.mjs with @tailwindcss/postcss).
 - i9eon is NATIVE (an offer of the custom template is refused); the custom test bench is «Рома 2» dqtfc.
+- A core tool into the template workshop: `tool:take` needs an ELEMENT_KEY the workshop has not → `lib/parts/take.mjs` planTake +
+  doTake (`update: true`); a body changed at the same version → reset lib/parts/PARTS.json from HEAD before `build:parts-map`; a
+  recipe holding the tool (components/tools-tab/parts.json «tool-looks») moves to the new version.
+- A shared template skill is edited in its ONE source (lib/instructions/skills/…/SKILL.src.md, lines `@K` core · `@E` element · `@C`
+  custom), then `npm run instruction:element -- templates` («nothing to change» = the copy equals it) and `check:skill-classes --strict`.
+- A release on the owner's node: `logs/968-release-b4.sh` (release with `TEMPLATE_GITHUB_TOKEN="$(gh auth token)"`, pin, workbench,
+  offer); his explicit «в работу» lets me run it myself. An element's menu: `npm run tg-app -- menu <id>` (okChats in
+  logs/tg-menu-elements.json).
+- In this zsh a list is an array: `F=(a b); git add "${F[@]}"` — a string `$F` is one path.
 - An element's own merge of a template: `npm run template -- offer custom <id>` (its agent wakes), then `taken`, push, deploy
   (`node scripts/deploy-elements.mjs <id>` in the background), prove by a door only the new version has.
 - Fractera's mailbox: `require('./lib/node/creator-inbox.cjs').ask(root,'pull')`. zsh does not split `$F`. In the Pult SOURCE is
@@ -96,6 +88,9 @@ world is a native element born on a need (3720) — our own law §3, which I for
 law I make goes to the node AND to the elements in the same step — «займусь потом» is how the elements fell behind; say his scheme back
 hop by hop before building (3488's Mini App groups); on the phone he cannot paste into a terminal — a card with «Выполнить» (3466).
 
+**15 Dec night:** he answers a screen fastest when it is the REAL code on the bench (he gave «Идеально» to the bubbles and the ☰ strip
+within minutes); he thinks in shapes («из двух в три, гамбургер в левом углу») — build exactly that, show two states. Reports: short,
+honest, only what matters (1246).
 **9 Dec (msg 31):** «Да блядь я не сказал тебе делать я с тобой разговариваю» — while he talks a design over, NO card «беру в работу?» and
 no plan to approve: discuss, give my leaning, one question; a card only when he asks for a decision.
 **Facts:** `claude auth status` → `email` (the agent's own Claude account; on a server each element its own); recall by meaning MIN_SCORE
