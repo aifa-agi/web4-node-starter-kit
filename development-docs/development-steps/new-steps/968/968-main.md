@@ -570,9 +570,10 @@ store (it keeps today's alarm road, guarded by C3).
   - found on the way: a phone's photo carries its GPS point — a public picture is drawn again without metadata, ≤ 1600 px
     (`lib/artifacts/picture.mjs`); an answer that opens only an artifact was kept in `general` — now in its matter; a site or a language
     closed to search engines — the window says so instead of promising Google (dqtfc today: Russian is closed, its sitemap holds /en only).
-  - (j) cause found: his photo 1289 is from 02:10, dqtfc's new bot had no `person.json` until 04:39, so links took the first language
-    (en). Fix for the next core build: telegram.cjs, at the pairing (near `applyMenu(token, [sender], personLang(service))`) — no file yet →
-    write one from Telegram's `from.language_code`, else `personLang(service)`.
+  - (j) BUILT (core 2ef9bc17), rides with the next core build: a bot connected by its link alone had no `person.json` (dqtfc: 23:17 → 04:39),
+    so its links took the first language (en). Now the admission writes one (`firstPersonLang`, telegram.cjs): the main agent's person keeps
+    the language they speak there, anyone else — their own Telegram's. Test: admitted-channel.test.mjs (✗ on the code before it).
+    Seen beside it, not touched: the factory's `language_code` replaces the language the architect chose in an invitation.
   - Stand: logs/968-g1a-bench/stand (a data stand with the two doors the template calls, the built template, seed.mjs, prove.mjs).
 - G2 The import: a matter's old rows → its chat on its first touch, idempotent (message id `e<event id>`), and `npm run chat --
   import-chronology [--all]` printing what is left; media → file parts, places → `data-place`, a parent → the branch of that event.

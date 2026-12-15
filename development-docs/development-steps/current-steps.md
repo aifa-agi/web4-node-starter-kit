@@ -19,21 +19,23 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 **968-G1a-1, the artifact's own page — BUILT AND PROVEN ON THE STAND, NOT RELEASED.** His wishes 1288 and 1295 verbatim, the plan, «As built»
 and the tests: 968-main, G1a-1. His yes to build it: 1307 «Отлично! Движемся поэтапно.» The workshop (data/workshop/
-fractera-custom-item-starter, main, a52ee7b, not pushed): every guard RC=0, the stand 45/45 (private → his press →
-public → closed again). The core's part is committed (b5338cb3: matter.md, two shared skills).
+fractera-custom-item-starter, main, ac6dbf1 = a52ee7b + the manifest for v0.3.298, not pushed): the stand 45/45 (private → his press →
+public → closed again); its prebuild after the manifest — logs/968-g1a-prebuild-298.log, the last line is RC. The core's part is
+committed (b5338cb3: matter.md, two shared skills).
 **ASKED HIM (10:46 UTC, Telegram 1311–1314 with three live screens; card f150d0ef with a field):** «выпускаю новой версией шаблона и ставлю
 на «Рома 2»?» Told him: the Mini App keeps the screen, «Открыть» leads to the site's page; GPS is taken out of public photos; Russian is
 closed to search engines on «Рома 2»; NOT proven yet — the agent's offer and the card in a real Telegram.
 
-**NEXT ACTION, on his yes to the release and the deploy:** 1) `node scripts/tree-manifest.mjs v0.3.298` in the workshop, commit, the prebuild
-in the background (RC=0); 2) `bash logs/968-release-g1a.sh` (release custom v0.3.298, pin, workbench, the offer to dqtfc — its agent
-merges); 3) `npm run template -- taken custom dqtfc v0.3.298`, push workbench, `node scripts/deploy-elements.mjs dqtfc` in the background;
+**NEXT ACTION, on his yes to the release and the deploy:** 1) the manifest is committed; read RC=0 in logs/968-g1a-prebuild-298.log (a
+change he asks for → manifest, commit and prebuild again); 2) `bash logs/968-release-g1a.sh` (release custom v0.3.298, pin, workbench,
+the offer to dqtfc — its agent merges); 3) `npm run template -- taken custom dqtfc v0.3.298`, push workbench, `node scripts/deploy-elements.mjs dqtfc` in the background;
 4) live: T-G1a-1 (prove.mjs's checks by the public name https://dqtfc.throughsongs.com — HIS artifact with 4 drawings is private there,
 born without a description: never open it for him), T-G1a-2 (a link of a TEST artifact in a test chat: Telegram's own preview looked at),
-T-G1a-3 (the agent offers: a new matter and an OLD one); 5) the live screen to him, then 970. He said nothing yet → do not release; write (j) in the core (code and test only, no build) and wait for him.
+T-G1a-3 (the agent offers: a new matter and an OLD one); 5) the live screen to him, then 970. He said nothing yet → do not release, wait for him.
 - Tell him at the proof: on «Рома 2» Russian is CLOSED to search engines (its sitemap holds /en only) — the window says it honestly; to
   be found by Google he opens the language in the site's settings (CONFIG, the whole project) — his decision, offer it.
-- (j) his Mini App in English: cause and the exact fix for the next core build — 968-main, «As built».
+- (j) his Mini App in English — BUILT AND TESTED, core 2ef9bc17, waits for the next core build (968-main, «As built»); on «Рома 2» his
+  language is right since 04:39 anyway.
 
 **970 — the router of matters (Roma 1303, 10:06 UTC), a SEPARATE step, under discussion, after G1a-1:** one phrase in the element's main
 feed about two matters → a card per matter (name, description, the artifact's picture, «Перейти в чат») and «если неправильно, уточни».
