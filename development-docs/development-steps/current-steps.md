@@ -17,22 +17,23 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Live on «Рома 2» (dqtfc, custom v0.3.297):** the matter's own agent, the field with text, photo, document and — since his new OpenAI key
 (10:20 UTC) — the voice (proven: spoken into the live field, the words stood as text). He used the field himself at 09:39 and 09:41.
 
-**968-G1a-1, the artifact's own page — RELEASED in custom v0.3.298, on its way to «Рома 2».** His wishes 1288 and 1295 verbatim, the plan,
-«As built» and the tests: 968-main, G1a-1. The stand 45/45; the core's part — b5338cb3 (matter.md, two shared skills). Told him at the
-question (1311–1314): the Mini App keeps the screen, «Открыть» leads to the site's page; GPS is taken out of public photos; Russian is
-closed to search engines on «Рома 2»; NOT proven yet — the agent's offer and the card in a real Telegram. Told at 10:53 (1316): screens in
-20–30 minutes. The node's 5-hour limit stood at 82 % at 10:53 (reset 14:30) — the live runs on Sonnet, as few as the proof needs.
-**HIS YES (10:47 UTC, the card f150d0ef): «Да выпускай» — the release v0.3.298 and «Рома 2», nothing corrected on the screens.**
-**DONE 10:53 UTC:** custom v0.3.298 = 26a0e5a on GitHub, pinned (core 773e0a21, workbench pushed), offered to dqtfc — its agent merges.
-**THE STEPS LEFT:** 3) its report → `npm run template -- taken custom dqtfc v0.3.298`, push workbench, `node
-scripts/deploy-elements.mjs dqtfc` in the background (the last one took 2 minutes);
-4) live, scripts ready in logs/968-g1a-live (talk.mjs — the field; prove.mjs <matter> <artifact> [keep]): T-G1a-1 (by the public name https://dqtfc.throughsongs.com — HIS artifact with 4 drawings is private there,
-born without a description: never open it for him), T-G1a-2 (a link of a TEST artifact in a test chat: Telegram's own preview looked at),
-T-G1a-3 (the agent offers: a new matter and an OLD one); 5) the live screen to him, then 970. 
-- Tell him at the proof: on «Рома 2» Russian is CLOSED to search engines (its sitemap holds /en only) — the window says it honestly; to
-  be found by Google he opens the language in the site's settings (CONFIG, the whole project) — his decision, offer it.
-- (j) his Mini App in English — BUILT AND TESTED, core 2ef9bc17, waits for the next core build (968-main, «As built»); on «Рома 2» his
-  language is right since 04:39 anyway.
+**968-G1a-1, the artifact's own page — LIVE on «Рома 2» since 10:56 UTC (custom v0.3.298 = 26a0e5a, dqtfc 91954d1).** His yes: «Да выпускай»
+(10:47, card f150d0ef). Proven live, logs/968-g1a-live: T-G1a-1 private → the press → public by the site's public name (ru-prove.log; the one
+MISS is a guest's 401 of /api/me in the console — the same on the home page, not ours); T-G1a-3 a new matter AND an old resumed one offered
+an artifact unasked, «спасибо» — nothing. T-G1a-2: the link is in his Telegram (the summary of 11:05) — ask how its card looks.
+**FOUND LIVE, FIXED, NOT RELEASED (workshop 0e15dcb; its tests and tsc green, the whole prebuild not run):** the title drawn twice (the
+agent begins a body with «# <title>»); an English artifact got the address /ru/ (the person's language instead of its words').
+**STOPPED 11:05 UTC: the node's 5-hour limit at 96 %, reset 14:30 (his wall = UTC).** He was asked to write «продолжай» after it.
+**NEXT ACTION:** 1) in the workshop `node scripts/tree-manifest.mjs` (no version), commit if it changed; `bash logs/968-release-g1a-299.sh` in the
+background (log beside it, RC line); 2) dqtfc's report → `npm run template -- taken custom dqtfc v0.3.299`, push workbench, `node
+scripts/deploy-elements.mjs dqtfc`; 3) live: the title once on both screens; the EN test artifact mxoldat2a91efb06 of the matter
+mxo7to7se38edbcb rewritten by its agent (talk.mjs say) → /en/, `prove.mjs mxo7to7se38edbcb mxoldat2a91efb06` (in sitemap.xml while public);
+4) CLOSE THE TEST: `prove.mjs mxol879ife42297c mxol9roi95f5c2b4` WITHOUT keep closes the public test page (it is PUBLIC now) and checks the
+negatives; both test matters → cancelled (pattern logs/968-live-close.mjs) BEFORE 16 Dec 10:00, else their reminders reach Roma;
+5) tell him; offer once: Russian is closed to search engines on «Рома 2» (CONFIG) — his decision; then 970.
+- HIS artifact with 4 drawings is private there — never open it for him. Known limit: «Скопировать ссылку» at localhost gives a localhost
+  address (on his phone it is right) — with the next change of that screen.
+- (j) his Mini App in English — BUILT AND TESTED, core 2ef9bc17, waits for the next core build; on «Рома 2» it is right already.
 
 **970 — the router of matters (Roma 1303, 10:06 UTC), a SEPARATE step, under discussion, after G1a-1:** one phrase in the element's main
 feed about two matters → a card per matter (name, description, the artifact's picture, «Перейти в чат») and «если неправильно, уточни».
