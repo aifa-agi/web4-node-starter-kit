@@ -30,24 +30,17 @@ Claude account (bolshiyanov.claude.code@…) — said once before (memory claude
   logs/971-feed-card/real-card.png. Summary 971-2.md.
 - **971-3 CLOSED in code** — template 244ebdb, core 554afaaa: `--gist` asked in matter.md, proactivity (shared source), telegram-mini-app,
   wake.ts, dispatch.mjs (+ its test). Summary 971-3.md.
-- CI three-os of the template: 971-1 success; 971-2/971-3 were running at 15:14 — check `gh run list -R Fractera/fractera-custom-item-starter -L 4`.
+- CI three-os of the template: 971-1 success; 971-2 FAILED on check:words («blocks» in a comment = a section word) → fixed b7d75d2
+  (the card's «eight parts»); re-check `gh run list -R Fractera/fractera-custom-item-starter -L 4`.
 - Core commits sit on local main and on origin `workbench` (never push origin main before the release — memory origin-is-fork-not-fractera).
-
-**NEXT ACTION — 971-4 (plan file new-steps/971/971-4.md):**
-- Template: `lib/covers/rule.md` (from logs/971-covers/probe/rule2.md), three examples `lib/covers/examples/*.svg` (from logs/971-covers:
-  drawer.svg, trip.svg, laptops.svg or the probe's bath-op.svg), `README.md`; table `tg_node_covers (node TEXT PRIMARY KEY, media, model,
-  drawn_at)` in `THREAD_TABLES` (lib/projects/threads.mjs); `npm run projects -- cover <id> --svg <file>` → sharp → the element's storage
-  (`storageFor`), the row, prints the snippet PNG path to look at, then `editCard` of the matter's last card (find its tg message in the
-  chat store: the last assistant message with `metadata.tg` of that matter); `matterCard` uses the cover; the trigger in `reply`: no cover
-  and no cover job → `runMatter(sql, { chat, why: 'cover', … })` once (a mark so it is not resubmitted).
-- Core: `lib/agent-kit/matter-run.cjs` — WHY gets `cover` (the template's `WHY` in dispatch.mjs too); a cover job is a run WITHOUT
-  persistence (`--no-session-persistence`, never `--session-id`/`--resume` of the matter); its task: read `npm run projects -- brief`,
-  draw by lib/covers/rule.md with the examples, `npm run projects -- cover <id> --svg <file>`, look at the PNG (Read), redraw once. The
-  model by the weekly REMAINDER of the element's login: `data/node/limits/<login>.json` (`sevenDay.used_percentage`; login `node` or
-  `own-<id>`, lib/agent-kit/limits.cjs): > 50 % left Opus, 20–50 % Sonnet, < 20 % Haiku, all medium; no fresh record → Sonnet; the run's
-  record logs the remainder and the model. Tests: the picker's bounds (51/50/20/19/none), the trigger's negative (a cover or a job → none).
-- Then 971-5 (snippet.png takes the matter's cover), 971-6 (TgRowView `media` in level.client.tsx — the interface skills use-primitives and
-  use-shadcn were loaded THIS session; a fresh one loads them again before a .tsx), 971-7 (prebuild, release by logs/969-release.sh, ONE core
+- **971-4 CLOSED in code** — template 60ba59f, core 00bd070a (workbench). Summary completed-steps/971-4.md. The cover run: why
+  «cover» → no conversation, cover.md, `coverModel` by the weekly remainder; template lib/covers/ + lib/projects/covers.mjs
+  (`matterCover`, `askCover`, `keepCover`, `isCoverMedia`), `projects cover`, the trigger in `reply`. CI of 60ba59f — check.
+**NEXT ACTION — 971-5** (plan new-steps/971/971-5.md): the artifact's snippet.png takes its MATTER's cover (`matterCover` of the
+artifact's thread, read with the element's key), never the body's first picture; no cover → words only. Name clash avoided: artifacts.mjs
+has `coverOf(body)` (the first picture), covers.mjs has `matterCover(sql, node)`.
+- Then 971-6 (TgRowView `media` in level.client.tsx — load the skills interface-design, use-primitives, use-shadcn before the .tsx:
+  the hook refuses it otherwise), 971-7 (prebuild, release by logs/969-release.sh, ONE core
   build after Roma's explicit yes, dqtfc taken + deployed, the live proof with his screenshot; the test matter cancelled after).
 
 **970 — the router: TALK ONLY.** Answered his 1379 with the research (1385–1386): Sonnet 34/34, Opus 34/34, Haiku 31/34 on 34 phrases
