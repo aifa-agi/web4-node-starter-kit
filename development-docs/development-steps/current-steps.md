@@ -62,6 +62,10 @@ title, text, retold, recommend, chat, at; `--choice` on `reply` takes a DRAFT, n
 built; «Удалить» deletes the draft and keeps a line in the element's chat `general` (keepReply) for the model; the window reads a
 draft; the instruction/skills say: propose with buttons, never ask «взять в дело?» first. Code so far (318d032, c734163, 4bf16b4,
 ee62b6b) is reused: the window, the press paths, startLater, stepTask.
+**17:05 his «Да все правильно» (1480)** → he asked three screens (the chat answer · «Буклеты — уточнить» · «Позже»); SENT 1481–1482
+(logs/eyes/972-R-three-screens.png: 2 and 3 from the real window with the 4th button «🗑 Удалить» — ghost, last; uncommitted in the
+workshop's widget-dynamic-tg-choice; 1 a markup mock, logs/972-start-choice/many.html's phone, in the scratchpad). Waiting for «согласуем
+→ запускаю переделку»; on his yes — 972-R as above, then 972-5.
 
 **970 — the router: TALK ONLY, after 972.** His say-back answer (1346–1347) is owed. The provider refused «say your steps aloud» —
 never retry it in any form (provider-rules).
