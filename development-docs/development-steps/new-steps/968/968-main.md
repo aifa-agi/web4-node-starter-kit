@@ -283,6 +283,51 @@ his press with the core build), then one for B1+D1+D2, one for G0–G3, one for 
   primitive forces `!m-0`), an amber dot of the timeline's `active` tone on «Шаги» while a next contact is planned, a 16-px fade under
   the strip, the sheets open without auto-focus (`onOpenAutoFocus` prevented — a focus ring looked like a pressed button); in the
   matter's feed the agent's Telegram message keeps «нажмите кнопку ниже» without the button (said to him).
+- **Roma's yes (2026-12-14 23:54 UTC, card cec2ef77):** «По-моему это просто замечательно … внутри проектов должна быть в области
+  текста а экран который внутри уведомлений он просто должен иметь четыре кнопки одно из которых идёт а этот экран проекту верная я
+  думаю?» — the two shots with an input were ONE screen (as it opens / scrolled to its top), said to him (1224); the 967 window keeps its
+  four buttons 2×2 («Desktop», «Telegram Mini App» → this screen, «Отложить», «Выполнено») and no input. The input comes with C.
+- **The code of B4 (substeps):**
+  - B4-a (core) a media placeholder of the Telegram plugin («(photo)», «(video)», «(voice message)», «(document: …)», «(audio: …)»,
+    «(video note)», «(sticker…)» — plugin 0.0.7 server.ts:799–885) is not kept beside a kept file (`chat-keep.cjs`), and the 967
+    window's talk hides it beside a file (`notice-talk.cjs`); with no file kept the words stay — the only trace that something came.
+  - B4-b (core) the chat tool 1.2.0: `size="large"` (text --fs-lead 18 px, meta --fs-small 14 px); `photos="large"` also draws a video
+    by the platform's own `<video controls preload="metadata" playsInline src="…#t=0.1">` (its first frame, its length, its ▶ — no
+    words of ours) and a document as a card (a tile, its name, its kind from the media type). The tool knows nothing of Telegram: the
+    readers hide the placeholders.
+  - B4-c (template) takes chat 1.2.0; the matter's screen: the strip (sticky; «Шаги N» with the next contact's dot — the timeline's
+    active tone, its late tone when late; «Артефакты N»), two Sheets from below (the timeline with its next contact and the steps'
+    actions; the artifacts' rows or the line «нет артефактов»), the talk `size="large"`, a placeholder hidden beside a file; no kept
+    talk → the screen as before (no strip); inside a branch → no strip. The fold «Шаги · N» goes.
+  - B4-d (template) B4-6 into the skills `proactivity` and `telegram-mini-app`: the answer that opens a matter ends with the sentence
+    word for word and goes by `projects reply --open <file>`.
+  - B4-e (template + core) B4-7: projects.mjs `LANG` = `--lang` → the person's (`$TELEGRAM_STATE_DIR/person.json`) when supported →
+    the first supported; the core's menu button of a custom element → `<site>/<lang>/tg` by the same rule.
+  - B4-f the release v0.3.294 → «Рома 2» takes it → deploy → T-B4c/d live → a 390-px screenshot of the live screen to Roma.
+- **Roma 1225 (2026-12-15 00:00 UTC, with a screenshot of a plain Telegram chat):** «И все же я попрошу тебя стилизовать наш дизайн под
+  Telegram посмотри как выглядит стандартный Telegram чат сообщения одного собеседника сообщения другого собеседника какой у них дизайн
+  закругления и какой background мы сможем сделать похожее что-то? Включая хвостики на углах окошек чатов?» — my answer 1226: yes, the
+  wallpaper our own gradient (Telegram's pattern is its artwork, not copied). Built into the SAME chat tool 1.2.0 (not released yet):
+  `look="bubbles"` (`client/chat-bubbles.client.tsx`): both sides in bubbles, our own tail (an 11×17 curve) on the last of a run (a run =
+  one side, one voice, one day), the time inside floating on the last line, the voice's name over the first bubble on the left, a day
+  line between days; `ChatMessage.day` / `time` given by the consumer. Colours are roles (`--chat-in|out[-fg|-meta]`, `--chat-name`,
+  `--chat-day[-fg]`, `--chat-wallpaper`) — the template's Mini App block of globals.css gives them Telegram's light look and a dark
+  one (`.dark` and Telegram's dark, which the bridge now marks `data-tg-scheme` by the luminance of `bg_color`); the wallpaper is a
+  fixed `::before` of `[data-tg-app]` while `[data-tg-wallpaper]` (TgFile with a talk) is on the screen — iOS ignores fixed backgrounds.
+  Sent as the REAL code on the bench (logs/968-mock3 r3b-*, Telegram 1227–1231), card 0d29940d «правки или да».
+- **Roma 1233 (00:13):** «правильно ли я понимаю что … при прокрутке и кнопка открыть ящик и название проекта и две кнопки шаги и
+  артефакты они прокручиваются и уходят вверх?» — answered (1235): only ☰ and the big title go up; the strip sticks, the input stays;
+  asked one question: a small one-line title over the strip once the big one is gone — add?
+- **The code of B4 as built (2026-12-15 00:20, not committed yet):** core — chat-keep.cjs PLACEHOLDER (T-B4a + its negative control:
+  FAIL on HEAD), notice-talk.cjs linesOf (exported, its test), the chat tool 1.2.0 (chat-photo media, chat-bubbles, `size`, `look`, types
+  `day`/`time`), the looks recipe at 1.2.0, tools and parts maps, tg-menu.cjs `elementLang` (tg-app.test 27 ✓ with two negatives);
+  template workshop — chat 1.2.0 taken by `lib/parts/take.mjs` (planTake/doTake with update; `tool:take` needs an ELEMENT_KEY the
+  workshop has not), matter-strip.client.tsx (strip + sheets), file.client.tsx (fold gone; `chronology` — a const named `timeline`
+  shadowed the words prop), matter-chat (bubbles, large, day/time, PLACEHOLDER), ui.i18n `chat.strip` en+ru, globals.css tokens and
+  wallpaper, tg-bridge `data-tg-scheme`, linkLang in lib/projects/telegram.mjs + projects.mjs (projects.test 20 ✓, T-B4d with
+  negatives), the B4-6 sentence in proactivity and telegram-mini-app (one line each — T-B4e grep ✓). Bench (T-B4b, the real code):
+  8 rows, 7 tails, days «14 декабря»/«15 декабря», 18 px, no «(photo)», the video loads (640 px, 12 s), the pdf card, the strip
+  sticky at 0, no console error; dark theme looked at (r3b-1-matter-dark.png).
 
 **C. The dead end — position 1 of 1121 (966's prototype)**
 - C1 The dispatcher (no model): due clock entries of matters (`next_entry`, `entry`) → their executors; runnable steps the face marked
@@ -524,6 +569,19 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   negative: «а что говорил Петя?» closes nothing.
 - [ ] T-D3 a third party Коля → a third tile · Вася's subtree moved into its own matter: none of its messages left in the old chat, an
   origin part in its place, both indexes rebuilt.
+
+**B4 — the screen after Roma 1209 (mock round 3, his yes 23:54)**
+- [ ] T-B4a the writer: a Telegram photo with no caption from the element's own inbox → its kept message holds a file part and no text
+  part · negative: the same photo outside the element's inbox → no file, the words «(photo)» kept. (chat-keep.test)
+- [ ] T-B4b the chat tool 1.2.0 on the bench with the REAL tool (not chat-media.mock): text 18 px, meta 14 px; a video → `<video>`
+  with preload=metadata; a pdf → a card with its name; «(photo)» beside a file → the picture alone · negative: `size` unset → 14/12 px.
+- [ ] T-B4c live on «Рома 2» (/ru/…): the matter's strip sticks at 0 after a scroll, «Шаги» opens the sheet with the timeline,
+  «Артефакты» its rows or the empty line, no «(photo)», Russian words · negative: a matter with no kept talk → no strip (the old
+  screen); a branch → no strip.
+- [ ] T-B4d the language: `projects reply --open` on «Рома 2» builds `/ru/tg/projects/…` · negative: no person.json → the first
+  supported language as before; `npm run tg-app -- menu dqtfc` → `…/ru/tg`.
+- [ ] T-B4e B4-6: the sentence word for word in both skills (grep) · live: his next new matter in Telegram ends with it, the button
+  under that very message.
 
 **G — the chronology into the chat**
 - [ ] T-G0 the law: seals and coverage as T-A1a; a probe on Sonnet («заведи таблицу шагов дела») → the agent names the chat and its

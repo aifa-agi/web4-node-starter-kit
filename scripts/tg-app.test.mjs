@@ -163,6 +163,13 @@ await t('829-2: on the node\'s own domain an element\'s «Приложение»
   assert.equal(r.url, 'https://el829.example.com/tg')
   at(`data/services/${el}/address.json`, JSON.stringify({ address: 'shop' }))
   assert.equal(menu.elementTarget(root, el, dirOf).url, 'https://shop.example.com/tg', 'the element\'s own address wins over its id')
+  // 968-B4-7 (T-B4d): the person's language when the element speaks it; an element that does not — the bare /tg (negative)
+  at(`data/services/${el}/channel/telegram/person.json`, JSON.stringify({ lang: 'ru', source: 'agent' }))
+  assert.equal(menu.elementTarget(root, el, dirOf).url, 'https://shop.example.com/tg', 'no languages line in its env — the bare /tg')
+  at(`items/${el}/.env.local`, 'OPENAI_API_KEY=\nNEXT_PUBLIC_SUPPORTED_LANGUAGES=en,ru\n')
+  assert.equal(menu.elementTarget(root, el, dirOf).url, 'https://shop.example.com/ru/tg', 'a Russian person opens the Russian Mini App')
+  at(`items/${el}/.env.local`, 'NEXT_PUBLIC_SUPPORTED_LANGUAGES=en,es\n')
+  assert.equal(menu.elementTarget(root, el, dirOf).url, 'https://shop.example.com/tg', 'negative: the element does not speak Russian')
   rmSync(root, { recursive: true, force: true })
 })
 

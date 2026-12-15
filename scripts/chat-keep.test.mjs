@@ -233,6 +233,24 @@ await t('968-A6 live: an album of four photos — one opens the turn, three queu
   assert.deepEqual(cs.map((c) => arg(c, '--file')), shots)
 })
 
+await t('T-B4a: a photo with no caption from the element\'s own inbox is kept as the file alone — the plugin\'s «(photo)» is not the person\'s words; outside the inbox the words stay, the only trace', () => {
+  reset()
+  const f = LOG('b4a')
+  const own = join(INBOX, '1765700300-B4a.jpg'); writeFileSync(own, Buffer.from([0xff, 0xd8]))
+  tg(f, 930, '(photo)', ` image_path="${own}"`); reply(f, 140, 'Вижу.'); run(f)
+  const mine = calls().find((c) => arg(c, '--tg') === '42:930')
+  assert.equal(arg(mine, '--file'), own); assert.ok(!mine.args.includes('--text'), JSON.stringify(mine.args))
+  // a caption is the person's own words — kept beside the file
+  reset(); const f2 = LOG('b4a-caption'); tg(f2, 931, 'Вот ящик', ` image_path="${own}"`); reply(f2, 141, 'Вижу.'); run(f2)
+  assert.equal(arg(calls().find((c) => arg(c, '--tg') === '42:931'), '--text'), 'Вот ящик')
+  // negative: the same placeholder with the file in another element's inbox — no file, so «(photo)» stays
+  const theirs = join(NODE, 'data', 'services', 'auth', 'channel', 'telegram', 'inbox'); mkdirSync(theirs, { recursive: true })
+  const foreign = join(theirs, '1765700301-B4a.jpg'); writeFileSync(foreign, Buffer.from([0xff, 0xd8]))
+  reset(); const f3 = LOG('b4a-foreign'); tg(f3, 932, '(photo)', ` image_path="${foreign}"`); reply(f3, 142, 'Нет.'); run(f3)
+  const c3 = calls().find((c) => arg(c, '--tg') === '42:932')
+  assert.ok(!c3.args.includes('--file')); assert.equal(arg(c3, '--text'), '(photo)')
+})
+
 await t('968-A6 negative: silent turns at the end wait for their answer (nothing written, the mark held); at SessionEnd they are kept', () => {
   reset()
   const f = LOG('album-wait')

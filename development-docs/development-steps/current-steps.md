@@ -38,11 +38,15 @@ fuel at 23:20 — 5 h 26 %, 7 d 3 % (resets 21 Dec). The old account's week was 
 card cec2ef77 «правки или да» waits. d914a03f (the second live photo) DROPPED to keep one card — re-ask after his answer. B4-7 found:
 the English Mini App = projects.mjs links take the first supported language, the menu button a bare /tg (968-main.md «B4-7»).**
 
-**NEXT ACTION:** his answer on cec2ef77 → corrections into the bench and new shots; his «да» → code: the core's chat tool 1.2.0 (a size
-prop: text --fs-lead, meta --fs-small; the media renderer of chat-media.mock.tsx — video by `<video preload="metadata" src="…#t=0.1">`,
-the «(photo)» text hidden beside a file) taken into the template; TgFile: the strip + the two Sheets (the fold «Шаги · N» goes), the input
-waits for C; B4-6 into the skills proactivity / telegram-mini-app (template) with the exact sentence; B4-7 — then C's plan. Load
-interface-design, use-primitives, use-shadcn first. Then re-ask the live photo proof (the old d914a03f words).
+**Roma said «да» to round 3 (23:54, cec2ef77 closed), then asked for Telegram's look (1225) — built into the same chat tool 1.2.0
+(`look="bubbles"`) and sent as the real code on the bench (1227–1231, card 0d29940d); he asked (1233) whether the head scrolls away —
+answered 1235 with one question (a small one-line title over the sticky strip?). The whole B4 code is built and tested, NOT committed
+(968-main.md «The code of B4 as built»); the template prebuild re-runs after `widgets:ids` (the strip's ButtonGroup had no data-block).**
+
+**NEXT ACTION:** his answers (0d29940d and the small-title question) → adjust on the bench (logs/968-mock3: build4.mjs, tw3.mjs,
+shot4.mjs — `http://bench.local` served by Playwright routes) → commit the core (explicit paths) and the workshop → the template
+release v0.3.294 (skill release-template) → «Рома 2» takes it → deploy → T-B4c/d live → a live 390-px screenshot to Roma. Then C's
+plan (the executor + the input). Then re-ask the live photo proof (the old d914a03f words).
 
 **Open threads:** 965 (the version line in the Mini Apps; mock at 1039, waits for his yes) · 966 (proactivity hole — now phase C) ·
 967 is BUILT and live since 22:21 — its live proof + Fractera release 1.3.44 (fractera.ai, aifa.dev behind) · the letter for

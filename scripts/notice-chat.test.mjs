@@ -126,6 +126,16 @@ await t('the window pages by the store\'s cursor and draws pictures through the 
   assert.ok(!/innerHTML/.test(win.SOURCE) && !win.SOURCE.includes('`'))
 })
 
+await t('T-B4a the window: a kept «(photo)» beside its picture shows the picture alone; with no picture the words stay', () => {
+  const pic = { type: 'file', mediaType: 'image/jpeg', url: 'storage:st9' }
+  const [a] = talk.linesOf('ch1', [{ id: 'p1', role: 'user', parts: [{ type: 'text', text: '(photo)' }, pic], metadata: { at: 1 } }])
+  assert.equal(a.text, ''); assert.deepEqual(a.files, [{ i: 1, type: 'image/jpeg' }])
+  const [b] = talk.linesOf('ch1', [{ id: 'p2', role: 'user', parts: [{ type: 'text', text: 'Вот ящик' }, pic], metadata: { at: 2 } }])
+  assert.equal(b.text, 'Вот ящик')
+  const [c] = talk.linesOf('ch1', [{ id: 'p3', role: 'user', parts: [{ type: 'text', text: '(photo)' }], metadata: { at: 3 } }])
+  assert.equal(c.text, '(photo)', 'no picture kept — the words are the only trace')
+})
+
 server.close()
 rmSync(W, { recursive: true, force: true })
 console.log(failed ? `\n${failed} FAILED` : '\nall passed')
