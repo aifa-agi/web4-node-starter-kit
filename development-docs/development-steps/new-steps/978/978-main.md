@@ -1,0 +1,45 @@
+# 978 — deleting an element clears its place in every store of the node
+
+Status: IN WORK (23:20). 978-1 done in the core (uncommitted with the rest). 978-2…4 tasks given at 23:18 to data, storage,
+vectors, graph, memory (one contract: GET/DELETE of the element's place, X-Data-Secret, a commit «978:», no deploy, no push). Asked by Roma, 2026-12-15 ~23:05 (terminal): «Почини удаление, чтобы чистило хранилища». Found while deleting «Рома 2»
+(dqtfc, his 1568).
+
+## 1. What is wrong (measured 22:35–23:10, not guessed)
+
+`lib/web4-items/element-delete.ts` wipes the element's folder, its `data/services/<id>/`, logs, DNS, tunnel, invite, draft, supervision —
+and never touches its space in the shared stores. After dqtfc:
+- data element: `data/elements/dqtfc.db` 512 KB + journal 3.9 MB (139 rows), and older orphans `j58fl`, `zkya7`, `hrutb`, `sgnou`,
+  `fc4vk`, `nzy4a` (its card, «Its data»); an old copy inside its build `.next-a/standalone/data/elements/dqtfc.db*`.
+- graph: `data/services/graph/spaces/el-dqtfc.projects` 2.3 MB, `el-nzy4a.projects`, `memory-dqtfc`, `memory-zkya7`.
+- deep memory: `data/services/memory/{memory-log,graph-labels}--{dqtfc,zkya7}.*`.
+- storage: clean for dqtfc (its agent, 22:51); vectors: not checked yet (an element sees only its own collections — by owner).
+- the core's own defect: the page-copy step writes `data/services/<id>/static-copy.json` AFTER the data wipe, so seven dead ids
+  (b00x0, fc4vk, hrutb, mpso1, sgnou, zkya7, dqtfc) keep a folder; k86z7 an empty one.
+
+## 2. The shape (our laws: a store owns its space; the core only asks)
+
+Every store gets ONE door «forget element <id>» behind the node data key (X-Data-Secret), built by that store's own agent in its own
+field; the deletion door calls each after the folder is gone and writes one step per store (`spaces: data ok · storage ok · …`), a
+refusal said aloud, never silent. The core never opens a store's files itself (§3: the data element is the only door to data).
+
+## 3. Substeps
+
+| # | Result | Who |
+|---|---|---|
+| 978-1 | the page-copy state goes to the core's own log, `data/services/<id>/` stays gone | core `element-delete.ts`, `static-copy-start.cjs` |
+| 978-2 | data: `DELETE /db/elements/<id>` drops `data/elements/<id>.db` (+ -wal, -shm); refuses a living id | data's agent (task) |
+| 978-3 | storage: forget the files and rows owned by `<id>`; vectors: forget `<id>`'s collections | their agents (tasks) |
+| 978-4 | graph: forget spaces `el-<id>`, `el-<id>.*`, `memory-<id>`; memory: its `--<id>` files | their agents (tasks) |
+
+Paths: data `/db/elements/<id>`, storage `/media/elements/<id>`, vectors `/vectors/elements/<id>`, graph `/api/graph-element?element=<id>`,
+memory `/api/memory-element?element=<id>`. Released by `npm run template -- rollout native … --elements <id> --with-own-commits <id>`
+(or the element's own release line, as memory v2.2.59 was). A store that is off (memory by default) → the step names the leftover.
+| 978-5 | the deletion door calls the five doors, its sheet shows what each store held; a test with a fake element | core |
+| 978-6 | the old orphans: `npm run spaces -- orphans` lists them (no model); wiped only after Roma's yes to the list | core + his card |
+| 978-7 | one core build (his yes first), the natives' releases, live proof | core |
+
+## 4. Proof
+
+Plane 1 — a test element born and deleted: before, each store answers it holds something of it; after, each says nothing, and a living
+element's rows are untouched (negative control). Plane 2 — the orphans' list before and after, by the stores' own answers. A refused
+store door leaves the deletion «ok with a named leftover», never a lie.

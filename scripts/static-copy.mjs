@@ -150,7 +150,11 @@ if (process.argv.includes('--remove')) {
     const del = await fetch(`${API}/accounts/${account}/workers/scripts/${last.script}?force=true`, { method: 'DELETE', headers: h })
     say(`копия снята: маршруты ${(last.hosts ?? [last.host]).join(', ')}, Worker ${last.script} (${del.status})`)
   }
-  save({ ok: false, removed: true, host: last.host, hosts: last.hosts ?? [last.host] })
+  // 978-1: a deleted element's removal writes its result into the copy it was given (logs/), never into `data/services/<id>/` — that
+  // folder is wiped by the deletion, and writing here made it again (✗ 2026-12-15: seven dead ids kept a folder with this one file).
+  const gone = { ok: false, removed: true, host: last.host, hosts: last.hosts ?? [last.host] }
+  if (stateArg) { try { writeFileSync(stateArg, JSON.stringify({ ...gone, at: new Date().toISOString() }, null, 2) + '\n') } catch { /* не главное */ } }
+  else save(gone)
   console.log('===COPY_REMOVED===')
   process.exit(0)
 }

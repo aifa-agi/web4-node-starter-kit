@@ -51,6 +51,9 @@ el-dqtfc.projects` 2.3 MB + `memory-dqtfc`, `data/services/memory/*--dqtfc*`, `d
 storage clean. Told him (1575, 1576); fix = a core step (needs a plan + his yes + a core build). The new «Рома 2» nzy4a: birth FAILED on
 Google Fonts (transient), install retried OK but start/address/admin/intake/quiz never ran → delete window bfddccc3 → recreate same files
 (scratchpad roma2/, `--different … --boundary channel`).
+**23:20 STEP 978 IN WORK** (his «Почини удаление, чтобы чистило хранилища»): plan new-steps/978/978-main.md; 978-1 core fix in
+`scripts/static-copy.mjs` (uncommitted); five store agents tasked — wait their reply-core, then 978-5 (the deletion door calls them).
+The new «Рома 2» = kub97 (birth running, logs/977-create-roma2.log).
 **Next, in order:** (1) ✅ **977 DONE 20:42** — the wart (PDF route kept a 501 five minutes) fixed: no segment config on `[id]/page.pdf`,
 v0.3.305 (pin 716b81f0, dqtfc 7b16e17, deployed); live: no `x-nextjs-cache` on page.pdf, the neighbour still MISS/HIT
 (completed-steps/977-main.md). (2) ✅ summaries 972-7, 972-8, 975-main (with 976) written (ddf3b39d); 972-5/972-main wait his live test of 1442; 971 waits his word on
