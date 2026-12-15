@@ -98,6 +98,13 @@ chat. Asked ONE question: keyboard buttons or the A sheet?
 «Разложил на N» + «Разобрать» → the same sheet per matter; 5) one release with the held v0.3.301 line fix, live on «Рома 2», his
 screenshot. Template only (the shared proactivity skill source is in the core: lib/instructions/skills/…/SKILL.src.md). Asked «Беру в
 работу?» — on his yes: write new-steps/972/ (main + 972-1…5), then code.
+**16:38 Roma 1456:** «экраны нарисуй … ты здесь увидел один ответ и два дела … для каждого из ответов ты рисуешь кнопку как она назовется
+уточнить подробности? Пользователь нажимает уточнить подробности открываются окно в нём переработанный Самаре этого вопроса и три варианта
+ответа если пользователь выбирает позже то добавляются ещё эти ответы верно?» → logs/972-start-choice/many.png (4 screens: one answer
+«Разложил на три» — the list a line with a place reminder, a button per matter «🖨 Буклеты — уточнить», «🚗 Машина — уточнить»; the window:
+the matter retold (what I do without you, what I need from you) + «В работу / Позже / Обсудить», the agent's recommended one in blue;
+«Позже» adds the six times below) sent (1457–1458). Asked: keep his words «Позже / Обсудить»? Then the plan files, then a reset at the
+boundary (window 53 % at 16:37).
 **AFTER THE BUILD:** `npm run serve:status` (the new build id) → dqtfc's session ENDED at 15:42 (node: not-started, «его сессии больше
 нет»; the account card 94183f4a was CANCELLED by Roma at 15:43 — the old task was cancelled by the person; never re-ask it) → `npm run template -- offer custom dqtfc` AGAIN (a new card if Claude asks about the account —
 Roma's) → dqtfc merges v0.3.300 → `npm run template --
