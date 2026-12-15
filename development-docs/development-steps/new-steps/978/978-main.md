@@ -52,3 +52,7 @@ store door leaves the deletion «ok with a named leftover», never a lie.
 - **storage** 23:53 — `GET/DELETE /media/elements/<id>` (port 24693, also through data's /media), X-Data-Secret only (Element-Key 403,
   none 401, bad id or `node` 400); removes media rows owner=<id> of any visibility with their files and icon sets; test:element-place 21/21
   (3 → removed 3 → 0, a second DELETE zeros, neighbour and node intact, a broken owner filter caught); prebuild RC=0; commit 245fbfd.
+- **data** 23:53 — `GET/DELETE /db/elements/<id>`, X-Data-Secret only (401/403, bad id or `node` 400); removes `data/elements/<id>.db`
+  with -wal, -shm (the open handle closed first); count = files, bytes = their size; the node's data.db untouched; test:element-place green
+  with a broken-lock negative; prebuild RC=0; commit d4e216f. The `.next-a/standalone/data/elements` copies come from Next's file tracing
+  (Dec 6 build), unread, replaced by the next slot build; `outputFileTracingExcludes` kept in its backlog.
