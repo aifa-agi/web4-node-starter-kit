@@ -36,11 +36,11 @@ Claude account (bolshiyanov.claude.code@…) — said once before (memory claude
 - **971-4 CLOSED in code** — template 60ba59f, core 00bd070a (workbench). Summary completed-steps/971-4.md. The cover run: why
   «cover» → no conversation, cover.md, `coverModel` by the weekly remainder; template lib/covers/ + lib/projects/covers.mjs
   (`matterCover`, `askCover`, `keepCover`, `isCoverMedia`), `projects cover`, the trigger in `reply`. CI of 60ba59f — check.
-**NEXT ACTION — 971-5** (plan new-steps/971/971-5.md): the artifact's snippet.png takes its MATTER's cover (`matterCover` of the
-artifact's thread, read with the element's key), never the body's first picture; no cover → words only. Name clash avoided: artifacts.mjs
-has `coverOf(body)` (the first picture), covers.mjs has `matterCover(sql, node)`.
-- Then 971-6 (TgRowView `media` in level.client.tsx — load the skills interface-design, use-primitives, use-shadcn before the .tsx:
-  the hook refuses it otherwise), 971-7 (prebuild, release by logs/969-release.sh, ONE core
+- **971-5 CLOSED in code** — template 23d099d: `artifactCover` (covers.mjs), `coverPicture(artifactId)` (public.ts). Summary 971-5.md.
+**NEXT ACTION — 971-6** (IN WORK 16:0x UTC): levelOf (tg/_libs/threads.ts) puts `cover` (media id) on a file row; the artifact door
+(tg/api/artifact?media=) serves a cover too (`coverMedia`); TgRowView gets `picture` (ItemMedia variant image); level.client.tsx
+draws `<img>` in the tile. Interface skills ARE loaded in this session.
+- Then 971-7 (prebuild, release by logs/969-release.sh, ONE core
   build after Roma's explicit yes, dqtfc taken + deployed, the live proof with his screenshot; the test matter cancelled after).
 
 **970 — the router: TALK ONLY.** Answered his 1379 with the research (1385–1386): Sonnet 34/34, Opus 34/34, Haiku 31/34 on 34 phrases
