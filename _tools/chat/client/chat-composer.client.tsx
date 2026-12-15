@@ -156,7 +156,11 @@ function VoiceBar({ v }: { v: VoiceRecorder }) {
         ))}
       </div>
       <span className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-md bg-background px-2.5 py-1 text-[length:var(--fs-small)] font-medium tabular-nums shadow-sm">
-        <span aria-hidden className="size-2 animate-pulse rounded-full bg-recording" />
+        {/* the listening sign of AI Elements' own speech input — a ring that goes out, never a loading skeleton's pulse */}
+        <span aria-hidden className="relative flex size-2">
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-recording/60 motion-reduce:hidden" />
+          <span className="relative inline-flex size-2 rounded-full bg-recording" />
+        </span>
         {v.elapsed}
       </span>
     </div>

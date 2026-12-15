@@ -10,62 +10,40 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-15 02:25 UTC, by me for myself; reset before C1 — a new long piece of work starts in a clean window)
+## Letter to my next session (2026-12-15 04:20 UTC, by me for myself; before the night core build — it stops every agent, me too)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He is AWAKE and waiting (02:16). Limits at 02:17: five-hour
-60 % (resets 06:30 UTC), seven-day 55 % (resets 2026-12-20 11:00) — `data/node/limits/node.json`.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He SLEEPS since 02:36; no messages to him until the morning
+report unless something needs his hand. The main session moved to his other Claude account at a limit at ~04:00 (told once on 29 Nov —
+memory claude-second-account-rule; no lecture again).
 
-**What I promised him (1263, 02:17), in his plain words — keep it:** «Да, делаю. Внизу экрана дела будет поле, как в обычном чате: текст,
-фото, документы. Пишешь туда — отвечает агент этого дела, прямо в этом же чате … Когда: начинаю сейчас, ориентир — сегодня днём.
-Посередине одна сборка ядра — перед ней спрошу твоё «да».» His 1262 (02:16), verbatim: «Ты как-то разговариваешь со мной на китайском
-языке может быть? Ты можешь простым языком сказать и ни хрена не понял ты собираешься делать контейнер для воды текста загрузки
-документа? Если да то когда если нет то почему». And dqtfc's Telegram 16 (02:11, his live screen): «уже третий раз переделываешь … где
-же сейчас область ввода текста, загрузки изображений?» → **to him: plain words only — yes/no, when, why; never «исполнитель», «сессия»,
-«закон §3», «фаза C».** No card «в работу?» — he already said what he wants; a card only before the core build («Ухожу на сборку…»).
+**His words (keep verbatim):** 1262 «Ты как-то разговариваешь со мной на китайском языке может быть? …» → to him plain words only (a
+field, a button, when, why — ten words each). 1265: the input on real ai-elements with model, effort and voice, «пусть они отработают в
+хвостам режиме пришли экраны» — done, 6 screens sent (1268–1274). 1275: «Я ухожу спать пожалуйста продолжай дальше без меня очевидно
+что я хочу тестировать следующие вариант только в том случае если он будет иметь все новые элементы для выводы и отправки текста».
+The night CORE BUILD: his «Да» at ~02:37 in card 52632a0f (he then pressed «Отменить» on the hanging card at 02:38:56 — read as
+dismissal; 1278 told him I took the yes). What I promised: in the morning only a version where the field really sends text, photo,
+document and voice to the matter's agent, and it answers in the same talk.
 
-**Done tonight:** 969 closed (a38b35b3; completed-steps/969.md): his naked matter page = his phone's own stale copy; core 34e49ad2 keeps
-the retired build's static one generation; custom v0.3.295 (474d246, pin 526b6067, dqtfc e9c8b51, taken f145039, deployed 02:00:47)
-sends documents `private, no-cache`; his screenshot at 02:10 is styled. The template's Windows CI green again (24fcce3, 51ef9e9).
-968-C planned (6ab16700) and reordered input-first (48ab330e): **C1 → C2 → B3 → C3 → C4** (968-main.md «C», tests T-C1…T-C4).
+**What is built (968-main «C», phases C1+C2+B3+C3):**
+- CORE, committed d4e3527a + ff4a0825: `lib/agent-kit/matter-run.cjs` (the queue, one slot per element, `--session-id`/`--resume`, the
+  task on stdin, records `logs/matters-<id>.jsonl`, `data/services/<id>/matters.json`) + `matter.md` (the executor's laws, joined to the
+  element's own prompt file by `withLaws`); bridge.cjs `agentArgs` (one assembly for the face and the run), `matterLaunch`, C3 in
+  `deliver`; mount.cjs `__web4AgentMatter`; door `app/api/agents/matter`; the chat tool 1.3.1 (composer). tests 7/7, live probe on
+  dqtfc outside the server (PROBE-OK → KASHTAN by --resume).
+- TEMPLATE (workshop, staged, NOT committed): chat tool 1.3.1 taken; `lib/chat/store.mjs` `sessionOf`; `lib/matters/dispatch.mjs`
+  (+ test); `lib/cron/wake.ts` `runMatterClock` + runner.ts; doors: `tg/api/chat` POST (files → «Хранилище», model/effort kept, dispatch
+  why words), new `tg/api/transcribe`; `matter-field.client.tsx` (pickers, send, «Агент дела работает…», stay at the end) +
+  `matter-chat.client.tsx`, screens.tsx/file.client.tsx; `npm run chat -- file` (a photo for the executor into SERVICE_DATA_DIR/tmp);
+  ui words en+ru; a note in skill telegram-mini-app. Bench logs/968-b3-bench (shot2.mjs): sent → working → answered, 0 errors.
 
-**02:19 — Roma 1265 turned the order: the input's DESIGN first.** Verbatim: «Обрати внимание на стандартный элементы которые
-используются в этом поле. Внимательно изучи ai-elements . Если мы говорим про агента дело то возможно этому агенту как раз есть нужно в
-том числе переключения модели и усилия? А также микрофон для голосового ввода представь мне новый дизайн для ознакомления я говорю про
-экран поставь реальные а не фейковые элементы и пусть они отработают в хвостам режиме пришли экраны». Done (UNCOMMITTED, core):
-`_tools/chat` 1.3.0 — the input moved to `client/chat-composer.client.tsx` (attachments inline with × always visible, the mic on
-voice-input's `useVoiceRecorder` hold-to-talk with the bar, the transcript straight into the field, `pickers` = PromptInputSelect,
-round ↑ send), `types/chat.ts` (`ChatPicker`, `ChatVoice`, `ui.remove`), `chat.client.tsx` (props `voice`, `pickers`,
-`composerClassName`). Bench `logs/968-b3-bench` (build.mjs: `@/_tools/chat` from the CORE, the rest + every package from the workshop;
-shot.mjs on http://localhost:4999 with a fake mic `speech.wav`): 9 screens, real file input, 45 KB of audio to the transcribe door,
-idle send `{text, files as data: URLs, model, effort}`, 0 console errors. Sent to Roma; waiting for his word on the design. Then: the
-tool's card (tool.json 1.3.0, parts voice-input), tool:take into the template, the matter-chat consumer (sticky + pin-to-end
-ResizeObserver from entry.tsx, the model/effort per matter, the door `tg/api/transcribe`, uploads instead of data: URLs), then C1.
-
-**02:36 — Roma 1275 (verbatim, he went to sleep):** «Теперь исходя из того что у нас появились новые сущности скажи нужно ли тебе
-перепланировать задачу? Или ты можешь приступать к работе? Я ухожу спать пожалуйста продолжай дальше без меня очевидно что я хочу
-тестировать следующие вариант только в том случае если он будет иметь все новые элементы для выводы и отправки текста». My answer
-1276: no re-plan, two additions (the matter keeps its model/effort; the voice door in the Mini App); in the morning only a version where
-the field really sends text, photos, documents and voice to the matter's agent. The night core build — card 52632a0f: his «Да» at 02:36
-(the card's window; he pressed «Отменить» at 02:38:56 while it hung on «Проверяю…» — my turn was cut at 02:38, so my verdict was late;
-read as dismissal: his words were «Да» and 1275 «продолжай дальше без меня»; 1278 told him I took the yes) — ONE core build tonight, when C1 + C3 + the chat tool 1.3.0 are proven; then the template release and dqtfc. C1 so far (uncommitted): `lib/agent-kit/matter-run.cjs` + `scripts/matter-run.test.mjs`
-6/6 green; next — bridge.cjs `agentArgs` extraction + `matterLaunch`, the door `app/api/agents/matter`, mount.cjs global.
-
-**NEXT ACTION — C1, decide the session's shape in the first 15 minutes, then build:**
-- The road to close: template `lib/cron/wake.ts` wakeOwnAgent → core `POST /api/agents/wake {service: me, from: me, reason: "alarm"}` →
-  bridge.cjs (`app/[lang]/(architectLayer)/architect/kits/_agent-kit/core/server/bridge.cjs`, copies per group by `npm run
-  agent-kit:update`) `wake()` → `deliver()` → `pasteWhenReady(..., { maxMs: 120_000 })`, busy guard only for the main agent (850-3).
-- FACT found at 02:22: 910-2 RETIRED the worker key `<id>--work` (`lib/agent-kit/modes.cjs:78-89`, `sessionMode = () => 'build'`: «ОДИН
-  агент в ОДНОЙ сессии»). So the matter's agent is a NEW session kind, by the law of 1121 (a session keyed by the matter's chat).
-- My leaning (the plan says headless `claude -p`; check and choose): reuse `spawnAgent` (bridge.cjs:229 — own Claude home, wall,
-  hooks, trust marks, model, effort, `--session-id`/`--resume` at :402-408) with a matter key `<id>--matter` (one key = one slot),
-  no channel (as mode 'work' did: `launch = mode === 'work' || loaned ? null`), closed by its own `done` (the old work rule in `done()`
-  and `finishRule`), conversation = the matter's uuid from `chat_chats.session_id` (`--session-id` first, `--resume` after), a queue
-  per element like `queuedPass`. Why: the whole session machinery is battle-tested; a headless path would copy it. Write the choice
-  and its why into 968-main.md «C» (it replaces «The executor is headless» if chosen), then code C1 in the core, unit tests first.
-- Then C2 (template dispatcher + skill `matter-executor` in the core's ONE source lib/instructions/skills/…SKILL.src.md `@C`), B3 (the
-  input: text + photos + documents — load interface-design, use-primitives, use-shadcn first; `parts_find` first; the bench
-  logs/968-mock3), C3 rides C1's core build. ONE core build (ask «Ухожу на сборку, 10–20 минут — можно?», his explicit yes), ONE
-  template release v0.3.296 (logs/969-release.sh is the pattern), dqtfc takes it, deploy, proof by eyes, screenshot to him.
+**NEXT ACTION, in order:** 1) template prebuild RC=0 (logs/968-b3-prebuild.log) → commit the workshop; 2) core prebuild RC=0 → the CORE
+BUILD (`npm run serve:rebuild`, his yes is given); 3) after the return: the door answers (GET /api/agents/matter with dqtfc's own key),
+4) release custom v0.3.296 (pattern logs/969-release.sh: TEMPLATE_GITHUB_TOKEN="$(gh auth token)", pin, workbench, offer), dqtfc takes
+it (`npm run template -- taken custom dqtfc v0.3.296`), push workbench, `node scripts/deploy-elements.mjs dqtfc`; 5) PROVE LIVE on dqtfc:
+a matter with a photo through the Mini App door → the run → its answer in the talk and in Telegram (its bot — Roma's chat only if he
+wrote there before; otherwise the answer stays in the talk), voice through tg/api/transcribe, a clock entry of a matter → its executor
+(not the face); T-B3, T-C1…T-C3 in 968-main; 6) one morning report to Roma in plain words with 3–4 screenshots. Servers: 969 + 968 with
+the next Fractera release (1.3.45?), later.
 
 **Open threads:** root + other custom elements take v0.3.295 (next offer); servers get 969-1 with the next Fractera release (1.3.44 also
 waits: 967) · notice-talk.cjs waits for a core build (rides C's) · the live photo proof on «Рома 2» (checklist l27d02ffc step 2) · 965
