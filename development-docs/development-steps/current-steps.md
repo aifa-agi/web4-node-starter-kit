@@ -39,10 +39,15 @@ Claude account (bolshiyanov.claude.code@…) — said once before (memory claude
 - **971-5 CLOSED in code** — template 23d099d: `artifactCover` (covers.mjs), `coverPicture(artifactId)` (public.ts). Summary 971-5.md.
 - **971-6 CLOSED in code** — template b56304f: levelOf `cover`, the locked door serves covers, TgRowView `picture`, level.client.tsx.
   Bench on the real code: logs/971-covers/bench/ (level.png sent to Roma 1401–1402). Summary 971-6.md. CI 971-4, 971-5 green.
-**NEXT ACTION — 971-7** (plan new-steps/971/971-7.md): `bash logs/971-release.sh` in the background (custom v0.3.300: release, pin,
-workbench, offer to dqtfc) — commit NOTHING to the core while it runs; then dqtfc's agent merges the offer → `npm run template -- taken
-custom dqtfc v0.3.300` → `node scripts/deploy-elements.mjs dqtfc` (background); then ONE core build only after Roma's explicit yes (card
-«Ухожу на сборку, 10–20 минут — можно?»); then the live proof (a test matter on «Рома 2», his screenshot), the test matter cancelled.
+**971-7 IN WORK (15:40 UTC):** custom v0.3.300 RELEASED (tag on b56304f), pinned in core 5107bb70 (workbench), offered to dqtfc
+(logs/971-release.log, RC=0). dqtfc's session stopped on Claude Code's account dialog (the conversation began under a711770343@…, the
+login now bolshiyanov.claude.code@…) — the node's card d80d8e63 (Telegram 1404) is ROMA's choice; never press it (memory
+claude-second-account-rule: said once, never again). My build card df62c25f («Ухожу на сборку ядра, 10–20 минут — можно?», --answer).
+Running core build = 3ed0b531 (04:32 UTC); rides: 968-C1 fix, 968-G1a-1 (b5338cb3, 2ef9bc17, 3c0df30b), 971-1/3/4, pins.
+**NEXT:** dqtfc merges → `npm run template -- taken custom dqtfc v0.3.300` → `node scripts/deploy-elements.mjs dqtfc` (background) →
+on Roma's explicit yes: `npm run serve:rebuild` (skill core-build-return first) → the live proof (a test matter on «Рома 2»: the card
+with the title alone, then edited with the cover; `npm run chat -- load`, logs/matters-dqtfc.jsonl weekLeft; snippet.png curl; the
+level by eyes; negative — a two-file reply stays a message) → the test matter cancelled.
 
 **970 — the router: TALK ONLY.** Answered his 1379 with the research (1385–1386): Sonnet 34/34, Opus 34/34, Haiku 31/34 on 34 phrases
 written before the run (logs/970-router-probe2.*); his phrase routed on «Рома 2» (no bathroom matter): drawer + NEW «Ремонт ванной: поиск
