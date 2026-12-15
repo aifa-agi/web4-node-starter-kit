@@ -304,6 +304,10 @@ his press with the core build), then one for B1+D1+D2, one for G0–G3, one for 
   - B4-e (template + core) B4-7: projects.mjs `LANG` = `--lang` → the person's (`$TELEGRAM_STATE_DIR/person.json`) when supported →
     the first supported; the core's menu button of a custom element → `<site>/<lang>/tg` by the same rule.
   - B4-f the release v0.3.294 → «Рома 2» takes it → deploy → T-B4c/d live → a 390-px screenshot of the live screen to Roma.
+    **DONE 2026-12-15:** Roma 1240 «Идеально», 1242 «В работу, меня не зови» → I ran logs/968-release-b4.sh myself at 01:31: custom
+    v0.3.294 (f2f662f) on GitHub, pinned 8bacfbf, offered → dqtfc took it (bbd7ada, its prebuild RC=0, no conflict), taken 242e426c,
+    deployed (builtAt 01:35:43), T-B4c/d live, three live shots to Roma (1248–1251). Waits for a core build: notice-talk.cjs (the 967
+    window hides «(photo)» beside a picture) — rides in the next one.
 - **Roma 1225 (2026-12-15 00:00 UTC, with a screenshot of a plain Telegram chat):** «И все же я попрошу тебя стилизовать наш дизайн под
   Telegram посмотри как выглядит стандартный Telegram чат сообщения одного собеседника сообщения другого собеседника какой у них дизайн
   закругления и какой background мы сможем сделать похожее что-то? Включая хвостики на углах окошек чатов?» — my answer 1226: yes, the
@@ -576,16 +580,16 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   origin part in its place, both indexes rebuilt.
 
 **B4 — the screen after Roma 1209 (mock round 3, his yes 23:54)**
-- [ ] T-B4a the writer: a Telegram photo with no caption from the element's own inbox → its kept message holds a file part and no text
+- [x] T-B4a ✅ (chat-keep.test green, FAIL on HEAD; notice-chat.test for the window) the writer: a Telegram photo with no caption from the element's own inbox → its kept message holds a file part and no text
   part · negative: the same photo outside the element's inbox → no file, the words «(photo)» kept. (chat-keep.test)
-- [ ] T-B4b the chat tool 1.2.0 on the bench with the REAL tool (not chat-media.mock): text 18 px, meta 14 px; a video → `<video>`
+- [x] T-B4b ✅ (logs/968-mock3 r3b-*: 8 rows, 7 tails, two day lines, 18 px, the video 640 px · 12 s, the pdf card, no «(photo)», 0 console errors; dark looked at) the chat tool 1.2.0 on the bench with the REAL tool (not chat-media.mock): text 18 px, meta 14 px; a video → `<video>`
   with preload=metadata; a pdf → a card with its name; «(photo)» beside a file → the picture alone · negative: `size` unset → 14/12 px.
-- [ ] T-B4c live on «Рома 2» (/ru/…): the matter's strip sticks at 0 after a scroll, «Шаги» opens the sheet with the timeline,
+- [x] T-B4c ✅ LIVE 2026-12-15 01:38 (logs/968-b4-live; /ru/tg/projects/home/upkeep/mxnwe1kg13a1194b on localhost:24692, dqtfc bbd7ada built 01:35:43): bubbles at 18 px, 4 rows, 4 tails, «14 декабря», no English word; the strip at 177 → steps|artifacts, after a scroll stuck at 0 → menu|steps|artifacts; the steps sheet opens; 0 console errors. One «(photo)» stays: the 23:30 message whose file the OLD writer lost (no file in the store — the words are its only trace, by the rule) · live on «Рома 2» (/ru/…): the matter's strip sticks at 0 after a scroll, «Шаги» opens the sheet with the timeline,
   «Артефакты» its rows or the empty line, no «(photo)», Russian words · negative: a matter with no kept talk → no strip (the old
   screen); a branch → no strip.
-- [ ] T-B4d the language: `projects reply --open` on «Рома 2» builds `/ru/tg/projects/…` · negative: no person.json → the first
+- [x] T-B4d ✅ (projects.test 20, tg-app.test 27 with negatives; live: `npm run tg-app -- menu dqtfc` set Roma's chat 9296863226 to https://dqtfc.throughsongs.com/ru/tg — the other allowed id 90413601 «user not found», it never started the new bot) the language: `projects reply --open` on «Рома 2» builds `/ru/tg/projects/…` · negative: no person.json → the first
   supported language as before; `npm run tg-app -- menu dqtfc` → `…/ru/tg`.
-- [ ] T-B4e B4-6: the sentence word for word in both skills (grep) · live: his next new matter in Telegram ends with it, the button
+- [~] T-B4e grep ✅ (both skills, one line each; the shared source regenerates byte-equal); live waits for his next new matter · B4-6: the sentence word for word in both skills (grep) · live: his next new matter in Telegram ends with it, the button
   under that very message.
 
 **G — the chronology into the chat**

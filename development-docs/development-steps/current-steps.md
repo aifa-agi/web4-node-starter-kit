@@ -44,10 +44,14 @@ answered 1235 with one question (a small one-line title over the sticky strip?).
 core cc836355 (pushed to workbench), workshop 82f587c (template prebuild RC=0 after `widgets:ids` gave the strip's ButtonGroup its
 data-block); NOT released — waits for his answers (968-main.md «The code of B4 as built»).**
 
-**NEXT ACTION:** his answers (0d29940d and the small-title question) → adjust on the bench (logs/968-mock3: build4.mjs, tw3.mjs,
-shot4.mjs — `http://bench.local` served by Playwright routes) → commit the core (explicit paths) and the workshop → the template
-release v0.3.294 (skill release-template) → «Рома 2» takes it → deploy → T-B4c/d live → a live 390-px screenshot to Roma. Then C's
-plan (the executor + the input). Then re-ask the live photo proof (the old d914a03f words).
+**B4 is LIVE (2026-12-15 01:38):** custom v0.3.294 (f2f662f) released by me on Roma's «В работу, меня не зови» (1242), pinned 8bacfbf,
+taken by dqtfc (bbd7ada, taken 242e426c), deployed; T-B4a–d ✅ (968-main.md test plan), three live shots sent (1248–1251). Roma 1246:
+«отправляй репорты коротко и справедливо … только если важно». One old «(photo)» stays in his matter (the file the old writer lost).
+Waits for a core build: notice-talk.cjs. The element bot's other allowed id 90413601 never started the new bot («user not found»).
+
+**NEXT ACTION:** C — the plan of the matter's executor with the input (968-main.md «C»; the law §3: a matter's words go to the matter's
+own session, never the face): plan with substeps and its test items BEFORE code, to Roma as a short card when he is available. When he is
+free: the live photo proof (one photo to @roma_2_bb55_bot → a picture in the matter's chat) — re-ask as a checklist step card.
 
 **Open threads:** 965 (the version line in the Mini Apps; mock at 1039, waits for his yes) · 966 (proactivity hole — now phase C) ·
 967 is BUILT and live since 22:21 — its live proof + Fractera release 1.3.44 (fractera.ai, aifa.dev behind) · the letter for
