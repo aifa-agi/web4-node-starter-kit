@@ -24,7 +24,8 @@ before-a-build — a row «behind the Cloudflare copy»; use-testing — a stand
 `projects artifact` — say «the page moved to /en/» when the language changes. The servers get all of it only with the next Fractera release
 (967, 969-1, (j), 3c0df30b, the custom pins) — offer it to Roma with its card when the talk allows (rule: a release is never held back).
 
-**971 — THE SHAPE IS AGREED IN TALK; NEXT ACTION: ITS PLAN for his yes.** Everything verbatim + mocks + measurements:
+**971 — THE SHAPE IS AGREED IN TALK; 12:40 UTC asked him «Всё сходится?» on the eight numbered blocks (his 1369, my 1372–1374,
+one-card.png; no skill — a script + a README); his yes → ITS PLAN for his yes.** Everything verbatim + mocks + measurements:
 pre-steps/2026-12-15-971-matter-cover.md (his 1322–1365). In short:
 - The cover: a drawn scheme, never a person's photo, one standard (logs/971-covers/draw.mjs = the style, light palette; the rule —
   logs/971-covers/probe/rule2.md, its line «draw the topic, never the channel»). Drawn at the matter's birth (after its first answer — never
