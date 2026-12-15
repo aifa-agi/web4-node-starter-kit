@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-15 ~19:00 UTC, written as the work goes — the window is not full yet)
+## Letter to my next session (2026-12-15 ~18:55 UTC, by me for myself; reset at 56 % — his answers are the next piece)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He calmed down («по прошествии какого-то времени все в принципе
 стало работать»): first a human word, then facts in ten words each, one question at most. He did /login to another Claude account today —
@@ -27,10 +27,19 @@ found: `new-steps/972/972-6-remarks.md`.**
 3. **The badge in an artifact** (1509: «зелёный публичный оранжевый приватный»): `artifact-mode.client.tsx` in the head's `badge` slot;
    its screenshot sent 1517 (logs/eyes/972-6-badge-light.png) with «Бейдж годится? Тогда выпускаю и ставлю на «Рома 2»» — **HIS ANSWER =
    the release.** Bench: logs/972-6-badge-bench.
-**Where it lies:** the custom template's workshop, uncommitted until the check ends — logs/972-6-check.sh (the whole prebuild + a REAL next
-build; logs/972-6-prebuild.log, 972-6-build.log). Tests: one-card 4/4 (end to end), covers 10/10, dispatch 7/7, neighbours green, tsc RC=0.
-**Next:** commit in the workshop → his «да» → release custom v0.3.304 (logs/972-release.sh with V and the message) → «Рома 2» takes it →
-deploy → live: the next answer in a matter deletes today's duplicate cards; eyes on the live badge. NO core build in this step.
+**Where it lies:** the custom template's workshop. A REAL next build RC=0 (logs/972-6-build.log); the whole prebuild — logs/972-7-prebuild.sh
+commits by itself when RC=0 (logs/972-7-prebuild.log; `git -C data/workshop/fractera-custom-item-starter log --oneline -1`). Tests: one-card
+4/4 (end to end), covers 10/10, dispatch 7/7, neighbours green, tsc RC=0.
+**Next (on his «да» to the badge):** logs/972-release.sh copied to logs/972-7-release.sh with V=v0.3.304 and its message («One matter keeps
+one card in the chat - the last one; the picture is checked at every next step; an artifact says in colour whether it is public or
+private (972-7)») → «Рома 2» takes it → deploy (dqtfc) → live: the next answer in a matter deletes today's duplicate cards; eyes on the
+live badge; one line into the skill telegram-mini-app («the earlier card of a matter leaves the chat by itself — never say «карточка
+выше»»). NO core build in this step. He must close the minimized Mini App windows once («LOCAL-Рома 2 и ещё 2») — old windows run old code.
+
+**973 — the caring secretary (his question through «Рома 2», 18:40): a TALK, nothing built.** His words, the element's opinion, my answer
+1518 and where it would live — `pre-steps/2026-12-15-973-caring-secretary.md`. Asked: «начал бы с роли и срочности, руку «писать и звонить
+людям» следом — такой порядок тебе подходит?» **His answer decides; then a plan with substeps, the three stories (Eduard, the heart, the
+booklets) as the proof.** dqtfc was answered (it builds nothing). It moved the car's contact to today 19:15 itself.
 **Not asked again:** deleting today's duplicates at once (asked 1513–1515, no answer) — the first new card of each matter removes them.
 
 **972-6 the silent limit — CANCELLED by him (1509), kept in BACKLOG.md** with my design (a run refused by the limit waits in the core's
