@@ -56,3 +56,16 @@ reads, were English - no defect, nothing to change in stepTask.
    *Found on the way:* the link picture's address `snippet.png?v=<artifact.updated_at>` (app artifacts/[id]/page.tsx:31) does not change
    when the COVER arrives later, and the public page is not drawn anew then - a messenger that saw the link before keeps the picture-less
    preview. Fix with the rest: v = the newer of the two stamps, the page refreshed when a cover is kept.
+
+8. **1529 (19:01)** «Ещё пожалуйста зафиксируй в рамках этого обновления по умолчанию элемент должен оставаться на модели Sonnet Medium.» and
+   **1530 (19:02)** «Успеваем выпустить в рамках этого обновления?» → **972-8**, in the same release.
+   *Found:* three defaults said Opus - the core's rule for an element's session (`lib/agent-kit/modes.cjs` PASS_MODEL.main, medium), the field
+   of a matter's talk (`useState("opus")` + high: every message of the Mini App carried it) and the model choice of the Mini App.
+   *Done in the workshop:* `.claude/launch-model.txt` = `sonnet` (the folder's own word, read by `launchModel` before the core's rule - NO core
+   build; Sonnet always runs on medium, 840-4), both pickers on sonnet, a test that holds the three together.
+   *Measured:* `launchModel(workshop)` before - opus, after - sonnet for main, design, texts and study; a folder without the file - opus
+   (negative control); the main agent - opus high, untouched. The test fails when one picker goes back to opus.
+   *What it changes besides talk:* an element also BUILDS and designs on Sonnet until somebody says «переключись на opus» (his 570 of
+   2026-10-22 «код - всегда максимальная модель» gives way to this newer word). A matter where he chose a model keeps it (the car and the
+   booklets - Haiku). «Рома 2»'s running session is on Opus: after the deploy `npm run session -- model sonnet dqtfc`. Native elements are
+   not touched - they come from another template.

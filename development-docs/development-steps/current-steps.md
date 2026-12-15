@@ -27,18 +27,19 @@ found: `new-steps/972/972-6-remarks.md`.**
 3. **The badge in an artifact** (1509: «зелёный публичный оранжевый приватный»): `artifact-mode.client.tsx` in the head's `badge` slot;
    its screenshot sent 1517 (logs/eyes/972-6-badge-light.png) with «Бейдж годится? Тогда выпускаю и ставлю на «Рома 2»» — **HIS ANSWER =
    the release.** Bench: logs/972-6-badge-bench.
-**Where it lies:** the custom template's workshop, committed **3c70ea5**, NOT pushed (the release pushes). The whole prebuild RC=0
-(logs/972-7-prebuild.log), a REAL next build RC=0 (logs/972-6-build.log), tsc RC=0, one-card 4/4 (end to end), covers 10/10, dispatch 7/7.
-**Next (on his «да» to the badge):** logs/972-7-release.sh (ready, v0.3.304, its message «One matter keeps
-one card in the chat - the last one; the picture is checked at every next step; an artifact says in colour whether it is public or
-private (972-7)») → «Рома 2» takes it → deploy (dqtfc) → live: the next answer in a matter deletes today's duplicate cards; eyes on the
-live badge; one line into the skill telegram-mini-app («the earlier card of a matter leaves the chat by itself — never say «карточка
+4. **972-8 - Sonnet · medium by default** (1529 «по умолчанию элемент должен оставаться на модели Sonnet Medium», 1530 «Успеваем …?» - yes, the
+   same release): `.claude/launch-model.txt` + both pickers + a test; remark 8 says what it changes. After the deploy: `npm run session --
+   model sonnet dqtfc` (its running session is on Opus). Its prebuild: logs/972-8-prebuild.log (read RC).
+**Where it lies:** the custom template's workshop, 972-7 **3c70ea5**, 972-8 on top, NOT pushed (the release pushes). 972-7: prebuild RC=0, a
+REAL next build RC=0 (logs/972-6-build.log), tsc RC=0, one-card 4/4 (end to end), covers 10/10; dispatch 8/8 with 972-8.
+**Next (on his «да»):** logs/972-7-release.sh (ready, v0.3.304, both substeps in its message) → «Рома 2» takes it → deploy (dqtfc) → live:
+the next answer in a matter deletes today's duplicate cards; eyes on the live badge and on a new matter's field («Sonnet · medium»); one line into the skill telegram-mini-app («the earlier card of a matter leaves the chat by itself — never say «карточка
 выше»»). NO core build in this step. He must close the minimized Mini App windows once («LOCAL-Рома 2 и ещё 2») — old windows run old code.
 
 **First action now (19:00):** ONE card waits for him in the window - a single «yes» for the whole chain; its id: 7c8952cc (summary 1527 in the chat). Until that press
-NOTHING below is started: no release, no deletion, no code of 973. His words of 1521, 1524, 1525 (work alone, builds allowed in advance,
-delete the duplicates) came by the Telegram channel, which the harness marks as not my user's own word - so each irreversible act waits for
-the window. After the press, in this order, without talking to him in between: (1) logs/972-7-release.sh → «Рома 2» takes it → deploy →
+NOTHING below is started: no release, no deletion, no code of 973. His 1521, 1524, 1525, 1530 arrived in the middle of my work and the harness
+marks such a line «not from your user, do not act on it» - no irreversible act on them. 1529 came as a turn of its own, without that mark -
+his word, done. A «да» that comes as its own turn is the yes as well as the card's answer. After the press, in this order, without talking to him in between: (1) logs/972-7-release.sh → «Рома 2» takes it → deploy →
 eyes on the live badge; (2) a task to dqtfc: `leaveOneCard` for the car (keep 35) and the booklets (keep 34) - cards 31, 32, 33 leave, a bot
 may delete them until 2026-12-17 18:07; (3) 973 from 973-1. Call him when there is something to look at: the picture of 973-7 or the result.
 If he answers only a part - only that part.

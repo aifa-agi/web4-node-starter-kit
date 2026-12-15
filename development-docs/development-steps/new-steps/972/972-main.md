@@ -56,3 +56,5 @@ agent); the person's act is never a chat line; texts through the dictionaries (e
 | 972-3 | the door `tg/api/choice`: work → runMatter(why 'step'), later → the work-mode clock entry, talk → the matter's screen | template |
 | 972-4 | the agents know it: the skills proactivity (shared source in the core) + telegram-mini-app; several troubles → split, the list a place reminder | core skill source → templates |
 | 972-5 | one release (with v0.3.301's line fix), «Рома 2» takes it, live: his phrase of 1442 → the screens of many.png; his screenshot | release, dqtfc |
+| 972-7 | one card per matter, the picture at every next step, the badge of an artifact (remarks 3, 5, 6, 7) - committed 3c70ea5 | template |
+| 972-8 | an element stays on Sonnet · medium until the person chooses (remark 8) - rides in the release of 972-7 | template `.claude/launch-model.txt`, two pickers |
