@@ -10,130 +10,52 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-15 ~15:20 UTC, by me for myself; reset at 44 % before 971-4 — a clean window for the covers)
+## Letter to my next session (2026-12-15 ~16:45 UTC, by me for myself; reset at ~55 % before 972 — a clean window for the code)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Warm and quick today. At 12:3x the terminal ran /login to ANOTHER
-Claude account (bolshiyanov.claude.code@…) — said once before (memory claude-second-account-rule), never again.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Warm, fast, in talk mode; he CANCELS cards he doesn't want
+(53438719, 94183f4a today) — in talk give a leaning + one question in a plain reply, no card. The terminal did /login to other Claude
+accounts today (bolshiyanov.claude.code@…, r672442251@…) — said once, never comment again (memory claude-second-account-rule).
 
-**971 — IN WORK since Roma's «Да» (card c04b5041, 15:02 UTC).** The plan: new-steps/971/ (971-main + 971-1…7; his words verbatim in
-971-main §1, §8). The talk: pre-steps/2026-12-15-971-matter-cover.md. His words this session, verbatim: 1369 «напиши мне из чего состоит
-карточка … я хочу окончательно быть уверенным» (answered: one-card.png, eight blocks; no skill — a script + README); 1375 «Для второй записи
-нам не хватает эмоджи календарь» (📅); 1380 «пункт номер один … два … три не могут переноситься … 40% символов приходится на последний
-элемент»; 1391 «Б» (a cut path drops the section's NAME first); «Да» to the plan.
-- **971-1 CLOSED in code** — template 76158b5 (`lib/chat/run-model.mjs`; keepReply/chat save keep `metadata.model/effort`), core eb752aac
-  (`lib/agent-kit/run-model.cjs`; the bridge MASTER is `app/[lang]/(architectLayer)/architect/kits/_agent-kit/core/server/bridge.cjs` →
-  `npm run agent-kit:update -- <group>` for all 13 groups; KEEP_ENV in `lib/agent-kit/walled-session.cjs` — a new FRACTERA_* env for a run
-  MUST go there or it dies on a server). Summary completed-steps/971-1.md.
-- **971-2 CLOSED in code** — template 1ddae4d: `lib/projects/feed-card.mjs` (NOT card.mjs — mirror.mjs exports `cardOf`), `widths.json`,
-  `README.md` (the standard), `telegram.mjs` sendCard/editCard, `scripts/projects.mjs` reply → `matterCard(id, { text, gist, run })`
-  (the photo = `renderSnippet` with `picture: null` — 971-4 puts the cover there), `file.client.tsx` `?sheet=artifacts`. Eyes:
-  logs/971-feed-card/real-card.png. Summary 971-2.md.
-- **971-3 CLOSED in code** — template 244ebdb, core 554afaaa: `--gist` asked in matter.md, proactivity (shared source), telegram-mini-app,
-  wake.ts, dispatch.mjs (+ its test). Summary 971-3.md.
-- CI three-os of the template: 971-1 success; 971-2 FAILED on check:words («blocks» in a comment = a section word) → fixed b7d75d2
-  (the card's «eight parts»); re-check `gh run list -R Fractera/fractera-custom-item-starter -L 4`.
-- Core commits sit on local main and on origin `workbench` (never push origin main before the release — memory origin-is-fork-not-fractera).
-- **971-4 CLOSED in code** — template 60ba59f, core 00bd070a (workbench). Summary completed-steps/971-4.md. The cover run: why
-  «cover» → no conversation, cover.md, `coverModel` by the weekly remainder; template lib/covers/ + lib/projects/covers.mjs
-  (`matterCover`, `askCover`, `keepCover`, `isCoverMedia`), `projects cover`, the trigger in `reply`. CI of 60ba59f — check.
-- **971-5 CLOSED in code** — template 23d099d: `artifactCover` (covers.mjs), `coverPicture(artifactId)` (public.ts). Summary 971-5.md.
-- **971-6 CLOSED in code** — template b56304f: levelOf `cover`, the locked door serves covers, TgRowView `picture`, level.client.tsx.
-  Bench on the real code: logs/971-covers/bench/ (level.png sent to Roma 1401–1402). Summary 971-6.md. CI 971-4, 971-5 green.
-**971-7 IN WORK:** custom v0.3.300 RELEASED (tag on b56304f), pinned in core 5107bb70, offered to dqtfc (logs/971-release.log, RC=0).
-dqtfc's session stopped on Claude Code's account dialog (began under a711770343@…, login now bolshiyanov.claude.code@…) — the node's
-card 94183f4a (was d80d8e63) is ROMA's choice; never press it (memory claude-second-account-rule: said once, never again).
-**Roma's words:** 15:41 on the build card: «Смотри у нас ещё остается задача с маршрутизатором ты считаешь вернёмся к ней после сборки
-верно?» → answered (1410): yes, the router right after the build and the live check; it is talk only, his answer to my say-back
-(1346–1347) owed. 15:42: «Д» = the explicit YES to the core build (card df62c25f done). Told him (1411): I build without waiting for
-«Рома 2» — its account question waits for him and comes back after the build.
-**THE CORE BUILD** — started only after `core-prebuild.log` (scratchpad) ends RC=0, DETACHED: `node scripts/spawn-free.mjs
-scripts/serve.mjs rebuild` (never npm run serve:rebuild from Bash). Running build before it: 3ed0b531 (04:32 UTC); rides: 968-C1 fix,
-968-G1a-1 (b5338cb3, 2ef9bc17, 3c0df30b), 971-1/3/4, pins, docs.
-**THE BUILD IS DONE (15:51):** the core runs aa504e99. 15:52 the offer re-given — dqtfc woke with a fresh session.
-**15:54 dqtfc again not-started:** every wake RESUMES its conversation 18e0fb8e (begun under a711770343@) → Claude's account dialog →
-session-end `prompt_input_exit` (pulse.json, 15:39, 15:40, 15:51). Card 53438719 to Roma: start dqtfc a CLEAN conversation? — CANCELLED by the person at 15:55 (the old task was cancelled by the person;
-never re-ask; 971-7 waits for HIS word). On his word —
-find how the node starts it fresh (`session clear dqtfc` waits for a live session; check main-agent-cli.mjs l. 757), then offer again.
-**15:56 Roma: «Рома 2 ок»** → `npm run session -- clear dqtfc` → fresh conversation 041fe346 → the offer queued (≈15:58).
-**16:04 LIVE:** dqtfc took v0.3.300 (638c76e, taken 1e2d3502), deployed (builtAt 16:01). Test matter mxow59nw16c95b35 (Дом › Покупки
-для дома), card = message 28 of dqtfc's bot; the cover run: opus, weekLeft 89, basis fresh, 31.7 s, $0.51 API-equivalent, ok (logs/matters-dqtfc.jsonl);
-the card picture logs/eyes/971-7-live-card.png (monstera, blue check). Sent to Roma (1425–1426), asked his screenshot. Left: his screenshot;
-snippet.png / level eyes / the two-file negative; cancel the test matter; close 971.
-**16:08 Roma 1429** (photo): «Карточка в первой строке получила перенос на вторую- брак!» — a photo card is as wide as its photo
-(≈245 pt after the emoji on his 393-pt iPhone), PATH_PX 265 → 210, template 8-line fix COMMITTED (see git log), prebuild RC=0.
-1431: «нужно просто запретить перенос» → told him (1432): Telegram has no nowrap tag (core.telegram.org/bots/api#html-style), so the
-line must fit the narrowest bubble. 1433: «Делай но выпускать будем позже вернёмся к серии вопросов про наши задачи» → NOT released;
-logs/971-release-301.sh ready (v0.3.301) for later. Also 1427/1428: the 966→968→971 checklist and report sent.
-**16:13 Roma 1435** (the questions about our tasks begin): «пользователь кидал шесть задач. Агент простаивает ресурс есть, а задача
-такие что ну нужно просто делать и по какой-то причине они отложены в запуск на завтра по какой причине агент решил поставить такие даты»
-→ answered (1436): «tomorrow 10:00» is `add`'s default check (914, his 3748), not the agent's choice; 966 task (1) is NOT built — WHY
-has 'step' (lib/matters/dispatch.mjs, the core's matter-run.cjs) but NOTHING sends it; proposed: on `add` / a closed step with a next
-step that needs no person → runMatter(why: 'step') at once if the slot is free (queued otherwise), the 10:00 check stays; asked ONE
-question: start at once on «возьми в дело» or ask «начинаю сейчас?». TALK — no plan, no code until he answers.
-**16:16 Roma 1437:** «при заведении дела нужно проанализировать и проконсультироваться с пользователем: – как отремонтировать шкаф?
-Кнопки: – – в работу – – в план – – диалог. … первое сразу же запускают в работу вторая … ставит план на завтра или лучше выпадающие
-список который мы уже делали 30 минут час … несколько часов завтра через неделю. Давай нарисуй мне» → mock logs/972-start-choice/
-start-choice.png (two states: three buttons; «В план» turns the same keyboard into the 967-1 times — words.cjs laterBack), sent
-(1438–1439) with my addition (one line «what I do without you» above the buttons) and ONE question: plan it as the next step? TALK.
-**16:28 Roma 1440:** «Так это выглядит очень хорошо именно так я это и видел. В работу». BLOCKER found before planning: the official
-Telegram plugin (~/.claude/plugins/cache/claude-plugins-official/telegram/0.0.7/server.ts l.738) answers and DROPS every callback_query
-except its own perm:*; one getUpdates consumer per bot → in-place morphing buttons have no receiver. Told him (1441): A) web_app
-buttons → the Mini App as a small bottom sheet («Запускаю ✓» / six times / the matter's chat) — works now; B) the node's own press
-receiver instead of the plugin — morphs in place, big and risky. My pick A now, B later. Asked: draw A? → then plan 972 (his yes).
-**16:30 Roma 1442:** «проверь если пользователь наговаривает несколько не связанных навыков: Нужно сходить в магазин купить хлеб
-молоко сметану, да обратном пути заехать в типографию заказать буклеты и посмотреть что там барахлит в машине. Как ты отработаешь этот
-кейс?» → answered (1443): the template's proactivity skill says nothing of several troubles in one phrase (a gap, near 970); the shape:
-a list for today + place reminder (918), a business matter «буклеты» + place reminder, an «Авто» matter; ONE message «Разложил на 3»
-+ ONE button «Разобрать» → the A sheet with each matter's three choices. Offered: he sends the phrase to «Рома 2» to see today's answer.
-**16:31 Roma 1444:** «у одного и того же сообщения кнопки не могут измениться? … пользователь … нажимает кнопку например отложить … следующее
-сообщением приходит текст выберите подходящий для вас вариант кнопок так работать может?» → answered (1445): buttons CAN change; nobody
-HEARS an inline press (the plugin drops it). His way works with REPLY-KEYBOARD buttons (ReplyKeyboardMarkup: the press is his text
-message → the plugin → the face → it answers with the six times as keyboard buttons); cost: a face turn per press, the word shows in the
-chat. Asked ONE question: keyboard buttons or the A sheet?
-**16:33 Roma 1446:** «после нажатия на кнопку вывести Telegram приложение в котором нет ничего кроме этого одного единственного
-сообщения такое динамическое окно в котором рисуется только последние сообщения и кнопки … Мне кажется это простое и понятное решение»
-= option A. Mock logs/972-start-choice/sheet.png (3 states) + the plan of 972 in five substeps sent (1451–1452): 1) the birth answer —
-«what I do without you» + three web_app buttons; 2) the sheet page (one message, three buttons → six times, closes itself); 3) «В работу»
-→ runMatter(why 'step') now/queued, «В план» → the matter's clock entry (work mode) — the missing 'step' sender; 4) several troubles →
-«Разложил на N» + «Разобрать» → the same sheet per matter; 5) one release with the held v0.3.301 line fix, live on «Рома 2», his
-screenshot. Template only (the shared proactivity skill source is in the core: lib/instructions/skills/…/SKILL.src.md). Asked «Беру в
-работу?» — on his yes: write new-steps/972/ (main + 972-1…5), then code.
-**16:38 Roma 1456:** «экраны нарисуй … ты здесь увидел один ответ и два дела … для каждого из ответов ты рисуешь кнопку как она назовется
-уточнить подробности? Пользователь нажимает уточнить подробности открываются окно в нём переработанный Самаре этого вопроса и три варианта
-ответа если пользователь выбирает позже то добавляются ещё эти ответы верно?» → logs/972-start-choice/many.png (4 screens: one answer
-«Разложил на три» — the list a line with a place reminder, a button per matter «🖨 Буклеты — уточнить», «🚗 Машина — уточнить»; the window:
-the matter retold (what I do without you, what I need from you) + «В работу / Позже / Обсудить», the agent's recommended one in blue;
-«Позже» adds the six times below) sent (1457–1458). Asked: keep his words «Позже / Обсудить»? Then the plan files, then a reset at the
-boundary (window 53 % at 16:37).
-**AFTER THE BUILD:** `npm run serve:status` (the new build id) → dqtfc's session ENDED at 15:42 (node: not-started, «его сессии больше
-нет»; the account card 94183f4a was CANCELLED by Roma at 15:43 — the old task was cancelled by the person; never re-ask it) → `npm run template -- offer custom dqtfc` AGAIN (a new card if Claude asks about the account —
-Roma's) → dqtfc merges v0.3.300 → `npm run template --
-taken custom dqtfc v0.3.300` → `node scripts/deploy-elements.mjs dqtfc` (background) → the live proof (a test matter on «Рома 2»: the
-card with the title alone, then the same message with the cover; `npm run chat -- load`, logs/matters-dqtfc.jsonl weekLeft; snippet.png
-curl; the level by eyes; negative — a two-file reply stays a message) → the test matter cancelled → 971 closed (971-main summary, the
-plan folder deleted in the same commit) → the router (970) talk.
+**971 — DONE in code and LIVE except its close:** template v0.3.300 released (b56304f), the core built at 15:51 (aa504e99 — 968 + 971
+inside), «Рома 2» took it (638c76e, taken 1e2d3502, deployed 16:01). LIVE 16:04: the test matter mxow59nw16c95b35 («Тест 971: подобрать
+кашпо для монстеры»), card = message 28 of dqtfc's bot, the cover run opus by weekLeft 89 (logs/matters-dqtfc.jsonl), the card edited
+(logs/eyes/971-7-live-card.png). Roma's screenshot (1429): the card shows the cover, BUT line 1 wrapped → fixed in the template 160112b
+(PATH_PX 265 → 210: a photo card is as wide as its photo; Telegram has no nowrap tag — told him 1432), NOT released by his word (1433:
+«выпускать будем позже») — it rides in 972's release. Still owed for 971's close: snippet.png curl, the level by eyes, the two-file
+negative, the test matter cancelled, 971-7 summary + 971-main summary + delete new-steps/971/ in the same commit.
+Summaries 971-1…6 in completed-steps/. Sent him the 966→968→971 checklist + report (1428): honest — main path live, tails remain.
 
-**970 — the router: TALK ONLY.** Answered his 1379 with the research (1385–1386): Sonnet 34/34, Opus 34/34, Haiku 31/34 on 34 phrases
-written before the run (logs/970-router-probe2.*); his phrase routed on «Рома 2» (no bathroom matter): drawer + NEW «Ремонт ванной: поиск
-мастера» (router-1379.png). The provider REFUSED «say your steps aloud» (stop_reason refusal, 6/6) — never retry it in any form
-(skill provider-rules). His say-back answer (1346–1347) is still owed; wait for him.
+**dqtfc fact:** its old conversation 18e0fb8e began under another account → every wake hit Claude's account dialog and the session
+ended (`prompt_input_exit`, data/services/dqtfc/pulse.json); after his «Рома 2 ок» (1421) `npm run session -- clear dqtfc` gave it a
+clean conversation 041fe346. A walled/other-account trap to remember.
 
-**Open threads:** root + other custom elements take the next template offer; servers get 967, 969-1, (j) 2ef9bc17, 3c0df30b and 971 with
-the next Fractera release (offer it with a card when the talk allows) · notice-talk.cjs rides the next core build · cards to re-ask one at a
-time: 965 (aa30309f), 962-5b (a1c9a771).
+**972 — NEXT, his «В работу» (1440) + «Да … вынесли решение в Telegram мини приложение» (1459):** the plan is new-steps/972/
+(main + 972-1…5; his words verbatim in main §1; mocks logs/972-start-choice/{start-choice,sheet,many}.png). Told him (1460, 1464): A
+now — web_app buttons «<emoji> <title> — уточнить» open a ONE-message Mini App window (retold matter, «В работу / Позже / Обсудить»,
+recommended one blue, «Позже» unfolds the six 967 times); B (our own Telegram channel instead of the official plugin, presses in chat)
+is a separate step of days. KEY FACT: the official plugin (~/.claude/plugins/cache/claude-plugins-official/telegram/0.0.7/server.ts
+l. 738) drops every inline callback except perm:*; `why: 'step'` exists in the template's dispatch.mjs and the core's matter-run.cjs
+but NOTHING sends it — 972-3 builds the sender. NO core build for 972; one template release (v0.3.302) carrying 160112b.
+**First action:** tell Roma one line «пошёл в код 972-1», load the interface skills (interface-design, use-primitives, use-shadcn)
+before any .tsx, read 972-1.md, then code in the workshop data/workshop/fractera-custom-item-starter.
+
+**970 — the router: TALK ONLY, after 972.** His say-back answer (1346–1347) is owed. The provider refused «say your steps aloud» —
+never retry it in any form (provider-rules).
+
+**Open threads:** servers get 967, 969-1, 2ef9bc17, 3c0df30b, 971, 972 with the next Fractera release (offer with a card when the talk
+allows) · other custom elements take the template offer · cards to re-ask one at a time: 965 (aa30309f), 962-5b (a1c9a771).
 
 **Clues paid (keep):**
-- The node's hook refuses a foreground Bash with timeout ≥ ~90 s («leave the person unheard») — background + go on; a refused call also
-  drops the heredoc file it would have written (write files in a separate call).
-- zsh: NEVER `path` as a variable; a list is an array `F=(a b); git add "${F[@]}"`. Playwright: `chromium.launch({ channel: 'chrome' })`.
-- A background «exit code 0» is the wrapper's: read the RC line inside the log.
-- Cards: `npm run ask-person -- list | drop <id> | done <id>`; a card is the last message of a turn.
-- The template's prebuild: `node scripts/tree-manifest.mjs` before a release WITHOUT a version; `git add` before prebuild; background.
-- A shared template skill: its ONE source lib/instructions/skills/…/SKILL.src.md, then `npm run instruction:element -- templates` and
-  `check:skill-classes --strict` (the main agent's listing is 38419 of 38500 — tight).
-- A release on the owner's node: logs/969-release.sh (`TEMPLATE_GITHUB_TOKEN="$(gh auth token)"`), then `npm run template -- taken custom
-  <id> <v>`, push workbench, `node scripts/deploy-elements.mjs <id>` in the background. i9eon is NATIVE; the custom bench is «Рома 2» dqtfc.
-- Telegram: `editMessageMedia` must carry the caption again; `sendPhoto` caption ≤ 1024; `show_caption_above_media`.
+- A core build: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (detached), only after the core prebuild log ends RC=0, only
+  after Roma's explicit yes; `npm run serve:status` after. check-steps wants «Surfaces seen: logs/eyes/<…>.png» in a summary naming .tsx.
+- The template: the WHOLE prebuild before every push (check:words reads «block(s)» as a section word); a changed parts.json →
+  `npm run build:parts-map`; new files → `node scripts/tree-manifest.mjs` (no version); git add before prebuild; background + RC line.
+- A narrow type check: a temporary tsconfig in the SCRATCHPAD (extends the workshop's, `incremental: false`) — never in the workshop.
+- A release on this node: logs/971-release.sh pattern (`TEMPLATE_GITHUB_TOKEN="$(gh auth token)"`, release → pin → workbench →
+  offer); after the element's report: `npm run template -- taken custom <id> <v>`, push, `node scripts/deploy-elements.mjs <id>`.
+- The node's hook refuses a foreground Bash ≥ ~90 s and a recursive grep of the core root (use git grep in lib/scripts).
+- zsh: never `path` as a variable; arrays `F=(a b); git add "${F[@]}"`. Playwright: `chromium.launch({ channel: 'chrome' })`.
+- Telegram: `editMessageMedia` must carry the caption again; `sendPhoto` caption ≤ 1024; a photo card is only as wide as its photo.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
