@@ -35,13 +35,12 @@ no-cache`), live on dqtfc; T-969a/b/c ✅ with negatives (logs/969-skew). On the
 24fcce3, 51ef9e9 (two tests compared POSIX strings with OS paths); its next run is the proof. Owed: root and the other custom
 elements take v0.3.295 at the next offer; the servers get 969-1 with the next Fractera release.
 
-**NEXT ACTION:** C — the plan of the matter's executor with the input (968-main.md «C»: C1 dispatcher, C2 executor = headless Claude
-Code per matter keyed by `chat_chats.session_id`, C3 the clock path, C4 slots; B3 the input `POST tg/api/chat` → the executor). The
-law §3 (CLAUDE.md): a matter's words go to the matter's OWN session, the face is never interrupted; «Today's bridge still pastes them
-into it (step 968 removes that)» — find that bridge first. Write the substeps and their test items (two planes, a negative control)
-into 968-main.md BEFORE code; Roma agrees the plan when he writes (one short card then, not before). Load interface-design,
-use-primitives, use-shadcn before any interface file; the bench for screens is logs/968-mock3 (build4.mjs, tw3.mjs, shot4.mjs —
-`http://bench.local` served by Playwright routes, real media through the stubbed doors).
+**NEXT ACTION:** C — the plan is WRITTEN (968-main.md «C», 2026-12-15 ~02:35 UTC: the bridge found — wake.ts → /api/agents/wake →
+bridge.cjs deliver() pastes an element's alarm within 120 s with no busy guard; the executor = a headless `claude -p` run by the core per
+matter, `--session-id`/`--resume` from chat_chats.session_id, door POST /api/agents/matter, one slot; order C3 → C1 → C2 → B3 → C4; one
+core build on his yes, template v0.3.296; tests T-C1…T-C4 with negatives). Card to Roma «В работу?» sent with this commit — on his yes
+start C3 (the smallest: the busy guard for an element's own alarm; measure the negative control BEFORE the change). Load
+interface-design, use-primitives, use-shadcn before any interface file (B3).
 
 **Open threads:** the live photo proof on «Рома 2» (re-ask as checklist l27d02ffc step 2 when he is free) · 965 (the version line
 in the Mini Apps; mock at 1039) · 966 (proactivity hole — phase C) · 967 live proof + Fractera release 1.3.44 (fractera.ai, aifa.dev

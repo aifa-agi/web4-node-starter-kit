@@ -201,7 +201,10 @@ closed notice → shadcn `Card` + `Button`; a step card → `_tools/thread-timel
 
 ## Phases and substeps
 
-**The order (re-planned 2026-12-14 21:45 UTC):** A6 → B1 → D1 → D2 → G0 → G1 → G2 → G3 → C1–C4 with B3 → B2 → D3 → G4 → E → F.
+**The order (changed 2026-12-14 23:45 UTC by B4-2, said to Roma; C re-planned 2026-12-15):** A6 → B1 → D1 → D2 → B4 (live) → C3 →
+C1 → C2 → B3 → C4 → G0 → G1 → G2 → G3 → B2 → D3 → G4 → E → F. Why the change: his 1209 asked for the input on the matter's screen, and
+the law sends a matter's words only to its own session — so the executor comes before the chronology moves; its memory until G is the
+chat plus the card (`projects brief`), after G the chat alone. The earlier order and its reason:
 Why: the approved mock goes live first on the store A built (B1, D1, D2 — one template release, no core build); the chronology moves in
 one release (G0–G3), so the executors (C) start on ONE memory — the matter's chat — and nothing else. Releases: v0.3.292 (A, waits for
 his press with the core build), then one for B1+D1+D2, one for G0–G3, one for C+B3.
@@ -338,15 +341,61 @@ his press with the core build), then one for B1+D1+D2, one for G0–G3, one for 
   8 rows, 7 tails, days «14 декабря»/«15 декабря», 18 px, no «(photo)», the video loads (640 px, 12 s), the pdf card, the strip
   sticky at 0, no console error; dark theme looked at (r3b-1-matter-dark.png).
 
-**C. The dead end — position 1 of 1121 (966's prototype)**
-- C1 The dispatcher (no model): due clock entries of matters (`next_entry`, `entry`) → their executors; runnable steps the face marked
-  → the queue; a person's message in a chat with an executor → that executor; ONE slot; due entries first.
-- C2 The executor: headless Claude Code in the element's folder, per matter (`chat_chats.session_id`), started with the matter's chat —
-  its ONE memory after G (`loadChat`, the step and branch index); sends through the node's send command (Bot API, the element's token,
-  «Открыть дело»); writes author `executor`.
-- C3 The element's clock path: a matter's entry never reaches the face; an element's own entry waits for `whenIdle`.
-- C4 The slot count is the person's word (default 1), shown beside the limit's forecast; the load rule may pause an executor (sleep,
-  resumed from the store).
+**C. The dead end — position 1 of 1121 (966's prototype)** — re-planned 2026-12-15 ~02:30 UTC after B4, on the law of §3 («a matter's
+work runs in that matter's own session … Today's bridge still pastes them into it (step 968 removes that)»).
+
+**The bridge, found (2026-12-15):** the template's `lib/cron/wake.ts` `wakeOwnAgent` → the core's `POST /api/agents/wake` `{ service:
+me, from: me, reason: "alarm" }` → bridge.cjs `wake()` → a live session → `deliver()` → `pasteWhenReady(live, text, { maxMs: 120_000 })`
+with NO busy guard for any caller but the main agent (850-3 guards only `byMain`): pasted into the face mid-turn within ≤ 120 s. A
+file's `agent-task` (912-5 `runBound`) takes the same road with the file's brief — the matter pasted into the face. That is the path C
+closes; nothing else pastes a matter into the face (the Mini App has no input yet, B4-2).
+
+**The shape, decided (mine, with why):**
+- **The executor is headless** — `claude -p` in the element's folder, run by the CORE (it owns every session: the element's own Claude
+  home or the node's by the same rules as `spawnAgent`, the wall, the RAM guard, the core build's stop and return, the lending ban).
+  Why not a pty session like the worker `<id>--work`: a headless run ends by itself (the slot frees, nothing to close, no 60-minute
+  question), has no channel and no screen to paste into, and its transcript is its session file — resumable by id. The pty road stays
+  for the face and the worker.
+- **Its memory is the matter only:** `--session-id <uuid>` on the first run, `--resume <uuid>` after; the uuid lives in the element's
+  `chat_chats.session_id` (written by the element through `lib/chat/store.mjs` — the core never touches an element's data). Its
+  preamble (`lib/agent-kit/matter.md`, appended like the mode laws): who it is, the matter's id and title, «load its chat and card
+  first, do only what this run asks, speak to the person only by `npm run projects -- reply … --open <file>` (kept in this chat as
+  author `executor`), never another matter, then stop».
+- **The queue is the core's, per element** — it knows the slots, the RAM and the subscription; the element's dispatcher only says
+  WHAT is due. Order: a due clock entry, then the person's words, then a runnable step; one slot by default (§ «One slot by default»).
+- **Code speaks only to its own agent:** the door takes `service = from` = the element itself, as the alarm door does; an element can
+  start only its own executor.
+
+- **C3 (core, first — the smallest, and it closes today's mid-turn paste for every alarm):** bridge.cjs `deliver()` gives the busy
+  guard (`turnRunning`) to an element's own caller too (`from === element`): its alarm is pasted after the face's turn ends, never
+  inside it (30 min at most, then «not pasted: the turn ran» back to the clock's journal `data/cron-runs.jsonl`). The main agent's
+  rule (850-3) unchanged. Files: bridge.cjs (+ its copies by `agent-kit:update`), a unit test of `deliver`'s guard.
+- **C1 (core) — the runner and its door:** bridge.cjs `runMatter(element, { chat, title, session, text, why })` — the argument
+  assembly of `spawnAgent` moved into one function both use (no second copy of the rules), `-p --output-format stream-json`, no
+  channel (the Telegram plugin off for the run), `--permission-mode auto`, the model of the work (`modes.launchModel`); `POST
+  /api/agents/matter` (X-Node-Key, `// @api`) `{ chat, title, session, text, why: clock|words|step }` → `{ ok, started | queued: n }`;
+  `GET` → running and queued; the queue in memory and `data/services/<id>/matters.json` (survives a core restart); the run's end
+  (exit code, duration, the last line) into `logs/matters-<id>.jsonl` and back to the element's door `POST /api/matters/done` so it
+  records the run in the chat (author `node`, only on failure).
+- **C2 (template) — the dispatcher and the executor's skill:** `lib/matters/dispatch.mjs`: the clock runner sends a due `agent-task`
+  that names a file (`s.thread`) to `/api/agents/matter` (never `wakeOwnAgent`); the firing is a message of the matter's chat (author
+  `clock`); the first run's uuid → `chat_chats.session_id` (a store function `setSession`); an element's own entry (no file) keeps
+  `wakeOwnAgent` (C3 guards it). The executor's skill `matter-executor` (own-service-props-skills, `@C` in the core's one source) — its
+  loop: `npm run chat -- load <id> --limit 30`, `npm run projects -- brief <id>`, the work, `projects step|event|next`, the answer by
+  `projects reply --open`. The face's skill `telegram-mini-app` learns: the person's words about a matter with an executor are handed to
+  it (`npm run chat -- hand <matter> "<words>"` → the same door, why `words`), the face does not answer them itself.
+- **B3 (template) — the Mini App's input:** the mock's PromptInput on the matter's screen; `POST tg/api/chat` (A3) keeps the words
+  (author person, via miniapp, branch) and calls the dispatcher (why `words`); the answer lands in the same chat and in Telegram.
+- **C4 (core + template) — slots and the forecast:** `npm run matters -- slots <n>` (the element; the person's word — money) → the
+  core's `matters.json`; the Mini App shows «дел в работе: n · очередь: m» beside the limit's forecast (`lib/agent-kit/limits.cjs`);
+  the load rule (element-power) may stop a running executor (SIGTERM; its uuid stays; the queue resumes it with `--resume`).
+
+**Order and releases:** C3 → C1 → C2 → B3 → C4. One core build (bridge.cjs lives in the core's server) after Roma's explicit yes
+(«Ухожу на сборку…»), one template release (v0.3.296) taken by «Рома 2», deployed, proven live; then the servers with a Fractera
+release. Price: C3 0.5 · C1 1 · C2 1 · B3 0.5 · C4 0.5 — about 3–4 sessions; every executor run spends the element's subscription.
+
+**Not in C:** topics (E); the chronology into the chat (G); a second slot by default; an executor for an element without the chat
+store (it keeps today's alarm road, guarded by C3).
 
 **D. Branches — position 2 of 1121**
 - Roma 1149 (21:14 UTC, on the 390-px mock, logs/968-mocks): «Превосходно. А если внутри ветки Вася будет продолжаться разветвления …
@@ -551,14 +600,21 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   matter's executor answers in the same chat · negative: the face's session log holds no pasted text; `general` and other chats unchanged.
 
 **C — position 1: a matter's clock while the face builds**
-- [ ] T-C1 the face is mid-turn on a long job; a matter's entry falls due → the dispatcher's log «entry → matter → executor», the
-  matter's chat gets author `clock` then `executor` · Roma's Telegram gets the executor's message with «Открыть дело» (screenshot).
-- [ ] T-C1 negative: the face's session log holds NO pasted text between its turn's start and end, and its job finishes unchanged.
-- [ ] T-C2 two matters due at once, one slot → they run one after another in two sessions (two `session_id`) · negative: no message of
-  matter A in matter B's chat or window.
-- [ ] T-C3 an element's own entry (no matter) during the face's turn → delivered after the turn ends (paste time > turn end) ·
-  negative control: today's path pastes it within 120 s mid-turn (measured before the change).
-- [ ] T-C4 the executor killed mid-run (the load rule) → resumed later from the store with the same `session_id`, its matter intact.
+- [ ] T-C3 (first) an element's own alarm while the face's turn runs (a test turn that works ~3 min) → pasted after the turn ends:
+  the paste's time in the face's journal > the turn's end, the clock's journal line «pasted» · negative control, measured BEFORE the
+  change on the same bench: today's road pastes it within 120 s, inside the turn (the journal shows the text between the turn's start
+  and end) · unit: `deliver` with a busy session never writes to the pty, with an idle one writes once.
+- [ ] T-C1 the face mid-turn on a long job; a matter's entry falls due → the core's log «[matters] dqtfc: <chat> started (clock)», one
+  `claude -p` process in the element's folder with `--session-id <uuid>` (ps), the matter's chat gets author `clock` then `executor`,
+  Roma's Telegram gets the executor's message with «💬 <title>» (screenshot) · negative: the face's journal holds NO text pasted
+  between its turn's start and end, and its job finishes unchanged; the door refuses `service ≠ from` (403) and a run for another
+  element.
+- [ ] T-C2 two matters due the same minute, one slot → two runs one after another (`started` then `queued: 1`, the second starts
+  after the first's exit), two uuids in two chats · negative: no message of matter A in B's chat; B's transcript never names A's title.
+- [ ] T-C2b the second run of a matter → `--resume <the same uuid>` (ps), its transcript holds both runs; the matter's chat keeps one
+  session id · negative: a matter with a broken uuid (no session file) starts a fresh one and says so in the core's log.
+- [ ] T-C4 an executor killed mid-run (the load rule) → its uuid stays, the queue resumes it with `--resume` when the slot frees, its
+  chat continues · the slot count `2` lets two run at once (ps shows two) · negative: `slots 0` refuses with words, nothing runs.
 
 **D — position 2: branches, in the chat**
 - [x] T-D1a ✅ 2026-12-14 (workshop ab44608: `node --test lib/chat/branches.test.mjs` pass 2/2; the refusals: unknown branch, a parent from another chat, a blank title, a state outside the list, an undeclared data part, another chat's branch id — six, no row) (real SQLite, `lib/chat/branches.test.mjs`) a matter «Шкаф: выпал ящик»: Вася and Петя opened, «Завтра · 30 $» and «Через
