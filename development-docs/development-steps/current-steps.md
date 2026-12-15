@@ -36,16 +36,23 @@ REAL next build RC=0 (logs/972-6-build.log), tsc RC=0, one-card 4/4 (end to end)
 the next answer in a matter deletes today's duplicate cards; eyes on the live badge and on a new matter's field («Sonnet · medium»); one line into the skill telegram-mini-app («the earlier card of a matter leaves the chat by itself — never say «карточка
 выше»»). NO core build in this step. He must close the minimized Mini App windows once («LOCAL-Рома 2 и ещё 2») — old windows run old code.
 
-**First action now (19:58):** card **73f59123** waits (summary + picture 1547/1548: logs/eyes/975-artifact-article.png): «Артефакт-статья
-годится? Если да — выпускаю одним выпуском на «Рома 2» …». The old card 7c8952cc is DROPPED. His own turns this session: 1529 (Sonnet
-Medium «в рамках этого обновления»), 1533 («Личный Штаб» = «Рома 2», memory personal-hq-is-roma-2), 1536 (975), 1544 «Так продолжай уже
-ты что остановился капец я думал ты работаешь жду тебя уже полчаса» (the work broke off on a refused foreground tsc; never again: long
-checks go to the background in one script, logs/975-verify.log). On his yes → the release: logs/972-7-release.sh with V=v0.3.304 and a
-message naming 972-7, 972-8 and 975 → «Рома 2» takes it → deploy → eyes on a live public artifact (the car's, mxp1eg1o3d7d0756: a letter,
-so `--faq none`; its cover two to one) and on /ru/artifacts → `npm run session -- model sonnet dqtfc`. The duplicate cards go by
-themselves with the next card of each matter (1502). Then: **976 «Скопировать» + «Скачать PDF» opposite the crumbs** (1538, his words
-in 975's plan: the PDF printed by the node's browser = a core door like eyes, a core BUILD — ask «Ухожу на сборку…» first; scripts/eyes.mjs
-has no --pdf today) · 973's plan for his yes · 974's rule text for his yes.
+**First action now (20:08):** his «yes» (card b39bf21e, 20:00, in the card's window) = the CORE BUILD for the PDF, after the code is checked.
+Card 73f59123 («годится?») — the old task was cancelled by the person (19:56); his 1551 instead: «На первом экране в правом углу на одном
+уровне с хлебными крошками я требовала тебя разместить кнопку скачать PDF формате A4 то есть по сути копия широкой версии– где?» → **976**
+built: core `scripts/print.mjs` (Playwright, A4, 1280 px layout, screen design; hides fixed layers, `data-quick-nav`, `data-awaiting-start`,
+`[data-print="hide"]`), core door `app/api/node/print` (the eyes' rules: own key, own path; in `lib/node/element-doors.mjs` and
+`scripts/node-key-split.test.mjs`); template `[id]/page.pdf/route.ts` (asks the door, keeps the sheet in SERVICE_DATA_DIR/artifact-pdf,
+`pdfKeep`), «Скачать PDF» opposite the crumbs (PageHeader `aside`, StandardContentPage `crumbsAside`). Proven by hand: print.mjs on the
+live car artifact → A4 2 pages 186 KB, the owner's strip gone; a 404 page → PRINT_FAILED, no file.
+**Running (20:07):** core prebuild → logs/976-core-prebuild.log (RC line at its end); template checks + real build → logs/975-verify.log.
+**Then, in this order:** (1) both green → commit the workshop (975 + 976) and the core (explicit paths: scripts/print.mjs,
+app/api/node/print, lib/node/element-doors.mjs, scripts/node-key-split.test.mjs, _tools/artifact-markdown, _tools/artifact-design/tool.json,
+_tools/TOOLS.json, lib/parts/PARTS.json, scripts/artifact-markdown.test.mjs, docs); (2) `bash logs/972-7-release.sh` (v0.3.304, its message
+names 972-7, 972-8, 975, 976) → `npm run template -- taken custom dqtfc v0.3.304` → push workbench → `node scripts/deploy-elements.mjs dqtfc`
+in the background, wait logs/deploy-state.json running:false; (3) the letter, then the core build `node scripts/spawn-free.mjs scripts/serve.mjs
+rebuild` (it stops me; I come back with «the core build has finished»); (4) live: GET http://localhost:24692/ru/artifacts/mxp1eg1o3d7d0756/page.pdf
+→ %PDF, A4; eyes on the page (crumbs + «Скачать PDF», cover); /ru/artifacts list; `npm run session -- model sonnet dqtfc`; a picture to him.
+The core change reaches his servers only with the next Fractera release (open thread). Then 973's plan and 974's rule for his yes.
 
 **973 - the caring secretary: the PLAN is written** - `new-steps/973/973-main.md` + 973-1…8; the talk word for word -
 `pre-steps/2026-12-15-973-caring-secretary.md`. My version against the element's: the role exists and is the wrong one («Do what this run
