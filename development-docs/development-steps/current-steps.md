@@ -75,6 +75,11 @@ question: start at once on «возьми в дело» or ask «начинаю 
 список который мы уже делали 30 минут час … несколько часов завтра через неделю. Давай нарисуй мне» → mock logs/972-start-choice/
 start-choice.png (two states: three buttons; «В план» turns the same keyboard into the 967-1 times — words.cjs laterBack), sent
 (1438–1439) with my addition (one line «what I do without you» above the buttons) and ONE question: plan it as the next step? TALK.
+**16:28 Roma 1440:** «Так это выглядит очень хорошо именно так я это и видел. В работу». BLOCKER found before planning: the official
+Telegram plugin (~/.claude/plugins/cache/claude-plugins-official/telegram/0.0.7/server.ts l.738) answers and DROPS every callback_query
+except its own perm:*; one getUpdates consumer per bot → in-place morphing buttons have no receiver. Told him (1441): A) web_app
+buttons → the Mini App as a small bottom sheet («Запускаю ✓» / six times / the matter's chat) — works now; B) the node's own press
+receiver instead of the plugin — morphs in place, big and risky. My pick A now, B later. Asked: draw A? → then plan 972 (his yes).
 **AFTER THE BUILD:** `npm run serve:status` (the new build id) → dqtfc's session ENDED at 15:42 (node: not-started, «его сессии больше
 нет»; the account card 94183f4a was CANCELLED by Roma at 15:43 — the old task was cancelled by the person; never re-ask it) → `npm run template -- offer custom dqtfc` AGAIN (a new card if Claude asks about the account —
 Roma's) → dqtfc merges v0.3.300 → `npm run template --
