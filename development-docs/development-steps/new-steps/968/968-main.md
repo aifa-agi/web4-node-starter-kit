@@ -511,6 +511,39 @@ store (it keeps today's alarm road, guarded by C3).
   artifact with «показывать в поиске» enters the sitemap and llms.txt); `.claude/modes/build.md` line 31 and the element's CLAUDE.md
   (§1, §2 — from the core's `lib/instructions/element/element-instruction.src.md`, sealed: in G0's clean window); the guards
   `scripts/check-routes.mjs` (the branch's line in the closed list) and `scripts/check-tree.mjs`.
+- **G1a-1 The artifact's page, public and shared — planned 2026-12-15 10:10 UTC, before G0–G1 (needs nothing of them).** Roma 1295
+  (10:00 UTC): «приступаю к планированию этого шага сначала определи какие новые сущности нужно создать. Затем определи что нужно
+  сделать для того чтобы все это работало как мы ожидаем. – Помню что публичный артефакт предполагает создание структуры
+  оптимизированной для поискового продвижения то есть должен существовать сниппет, заголовок описание потому что если пользователь
+  будет делиться ссылкой это должен быть красивой с снимок например в ленте Telegram который хочется открыть у которого из названия
+  понятно про что это.» The screens: logs/968-g1a-bench (1-private, 2-ask, 3-public, 3b-menu, 4-guest, 5-telegram).
+  **New entities (five; no new store):**
+  1. the branch `app/[lang]/(publicLayer)/artifacts/` — `[id]/page.tsx` and `[id]/snippet.png/route.ts`, a twin `[id]/index.md`; its
+     three folders with READMEs and its own README (1169); lines of `check-routes.mjs`.
+  2. two columns of `tg_artifacts`: `description` (≤ 160, required at every write) and `public_at` (NULL = private, the default).
+  3. the snippet with a picture: `renderSnippet({ picture })` — the artifact's first picture on its own half, words on the other; no
+     picture → today's pattern. The renderer, fonts and cache exist (lib/snippet, 458).
+  4. the door `api/artifacts/[id]`: GET the body for its admin (session or the Mini App's ticket), POST `{ public }` — a person's press
+     in the page only; the agent has no command for it, it may only offer.
+  5. ai-elements' `artifact` part in `components/ai-elements/` (only `Artifact*`, no overwrite of our primitives).
+  **What must change so it works:** (a) the kinds load with `ssr: false` (scripts/artifact-kinds.mjs) — a public body must be in the
+  HTML: the public page renders the kind on the server; (b) `api/media/[id]/file` refuses every artifact's picture — it serves one
+  whose artifact is public, and refuses it again once private (no `immutable` for these); (c) metadata by `constructMetadata`:
+  title, description, canonical, og:image = the snippet, JSON-LD Article; public → `app/sitemap.ts` and llms.txt, private → noindex and
+  an HTML with none of its words, title included; (d) a press or a write → `revalidatePath` of the page, its snippet, the sitemap;
+  (e) the Mini App's artifact rows, the chat's button (`projects reply --open`) and the old address lead to the new page; back =
+  «Вернуться в чат» (the matter); (f) the visitor's page: H1 = the artifact's title, «Артефакт» a small line above, the matter's name
+  nowhere; the owner's: H1 «Артефакт», the matter small (1288); (g) `projects artifact` requires `--description` and asks for a title a
+  stranger understands; old rows without one take the body's first sentence; (h) the matter's agent OFFERS an artifact when its answer
+  is a result (a list, a plan, a text, a drawing, a tool) — in the run's task text, so old matters hear it too, and in matter.md;
+  (i) a clock's run takes the matter's last chosen model and effort; (j) his Mini App opened in English (1289) — find why; (k) the
+  skills of 1171 that name a page, in the same release.
+  **Decided by me:** per artifact, not per matter; public = also open to search (his «поискового продвижения»), said in the window that
+  confirms it; a site whose settings forbid indexing stays closed to search and the link still works. **Not here:** versions and
+  `data-artifact` (G1a with G1), `widget` islands. **Limits to say:** a card already sent in Telegram keeps its old picture and words
+  after «приватный»; «Открыть» of a private one in a browser asks to sign in.
+  **Order:** 1 store + media + door (tests) · 2 page + snippet + metadata · 3 Mini App links + agent's law · 4 template release, dqtfc,
+  live proof. Price: 2–3 sessions, one template release, dqtfc's deploy; (i) may need a core build — it rides with the next one.
 - G2 The import: a matter's old rows → its chat on its first touch, idempotent (message id `e<event id>`), and `npm run chat --
   import-chronology [--all]` printing what is left; media → file parts, places → `data-place`, a parent → the branch of that event.
 - G3 The readers on the chat: the steps become cards inside the chat (`_tools/thread-timeline` as the `data-step` renderer; B1's fold
@@ -697,6 +730,13 @@ Run by me before each «done», marked ✅ or ❌ here with the evidence; a scre
   doubled string → refused, no version; the brief names the artifact's id and v2; its address shows v2 and the versions, `…/v/1` shows
   v1; made public → its text is in the page's HTML for a visitor with no session · negative control: today's `--id` write leaves no v1
   (shown in the test, not shipped); a private artifact's address with no session → none of its text in the HTML, the door 401.
+- [ ] T-G1a-1 page: public → `curl` with no session shows its text, title, description, og:image in the HTML and 200 for the snippet
+  and its picture; the address is in sitemap.xml · negative: private → none of its words (the title too) in the HTML, the picture 404,
+  the door 401, not in the sitemap; public → private → all of it again.
+- [ ] T-G1a-2 share: the link sent by a test bot → Telegram's own preview carries the title, description and picture (the message's
+  web page preview looked at) · negative: the private one's link gives no words of it.
+- [ ] T-G1a-3 the agent offers: a new matter «составь план ремонта» AND an old resumed one → the answer offers or makes an artifact with
+  a description · negative: «спасибо» → no offer.
 - [ ] T-G1d a behaviour probe on Sonnet with the brief of a matter holding a plan artifact: «поправь в плане цену 30 → 25 $» → one
   `artifact edit` with the id from the brief, no `artifacts` or `artifact-show` call (its tool calls counted) · negative control: the
   same on today's template → it lists and reads first, then rewrites the whole body.

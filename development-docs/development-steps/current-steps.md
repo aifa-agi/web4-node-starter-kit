@@ -38,14 +38,11 @@ his Mini App opens under /en — check.)
 ссылку»; private by default, the talk never public; artifacts move to the element's SITE `/<lang>/artifacts/<id>` (agreed 1168–1169,
 968-main G1a — read it whole first). ASKED: public per artifact (my pick) or per matter — his answer pending; per artifact until he says.
 
-**NEXT ACTION:** 1) his answer, if it came; 2) the bench (pattern logs/968-b3-bench: build2/tw2/shot2) — the artifact page with the REAL
-artifact tool and ai-elements' `artifact` part (skill ai-elements references/artifact.md; load interface-design, use-primitives,
-use-shadcn, `parts_find` first), states private/public/copied → 2–3 screens to him; 3) after his yes: G1a's page + the panel, the
-template release, dqtfc, live proof. With it ride two fixes found now:
-- the matter's agent OFFERS an artifact by itself (lib/agent-kit/matter.md). 🛑 A resumed talk keeps its FIRST system prompt
-  (`--system-prompt-snapshot on`): a new law never reaches an old matter — decide: `--system-prompt-snapshot off` for a matter's run
-  (matter-run.cjs runArgs, needs a core build) or the law in the task text (template wordsTask / runMatterClock, no core build).
-- a clock's run ignores the matter's chosen model (runMatterClock sends none): take the last person's metadata.model/effort.
+**His 1295 (10:00 UTC) — plan first: the new entities, then what makes it work; a public artifact is made for search and for a link that
+looks good in Telegram (title, description, snippet).** DONE: the plan = 968-main G1a-1 (whole, with tests T-G1a-1…3), the screens
+logs/968-g1a-bench (build.mjs, tw.mjs, shot.mjs, tg-card.mjs; render-pic.mjs = the renderer's change). **NEXT ACTION:** his yes to the
+screens and the plan (a card) → G1a-1 in its order, in the workshop data/workshop/fractera-custom-item-starter. Both fixes found on
+15 Dec (the agent offers; a clock's run keeps the model) are its points (h) and (i).
 Then: C4 (slots), T-C2/T-C3 live, root + other custom elements take the version, the Fractera release for the servers (the wall with a
 headless run unproven there).
 
