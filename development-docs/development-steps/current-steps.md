@@ -29,7 +29,7 @@ found: `new-steps/972/972-6-remarks.md`.**
    the release.** Bench: logs/972-6-badge-bench.
 **Where it lies:** the custom template's workshop, committed **3c70ea5**, NOT pushed (the release pushes). The whole prebuild RC=0
 (logs/972-7-prebuild.log), a REAL next build RC=0 (logs/972-6-build.log), tsc RC=0, one-card 4/4 (end to end), covers 10/10, dispatch 7/7.
-**Next (on his «да» to the badge):** logs/972-release.sh copied to logs/972-7-release.sh with V=v0.3.304 and its message («One matter keeps
+**Next (on his «да» to the badge):** logs/972-7-release.sh (ready, v0.3.304, its message «One matter keeps
 one card in the chat - the last one; the picture is checked at every next step; an artifact says in colour whether it is public or
 private (972-7)») → «Рома 2» takes it → deploy (dqtfc) → live: the next answer in a matter deletes today's duplicate cards; eyes on the
 live badge; one line into the skill telegram-mini-app («the earlier card of a matter leaves the chat by itself — never say «карточка
