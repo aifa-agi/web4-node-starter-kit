@@ -49,6 +49,7 @@ card 94183f4a (was d80d8e63) is ROMA's choice; never press it (memory claude-sec
 **THE CORE BUILD** — started only after `core-prebuild.log` (scratchpad) ends RC=0, DETACHED: `node scripts/spawn-free.mjs
 scripts/serve.mjs rebuild` (never npm run serve:rebuild from Bash). Running build before it: 3ed0b531 (04:32 UTC); rides: 968-C1 fix,
 968-G1a-1 (b5338cb3, 2ef9bc17, 3c0df30b), 971-1/3/4, pins, docs.
+**THE BUILD IS DONE (15:51):** the core runs aa504e99. 15:52 the offer re-given — dqtfc woke with a fresh session.
 **AFTER THE BUILD:** `npm run serve:status` (the new build id) → dqtfc's session ENDED at 15:42 (node: not-started, «его сессии больше
 нет»; the account card 94183f4a was CANCELLED by Roma at 15:43 — the old task was cancelled by the person; never re-ask it) → `npm run template -- offer custom dqtfc` AGAIN (a new card if Claude asks about the account —
 Roma's) → dqtfc merges v0.3.300 → `npm run template --
