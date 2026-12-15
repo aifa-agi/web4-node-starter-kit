@@ -72,6 +72,13 @@ door GET ?id / POST {id,do}); core a3145133 (instruction + proactivity sources).
 tsc 7 files RC=0, bench 10 states 0 errors (logs/972-choice/bench). **Next: 972-5** — the template's WHOLE prebuild (background, RC
 line), the release v0.3.302 by logs/971-release.sh's pattern (carries 160112b), «Рома 2» (dqtfc) takes it, deploy, live with his
 1442 phrase; then summaries 972-R + 972-5 + 972-main, and 971's owed close.
+**17:35 UTC — 972-5 IN PROGRESS:** the template's whole prebuild RC=0 (4 guard fixes, 4f87ee1), **custom v0.3.301 RELEASED** (GitHub),
+pinned in the core bdf44c7 (pushed to workbench), offered to «Рома 2» (dqtfc): its agent says «Файлы v0.3.301 уже в папке, конфликтов
+нет ⏳ Жду, пока закончится prebuild». Summary completed-steps/972-R.md (989bd96d). **Next:** its reply-core → `npm run template --
+taken custom dqtfc v0.3.301`, push, `node scripts/deploy-elements.mjs dqtfc` (its deploy; the element's own build, not the core's),
+then the live proof: Roma writes his 1442 phrase into «Рома 2»'s bot → proposals with «— уточнить» → his presses (the core's log
+`[matters] dqtfc: … started (step|words)`, the file born in Projects, the drop's line); the door's locks by curl (no ticket → 401, a
+foreign Origin → 403). Told Roma 1485.
 
 **970 — the router: TALK ONLY, after 972.** His say-back answer (1346–1347) is owed. The provider refused «say your steps aloud» —
 never retry it in any form (provider-rules).
