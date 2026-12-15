@@ -10,34 +10,43 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-15 ~11:50 UTC, by me for myself)
+## Letter to my next session (2026-12-15 ~12:35 UTC, by me for myself; reset at 56 % before the plan of 971 — a clean window)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). AWAKE. Plain words to him, always. At 11:23 UTC he signed in to
-another Claude account himself (/login) and said «go» — the work goes on (memory claude-second-account-rule: said once, not again).
-The node's meter after it (11:41): 5 h 51 %, 7 d 66 % used.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). AWAKE, delighted today («Ну ты дружище просто бог», 1359). Plain
+words to him. At 11:23 UTC he signed in to another Claude account himself (/login) and said «go» — said once before (memory
+claude-second-account-rule), never again. The node's meter at 11:41: 5 h 51 %, 7 d 66 % used (34 % left → covers by Sonnet today).
 
-**968-G1a-1, the artifact's own page — CLOSED (completed-steps/968-G1a-1.md).** Live on «Рома 2» in custom v0.3.299 (dqtfc e7d23a1,
-deployed 11:32): private → his press → public → closed, by the public name 36/36; the card 60/40; the agent offers an artifact unasked.
-Found live and fixed: the title twice, an English artifact at /ru/ (v0.3.299), the machine maps frozen in the Cloudflare copy (core
-3c0df30b — no core build; dqtfc's copy re-uploaded 11:40, /sitemap.xml now x-nextjs from home, /favicon.ico still from the copy). Both
-test pages private again, both test matters cancelled (no entry left). HIS artifact with 4 drawings — private, never open it for him.
-Owed: (j) his Mini App's language at a bot's pairing — core 2ef9bc17, its live proof rides the next core build.
-**For the next «разбор» (proposals, not applied):** before-a-build — a row «behind the Cloudflare copy»; use-testing — a stand's data written
-by the agent's own command on a real run; the template's `projects artifact` — say «the page moved to /en/» on a language change.
-**The servers** (fractera.ai, aifa.dev) get all of it only with the next Fractera release (967, 969-1, (j), 3c0df30b and the custom pins wait)
-— the rule «a Fractera release is never held back»: offer it to Roma with its card once 970's talk allows.
+**968-G1a-1 — CLOSED** (completed-steps/968-G1a-1.md): the artifact's page live on «Рома 2» in custom v0.3.299, proven 36/36 by the public
+name; fixes found live: the title twice, an English artifact at /ru/ (v0.3.299), the machine maps frozen in the Cloudflare copy (core
+3c0df30b, no core build — dqtfc's copy re-uploaded). Test pages private, test matters cancelled. HIS artifact with 4 drawings — never open it.
+Owed: (j) his Mini App's language at a bot's pairing (core 2ef9bc17) — live with the next core build. For the next «разбор» (proposals):
+before-a-build — a row «behind the Cloudflare copy»; use-testing — a stand's data written by the agent's own command; the template's
+`projects artifact` — say «the page moved to /en/» when the language changes. The servers get all of it only with the next Fractera release
+(967, 969-1, (j), 3c0df30b, the custom pins) — offer it to Roma with its card when the talk allows (rule: a release is never held back).
 
-**971 — the drawn cover of every matter, the same picture in its snippet: DECIDED, waits for its plan.** Roma 1325 (the scheme always, never
-a person's photo, one standard of the project), 1335 («Выглядит абсолютно восхитительно фиксируемых для проекта»), 1340 + 1344 (the model by
-the weekly remainder: > 50 % Opus, 20–50 % Sonnet, < 20 % Haiku; each with the examples, then looks at its card and redraws once), 1345 («с
-обложками зафиксировались»). The style — logs/971-covers (draw.mjs: six subjects, light palette = my pick, he named none), the rule —
-logs/971-covers/probe/rule.md, the measurements — pre-steps/2026-12-15-971-matter-cover.md. Already live: the card 60/40 with typeset
-words (v0.3.299). Next: its plan (substeps) for his yes — after 970's talk or when he asks.
+**971 — THE SHAPE IS AGREED IN TALK; NEXT ACTION: ITS PLAN for his yes.** Everything verbatim + mocks + measurements:
+pre-steps/2026-12-15-971-matter-cover.md (his 1322–1365). In short:
+- The cover: a drawn scheme, never a person's photo, one standard (logs/971-covers/draw.mjs = the style, light palette; the rule —
+  logs/971-covers/probe/rule2.md, its line «draw the topic, never the channel»). Drawn at the matter's birth (after its first answer — never
+  making him wait), old matters at their first answer. The model by the weekly REMAINDER of the account the element runs on: > 50 % Opus,
+  20–50 % Sonnet, < 20 % Haiku (1340, 1344); each draws with three example covers, then LOOKS at its own card (Read) and redraws once
+  (probes: Sonnet ≈ 30 s / $0.37, Opus 1–5 min / $0.5–1, Haiku ≈ 40 s / $0.02).
+- The card in the element's GENERAL Telegram feed, on every answer of the agent about one matter — ONE message, sendPhoto with the caption
+  ABOVE the photo (`show_caption_above_media`, caption ≤ 1024, read in core.telegram.org/bots/api): «<section emoji> <b>section › item</b>» ·
+  «<i>Создан dd.mm.yy · шагов N</i>» · «✨ <b>Model</b> · effort» · a blockquote (Telegram's stripe, as the ⏰ notice) with ONE gist paragraph
+  the answering agent writes itself in the same answer (none → the first four lines + «…», ≈ 96 characters inside a quote; never a 1–2-letter
+  word before «…») · the matter's snippet (cover + title, 60/40 — live since v0.3.299) · buttons «💬 В Проекты» (the matter's chat — the full
+  answer) and «📄 В артефакты» (only with an artifact: one → it, several → the list). Emoji: 💼 business, 📣 audience, 📚 knowledge, ❤️ life.
+  The caption goes through `keepTogether` (lib/snippet/typeset.mjs). The agreed mock: logs/971-feed-card/mock4.mjs → summary-line.png.
+- Every answer of a matter keeps its model and effort in its message metadata (today only the PERSON's message has them — `matterModel`,
+  lib/matters/dispatch.mjs; the executor's `chat save` has none; the core's run log has them) — Roma 1360: «станет позже понятно почему».
+- The router (970) will reuse the same card.
+**The plan:** new-steps/971/971-main.md by use-development-steps §4 (his words, what is reused, limits, observable results, substeps with
+two-plane proofs, order, the template + core + dqtfc), then the substeps in 15–20 words each + my decisions + what is NOT in it → his yes
+(card, `ask-person --answer`), no code before it. Weigh: one template release for all of it, dqtfc's merge and deploy, then the live proof.
 
-**MAIN FLOW, his 1345 (11:44 UTC):** «давай возвращаться к основному потоку я если честно забыл уже куда мы сейчас пришли мы уже пришли к работе
-над маршрутизаторам? Это отдельно проект и я хочу его с тобой детально обсуждать прежде чем ты его запустишь». So: 970 is next — TALK ONLY,
-in detail, no plan card and no code until he says so (9 Dec lesson: while he talks a design over, no card «беру в работу?»). Start by saying
-his scheme back hop by hop (the 2363 lesson), then one question at a time.
+**970 — the router: TALK ONLY.** His 1345: «Это отдельно проект и я хочу его с тобой детально обсуждать прежде чем ты его запустишь». I said
+his scheme back hop by hop (1346–1347, with the mock) and asked «Я правильно понял?» — no answer yet (he moved to 971). Wait for it.
 
 **970 — the router of matters (Roma 1303, 10:06 UTC), a SEPARATE step, under discussion, after G1a-1:** one phrase in the element's main
 feed about two matters → a card per matter (name, description, the artifact's picture, «Перейти в чат») and «если неправильно, уточни».
