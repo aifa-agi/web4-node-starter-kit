@@ -46,6 +46,11 @@ screens and the plan (a card) → G1a-1 in its order, in the workshop data/works
 Then: C4 (slots), T-C2/T-C3 live, root + other custom elements take the version, the Fractera release for the servers (the wall with a
 headless run unproven there).
 
+**970 — the router of matters (Roma 1303, 10:06 UTC), a SEPARATE step, under discussion, after G1a-1:** one phrase in the element's main
+feed about two matters → a card per matter (name, description, the artifact's picture, «Перейти в чат») and «если неправильно, уточни».
+Words, facts, probes, mock: pre-steps/2026-12-15-970-matter-router.md. Asked him: a surely known matter hears its words at once (my
+pick) or after his press; no plan and no code before he has talked it over. 1303 is NOT his yes to G1a-1: that is the card 4dcd21fb.
+
 **Open threads:** root + other custom elements take v0.3.295 (next offer); servers get 969-1 with the next Fractera release (1.3.44 also
 waits: 967) · notice-talk.cjs waits for a core build (rides C's) · the live photo proof on «Рома 2» (checklist l27d02ffc step 2) · 965
 (version line in Mini Apps) · 966 (closed by C) · fractera.ai's letter and requirement 2 · 961, 956, checklist l30c6cc7e step 3 · cards to

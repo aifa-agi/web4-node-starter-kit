@@ -1,0 +1,75 @@
+# Intake 970 — the router of matters in an element's main feed (Roma, Telegram 1303, 2026-12-15 10:06 UTC)
+
+A separate step, by his word. Under discussion: not planned in substeps and not started. It comes after 968-G1a-1 (the artifact's
+page), because a matter's card takes the artifact's picture from there.
+
+## His words, verbatim
+
+> «Сейчас приходит мысль о том что нам отдельно в качестве отдельного шага скорее всего следует будет разработать что-то что мы могли бы
+> назвать маршрутизатора в основном ленте элементы. Другими словами в основной ленте пользователь говорит:
+> Вчера купил уголки для шкафа, и вызвал мастера нашу кофейню. По каким-то триггером который мы обсудим запускается в маршрутизатор
+> который говорит что-то говорит: Рома я получил твоё сообщение делал вывод о том что в них речь идёт от двух делах:
+> – дизайн карточка первого тела примерно как ты делаешь уведомления с будильником только чуть-чуть другой специально узнаваемый дизайн
+> тела в котором есть условно говоря название дела, описание дела, если уже был создан артефакт то картинка с Неа и кнопка перейти в чат.
+>
+> В данном случае ей будет обнаружено два дела одной связанные с ящиком другой с каким-то другим потенциальным делом поэтому агент
+> присылает две карточки в каждой из кнопку перейти в чат они же текст если я неправильно определил дела о которых идёт речь пожалуйста
+> уточнить информацию.
+>
+> – – Подумай какую я задачу пытаюсь решить. Всё-таки я хочу сделать ключевое отличие от классических интерфейсов в чатах чата
+> представлены отдельными сообщениями. Мне же будет удобно сегодня таким образом вести дела. Согласен что это нужно запланировать?»
+
+## The problem he solves (my reading, to be confirmed by him)
+
+In every chat product the PERSON is the router: one conversation is one topic, so they first find the right conversation in a list and
+only then speak. Life does not come sorted: one phrase carries two matters. He wants one place to speak, as to a living assistant, and
+the node sorts the words to the matters itself, shows what it understood and opens the door into each. It is also the missing front door
+of 968: a matter has its own talk and its own agent now, but only words typed on the matter's own screen reach that agent. Words said in
+the main feed are answered by the element's general agent.
+
+## The scheme, hop by hop (his)
+
+1. The person says anything in the element's main Telegram feed.
+2. A trigger (to discuss) starts the router.
+3. It answers: «Рома, я получил твоё сообщение. В нём речь о двух делах:».
+4. One card per matter, in one recognisable design (like the ⏰ notice, a little different): the matter's name, its description, the
+   picture of its artifact when there is one, the button «Перейти в чат».
+5. A potential matter (the master for the coffee shop) gets its card too.
+6. The text: «если я неправильно определил дела, пожалуйста, уточни».
+
+Mock: `logs/970-router-mock/1-router.png` (his scheme), `2-live.png` (my addition, below).
+
+## Facts measured 2026-12-15
+
+- **Today's matcher does not see his phrase.** The core's per-message hook (`lib/agent-kit/memory/threads.cjs`, no model) on dqtfc's live
+  store, `logs/970-router-probe.mjs` and its control `970-router-control.mjs`: the whole phrase → nothing close; the drawer's matter IS
+  the nearest (0.34 whole, 0.53 for «уголки для шкафа») but under the threshold 0.54; by its own title it is found at 0.76. Cause: the
+  card does hold «уголки» (checked; my first guess, that only the talk holds it, was wrong), but the rule wants two shared words or one
+  strong one, and a phrase about two matters shares one word with each. Lowering the rule lets the outside phrases in (912-4).
+- **A model sorts them.** `logs/970-router-model-probe.mjs`: twelve phrases, the expected answers written before the first run, 21
+  synthetic matters, one headless run per phrase. Haiku 11/12, median 3.5 s, max 4.2 s, $0.005 for all; Sonnet 12/12, median 2.7 s,
+  max 4.1 s, $0.073 for all (logs `970-router-model-probe.log`, `…-sonnet.log`). Haiku's one miss is Roma's own phrase: it read one
+  new matter, the cabinet standing in the coffee shop. Sonnet split it in two, both marked unsure. A fair ambiguity, so his «если я
+  неправильно определил, уточни» is a needed part. One run of twelve phrases is a first look, not a proof: the plan needs a larger set.
+- **Telegram** (core.telegram.org/bots/api, read 2026-12-15): a photo with a caption up to 1024 characters and a button is one message;
+  an album (`sendMediaGroup`) takes no buttons, so two matters are two messages; a sent card can be edited (`editMessageCaption`,
+  `editMessageMedia`), and `disable_notification` sends without a sound.
+- **The official plugin (0.0.7) drops `reply_to_message`:** the agent is not told which card the person answered by a swipe. The Bot API
+  gives it; the way to it is open.
+- Built already: the button into the matter's talk (`projects reply --open`), the matter's own agent and its queue (`lib/matters/
+  dispatch.mjs` → `/api/agents/matter`). Missing: handing words from the main feed to a matter (968-C2 planned `chat -- hand`; not built).
+
+## My leanings (said to him as leanings, not decided)
+
+- A clear matter hears its words at once and its agent starts; a NEW matter is born only by the press.
+- The trigger is a change of matter: a greeting, the weather or «да, давай» brings no card.
+- The live card: the matter's agent answers INSIDE its card (an edit) instead of one more message. Otherwise one phrase about two
+  matters makes six messages. This is my idea, not his: never a plan line before his yes.
+
+## Open questions
+
+- Do the words go to a clear matter at once, or after his press? (asked)
+- The trigger (he wants to discuss it).
+- The price: one phrase about two matters wakes two agents of the element's subscription.
+- 968's rule «the meaning guess never files a message; one message, one chat» meets this step: the router would file PARTS of a message.
+  The rule and the origin part (`data-origin`) must be rewritten together in the plan.
