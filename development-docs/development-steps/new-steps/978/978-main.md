@@ -1,6 +1,6 @@
 # 978 — deleting an element clears its place in every store of the node
 
-Status: IN WORK (23:20). 978-1 done in the core (uncommitted with the rest). 978-2…4 tasks given at 23:18 to data, storage,
+Status: IN WORK (23:20). 978-1 done in the core (558a3dac). 978-2…4 tasks given at 23:18 to data, storage,
 vectors, graph, memory (one contract: GET/DELETE of the element's place, X-Data-Secret, a commit «978:», no deploy, no push). Asked by Roma, 2026-12-15 ~23:05 (terminal): «Почини удаление, чтобы чистило хранилища». Found while deleting «Рома 2»
 (dqtfc, his 1568).
 
@@ -31,12 +31,13 @@ refusal said aloud, never silent. The core never opens a store's files itself (�
 | 978-3 | storage: forget the files and rows owned by `<id>`; vectors: forget `<id>`'s collections | their agents (tasks) |
 | 978-4 | graph: forget spaces `el-<id>`, `el-<id>.*`, `memory-<id>`; memory: its `--<id>` files | their agents (tasks) |
 
-Paths: data `/db/elements/<id>`, storage `/media/elements/<id>`, vectors `/vectors/elements/<id>`, graph `/api/graph-element?element=<id>`,
-memory `/api/memory-element?element=<id>`. Released by `npm run template -- rollout native … --elements <id> --with-own-commits <id>`
-(or the element's own release line, as memory v2.2.59 was). A store that is off (memory by default) → the step names the leftover.
 | 978-5 | the deletion door calls the five doors, its sheet shows what each store held; a test with a fake element | core |
 | 978-6 | the old orphans: `npm run spaces -- orphans` lists them (no model); wiped only after Roma's yes to the list | core + his card |
 | 978-7 | one core build (his yes first), the natives' releases, live proof | core |
+
+Paths: data `/db/elements/<id>`, storage `/media/elements/<id>`, vectors `/vectors/elements/<id>`, graph `/api/graph-element?element=<id>`,
+memory `/api/memory-element?element=<id>`. Released by `npm run template -- rollout native … --elements <id> --with-own-commits <id>`
+(or the element's own release line, as memory v2.2.59 was). A store that is off (memory by default) → the step names the leftover.
 
 ## 4. Proof
 
