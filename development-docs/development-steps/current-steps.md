@@ -36,25 +36,20 @@ REAL next build RC=0 (logs/972-6-build.log), tsc RC=0, one-card 4/4 (end to end)
 the next answer in a matter deletes today's duplicate cards; eyes on the live badge and on a new matter's field («Sonnet · medium»); one line into the skill telegram-mini-app («the earlier card of a matter leaves the chat by itself — never say «карточка
 выше»»). NO core build in this step. He must close the minimized Mini App windows once («LOCAL-Рома 2 и ещё 2») — old windows run old code.
 
-**First action now (20:16) — after the core build returns:** his word in the terminal 20:12 «давай, выпускай и уходи на сборку» (and the
-card b39bf21e «yes»). **1558 (20:15): «Продолжай без остановки не ищи и не спрашивай меня я без связи»** — go through to the live proof
-alone, ONE Telegram message at the end (the picture + the PDF), no card, no question. DONE: template **custom v0.3.304** released (workshop d9ca78d: 975 + 976; a2b24cf 972-8; 3c70ea5 972-7), pinned in the
-core **bf28dd69**, pushed to workbench, offered to «Рома 2» — its agent took the 67 paths at 20:14 («No overlaps»). The core's own work
-(976 printer: scripts/print.mjs, app/api/node/print, lib/node/element-doors.mjs, scripts/node-key-split.test.mjs; the tools
-artifact-markdown 1.1.0, artifact-design 1.0.2, _tools/TOOLS.json, lib/parts/PARTS.json, scripts/artifact-markdown.test.mjs) is committed
-right before the build. Proofs so far: the template's whole prebuild RC=0 and a REAL next build RC=0 (logs/975-verify.log, 975-build.log);
-print.mjs on the live car page → A4, 2 pages, the owner's strip gone; 404 → PRINT_FAILED.
-**Done before the build (20:21):** «Рома 2» took it (its facef23), `taken` recorded (core 217be27), deployed ok in 167 s (serve:status: dqtfc facef23);
-live already: the article page 200 with «Скачать PDF» (href /ru/artifacts/mxp1eg1o3d7d0756/page.pdf), /ru/artifacts 200, index.md 200
-markdown, cover.png 200; NEGATIVE before the core build: page.pdf → 501 «Этот узел ещё не умеет печатать PDF: нужно его обновление.» — that
-501 may sit in the route's 5-minute cache: the first request after the build can get it stale, the second the PDF (a wart to fix later:
-a failure should not be cached). Core work 96b6d29b, pushed to workbench.
-**Next, in order:** (1) `npm run serve:status`; (3) LIVE: `curl -s -o x.pdf -w "%{http_code} %{content_type}" http://localhost:24692/ru/artifacts/mxp1eg1o3d7d0756/page.pdf`
-→ 200 application/pdf, A4 MediaBox 595.92×842.88 (sips → png, look); a private artifact's page.pdf → 404; curl the core door with no key →
-401; eyes on the page (crumbs + «Скачать PDF» right, cover 2:1 only if its matter has a cover), /ru/artifacts, /ru/artifacts/index.md;
-(4) `npm run session -- model sonnet dqtfc`; (5) Telegram: one message with the picture of the live page and the PDF itself as a file; then
-the summaries (972-7, 972-8, 975, 976) and the next: 973's plan for his yes, 974's rule. The core change reaches his servers only with the
-next Fractera release (open thread).
+**First action now (20:32): 972-7, 972-8, 975, 976 are LIVE on «Рома 2»** — told him in 1562–1564 (the live phone picture
+logs/eyes/976-live-phone.png and the PDF logs/eyes/976-artifact.pdf). He is offline (1558 «Продолжай без остановки не ищи и не спрашивай
+меня я без связи»): no card, no question until he writes. Template custom **v0.3.304** (workshop d9ca78d) pinned (core bf28dd69), dqtfc took
+it (its facef23, `taken` 217be27), deployed; core 96b6d29b built 20:27; dqtfc switched to Sonnet. Proofs: live page.pdf → 200 application/pdf
+A4 (MediaBox 595.92×842.88), the owner's strip and the presses off the sheet, the cover 2:1 on it; door without a key → 401; an unknown
+artifact's page.pdf → 404; before the core build → 501 «ещё не умеет печатать».
+**Next, in order:** (1) **the wart** (told him I fix it): the template route `[id]/page.pdf` has `revalidate = 300`, so a FAILED answer (501/503)
+is cached 5 min — the first two requests after the core build got it. Make failures uncacheable without `force-dynamic` (the guard
+`surface-dynamic` refuses it): e.g. no segment config at all on that route (GET handlers are dynamic by default) if the guards allow, or
+answer a failure by a redirect to the page with `?pdf=later`; prove with a 501 then a 200 on the next request; a patch release v0.3.305 →
+offer dqtfc → taken → deploy. (2) The step summaries in completed-steps (972-7, 972-8, 975 with 976, 972-main; 971 owed too), delete their
+plans in the same commits; «Surfaces seen: logs/eyes/975-artifact-article.png, 976-live-phone.png». (3) The core change reaches his servers
+only with the next Fractera release — a card when he is back. (4) 973's plan and 974's rule text — his yes when he is back. Minor: the
+meta line ends with a dangling «·» where «Скопировать» wraps (phone) or is hidden (PDF).
 
 **973 - the caring secretary: the PLAN is written** - `new-steps/973/973-main.md` + 973-1…8; the talk word for word -
 `pre-steps/2026-12-15-973-caring-secretary.md`. My version against the element's: the role exists and is the wrong one («Do what this run
