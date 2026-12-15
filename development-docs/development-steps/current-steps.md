@@ -42,6 +42,9 @@ logs/eyes/976-live-phone.png and the PDF logs/eyes/976-artifact.pdf). He is offl
 it (its facef23, `taken` 217be27), deployed; core 96b6d29b built 20:27; dqtfc switched to Sonnet. Proofs: live page.pdf → 200 application/pdf
 A4 (MediaBox 595.92×842.88), the owner's strip and the presses off the sheet, the cover 2:1 on it; door without a key → 401; an unknown
 artifact's page.pdf → 404; before the core build → 501 «ещё не умеет печатать».
+**22:29 HIS WORD (1568):** «Удали старого Roma 2 и потом сделаем нового roma 2 для теста» — the delete window put (card 0bcb1bdd,
+`--check delete:dqtfc`); its «Готово» wakes me → `npm run create` a new «Рома 2» (custom v0.3.305, `--app project`, NO `--start`), its bot
+card; then ask him which element is «Личный Штаб» now (memory personal-hq-is-roma-2) and drop 972-5's live test onto the new one.
 **Next, in order:** (1) ✅ **977 DONE 20:42** — the wart (PDF route kept a 501 five minutes) fixed: no segment config on `[id]/page.pdf`,
 v0.3.305 (pin 716b81f0, dqtfc 7b16e17, deployed); live: no `x-nextjs-cache` on page.pdf, the neighbour still MISS/HIT
 (completed-steps/977-main.md). (2) ✅ summaries 972-7, 972-8, 975-main (with 976) written (ddf3b39d); 972-5/972-main wait his live test of 1442; 971 waits his word on
