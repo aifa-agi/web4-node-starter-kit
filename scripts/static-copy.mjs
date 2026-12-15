@@ -32,6 +32,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, appendF
 import { dirname, join, relative, extname } from 'node:path'
 import paths from '../lib/web4-items/paths.cjs'
 import power from '../lib/web4-items/element-power.cjs'
+import copyRoutes from '../lib/web4-items/static-copy-routes.cjs'
 
 const ROOT = join(paths.ITEMS_DIR, '..')
 const id = process.argv[2]
@@ -440,7 +441,8 @@ const meta = {
   // 458-10: языки — из самой копии (первый сегмент её страниц) вместе со списком окружения. ✗ Только окружение давало
   // элементам ядра один `en` (строки NEXT_PUBLIC_SUPPORTED_LANGUAGES в их .env.local нет): /ru шёл из копии мимо Worker — без
   // мягкой навигации (455) и без свежей страницы из дома (458-10). Замер 2026-10-12: /ru нативного элемента — x-nextjs 0.
-  assets: { jwt: completion, config: { html_handling: 'drop-trailing-slash', not_found_handling: 'none', run_worker_first: ['/', ...workerLangs.flatMap((l) => [`/${l}`, `/${l}/*`])] } },
+  // 968-G1a-1: и машинные карты (sitemap.xml, robots.txt, llms.txt) — они меняются без сборки (`static-copy-routes.cjs`).
+  assets: { jwt: completion, config: { html_handling: 'drop-trailing-slash', not_found_handling: 'none', run_worker_first: copyRoutes.workerFirst(workerLangs) } },
   bindings: [{ name: 'ASSETS', type: 'assets' }],
 }
 const form = new FormData()
