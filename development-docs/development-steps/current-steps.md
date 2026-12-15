@@ -36,18 +36,13 @@ document and voice to the matter's agent, and it answers in the same talk.
   `matter-chat.client.tsx`, screens.tsx/file.client.tsx; `npm run chat -- file` (a photo for the executor into SERVICE_DATA_DIR/tmp);
   ui words en+ru; a note in skill telegram-mini-app. Bench logs/968-b3-bench (shot2.mjs): sent → working → answered, 0 errors.
 
-**DONE before the build:** template committed da52b46, released and pinned v0.3.296 (ed1ab5ba; NOT offered to dqtfc yet); core prebuild
-RC=0; the case matrix in 968-main «C». **THE CORE BUILD started detached at ~04:28 UTC** (`node scripts/spawn-free.mjs scripts/serve.mjs
-rebuild`, log logs/rebuild-*.log).
+**DONE and live (04:50 UTC):** the core built (3ed0b531), dqtfc on v0.3.297 (f0930b4f), the live proofs in 968-main «Live on dqtfc»: photo,
+document, text → the matter's own agent → its answer in the same talk; the matter's clock → the executor. The report went to Roma.
 
-**NEXT ACTION, in order (when you come back with the build's line):** 1) read who came back and the build's end; FAILED → read the log, fix,
-again detached; 2) the door answers: `curl -s localhost:24680/api/agents/matter?service=dqtfc -H "X-Node-Key: <dqtfc's own key>"` (never
-print the key); 3) `bash logs/968-release-b3.sh` (skips release/pin, offers v0.3.296 to dqtfc) → its agent merges → `npm run template --
-taken custom dqtfc v0.3.296` → push workbench → `node scripts/deploy-elements.mjs dqtfc` in the background; 4) PROVE LIVE on dqtfc
-(T-B3, T-C1, T-C2, T-C3 in 968-main): words + a photo through the Mini App door → the run → its answer in the same talk; a voice file
-through tg/api/transcribe; a calendar entry of a matter → its executor, not the face; `npm run eyes` on the matter screen; 5) ONE morning
-report to Roma in plain words with 3–4 screenshots of the live screen, what to press, what it costs. Servers later (969 + 968 with the
-next Fractera release).
+**NEXT ACTION:** 1) Roma's word on the live field (he writes from his phone: check that the answer ALSO comes to HIS Telegram — not proven
+live yet); 2) his new OpenAI key (card 8a11968e) → prove the voice end to end (`node logs/968-live-bench.mjs <matter url> voice
+logs/968-b3-bench/real.wav`); 3) C4 (slots, the forecast), T-C2/T-C3 live; 4) root + the other custom elements take v0.3.297; 5) the
+next Fractera release for the servers (969 + 968; the wall with a headless run is unproven there).
 
 **Open threads:** root + other custom elements take v0.3.295 (next offer); servers get 969-1 with the next Fractera release (1.3.44 also
 waits: 967) · notice-talk.cjs waits for a core build (rides C's) · the live photo proof on «Рома 2» (checklist l27d02ffc step 2) · 965

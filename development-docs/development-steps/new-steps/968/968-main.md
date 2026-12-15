@@ -412,6 +412,19 @@ closes; nothing else pastes a matter into the face (the Mini App has no input ye
 
 Rides along: 969-1 (the retired build's static one generation), notice-talk.cjs, the chat tool 1.3.2. Nothing else ready waits.
 
+**Live on dqtfc, v0.3.297, 2026-12-15 04:42–04:48 UTC (a test matter `mxo7to7se38edbcb`, then cancelled):**
+- T-B3 PASSED: the Mini App's field with a photo and a PDF on Sonnet → the run in 21 s ($0.28): it looked at the photo (the fallen lower
+  drawer) and said the PDF is one blank page (it is); the answer in the same talk, author executor (logs/968-live-photo.log).
+- T-C1 PASSED: the executor put work on its matter's clock; at 04:48:01 the clock started the EXECUTOR (`clock, resumed`), no
+  `agents/wake` for the face in the core's log (logs/968-live-clock.log).
+- T-C2b PASSED: every later run `resume true`, the talk remembered.
+- Voice: the sound reached OpenAI; the NODE's OpenAI key is refused (401 bad-key, also by `npm run transcribe`), the field says so in
+  words — the transcription itself waits for a new key (card 8a11968e).
+- NOT live yet: the answer in the person's Telegram (tested from this computer, where nobody's Telegram is known — it stayed in the
+  talk by the rule), T-C2 two matters in one minute (unit + the probe's queue), T-C3 an own alarm behind a running turn, a server's wall.
+- Defect found before the first live run: the executor was given the FIRST person of the bot's list; dqtfc's bot admits two and Roma is
+  the second — a private answer would have gone to the other. v0.3.297: the writer of the signed ticket only (dispatch.test C2d).
+
 **Order and releases:** C1 → C2 → B3 → C3 → C4 — the input first (Roma, dqtfc's Telegram 16, 2026-12-15 02:11, on the live screen:
 «уже третий раз переделываешь … где же сейчас область ввода текста, загрузки изображений?» — B3 carries text AND photos); C3 rides the
 same core build as C1. One core build (bridge.cjs lives in the core's server) after Roma's explicit yes
