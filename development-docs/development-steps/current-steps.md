@@ -25,7 +25,8 @@ before-a-build — a row «behind the Cloudflare copy»; use-testing — a stand
 (967, 969-1, (j), 3c0df30b, the custom pins) — offer it to Roma with its card when the talk allows (rule: a release is never held back).
 
 **971 — THE SHAPE IS AGREED IN TALK; 12:40 UTC asked him «Всё сходится?» on the eight numbered blocks (his 1369, my 1372–1374,
-one-card.png; no skill — a script + a README; 1375: 📅 before line 2); his yes → ITS PLAN for his yes.** Everything verbatim + mocks + measurements:
+one-card.png; no skill — a script + a README; 1375: 📅 before line 2; 1380: the head lines never wrap — asked «А или Б?» on the path
+fit, path-375.png); his yes → ITS PLAN for his yes.** Everything verbatim + mocks + measurements:
 pre-steps/2026-12-15-971-matter-cover.md (his 1322–1365). In short:
 - The cover: a drawn scheme, never a person's photo, one standard (logs/971-covers/draw.mjs = the style, light palette; the rule —
   logs/971-covers/probe/rule2.md, its line «draw the topic, never the channel»). Drawn at the matter's birth (after its first answer — never
@@ -46,7 +47,8 @@ pre-steps/2026-12-15-971-matter-cover.md (his 1322–1365). In short:
 two-plane proofs, order, the template + core + dqtfc), then the substeps in 15–20 words each + my decisions + what is NOT in it → his yes
 (card, `ask-person --answer`), no code before it. Weigh: one template release for all of it, dqtfc's merge and deploy, then the live proof.
 
-**970 — the router: TALK ONLY.** His 1345: «Это отдельно проект и я хочу его с тобой детально обсуждать прежде чем ты его запустишь». I said
+**970 — the router: TALK ONLY; 1379 answered with a research (1385–1386: Sonnet 34/34, Opus 34/34, Haiku 31/34; the provider REFUSED
+«say your steps aloud» — never retry it), the mock router-1379.png.** His 1345: «Это отдельно проект и я хочу его с тобой детально обсуждать прежде чем ты его запустишь». I said
 his scheme back hop by hop (1346–1347, with the mock) and asked «Я правильно понял?» — no answer yet (he moved to 971). Wait for it.
 
 **970 — the router of matters (Roma 1303, 10:06 UTC), a SEPARATE step, under discussion, after G1a-1:** one phrase in the element's main

@@ -73,3 +73,25 @@ Mock: `logs/970-router-mock/1-router.png` (his scheme), `2-live.png` (my additio
 - The price: one phrase about two matters wakes two agents of the element's subscription.
 - 968's rule «the meaning guess never files a message; one message, one chat» meets this step: the router would file PARTS of a message.
   The rule and the origin part (`data-origin`) must be rewritten together in the plan.
+
+## Roma 1379 (2026-12-15 12:40 UTC) — «покажи мне как прямо сейчас будет мыслить агент … проведи исследования … покажи результат»
+
+His phrase: «Купил уголки и шурупы попробуй отремонтировать сам, мастер по ремонту ванной комнаты Василий телефон не берет и очевидно я не
+буду с ним работать поэтому нам придётся найти несколько новых мастеров.» His order of thought: talk (news, weather) or projects → which
+projects, do they exist, should one be created → similar records, am I sure → «на всякий случай предложил две карточки».
+**Measured (answered him 1385–1386):**
+- TODAY (`logs/970-router-probe-1379.mjs`, the core's hook on dqtfc, no model): the whole phrase → «one: Ремонт выдвижного ящика комода»
+  m=0.41 by the words «отремонтировать, ремонту» — «ремонту» comes from the BATHROOM half; each half alone → nothing close.
+- The router, prompt v2 = his order in five steps (`logs/970-router-probe2.mjs`; 34 phrases in eight kinds, the expected answers written
+  12:55 UTC before the first run; 912-4's world + t17 with master Vasily + t21 a look-alike, the kitchen's fronts), effort low:
+  **Sonnet 34/34**, median 2.9 s, $0.199 all · **Opus 34/34**, 3.2 s, $0.380 · **Haiku 31/34**, 2.9 s, $0.013 (misses: «Шкаф опять
+  разваливается» → a new matter instead of unsure t03|t21; «уголки для шкафа + мастер в кофейню» → one part; «сколько стоит укладка
+  плитки» → talk). Logs `970-router-probe2.log`, `970-router-probe2-<model>-low.json`.
+- «Рома 2»'s world (no bathroom matter, `logs/970-router-nobath.mjs`): all three — t03 sure + NEW «Ремонт ванной: поиск мастера» ·
+  Жизнь › Дом. The mock `logs/971-feed-card/mock7-router.mjs` → router-1379.png: his message, «Рома, в сообщении два дела 👇 Если понял не
+  так — просто уточни.», the drawer's 971 card (✨ Sonnet · low), a NEW matter's text card (🆕 «Новое дело — ещё не создано», bold title +
+  gist, «➕ Создать дело» · «✖️ Не нужно»).
+- **The provider refused** the router asked to say its steps aloud (a field «thought»): `stop_reason: refusal`, output 0, on all six runs
+  and on the one debug run (2026-12-15 ~13:00 UTC). Never retried in other words (skill provider-rules); told him the rule, the price and
+  the lawful way — its decisions, each with one line «why» (part of its answer, never refused).
+**My pick, told him:** the router on Sonnet (no miss, ≈ 3 s, ≈ $0.006 a phrase at API prices). Still open: 970's say-back (1346–1347).
