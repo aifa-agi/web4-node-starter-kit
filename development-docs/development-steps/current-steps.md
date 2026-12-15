@@ -39,15 +39,21 @@ Claude account (bolshiyanov.claude.code@…) — said once before (memory claude
 - **971-5 CLOSED in code** — template 23d099d: `artifactCover` (covers.mjs), `coverPicture(artifactId)` (public.ts). Summary 971-5.md.
 - **971-6 CLOSED in code** — template b56304f: levelOf `cover`, the locked door serves covers, TgRowView `picture`, level.client.tsx.
   Bench on the real code: logs/971-covers/bench/ (level.png sent to Roma 1401–1402). Summary 971-6.md. CI 971-4, 971-5 green.
-**971-7 IN WORK (15:40 UTC):** custom v0.3.300 RELEASED (tag on b56304f), pinned in core 5107bb70 (workbench), offered to dqtfc
-(logs/971-release.log, RC=0). dqtfc's session stopped on Claude Code's account dialog (the conversation began under a711770343@…, the
-login now bolshiyanov.claude.code@…) — the node's card d80d8e63 (Telegram 1404) is ROMA's choice; never press it (memory
-claude-second-account-rule: said once, never again). My build card df62c25f («Ухожу на сборку ядра, 10–20 минут — можно?», --answer).
-Running core build = 3ed0b531 (04:32 UTC); rides: 968-C1 fix, 968-G1a-1 (b5338cb3, 2ef9bc17, 3c0df30b), 971-1/3/4, pins.
-**NEXT:** dqtfc merges → `npm run template -- taken custom dqtfc v0.3.300` → `node scripts/deploy-elements.mjs dqtfc` (background) →
-on Roma's explicit yes: `npm run serve:rebuild` (skill core-build-return first) → the live proof (a test matter on «Рома 2»: the card
-with the title alone, then edited with the cover; `npm run chat -- load`, logs/matters-dqtfc.jsonl weekLeft; snippet.png curl; the
-level by eyes; negative — a two-file reply stays a message) → the test matter cancelled.
+**971-7 IN WORK:** custom v0.3.300 RELEASED (tag on b56304f), pinned in core 5107bb70, offered to dqtfc (logs/971-release.log, RC=0).
+dqtfc's session stopped on Claude Code's account dialog (began under a711770343@…, login now bolshiyanov.claude.code@…) — the node's
+card 94183f4a (was d80d8e63) is ROMA's choice; never press it (memory claude-second-account-rule: said once, never again).
+**Roma's words:** 15:41 on the build card: «Смотри у нас ещё остается задача с маршрутизатором ты считаешь вернёмся к ней после сборки
+верно?» → answered (1410): yes, the router right after the build and the live check; it is talk only, his answer to my say-back
+(1346–1347) owed. 15:42: «Д» = the explicit YES to the core build (card df62c25f done). Told him (1411): I build without waiting for
+«Рома 2» — its account question waits for him and comes back after the build.
+**THE CORE BUILD** — started only after `core-prebuild.log` (scratchpad) ends RC=0, DETACHED: `node scripts/spawn-free.mjs
+scripts/serve.mjs rebuild` (never npm run serve:rebuild from Bash). Running build before it: 3ed0b531 (04:32 UTC); rides: 968-C1 fix,
+968-G1a-1 (b5338cb3, 2ef9bc17, 3c0df30b), 971-1/3/4, pins, docs.
+**AFTER THE BUILD:** `npm run serve:status` (the new build id) → Roma answers 94183f4a → dqtfc merges v0.3.300 → `npm run template --
+taken custom dqtfc v0.3.300` → `node scripts/deploy-elements.mjs dqtfc` (background) → the live proof (a test matter on «Рома 2»: the
+card with the title alone, then the same message with the cover; `npm run chat -- load`, logs/matters-dqtfc.jsonl weekLeft; snippet.png
+curl; the level by eyes; negative — a two-file reply stays a message) → the test matter cancelled → 971 closed (971-main summary, the
+plan folder deleted in the same commit) → the router (970) talk.
 
 **970 — the router: TALK ONLY.** Answered his 1379 with the research (1385–1386): Sonnet 34/34, Opus 34/34, Haiku 31/34 on 34 phrases
 written before the run (logs/970-router-probe2.*); his phrase routed on «Рома 2» (no bathroom matter): drawer + NEW «Ремонт ванной: поиск
