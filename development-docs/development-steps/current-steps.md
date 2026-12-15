@@ -52,12 +52,12 @@ term, «не могу» leaves no need, and Telegram's `shareMessage` already sa
 
 **972-6 the silent limit — CANCELLED by him (1509), kept in BACKLOG.md** with my design (a run refused by the limit waits in the core's
 queue until the reset or the next good turn on the account; the chat says it in words; a reopened Mini App window reads the talk again).
-«Позже» and «Удалить» in the start window were never pressed live — say so if asked.
 
 **971 — owed to close:** snippet.png of an artifact with a cover — DONE by effect (his own artifact mxp1eg1o3d7d0756, 18:37); the level by
 eyes, the two-file negative (covered by choices.test), the test matter mxow59nw16c95b35 cancelled (ask him), 971-7 + 971-main summaries,
 delete new-steps/971/.
 **972 to close:** 972-5, 972-7 and 972-main summaries, delete new-steps/972/.
+**975 - an artifact is an article of the blog** (1536, his own turn): IN WORK in the workshop, plan `new-steps/975-…md`; PDF (1538) asked first.
 **974 - project matters go to «Личный штаб»** (his 1531, kept as data, NOT started): `pre-steps/2026-12-15-974-…md`; `root` has no bot here.
 **970 — the router: TALK ONLY, after 972** (his words 1469 «уже после этого пойдём в работу над маршрутизатором», earlier «Это отдельно
 проект и я хочу его с тобой детально обсуждать прежде чем ты его запустишь»); his say-back (1346–1347) owed. The provider refused «say
