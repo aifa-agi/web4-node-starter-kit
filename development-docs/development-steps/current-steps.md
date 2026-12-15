@@ -17,21 +17,16 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Live on «Рома 2» (dqtfc, custom v0.3.297):** the matter's own agent, the field with text, photo, document and — since his new OpenAI key
 (10:20 UTC) — the voice (proven: spoken into the live field, the words stood as text). He used the field himself at 09:39 and 09:41.
 
-**968-G1a-1, the artifact's own page — BUILT AND PROVEN ON THE STAND, NOT RELEASED.** His wishes 1288 and 1295 verbatim, the plan, «As built»
-and the tests: 968-main, G1a-1. His yes to build it: 1307 «Отлично! Движемся поэтапно.» The workshop (data/workshop/
-fractera-custom-item-starter, main, ac6dbf1 = a52ee7b + the manifest for v0.3.298, not pushed): the stand 45/45 (private → his press →
-public → closed again); its prebuild after the manifest — logs/968-g1a-prebuild-298.log, the last line is RC. The core's part is
-committed (b5338cb3: matter.md, two shared skills).
-**ASKED HIM (10:46 UTC, Telegram 1311–1314 with three live screens; card f150d0ef with a field):** «выпускаю новой версией шаблона и ставлю
-на «Рома 2»?» Told him: the Mini App keeps the screen, «Открыть» leads to the site's page; GPS is taken out of public photos; Russian is
-closed to search engines on «Рома 2»; NOT proven yet — the agent's offer and the card in a real Telegram.
-
-**HIS YES (10:47 UTC, the card f150d0ef): «Да выпускай» — the release v0.3.298 and «Рома 2», nothing corrected on the screens. RUNNING
-since 10:50: the steps below in order (the release log — logs/968-release-g1a.log).**
-**THE STEPS:** 1) the manifest is committed; read RC=0 in logs/968-g1a-prebuild-298.log (a
-change he asks for → manifest, commit and prebuild again); 2) `bash logs/968-release-g1a.sh` (release custom v0.3.298, pin, workbench,
-the offer to dqtfc — its agent merges); 3) `npm run template -- taken custom dqtfc v0.3.298`, push workbench, `node scripts/deploy-elements.mjs dqtfc` in the background;
-4) live: T-G1a-1 (prove.mjs's checks by the public name https://dqtfc.throughsongs.com — HIS artifact with 4 drawings is private there,
+**968-G1a-1, the artifact's own page — RELEASED in custom v0.3.298, on its way to «Рома 2».** His wishes 1288 and 1295 verbatim, the plan,
+«As built» and the tests: 968-main, G1a-1. The stand 45/45; the core's part — b5338cb3 (matter.md, two shared skills). Told him at the
+question (1311–1314): the Mini App keeps the screen, «Открыть» leads to the site's page; GPS is taken out of public photos; Russian is
+closed to search engines on «Рома 2»; NOT proven yet — the agent's offer and the card in a real Telegram. Told at 10:53 (1316): screens in
+20–30 minutes. The node's 5-hour limit stood at 82 % at 10:53 (reset 14:30) — the live runs on Sonnet, as few as the proof needs.
+**HIS YES (10:47 UTC, the card f150d0ef): «Да выпускай» — the release v0.3.298 and «Рома 2», nothing corrected on the screens.**
+**DONE 10:53 UTC:** custom v0.3.298 = 26a0e5a on GitHub, pinned (core 773e0a21, workbench pushed), offered to dqtfc — its agent merges.
+**THE STEPS LEFT:** 3) its report → `npm run template -- taken custom dqtfc v0.3.298`, push workbench, `node
+scripts/deploy-elements.mjs dqtfc` in the background (the last one took 2 minutes);
+4) live, scripts ready in logs/968-g1a-live (talk.mjs — the field; prove.mjs <matter> <artifact> [keep]): T-G1a-1 (by the public name https://dqtfc.throughsongs.com — HIS artifact with 4 drawings is private there,
 born without a description: never open it for him), T-G1a-2 (a link of a TEST artifact in a test chat: Telegram's own preview looked at),
 T-G1a-3 (the agent offers: a new matter and an OLD one); 5) the live screen to him, then 970. 
 - Tell him at the proof: on «Рома 2» Russian is CLOSED to search engines (its sitemap holds /en only) — the window says it honestly; to
@@ -57,7 +52,8 @@ a changed screen also on the SAVED previous page).
   `git grep` inside lib/scripts.
 - Cards: `npm run ask-person -- list | drop <id> | done <id>`; a card is the last message of a turn.
 - On a node every agent's Telegram state is data/services/<id>/channel/telegram/ (TELEGRAM_STATE_DIR).
-- The template's prebuild: `node scripts/tree-manifest.mjs` before a release, `git add` before prebuild, run it in the background.
+- The template's prebuild: `node scripts/tree-manifest.mjs` before a release WITHOUT a version (✗ 15 Dec: a version given by hand stopped
+  the release — it writes «after <the last tag>» itself), `git add` before prebuild, run it in the background.
 - A shared template skill: its ONE source lib/instructions/skills/…/SKILL.src.md (`@K` core · `@E` element · `@C` custom), then
   `npm run instruction:element -- templates` and `check:skill-classes --strict`.
 - A release on the owner's node: logs/969-release.sh (`TEMPLATE_GITHUB_TOKEN="$(gh auth token)"`, pin, workbench, offer); then
