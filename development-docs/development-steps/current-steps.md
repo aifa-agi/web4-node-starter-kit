@@ -41,9 +41,18 @@ his Mini App opens under /en — check.)
 **His 1295 (10:00 UTC) — plan first: the new entities, then what makes it work; a public artifact is made for search and for a link that
 looks good in Telegram (title, description, snippet).** DONE: the plan = 968-main G1a-1 (whole, with tests T-G1a-1…3), the screens
 logs/968-g1a-bench (build.mjs, tw.mjs, shot.mjs, tg-card.mjs; render-pic.mjs = the renderer's change). **HIS YES — 1307 (10:18 UTC), on the plan, the screens and the
-order «first the artifact's page, then the router»: «Отлично! Движемся поэтапно.»** Card 4dcd21fb closed. **NOW:** G1a-1 in its order, in
-the workshop data/workshop/fractera-custom-item-starter; a live screen of the bench to him when it works; NO release and NO deploy of
-dqtfc without his separate yes. Both fixes found on 15 Dec (the agent offers; a clock's run keeps the model) are its points (h) and (i).
+order «first the artifact's page, then the router»: «Отлично! Движемся поэтапно.»** Card 4dcd21fb closed. NO release and NO deploy of
+dqtfc without his separate yes (I told him so, 1308).
+**G1a-1 BUILT in the workshop (uncommitted until the stand is green; 10:38 UTC), points (a)–(i):** the store `tg_artifact_pages`
+(description, lang, public_at — a table, not columns: two executors create it) · lib/artifacts/{public.ts,text.mjs,picture.mjs} · the branch
+`(publicLayer)/artifacts/` (page, index.md, snippet.png, READMEs) · components/artifacts (card, use-copy) · the Mini App's screen with the
+panel · `tg/api/artifact` GET ?id, POST {id, public} (only from a page: Origin) · the media route (public pictures re-drawn without EXIF/GPS)
+· renderSnippet `picture` · sitemap, llms · `projects artifact --description` · a clock keeps the chosen model · the offer in every run's task,
+matter.md, skills (proactivity + use-route-parameters sources in the core, uncommitted there too).
+**My design change to tell him:** inside Telegram the artifact stays a SCREEN of the Mini App (with ☰), «Открыть» leads to its own page on the
+site; one page for both would flash the site's header in Telegram. **Stand:** logs/968-g1a-bench/stand (build.sh, run.sh → seed.mjs,
+prove.mjs; ports 4996/4997; `server.pid`). **Then:** look at its screenshots → prebuild in the background → commit → the live screen to him
+→ ask for the release and the deploy of «Рома 2» (one question) → T-G1a-1…3 live. Open: (j) his Mini App in English.
 
 **970 — the router of matters (Roma 1303, 10:06 UTC), a SEPARATE step, under discussion, after G1a-1:** one phrase in the element's main
 feed about two matters → a card per matter (name, description, the artifact's picture, «Перейти в чат») and «если неправильно, уточни».
