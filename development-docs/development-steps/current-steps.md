@@ -36,14 +36,18 @@ document and voice to the matter's agent, and it answers in the same talk.
   `matter-chat.client.tsx`, screens.tsx/file.client.tsx; `npm run chat -- file` (a photo for the executor into SERVICE_DATA_DIR/tmp);
   ui words en+ru; a note in skill telegram-mini-app. Bench logs/968-b3-bench (shot2.mjs): sent → working → answered, 0 errors.
 
-**NEXT ACTION, in order:** 1) template prebuild RC=0 (logs/968-b3-prebuild.log) → commit the workshop; 2) core prebuild RC=0 → the CORE
-BUILD (`npm run serve:rebuild`, his yes is given); 3) after the return: the door answers (GET /api/agents/matter with dqtfc's own key),
-4) release custom v0.3.296 (pattern logs/969-release.sh: TEMPLATE_GITHUB_TOKEN="$(gh auth token)", pin, workbench, offer), dqtfc takes
-it (`npm run template -- taken custom dqtfc v0.3.296`), push workbench, `node scripts/deploy-elements.mjs dqtfc`; 5) PROVE LIVE on dqtfc:
-a matter with a photo through the Mini App door → the run → its answer in the talk and in Telegram (its bot — Roma's chat only if he
-wrote there before; otherwise the answer stays in the talk), voice through tg/api/transcribe, a clock entry of a matter → its executor
-(not the face); T-B3, T-C1…T-C3 in 968-main; 6) one morning report to Roma in plain words with 3–4 screenshots. Servers: 969 + 968 with
-the next Fractera release (1.3.45?), later.
+**DONE before the build:** template committed da52b46, released and pinned v0.3.296 (ed1ab5ba; NOT offered to dqtfc yet); core prebuild
+RC=0; the case matrix in 968-main «C». **THE CORE BUILD started detached at ~04:28 UTC** (`node scripts/spawn-free.mjs scripts/serve.mjs
+rebuild`, log logs/rebuild-*.log).
+
+**NEXT ACTION, in order (when you come back with the build's line):** 1) read who came back and the build's end; FAILED → read the log, fix,
+again detached; 2) the door answers: `curl -s localhost:24680/api/agents/matter?service=dqtfc -H "X-Node-Key: <dqtfc's own key>"` (never
+print the key); 3) `bash logs/968-release-b3.sh` (skips release/pin, offers v0.3.296 to dqtfc) → its agent merges → `npm run template --
+taken custom dqtfc v0.3.296` → push workbench → `node scripts/deploy-elements.mjs dqtfc` in the background; 4) PROVE LIVE on dqtfc
+(T-B3, T-C1, T-C2, T-C3 in 968-main): words + a photo through the Mini App door → the run → its answer in the same talk; a voice file
+through tg/api/transcribe; a calendar entry of a matter → its executor, not the face; `npm run eyes` on the matter screen; 5) ONE morning
+report to Roma in plain words with 3–4 screenshots of the live screen, what to press, what it costs. Servers later (969 + 968 with the
+next Fractera release).
 
 **Open threads:** root + other custom elements take v0.3.295 (next offer); servers get 969-1 with the next Fractera release (1.3.44 also
 waits: 967) · notice-talk.cjs waits for a core build (rides C's) · the live photo proof on «Рома 2» (checklist l27d02ffc step 2) · 965
