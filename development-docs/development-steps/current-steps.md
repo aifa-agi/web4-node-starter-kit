@@ -94,6 +94,15 @@ Roma 1489, **card e34c0d4d** (his live test: the 1442 phrase into t.me/roma_2_bb
 выполнил»:** check by effect — the core's log `[matters] dqtfc: … started (step|words)`, `npm run where`/`state -- dqtfc`, his
 screenshot; then `ask-person -- done e34c0d4d`, summaries 972-5 + 972-main (delete new-steps/972/), 971's owed close, offer the review
 (release-template lesson). Then 970 (the router) — talk only, his say-back owed.
+**18:15 — Roma FURIOUS (1491 «полнейший хуйня получилась … бесконечная загрузка никакие ответа не приходит», 1494 «Снипет тоже не был
+создан»).** Cause (logs/matters-dqtfc.jsonl): the start window WORKED — 18:07:01 booklets mxp0k4r2c7472e9e «В работу» → step run OK (the
+card sent), 18:07:37 car mxp0kcsa4fdbcbb8 «Обсудить» → words run OK; 18:08:05 the Claude 5-HOUR LIMIT (both cover runs = the snippet,
+then his words 18:09, 18:12, 18:13 → «You've hit your 5-hour limit · resets 9:30pm», code 1). Defects: (1) core `lib/agent-kit/
+matter-run.cjs`: a limit-failed run is dropped — no retry after the reset, no word to anyone; (2) template Mini App chat: spins forever
+on a failed run. The terminal /login changed the account → Claude answers again (checked). Repair task to dqtfc (18:20): its own
+executors re-started with his unanswered messages (task in the scratchpad repair-task.txt). Card e34c0d4d closed. Told him honestly 1496
+(my tests and builds burned much of the limit), ASKED: fix defects (1)+(2) now? → on his yes: 972-6 (core runner: keep the job, run at the
+reset, a line to the element's chat; template: the chat shows the failure in words) — a core build is needed for (1): ask him separately.
 
 **970 — the router: TALK ONLY, after 972.** His say-back answer (1346–1347) is owed. The provider refused «say your steps aloud» —
 never retry it in any form (provider-rules).
