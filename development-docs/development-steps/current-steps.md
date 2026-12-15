@@ -49,7 +49,9 @@ card 94183f4a (was d80d8e63) is ROMA's choice; never press it (memory claude-sec
 **THE CORE BUILD** — started only after `core-prebuild.log` (scratchpad) ends RC=0, DETACHED: `node scripts/spawn-free.mjs
 scripts/serve.mjs rebuild` (never npm run serve:rebuild from Bash). Running build before it: 3ed0b531 (04:32 UTC); rides: 968-C1 fix,
 968-G1a-1 (b5338cb3, 2ef9bc17, 3c0df30b), 971-1/3/4, pins, docs.
-**AFTER THE BUILD:** `npm run serve:status` (the new build id) → Roma answers 94183f4a → dqtfc merges v0.3.300 → `npm run template --
+**AFTER THE BUILD:** `npm run serve:status` (the new build id) → dqtfc's session ENDED at 15:42 (node: not-started, «его сессии больше
+нет»; the account card vanished with it) → `npm run template -- offer custom dqtfc` AGAIN (a new card if Claude asks about the account —
+Roma's) → dqtfc merges v0.3.300 → `npm run template --
 taken custom dqtfc v0.3.300` → `node scripts/deploy-elements.mjs dqtfc` (background) → the live proof (a test matter on «Рома 2»: the
 card with the title alone, then the same message with the cover; `npm run chat -- load`, logs/matters-dqtfc.jsonl weekLeft; snippet.png
 curl; the level by eyes; negative — a two-file reply stays a message) → the test matter cancelled → 971 closed (971-main summary, the
