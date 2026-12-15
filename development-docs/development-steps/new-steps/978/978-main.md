@@ -43,3 +43,9 @@ memory `/api/memory-element?element=<id>`. Released by `npm run template -- roll
 Plane 1 — a test element born and deleted: before, each store answers it holds something of it; after, each says nothing, and a living
 element's rows are untouched (negative control). Plane 2 — the orphans' list before and after, by the stores' own answers. A refused
 store door leaves the deletion «ok with a named leftover», never a lie.
+
+## 5. Reports (each store's own words, short)
+
+- **vectors** 23:53 — `GET/DELETE /vectors/elements/<id>`, X-Data-Secret only (Element-Key 403, none 401, bad id 400); removes `el/<id>/…`
+  collections with the index; test:element-place 6/6 (held 3 → removed 3 → held 0, neighbour and node records intact, a broken delete
+  caught); prebuild RC=0; commit 1d18c60, not deployed, not pushed.
