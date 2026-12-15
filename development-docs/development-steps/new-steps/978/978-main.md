@@ -60,3 +60,6 @@ store door leaves the deletion «ok with a named leftover», never a lie.
   removes `spaces/el-<id>`, `el-<id>.<name>`, `memory-<id>` (exact name or a dot — `el-<id>x` stays), under graph.py's lock;
   test:graph-element OK (3/185 B → removed → 0, neighbours, memory-root and the shared graph intact; a broken filter → 5 FAIL); prebuild
   RC=0; commits 16e6d6d + 1768c5d.
+- **memory** 23:56 — `GET/DELETE /api/memory-element?element=<id>`, X-Data-Secret only (Element-Key 403, none 401, from the tunnel 404,
+  bad id or node/build/core/memory 400); removes `<name>--<id>.<ext>` files and `messages_that_came_into_memory` rows space=<id> with their
+  links; test:memory-element green with a neighbour control; prebuild RC=0; commit cbd67ed. Holds of dqtfc now: 2 files, 1570 B, 0 rows.
