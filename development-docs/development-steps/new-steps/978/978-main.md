@@ -49,3 +49,6 @@ store door leaves the deletion «ok with a named leftover», never a lie.
 - **vectors** 23:53 — `GET/DELETE /vectors/elements/<id>`, X-Data-Secret only (Element-Key 403, none 401, bad id 400); removes `el/<id>/…`
   collections with the index; test:element-place 6/6 (held 3 → removed 3 → held 0, neighbour and node records intact, a broken delete
   caught); prebuild RC=0; commit 1d18c60, not deployed, not pushed.
+- **storage** 23:53 — `GET/DELETE /media/elements/<id>` (port 24693, also through data's /media), X-Data-Secret only (Element-Key 403,
+  none 401, bad id or `node` 400); removes media rows owner=<id> of any visibility with their files and icon sets; test:element-place 21/21
+  (3 → removed 3 → 0, a second DELETE zeros, neighbour and node intact, a broken owner filter caught); prebuild RC=0; commit 245fbfd.
