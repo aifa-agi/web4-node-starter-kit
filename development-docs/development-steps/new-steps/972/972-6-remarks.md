@@ -10,3 +10,21 @@ His words verbatim, the screenshot beside each, then what I found by code. Answe
    *Found:* the card signs the model that WROTE that answer; the field holds the choice for the NEXT message. His last choice was Haiku
    (18:12, 18:13 in logs/matters-dqtfc.jsonl), but my repair re-ran his words with `model: null` → the element's default, Opus · medium.
    My miss: the repair dropped his choice.
+3. **1502 (18:28)** «Следующая проблема я пишу в чат сообщение появляется индикатор загрузки сообщения но ничего не появляется я долго жду
+   и ухожу. А когда я открываю повторно этот чат элемента то вижу что появилось уже вторая карточка. Когда я открываю вторую карточку во
+   вторую карточки есть моё сообщение а в первой карточке нет. Боже какой ужасный бардак ты представляешь моя лента превращается в
+   сообщении из одних и тех же карточек это полная катастрофа в первой карточке есть первые два сообщения во вторую карточке есть первые
+   три сообщения и так далее что за ерунда если я открываю карточку то я открываю карточку именно мы его проекта и я ожидаю увидеть в ней
+   доступ по всему проекту. Также я ожидаю что во всём чате всегда существуют только одна последняя карточка таким образом ты должен
+   удалить все ранее созданные карточки с проектом с тем же идентификатором понимаешь о чем я? Вот теперь отвечай»
+   *Found:* (a) the endless loading = the limit of 18:08-18:21 (no run after 18:22 in the log); (b) the talk itself is whole (booklets 3
+   messages, the car 6 - `logs/972-6-look.mjs`); «two in the first card, three in the second» = the window opened from the first card is
+   still alive, minimized in Telegram (his photo: «LOCAL-Рома 2 и ещё 2»), and nothing in the Mini App re-reads a talk when its window
+   comes back (git grep: no visibilitychange/activated in `tg/`); (c) nothing ever deletes a matter's old card (no Bot API deleteMessage).
+
+**My say-back (18:3x), sent after his «Вот теперь отвечай»:** one card per matter in the chat, the last one, the old one deleted when a
+new one comes; a card always opens the whole matter, fresh; words instead of the endless loading; a card older than 48 h cannot be
+deleted by a bot (Bot API) - its button goes and it says «новая ниже». Asked: «Я правильно понял? Тогда беру в работу.»
+
+**Checked and closed:** the first cards of 18:07 WERE in Russian (the talk's own messages); only a run's own last words, which nobody
+reads, were English - no defect, nothing to change in stepTask.
