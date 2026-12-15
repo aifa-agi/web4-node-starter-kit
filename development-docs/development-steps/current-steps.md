@@ -28,6 +28,28 @@ the retired build's static one generation; custom v0.3.295 (474d246, pin 526b606
 sends documents `private, no-cache`; his screenshot at 02:10 is styled. The template's Windows CI green again (24fcce3, 51ef9e9).
 968-C planned (6ab16700) and reordered input-first (48ab330e): **C1 → C2 → B3 → C3 → C4** (968-main.md «C», tests T-C1…T-C4).
 
+**02:19 — Roma 1265 turned the order: the input's DESIGN first.** Verbatim: «Обрати внимание на стандартный элементы которые
+используются в этом поле. Внимательно изучи ai-elements . Если мы говорим про агента дело то возможно этому агенту как раз есть нужно в
+том числе переключения модели и усилия? А также микрофон для голосового ввода представь мне новый дизайн для ознакомления я говорю про
+экран поставь реальные а не фейковые элементы и пусть они отработают в хвостам режиме пришли экраны». Done (UNCOMMITTED, core):
+`_tools/chat` 1.3.0 — the input moved to `client/chat-composer.client.tsx` (attachments inline with × always visible, the mic on
+voice-input's `useVoiceRecorder` hold-to-talk with the bar, the transcript straight into the field, `pickers` = PromptInputSelect,
+round ↑ send), `types/chat.ts` (`ChatPicker`, `ChatVoice`, `ui.remove`), `chat.client.tsx` (props `voice`, `pickers`,
+`composerClassName`). Bench `logs/968-b3-bench` (build.mjs: `@/_tools/chat` from the CORE, the rest + every package from the workshop;
+shot.mjs on http://localhost:4999 with a fake mic `speech.wav`): 9 screens, real file input, 45 KB of audio to the transcribe door,
+idle send `{text, files as data: URLs, model, effort}`, 0 console errors. Sent to Roma; waiting for his word on the design. Then: the
+tool's card (tool.json 1.3.0, parts voice-input), tool:take into the template, the matter-chat consumer (sticky + pin-to-end
+ResizeObserver from entry.tsx, the model/effort per matter, the door `tg/api/transcribe`, uploads instead of data: URLs), then C1.
+
+**02:36 — Roma 1275 (verbatim, he went to sleep):** «Теперь исходя из того что у нас появились новые сущности скажи нужно ли тебе
+перепланировать задачу? Или ты можешь приступать к работе? Я ухожу спать пожалуйста продолжай дальше без меня очевидно что я хочу
+тестировать следующие вариант только в том случае если он будет иметь все новые элементы для выводы и отправки текста». My answer
+1276: no re-plan, two additions (the matter keeps its model/effort; the voice door in the Mini App); in the morning only a version where
+the field really sends text, photos, documents and voice to the matter's agent. The night core build — card 52632a0f: his «Да» at 02:36
+(the card's window; he pressed «Отменить» at 02:38:56 while it hung on «Проверяю…» — my turn was cut at 02:38, so my verdict was late;
+read as dismissal: his words were «Да» and 1275 «продолжай дальше без меня»; 1278 told him I took the yes) — ONE core build tonight, when C1 + C3 + the chat tool 1.3.0 are proven; then the template release and dqtfc. C1 so far (uncommitted): `lib/agent-kit/matter-run.cjs` + `scripts/matter-run.test.mjs`
+6/6 green; next — bridge.cjs `agentArgs` extraction + `matterLaunch`, the door `app/api/agents/matter`, mount.cjs global.
+
 **NEXT ACTION — C1, decide the session's shape in the first 15 minutes, then build:**
 - The road to close: template `lib/cron/wake.ts` wakeOwnAgent → core `POST /api/agents/wake {service: me, from: me, reason: "alarm"}` →
   bridge.cjs (`app/[lang]/(architectLayer)/architect/kits/_agent-kit/core/server/bridge.cjs`, copies per group by `npm run

@@ -366,6 +366,15 @@ closes; nothing else pastes a matter into the face (the Mini App has no input ye
 - **Code speaks only to its own agent:** the door takes `service = from` = the element itself, as the alarm door does; an element can
   start only its own executor.
 
+- **C1's shape, chosen 2026-12-15 ~03:10 UTC (mine, with why):** headless as planned — NOT a pty session under a key `<id>--matter`
+  (my letter's leaning). Why: 910-2 retired every second pty key; a pty session needs the screen watchers (trust, questions, busy,
+  hearing), never ends by itself and would need a close rule; `claude -p` ends with its work, skips the trust dialog, reads its task
+  from stdin (no flag eats it) and writes its transcript under `--session-id`. What is shared is the ARGUMENT ASSEMBLY: spawnAgent's
+  middle (settings, hooks, prompts, tools, model, effort) moves into one function `agentArgs` both use — no second copy of the rules.
+  The pure logic (the job, the queue order and merge, the args of a run, the stream's result, the record) lives in
+  `lib/agent-kit/matter-run.cjs` with its test; bridge.cjs only assembles and spawns (child_process, the same walled launch on a
+  server — unproven there until a server runs it). A matter with a transcript → `--resume <uuid>`, none → `--session-id <uuid>`: the
+  element keeps the uuid in `chat_chats.session_id` and always sends it; the core never decides a matter's memory by a flag.
 - **C3 (core, with C1's build — it closes today's mid-turn paste for every alarm):** bridge.cjs `deliver()` gives the busy
   guard (`turnRunning`) to an element's own caller too (`from === element`): its alarm is pasted after the face's turn ends, never
   inside it (30 min at most, then «not pasted: the turn ran» back to the clock's journal `data/cron-runs.jsonl`). The main agent's

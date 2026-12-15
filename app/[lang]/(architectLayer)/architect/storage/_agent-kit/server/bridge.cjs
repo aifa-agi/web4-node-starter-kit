@@ -226,6 +226,110 @@ function markUltracode(args) {
   return [...args, '--append-system-prompt', text]
 }
 
+/**
+ * 968-C1: the arguments every session of the node starts with — its own data folder, memory, hooks, settings, prompts, tools, model and
+ * effort — assembled ONCE for the face's pty session (`spawnAgent`) and a matter's headless run (`matterLaunch`): a rule added here
+ * reaches both. `args` — what came before (a Telegram channel's own flags). A matter's run (`matter`) gets no diary, no progress
+ * lines, no pulse and no status line: its talk is its matter's chat, its end is its run's record (`lib/agent-kit/matter-run.cjs`).
+ */
+function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = false, ultra = false, chosen = null, effort, bin, args = [], matter = false }) {
+  // 548-7: свои данные службы (`data/services/<id>`) — рабочая папка агента всегда, с ботом и без: изоляция элемента
+  // (`scripts/element-isolate.mjs`) закрывает чтение вне рабочих папок, а здесь живут его заказы, журналы и вложения.
+  // 🛑 `--add-dir` забирает ВСЕ следующие аргументы как папки: в конце списка он съел бы первое поручение агенту (✗ замерено
+  // 2026-10-20 на erpxd: пустой ввод, журнала нет). Поэтому — первым, и за ним всегда другой флаг.
+  // 595-5: the agent's native memory lives in the node (`modes.memoryDir`: data/services/<id>/memory); creating it here also makes the
+  // service's own data folder exist, so the --add-dir below covers it and writing a memory asks nothing.
+  const memDir = typeof modes.memoryDir === 'function' ? modes.memoryDir(element) : null
+  // 595-6: the diary hooks (Stop, SessionEnd) ride in the same --settings; a working-process session gets none.
+  const memHooks = !matter && typeof modes.memoryHooks === 'function' ? modes.memoryHooks(element, mode) : null
+  // 615-1 (✗ 2026-10-30 13:22: `find .` из корня ядра — 2 минуты молчания в Telegram): главному агенту — сторож медленного поиска.
+  const guard = element === MAIN_AGENT ? guardHook() : null
+  // 615-2: ход работы в Telegram (владелец: «буквально потри слова на каждое событие с временем»). 615-3: всем сессиям, кроме рабочего
+  // процесса, — куда писать (свой бот, чат главного агента для элемента, которого он ведёт, или никуда), хук решает при событии: запись
+  // «включил главный агент» появляется уже после рождения сессии.
+  const progress = mode !== 'work' && !matter ? progressHooks(element) : null
+  // 946-1 (✗ fractera.ai 2026-12-10: ten minutes deaf in one foreground wait): every session with a Telegram channel, the main agent and
+  // every element (behind a wall the relay carries it, name `guard-wait`)
+  const waitGuard = viaChannel ? waitGuardHook() : null
+  const extra = { PreToolUse: [...(guard ? [guard] : []), ...(waitGuard ? [waitGuard] : []), ...(progress?.PreToolUse ?? [])], PostToolUse: progress?.PostToolUse ?? [], UserPromptSubmit: progress?.UserPromptSubmit ?? [], Stop: progress?.Stop ?? [] }
+  let hooks = memHooks
+  // 686-2: пульс — каждой сессии, и рабочей тоже: как закончился ход, записанное кодом (`lib/agent-kit/pulse.cjs`).
+  const pulse = !matter && typeof modes.pulseHooks === 'function' ? modes.pulseHooks(element, mode) : null
+  if (pulse) for (const [event, list] of Object.entries(pulse)) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
+  // 892-2: the window guard reaches every element's session (`modes.windowGuardHooks`; the main agent has it from the core's settings).
+  const windowGuard = typeof modes.windowGuardHooks === 'function' ? modes.windowGuardHooks(element) : null
+  if (windowGuard) for (const [event, list] of Object.entries(windowGuard)) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
+  for (const [event, list] of Object.entries(extra)) if (list.length) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
+  // 686-2: строка состояния каждой сессии пишет остаток лимита подписки (`lib/agent-kit/limits.cjs`).
+  const line = !matter && typeof modes.limitsLine === 'function' ? modes.limitsLine(element) : null
+  // 700-4 (владелец 2026-11-08: «стратегия при переполнении контекста … создавать компакт … самая отвратительная функция»): сжатие
+  // выключено в каждой сессии узла — `autoCompactEnabled: false` гасит и автоматическое, и сжатие в простое (code.claude.com/docs/en/
+  // settings-reference, прочитано 2026-11-08); окно считает строка состояния, сбрасывается агент сам письмом (700-1…3).
+  const mem = { autoCompactEnabled: false, ...(memDir ? { autoMemoryDirectory: memDir } : {}), ...(hooks ? { hooks } : {}), ...(line ? { statusLine: line } : {}) }
+  const ownData = path.join(process.cwd(), 'data', 'services', element)
+  if (existsSync(ownData) && !args.includes(ownData)) args = ['--add-dir', ownData, ...(args.length ? args : ['--permission-mode', 'auto'])]
+  // 569-3: свои встроенные инструменты папки агента (`.claude/launch-tools.txt`, `lib/agent-kit/modes.cjs`). 🛑 `--tools` забирает СПИСОК
+  // значений, как `--add-dir`: первым, и за ним всегда другой флаг — иначе съел бы первое поручение.
+  const own = typeof modes.launchTools === 'function' ? modes.launchTools(cwd) : null
+  // 666: у подтверждённого ultracode список инструментов папки получает субагентов и рабочие процессы — без них ему нечем работать.
+  const tools = own && ultra ? [...new Set([...own.split(','), ...SUBAGENT_TOOLS])].join(',') : own
+  if (tools) args = ['--tools', tools, ...(args.length ? args : ['--permission-mode', 'auto'])]
+  // 548-20 (✗ 2026-10-20: Telegram молчал у разбуженных сессий): у Claude Code ОДИН на машину кэш неудачных подключений MCP
+  // (`~/.claude/mcp-needs-auth-cache.json`, ключ — имя сервера, 15 минут). Плагин канала включён у человека глобально и стартует в
+  // любой сессии; без бота токена нет — он падает, и 15 минут ВСЕ сессии машины пишут «Skipping connection (recent failure cached…)»
+  // и живут без Telegram (замерено: падение y7jos без бота 02:30:33Z; erpxd 23:48:48Z → «Skipping» у главного агента 23:49:28Z).
+  // Поэтому сессия без канала запускается с плагином, выключенным на этот запуск, — падать нечему. После `--add-dir`: тот забирает
+  // папки до следующего флага, а `viaChannel` уже посчитан.
+  // 552-4: у элемента с группами навыков `--settings` несёт и группы режима (`lib/agent-kit/modes.cjs`); у остальных — как прежде.
+  // 614-2 (✗ 2026-10-30: сессия Claude Code, открытая человеком в другой папке, уронила глобально включённый плагин без токена — и
+  // главный агент час жил без канала): плагин у человека выключен глобально, а сессия С каналом включает его себе явно. Проба 614-2:
+  // `--settings` включает плагин, выключенный ниже по приоритету; один `--channels` — нет.
+  const plug = { [telegram.PLUGIN]: viaChannel }
+  // 552-5: системная подсказка сессии — фраза режима и, если у элемента есть `.claude/modes/<режим>.md`, законы режима (одним файлом).
+  // 590-5: у сессии строительства — свой проход (`main` · `design` · `texts`): свои вендорные навыки, файл законов прохода, модель.
+  // 594-4: у прохода study — сервер MCP REA на эту сессию (`modes.mcpArgs`); перед `--settings`: `--mcp-config` забирает список значений.
+  const mcp = typeof modes.mcpArgs === 'function' ? modes.mcpArgs(cwd, mode, path.join(process.cwd(), 'data', 'node', 'agent-prompts'), service, pass) : []
+  // 636-7 (✗ 2026-11-03 19:18 на узле владельца): после первого ответа Claude Code показывает свой диалог «Teach auto mode about your
+  // environment?», вставка узла попадает в него, и Enter выбирает «Yes». Claude Code 2.1.317 не показывает его, когда
+  // `skillOverrides["auto-mode-setup"]` равно "off" (прочитано в его коде) — у каждой сессии узла.
+  const NO_SETUP = { 'auto-mode-setup': 'off' }
+  if (modes.hasGroups(cwd)) {
+    // 666: рабочие процессы и ultracode — только у подтверждённого ultracode; у всех остальных сессий явно выключены.
+    const settings = { ...modes.modeSettings(cwd, mode, plug, pass), ...mem, enableWorkflows: ultra, ultracode: ultra }
+    settings.skillOverrides = { ...(settings.skillOverrides ?? {}), ...NO_SETUP }
+    args = [...args, ...mcp, '--settings', JSON.stringify(settings), ...modes.promptArgs(cwd, mode, path.join(process.cwd(), 'data', 'node', 'agent-prompts'), service, pass)]
+  }
+  else {
+    // 595-4: the skills memory (skills_find) also for the main agent and an element of the old template; the soul's
+    // --append-system-prompt-file below always follows, so the list flag never eats the first task (548-13).
+    if (mcp.length) args = [...args, ...mcp]
+    // 595-5: one --settings per session; 614-2: it always says whether the Telegram plugin runs in it.
+    args = [...args, '--settings', JSON.stringify({ enabledPlugins: plug, ...mem, skillOverrides: NO_SETUP, enableWorkflows: ultra, ultracode: ultra })]
+  }
+  // 591: душа узла (`lib/agent-kit/soul.md`) — в системной подсказке каждой сессии: у элемента с группами её кладёт `promptArgs`
+  // первой, у остальных (главный агент, элемент старого шаблона) — здесь, одна.
+  if (!modes.hasGroups(cwd) && typeof modes.soulArgs === 'function') args = [...args, ...modes.soulArgs(path.join(process.cwd(), 'data', 'node', 'agent-prompts'), service, cwd)]
+  // 666: сессия подтверждённого ultracode знает это из своей подсказки: запрет на субагентов снят только в ней (`lib/agent-kit/ultracode.md`).
+  if (ultra) args = markUltracode(args)
+  // 426 (✗ 2026-10-07: первое сообщение из Telegram пропало целиком — вставка по «3 с тишины» ушла раньше, чем Claude Code начал
+  // принимать ввод, пока грузился плагин каналов): первое поручение новой сессии — аргументом запуска. `claude "<запрос>"` в
+  // интерактивном режиме берёт его первым, когда готов, — момент готовности не угадывается. Многострочный текст с кавычками и
+  // кириллицей доходит через node-pty байт в байт (замерено тем же днём).
+  // 551-7: поручение, начатое с «-», `claude` прочёл бы флагом — пробел впереди оставляет его текстом.
+  // 570: модель по роду работы (`lib/agent-kit/modes.cjs` `launchModel`) — один флаг с одним значением, до поручения.
+  // 611: модель с кнопки Telegram сильнее модели папки и рода работы — только из закрытого списка.
+  // 666: ultracode — всегда Opus; усилия — всегда явным флагом, чтобы сессию узла не решали настройки Claude Code человека.
+  const model = ultra ? 'opus' : ['opus', 'sonnet', 'haiku'].includes(chosen) ? chosen : typeof modes.launchModel === 'function' ? modes.launchModel(cwd, mode, pass) : null
+  if (model) args = [...args, '--model', model]
+  // 666: только уровень, который знает Claude Code этой машины (`claude --help`); у старого CLI без `--effort` флаг не передаётся —
+  // с незнакомым флагом не запустилась бы ни одна сессия. Незнакомый уровень — ближайший ниже из знакомых.
+  const levels = claudeEfforts(bin)
+  const effortArg = levels === null ? null : levels.includes(effort) ? effort : EFFORTS.slice(0, EFFORTS.indexOf(effort) + 1).reverse().find((e) => levels.includes(e)) ?? null
+  if (effortArg) args = [...args, '--effort', effortArg]
+  else console.log(`[agents] ${service}: этот Claude Code не знает --effort ${effort} — сессия на своих усилиях по умолчанию`)
+  return { args, model, effortArg }
+}
+
 async function spawnAgent(service, notice = () => {}, wanted = () => true, firstPrompt = '', { answerTrust = false, pass = 'main', model: chosen, effort: chosenEffort, ultracode = false, hold = false, callerTells = false, continueLast = false, fromQueue = false } = {}) {
   if (!pty) {
     notice(`[терминал недоступен: node-pty не загружен — ${ptyLoadError}]`)
@@ -305,100 +409,10 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
   }
   if (!wanted() || session.current(service)) return { ok: false, reason: 'gone' }
   const viaChannel = args.length > 0
-  // 548-7: свои данные службы (`data/services/<id>`) — рабочая папка агента всегда, с ботом и без: изоляция элемента
-  // (`scripts/element-isolate.mjs`) закрывает чтение вне рабочих папок, а здесь живут его заказы, журналы и вложения.
-  // 🛑 `--add-dir` забирает ВСЕ следующие аргументы как папки: в конце списка он съел бы первое поручение агенту (✗ замерено
-  // 2026-10-20 на erpxd: пустой ввод, журнала нет). Поэтому — первым, и за ним всегда другой флаг.
-  // 595-5: the agent's native memory lives in the node (`modes.memoryDir`: data/services/<id>/memory); creating it here also makes the
-  // service's own data folder exist, so the --add-dir below covers it and writing a memory asks nothing.
-  const memDir = typeof modes.memoryDir === 'function' ? modes.memoryDir(element) : null
-  // 595-6: the diary hooks (Stop, SessionEnd) ride in the same --settings; a working-process session gets none.
-  const memHooks = typeof modes.memoryHooks === 'function' ? modes.memoryHooks(element, mode) : null
-  // 615-1 (✗ 2026-10-30 13:22: `find .` из корня ядра — 2 минуты молчания в Telegram): главному агенту — сторож медленного поиска.
-  const guard = element === MAIN_AGENT ? guardHook() : null
-  // 615-2: ход работы в Telegram (владелец: «буквально потри слова на каждое событие с временем»). 615-3: всем сессиям, кроме рабочего
-  // процесса, — куда писать (свой бот, чат главного агента для элемента, которого он ведёт, или никуда), хук решает при событии: запись
-  // «включил главный агент» появляется уже после рождения сессии.
-  const progress = mode !== 'work' ? progressHooks(element) : null
-  // 946-1 (✗ fractera.ai 2026-12-10: ten minutes deaf in one foreground wait): every session with a Telegram channel, the main agent and
-  // every element (behind a wall the relay carries it, name `guard-wait`)
-  const waitGuard = viaChannel ? waitGuardHook() : null
-  const extra = { PreToolUse: [...(guard ? [guard] : []), ...(waitGuard ? [waitGuard] : []), ...(progress?.PreToolUse ?? [])], PostToolUse: progress?.PostToolUse ?? [], UserPromptSubmit: progress?.UserPromptSubmit ?? [], Stop: progress?.Stop ?? [] }
-  let hooks = memHooks
-  // 686-2: пульс — каждой сессии, и рабочей тоже: как закончился ход, записанное кодом (`lib/agent-kit/pulse.cjs`).
-  const pulse = typeof modes.pulseHooks === 'function' ? modes.pulseHooks(element, mode) : null
-  if (pulse) for (const [event, list] of Object.entries(pulse)) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
-  // 892-2: the window guard reaches every element's session (`modes.windowGuardHooks`; the main agent has it from the core's settings).
-  const windowGuard = typeof modes.windowGuardHooks === 'function' ? modes.windowGuardHooks(element) : null
-  if (windowGuard) for (const [event, list] of Object.entries(windowGuard)) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
-  for (const [event, list] of Object.entries(extra)) if (list.length) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
-  // 686-2: строка состояния каждой сессии пишет остаток лимита подписки (`lib/agent-kit/limits.cjs`).
-  const line = typeof modes.limitsLine === 'function' ? modes.limitsLine(element) : null
-  // 700-4 (владелец 2026-11-08: «стратегия при переполнении контекста … создавать компакт … самая отвратительная функция»): сжатие
-  // выключено в каждой сессии узла — `autoCompactEnabled: false` гасит и автоматическое, и сжатие в простое (code.claude.com/docs/en/
-  // settings-reference, прочитано 2026-11-08); окно считает строка состояния, сбрасывается агент сам письмом (700-1…3).
-  const mem = { autoCompactEnabled: false, ...(memDir ? { autoMemoryDirectory: memDir } : {}), ...(hooks ? { hooks } : {}), ...(line ? { statusLine: line } : {}) }
-  const ownData = path.join(process.cwd(), 'data', 'services', element)
-  if (existsSync(ownData) && !args.includes(ownData)) args = ['--add-dir', ownData, ...(args.length ? args : ['--permission-mode', 'auto'])]
-  // 569-3: свои встроенные инструменты папки агента (`.claude/launch-tools.txt`, `lib/agent-kit/modes.cjs`). 🛑 `--tools` забирает СПИСОК
-  // значений, как `--add-dir`: первым, и за ним всегда другой флаг — иначе съел бы первое поручение.
-  const own = typeof modes.launchTools === 'function' ? modes.launchTools(cwd) : null
-  // 666: у подтверждённого ultracode список инструментов папки получает субагентов и рабочие процессы — без них ему нечем работать.
-  const tools = own && ultra ? [...new Set([...own.split(','), ...SUBAGENT_TOOLS])].join(',') : own
-  if (tools) args = ['--tools', tools, ...(args.length ? args : ['--permission-mode', 'auto'])]
-  // 548-20 (✗ 2026-10-20: Telegram молчал у разбуженных сессий): у Claude Code ОДИН на машину кэш неудачных подключений MCP
-  // (`~/.claude/mcp-needs-auth-cache.json`, ключ — имя сервера, 15 минут). Плагин канала включён у человека глобально и стартует в
-  // любой сессии; без бота токена нет — он падает, и 15 минут ВСЕ сессии машины пишут «Skipping connection (recent failure cached…)»
-  // и живут без Telegram (замерено: падение y7jos без бота 02:30:33Z; erpxd 23:48:48Z → «Skipping» у главного агента 23:49:28Z).
-  // Поэтому сессия без канала запускается с плагином, выключенным на этот запуск, — падать нечему. После `--add-dir`: тот забирает
-  // папки до следующего флага, а `viaChannel` уже посчитан.
-  // 552-4: у элемента с группами навыков `--settings` несёт и группы режима (`lib/agent-kit/modes.cjs`); у остальных — как прежде.
-  // 614-2 (✗ 2026-10-30: сессия Claude Code, открытая человеком в другой папке, уронила глобально включённый плагин без токена — и
-  // главный агент час жил без канала): плагин у человека выключен глобально, а сессия С каналом включает его себе явно. Проба 614-2:
-  // `--settings` включает плагин, выключенный ниже по приоритету; один `--channels` — нет.
-  const plug = { [telegram.PLUGIN]: viaChannel }
-  // 552-5: системная подсказка сессии — фраза режима и, если у элемента есть `.claude/modes/<режим>.md`, законы режима (одним файлом).
-  // 590-5: у сессии строительства — свой проход (`main` · `design` · `texts`): свои вендорные навыки, файл законов прохода, модель.
-  // 594-4: у прохода study — сервер MCP REA на эту сессию (`modes.mcpArgs`); перед `--settings`: `--mcp-config` забирает список значений.
-  const mcp = typeof modes.mcpArgs === 'function' ? modes.mcpArgs(cwd, mode, path.join(process.cwd(), 'data', 'node', 'agent-prompts'), service, pass) : []
-  // 636-7 (✗ 2026-11-03 19:18 на узле владельца): после первого ответа Claude Code показывает свой диалог «Teach auto mode about your
-  // environment?», вставка узла попадает в него, и Enter выбирает «Yes». Claude Code 2.1.317 не показывает его, когда
-  // `skillOverrides["auto-mode-setup"]` равно "off" (прочитано в его коде) — у каждой сессии узла.
-  const NO_SETUP = { 'auto-mode-setup': 'off' }
-  if (modes.hasGroups(cwd)) {
-    // 666: рабочие процессы и ultracode — только у подтверждённого ultracode; у всех остальных сессий явно выключены.
-    const settings = { ...modes.modeSettings(cwd, mode, plug, pass), ...mem, enableWorkflows: ultra, ultracode: ultra }
-    settings.skillOverrides = { ...(settings.skillOverrides ?? {}), ...NO_SETUP }
-    args = [...args, ...mcp, '--settings', JSON.stringify(settings), ...modes.promptArgs(cwd, mode, path.join(process.cwd(), 'data', 'node', 'agent-prompts'), service, pass)]
-  }
-  else {
-    // 595-4: the skills memory (skills_find) also for the main agent and an element of the old template; the soul's
-    // --append-system-prompt-file below always follows, so the list flag never eats the first task (548-13).
-    if (mcp.length) args = [...args, ...mcp]
-    // 595-5: one --settings per session; 614-2: it always says whether the Telegram plugin runs in it.
-    args = [...args, '--settings', JSON.stringify({ enabledPlugins: plug, ...mem, skillOverrides: NO_SETUP, enableWorkflows: ultra, ultracode: ultra })]
-  }
-  // 591: душа узла (`lib/agent-kit/soul.md`) — в системной подсказке каждой сессии: у элемента с группами её кладёт `promptArgs`
-  // первой, у остальных (главный агент, элемент старого шаблона) — здесь, одна.
-  if (!modes.hasGroups(cwd) && typeof modes.soulArgs === 'function') args = [...args, ...modes.soulArgs(path.join(process.cwd(), 'data', 'node', 'agent-prompts'), service, cwd)]
-  // 666: сессия подтверждённого ultracode знает это из своей подсказки: запрет на субагентов снят только в ней (`lib/agent-kit/ultracode.md`).
-  if (ultra) args = markUltracode(args)
-  // 426 (✗ 2026-10-07: первое сообщение из Telegram пропало целиком — вставка по «3 с тишины» ушла раньше, чем Claude Code начал
-  // принимать ввод, пока грузился плагин каналов): первое поручение новой сессии — аргументом запуска. `claude "<запрос>"` в
-  // интерактивном режиме берёт его первым, когда готов, — момент готовности не угадывается. Многострочный текст с кавычками и
-  // кириллицей доходит через node-pty байт в байт (замерено тем же днём).
-  // 551-7: поручение, начатое с «-», `claude` прочёл бы флагом — пробел впереди оставляет его текстом.
-  // 570: модель по роду работы (`lib/agent-kit/modes.cjs` `launchModel`) — один флаг с одним значением, до поручения.
-  // 611: модель с кнопки Telegram сильнее модели папки и рода работы — только из закрытого списка.
-  // 666: ultracode — всегда Opus; усилия — всегда явным флагом, чтобы сессию узла не решали настройки Claude Code человека.
-  const model = ultra ? 'opus' : ['opus', 'sonnet', 'haiku'].includes(chosen) ? chosen : typeof modes.launchModel === 'function' ? modes.launchModel(cwd, mode, pass) : null
-  if (model) args = [...args, '--model', model]
-  // 666: только уровень, который знает Claude Code этой машины (`claude --help`); у старого CLI без `--effort` флаг не передаётся —
-  // с незнакомым флагом не запустилась бы ни одна сессия. Незнакомый уровень — ближайший ниже из знакомых.
-  const levels = claudeEfforts(bin)
-  const effortArg = levels === null ? null : levels.includes(effort) ? effort : EFFORTS.slice(0, EFFORTS.indexOf(effort) + 1).reverse().find((e) => levels.includes(e)) ?? null
-  if (effortArg) args = [...args, '--effort', effortArg]
-  else console.log(`[agents] ${service}: этот Claude Code не знает --effort ${effort} — сессия на своих усилиях по умолчанию`)
+  // 968-C1: one assembly of the arguments for the face and a matter's run (`agentArgs`)
+  const assembled = agentArgs({ service, element, mode, cwd, pass, viaChannel, ultra, chosen, effort, bin, args })
+  args = assembled.args
+  const { model, effortArg } = assembled
   // 620: смена модели командой сессии — тот же разговор на другой модели. 708: продолжение — записанный разговор этой службы
   // (`--resume <номер>`); записи нет (сессия старше 708) — прежний `--continue`. Новая сессия (не рабочая) получает свой номер.
   const known = continueLast && mode !== 'work' ? resume.resumable(process.cwd(), element, cwd, ownHome) : null
@@ -519,6 +533,61 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
   // The log names who started it: the node's wakes say so themselves; the terminal page, a session command and a heal did not (10:21).
   if (!holdFirst) console.log(`[agents/start] ${service}: сессия запущена${viaChannel ? ' с каналом Telegram' : ''}${continueLast ? ', тот же разговор' : ''}`)
   return { ok: true, session: born }
+}
+
+// ── THE MATTER'S EXECUTOR (968-C1) ─────────────────────────────────────────────────────────────────────────────────────────────────
+// Roma 1121, the law of CLAUDE.md §3: a matter's clock, its runnable steps and the person's words in it run in that matter's own
+// session, never pasted into the face. The run is the element's agent with its matter's memory, started by the core with no screen —
+// the same assembly as the face (`agentArgs`), the element's own Claude home, the wall on a server, the memory guard — and never the
+// Telegram channel: the face reads the bot. The queue, the slot and the record live in `lib/agent-kit/matter-run.cjs`.
+function matterLaunch(element, job) {
+  if (element === MAIN_AGENT) return { ok: false, reason: 'the main agent has no matters' }
+  const cwd = serviceDir(element)
+  if (!cwd) return { ok: false, reason: 'no-agent-dir' }
+  if (!modes.hasGroups(cwd)) return { ok: false, reason: 'not-a-template-element' }
+  const freeMb = availableMb()
+  if (freeMb < perSessionMb()) return { ok: false, reason: 'memory', freeMb }
+  let env = shellEnv(shellPath())
+  const walled = walledSession().walledAt(process.cwd(), cwd)
+  let ownHome = ownClaudeDir(element)
+  if ((walled || ownAppOf(element)) && !ownHome && ownAccountRule().ensureOwnHome(process.cwd(), element).ok) ownHome = ownClaudeDir(element)
+  if ((walled || ownAppOf(element)) && !ownHome) return { ok: false, reason: 'no-account' }
+  if (ownHome) {
+    env = { ...env, CLAUDE_CONFIG_DIR: ownHome }
+    telegram.markOwnHome(element, ownHome, [cwd, path.join(process.cwd(), 'data', 'services', element)])
+  }
+  const bin = resolveBin('claude', env.PATH || env.Path)
+  if (!bin) return { ok: false, reason: 'no-claude' }
+  const ownEffort = typeof modes.launchEffort === 'function' ? modes.launchEffort(cwd) : null
+  const effort = EFFORTS.includes(job.effort) ? job.effort : (ownEffort ?? DEFAULT_EFFORT)
+  const { args } = agentArgs({ service: element, element, mode: 'build', cwd, pass: 'main', viaChannel: false, chosen: job.model, effort, bin, args: [], matter: true })
+  if (!walled) return { ok: true, bin, args, env, cwd }
+  // 811-5b: behind the wall the run is the element itself (fe-<id>) through the root helper — unproven on a server until one runs it
+  const key = require(path.join(process.cwd(), 'lib', 'element-key.cjs')).elementKeyOf(walled.id, process.env.DATA_SECRET ?? '')
+  if (!key) return { ok: false, reason: 'no-key' }
+  try {
+    const run = walledSession().walledLaunch({ root: process.cwd(), id: walled.id, key, args, env, port: Number(process.env.PORT) || 24680, node: process.execPath, mode: 'build' })
+    return { ok: true, bin: run.cmd, args: run.args, env: run.env, cwd }
+  } catch (err) { return { ok: false, reason: `walled: ${err instanceof Error ? err.message : String(err)}` } }
+}
+
+const matterRun = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'matter-run.cjs'))
+let matters = null
+/** The node's runner of matters — one per process; a matter's transcript is looked for in the element's own Claude home. */
+function matterRunner() {
+  if (matters) return matters
+  matters = matterRun().createRunner({
+    root: process.cwd(),
+    launch: matterLaunch,
+    spawn: (cmd, args, opts) => require('node:child_process').spawn(cmd, args, opts),
+    transcript: (element, job) => Boolean(resume.conversationFile(serviceDir(element), job.session, ownClaudeDir(element))),
+  })
+  return matters
+}
+const matter = {
+  submit: (element, body) => matterRunner().submit(element, body),
+  status: (element) => matterRunner().status(element),
+  restart: (element) => matterRunner().restart(element),
 }
 
 // ── ПРОХОДЫ: ОЧЕРЕДЬ ВМЕСТО УБИЙСТВА ЖИВОЙ СЕССИИ (590-5) ─────────────────────────────────────────────────────────────────────────
@@ -869,8 +938,12 @@ function deliver(live, element, text, { confirmed, from, about, within } = {}) {
     console.log(`[agents/wake] ${live.service}: папка подтверждена — задача главного агента (736)`)
   }
   const at = Date.now()
+  // 968-C3: an element's own clock (`from` = the element, its alarm) waits for the face's turn to end too — never pasted mid-dialogue
+  // with the person (Roma 1121); a matter's clock no longer comes here at all — it runs in the matter's own session (968-C1/C2).
+  const own = from === element && element !== MAIN_AGENT
   // 850-3: a task of the main agent is never pasted into a running turn — the person may be mid-dialogue in the element's bot.
-  void pasteWhenReady(live, text, { quietMs: 500, maxMs: byMain ? 10 * 60_000 : 120_000, ready: () => !questionOnScreen(liveScreen(live)), ...(byMain ? { busy: () => turnRunning(live) } : {}) }).then((ok) => {
+  void pasteWhenReady(live, text, { quietMs: 500, maxMs: byMain ? 10 * 60_000 : 120_000, ready: () => !questionOnScreen(liveScreen(live)), ...(byMain || own ? { busy: () => turnRunning(live) } : {}) }).then((ok) => {
+    if (own && !ok) return console.log(`[agents/wake] ${element}: its own alarm («${about ?? ''}», ${hhmm(at)}) NOT pasted — ${live.notPasted === 'busy' ? 'its turn ran all 30 min' : 'its session is gone'}`)
     if (!byMain) return
     if (ok) { watchTerm(live, element, at, about, within); return watchStart(live, element, at, about) }
     if (session.current(live.service) !== live) return tellMain('not-started', element, `Узел: задача главного агента элементу ${element} («${about ?? ''}», ${hhmm(at)}) НЕ вставлена — его сессии больше нет. Разбуди его той же задачей: npm run task -- ${element} "<задача>".`)
@@ -1832,4 +1905,4 @@ async function claudeLogin(service, { do: what, code } = {}) {
   return { ok: false, reason: 'bad-action' }
 }
 
-module.exports = { onConnection, spawnAgent, wake, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, finishRule, shellPath, shellEnv, ptyLoadError: () => ptyLoadError, hasPty: () => pty !== null }
+module.exports = { onConnection, spawnAgent, wake, matter, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, finishRule, shellPath, shellEnv, ptyLoadError: () => ptyLoadError, hasPty: () => pty !== null }
