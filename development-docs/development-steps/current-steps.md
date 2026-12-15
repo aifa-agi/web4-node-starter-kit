@@ -40,8 +40,9 @@ the English Mini App = projects.mjs links take the first supported language, the
 
 **Roma said «да» to round 3 (23:54, cec2ef77 closed), then asked for Telegram's look (1225) — built into the same chat tool 1.2.0
 (`look="bubbles"`) and sent as the real code on the bench (1227–1231, card 0d29940d); he asked (1233) whether the head scrolls away —
-answered 1235 with one question (a small one-line title over the sticky strip?). The whole B4 code is built and tested, NOT committed
-(968-main.md «The code of B4 as built»); the template prebuild re-runs after `widgets:ids` (the strip's ButtonGroup had no data-block).**
+answered 1235 with one question (a small one-line title over the sticky strip?). The whole B4 code is built, tested and committed:
+core cc836355 (pushed to workbench), workshop 82f587c (template prebuild RC=0 after `widgets:ids` gave the strip's ButtonGroup its
+data-block); NOT released — waits for his answers (968-main.md «The code of B4 as built»).**
 
 **NEXT ACTION:** his answers (0d29940d and the small-title question) → adjust on the bench (logs/968-mock3: build4.mjs, tw3.mjs,
 shot4.mjs — `http://bench.local` served by Playwright routes) → commit the core (explicit paths) and the workshop → the template
