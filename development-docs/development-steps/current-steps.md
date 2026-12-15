@@ -79,6 +79,14 @@ taken custom dqtfc v0.3.301`, push, `node scripts/deploy-elements.mjs dqtfc` (it
 then the live proof: Roma writes his 1442 phrase into «Рома 2»'s bot → proposals with «— уточнить» → his presses (the core's log
 `[matters] dqtfc: … started (step|words)`, the file born in Projects, the drop's line); the door's locks by curl (no ticket → 401, a
 foreign Origin → 403). Told Roma 1485.
+**17:40 — the deploy of «Рома 2» with v0.3.301 FAILED** (its running version untouched): «Failed to collect configuration for
+/[lang]/tg … Received an instance of URL» — choices.mjs → feed-card.mjs (`readFileSync(new URL('./widths.json', import.meta.url))`) came
+into the Mini App's PAGE graph through `_libs/threads.ts`, and Turbopack's URL is refused by node:fs. Told Roma 1486. Fix 972-5 in the
+workshop: widths.json → widths.mjs (no file read); a REAL `npx next build` of the workshop RC=0 (/[lang]/tg built), the whole prebuild
+RC=0; **custom v0.3.302 RELEASED**, pinned d94a56d, offered to dqtfc (5 paths) ~17:58. **Next:** its report → `template -- taken
+custom dqtfc v0.3.302`, push workbench, deploy (`node scripts/deploy-elements.mjs dqtfc`, background), then the live test with Roma.
+Lesson for the skill `release-template` (offer it in the review, not written yet): a template change that brings a lib into a page's
+server graph is proven by a real `next build` in the workshop BEFORE the release — tsc, the bench and the prebuild never evaluate it.
 
 **970 — the router: TALK ONLY, after 972.** His say-back answer (1346–1347) is owed. The provider refused «say your steps aloud» —
 never retry it in any form (provider-rules).
