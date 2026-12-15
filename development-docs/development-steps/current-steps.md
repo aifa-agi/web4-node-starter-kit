@@ -30,7 +30,7 @@ found: `new-steps/972/972-6-remarks.md`.**
 4. **972-8 - Sonnet · medium by default** (1529 «по умолчанию элемент должен оставаться на модели Sonnet Medium», 1530 «Успеваем …?» - yes, the
    same release): `.claude/launch-model.txt` + both pickers + a test; remark 8 says what it changes. After the deploy: `npm run session --
    model sonnet dqtfc` (its running session is on Opus). Its prebuild: logs/972-8-prebuild.log (read RC).
-**Where it lies:** the custom template's workshop, 972-7 **3c70ea5**, 972-8 on top, NOT pushed (the release pushes). 972-7: prebuild RC=0, a
+**Where it lies:** the custom template's workshop, 972-7 **3c70ea5**, 972-8 **a2b24cf** (prebuild RC=0), NOT pushed (the release pushes). 972-7: prebuild RC=0, a
 REAL next build RC=0 (logs/972-6-build.log), tsc RC=0, one-card 4/4 (end to end), covers 10/10; dispatch 8/8 with 972-8.
 **Next (on his «да»):** logs/972-7-release.sh (ready, v0.3.304, both substeps in its message) → «Рома 2» takes it → deploy (dqtfc) → live:
 the next answer in a matter deletes today's duplicate cards; eyes on the live badge and on a new matter's field («Sonnet · medium»); one line into the skill telegram-mini-app («the earlier card of a matter leaves the chat by itself — never say «карточка
@@ -58,6 +58,7 @@ queue until the reset or the next good turn on the account; the chat says it in 
 eyes, the two-file negative (covered by choices.test), the test matter mxow59nw16c95b35 cancelled (ask him), 971-7 + 971-main summaries,
 delete new-steps/971/.
 **972 to close:** 972-5, 972-7 and 972-main summaries, delete new-steps/972/.
+**974 - project matters go to «Личный штаб»** (his 1531, kept as data, NOT started): `pre-steps/2026-12-15-974-…md`; `root` has no bot here.
 **970 — the router: TALK ONLY, after 972** (his words 1469 «уже после этого пойдём в работу над маршрутизатором», earlier «Это отдельно
 проект и я хочу его с тобой детально обсуждать прежде чем ты его запустишь»); his say-back (1346–1347) owed. The provider refused «say
 your steps aloud» — never retry it in any form (provider-rules).
