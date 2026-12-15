@@ -51,7 +51,8 @@ scripts/serve.mjs rebuild` (never npm run serve:rebuild from Bash). Running buil
 968-G1a-1 (b5338cb3, 2ef9bc17, 3c0df30b), 971-1/3/4, pins, docs.
 **THE BUILD IS DONE (15:51):** the core runs aa504e99. 15:52 the offer re-given — dqtfc woke with a fresh session.
 **15:54 dqtfc again not-started:** every wake RESUMES its conversation 18e0fb8e (begun under a711770343@) → Claude's account dialog →
-session-end `prompt_input_exit` (pulse.json, 15:39, 15:40, 15:51). Card 53438719 to Roma: start dqtfc a CLEAN conversation? On «да» —
+session-end `prompt_input_exit` (pulse.json, 15:39, 15:40, 15:51). Card 53438719 to Roma: start dqtfc a CLEAN conversation? — CANCELLED by the person at 15:55 (the old task was cancelled by the person;
+never re-ask; 971-7 waits for HIS word). On his word —
 find how the node starts it fresh (`session clear dqtfc` waits for a live session; check main-agent-cli.mjs l. 757), then offer again.
 **AFTER THE BUILD:** `npm run serve:status` (the new build id) → dqtfc's session ENDED at 15:42 (node: not-started, «его сессии больше
 нет»; the account card 94183f4a was CANCELLED by Roma at 15:43 — the old task was cancelled by the person; never re-ask it) → `npm run template -- offer custom dqtfc` AGAIN (a new card if Claude asks about the account —
