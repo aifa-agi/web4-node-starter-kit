@@ -28,22 +28,14 @@ limit). Roma 1246 (01:33): «Я снова тут не надолго, отпр�
 - His matter mxnwe1kg13a1194b (/ru/tg/projects/home/upkeep/…) keeps ONE «(photo)» at 23:30: the old writer lost that file (fixed in
   940a83bb); the words are its only trace by the rule. The live proof of a NEW photo (a picture in the chat) still waits for him.
 
-**NOW (02:01 UTC) — step 969 (plan: new-steps/969-a-deploy-never-leaves-a-naked-page.md), a live defect before C.** Core 34e49ad2
-(969-1), custom v0.3.295 released (474d246) and pinned (526b6067), dqtfc took it (e9c8b51, its prebuild RC=0), taken f145039, the
-deploy RUNS (logs/969-deploy-dqtfc.log); before it (logs/969-skew/before.txt): the b294 build-id marker 200 local+domain, a made-up id
-404, the page `s-maxage=30, stale-while-revalidate=31535970`. Next: T-969a/b on the wire, `node logs/969-skew/eyes.mjs`, the summary to
-him. Also found: the template's Windows CI red since 950-6 (2026-12-11) — design-studio.test.mjs compared POSIX strings with `join`;
-fixed 24fcce3 (pushed to the template's main, its CI run proves it). Roma 1252 (01:42, a screenshot of «LOCAL-Рома 2», the matter «Ремонт
-выдвижного ящика комода» at /en/…, no styles, no islands): «А у меня такой ужас». Measured: localhost and the domain serve all 25 files
-of today's page (200); the page HTML goes out as `s-maxage=30, stale-while-revalidate=31535970` (Next's CDN header reaches the phone),
-so his WebView showed its own copy of 23:38 (the old EN button), whose CSS/JS were deleted by the 01:35 deploy (`next build` cleans
-the dist; resolveStart copies only the current static; the Worker uploads only the current). Told him the cause (1255). Fix, both
-halves: 969-1 core — the retired build's static stays served one generation (services-install resolveStart + static-copy reads the
-standalone static); 969-2 template — every HTML document `Cache-Control: private, no-cache` (next.config headers(), `has` accept
-text/html — Next sets its own only when none is set: send-payload.js:60). Fixture of a phone's cache: logs/969-skew (b294 pages + 25
-assets). Then the release v0.3.295 → dqtfc → proofs (wire + eyes on the saved b294 page) → one summary to him. C waits.
+**969 CLOSED (~02:10 UTC, completed-steps/969.md):** Roma 1252 «А у меня такой ужас» (a naked matter page) — his phone showed its own
+copy from before the 01:35 deploy (Next's `stale-while-revalidate` of a year reaches the browser); fixed both halves: core 34e49ad2 (the
+retired build's static served one generation, through the Cloudflare copy too) and custom v0.3.295 (every HTML document `private,
+no-cache`), live on dqtfc; T-969a/b/c ✅ with negatives (logs/969-skew). On the way: the template's Windows CI red since 950-6 —
+24fcce3, 51ef9e9 (two tests compared POSIX strings with OS paths); its next run is the proof. Owed: root and the other custom
+elements take v0.3.295 at the next offer; the servers get 969-1 with the next Fractera release.
 
-**NEXT ACTION after 969:** C — the plan of the matter's executor with the input (968-main.md «C»: C1 dispatcher, C2 executor = headless Claude
+**NEXT ACTION:** C — the plan of the matter's executor with the input (968-main.md «C»: C1 dispatcher, C2 executor = headless Claude
 Code per matter keyed by `chat_chats.session_id`, C3 the clock path, C4 slots; B3 the input `POST tg/api/chat` → the executor). The
 law §3 (CLAUDE.md): a matter's words go to the matter's OWN session, the face is never interrupted; «Today's bridge still pastes them
 into it (step 968 removes that)» — find that bridge first. Write the substeps and their test items (two planes, a negative control)
@@ -127,6 +119,9 @@ the store's `forget` door erases a node's messages/bookmarks — never reuse tha
   repeated insert REPLACES an entity's description, CHUNKS accumulate; threshold 0.45: 11/12 paraphrases, 1/8 leaks (0.4: 11/12, 2/8;
   0.5: 10/12, 0/8); `graph-status` with the node data key lists no named spaces — count in `data/services/graph/spaces/<space>/`.
 
+- Self-hosted Next sends a page `s-maxage=…, stale-while-revalidate=31535970` and a browser may SHOW its old copy for a year: since 969
+  a deploy keeps the previous build's static one generation (core) and custom ≥ v0.3.295 sends documents `private, no-cache`; a build id
+  marker `/_next/static/<id>/_buildManifest.js` tells whose files a server serves. zsh: never `path` as a variable (it is PATH).
 - The Claude in Chrome extension has NO «activate tab»; several browsers are connected to this account — prefer eyes/Playwright.
 - macOS has no `timeout`: a command wrapped in it never runs (RC=127) — read the real exit code of every check.
 - `git commit -am` once swept a restored CLAUDE.md and a skill into a commit — explicit paths only (memory no-commit-am).
