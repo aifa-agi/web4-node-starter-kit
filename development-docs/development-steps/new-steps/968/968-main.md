@@ -399,6 +399,19 @@ closes; nothing else pastes a matter into the face (the Mini App has no input ye
   core's `matters.json`; the Mini App shows «дел в работе: n · очередь: m» beside the limit's forecast (`lib/agent-kit/limits.cjs`);
   the load rule (element-power) may stop a running executor (SIGTERM; its uuid stays; the queue resumes it with `--resume`).
 
+**The night core build, weighed (2026-12-15 04:25 UTC; before-a-build §1; Roma's «Да» at 02:37):**
+
+| Cell | Touched | Proof before | Proof after |
+|---|---|---|---|
+| this computer, an element on the node's login | matterLaunch, the door, the queue at a core start | live probe outside the server (PROBE-OK → KASHTAN by --resume); matter-run.test 7/7; bridge tests 10/10 | T-C1, T-C2, T-B3 live on dqtfc |
+| this computer, the face of every element and me | `agentArgs` is one assembly now — a mistake would stop every agent's start | bridge tests; my own return after this build is the proof | who came back (the return line), `npm run where` |
+| an element's own alarm (no file) | C3: waits for the face's turn | bridge tests; the code path only | T-C3 live |
+| a server: the gate | `/api/agents/matter` in ELEMENT_DOORS | node-key-split 40/40 (test 847 caught the miss) | the first server update |
+| a server: the wall (fe-<id>) | a headless `claude -p` through walledLaunch | not proven — the same launch as the face's, args only | the first server update; a refusal goes back as a reason, the words stay in the matter |
+| a newborn from v0.3.296 before this build | the field says «the core needs an update» | dispatch.test C2b (noDoor) | — (minutes) |
+
+Rides along: 969-1 (the retired build's static one generation), notice-talk.cjs, the chat tool 1.3.2. Nothing else ready waits.
+
 **Order and releases:** C1 → C2 → B3 → C3 → C4 — the input first (Roma, dqtfc's Telegram 16, 2026-12-15 02:11, on the live screen:
 «уже третий раз переделываешь … где же сейчас область ввода текста, загрузки изображений?» — B3 carries text AND photos); C3 rides the
 same core build as C1. One core build (bridge.cjs lives in the core's server) after Roma's explicit yes
