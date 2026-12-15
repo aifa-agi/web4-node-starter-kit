@@ -90,6 +90,14 @@ a list for today + place reminder (918), a business matter «буклеты» + 
 HEARS an inline press (the plugin drops it). His way works with REPLY-KEYBOARD buttons (ReplyKeyboardMarkup: the press is his text
 message → the plugin → the face → it answers with the six times as keyboard buttons); cost: a face turn per press, the word shows in the
 chat. Asked ONE question: keyboard buttons or the A sheet?
+**16:33 Roma 1446:** «после нажатия на кнопку вывести Telegram приложение в котором нет ничего кроме этого одного единственного
+сообщения такое динамическое окно в котором рисуется только последние сообщения и кнопки … Мне кажется это простое и понятное решение»
+= option A. Mock logs/972-start-choice/sheet.png (3 states) + the plan of 972 in five substeps sent (1451–1452): 1) the birth answer —
+«what I do without you» + three web_app buttons; 2) the sheet page (one message, three buttons → six times, closes itself); 3) «В работу»
+→ runMatter(why 'step') now/queued, «В план» → the matter's clock entry (work mode) — the missing 'step' sender; 4) several troubles →
+«Разложил на N» + «Разобрать» → the same sheet per matter; 5) one release with the held v0.3.301 line fix, live on «Рома 2», his
+screenshot. Template only (the shared proactivity skill source is in the core: lib/instructions/skills/…/SKILL.src.md). Asked «Беру в
+работу?» — on his yes: write new-steps/972/ (main + 972-1…5), then code.
 **AFTER THE BUILD:** `npm run serve:status` (the new build id) → dqtfc's session ENDED at 15:42 (node: not-started, «его сессии больше
 нет»; the account card 94183f4a was CANCELLED by Roma at 15:43 — the old task was cancelled by the person; never re-ask it) → `npm run template -- offer custom dqtfc` AGAIN (a new card if Claude asks about the account —
 Roma's) → dqtfc merges v0.3.300 → `npm run template --
