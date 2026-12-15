@@ -28,3 +28,9 @@ deleted by a bot (Bot API) - its button goes and it says «новая ниже»
 
 **Checked and closed:** the first cards of 18:07 WERE in Russian (the talk's own messages); only a run's own last words, which nobody
 reads, were English - no defect, nothing to change in stepTask.
+
+4. **1504 (18:29)** «Пожалуйста перечисли все проблемы о которых я говорил дай им свое понимание и хочу видеть их формате чек листа» - sent
+   as a checklist of seven (☐ the endless loading · ☐ the feed of equal cards · ☐ the first card without his message · ☐ a card = the
+   whole project · ☐ Haiku in the chat, Opus on the card · ☐ the snippet not drawn · ☐ time, tokens and strength) + ✅ one phrase → two
+   matters works; each with «Понял» and «Будет»; asked «Всё верно? Тогда беру в работу.» **His answer = the approval of the plan.**
+   My promise in item 7: ONE release and ONE core build for all of it, the proofs without a model.
