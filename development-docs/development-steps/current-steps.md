@@ -87,6 +87,13 @@ RC=0; **custom v0.3.302 RELEASED**, pinned d94a56d, offered to dqtfc (5 paths) ~
 custom dqtfc v0.3.302`, push workbench, deploy (`node scripts/deploy-elements.mjs dqtfc`, background), then the live test with Roma.
 Lesson for the skill `release-template` (offer it in the review, not written yet): a template change that brings a lib into a page's
 server graph is proven by a real `next build` in the workshop BEFORE the release — tsc, the bench and the prebuild never evaluate it.
+**18:06 — v0.3.303 LIVE on «Рома 2»** (v0.3.302's window pushed below the edge by the Mini App bar → `data-tg-head`; taken e5c87a9,
+deployed .next-b, builtAt 18:01:56). Proven live: locks (public 401/401/307; loopback foreign Origin 403, unknown 404), eyes
+logs/eyes/972-5-live-window-none.png; `session -- clear dqtfc` (fresh instruction). new-steps/972/972-5.md holds it all. Summary to
+Roma 1489, **card e34c0d4d** (his live test: the 1442 phrase into t.me/roma_2_bb55_bot, presses, a screenshot). **Next on his «Я
+выполнил»:** check by effect — the core's log `[matters] dqtfc: … started (step|words)`, `npm run where`/`state -- dqtfc`, his
+screenshot; then `ask-person -- done e34c0d4d`, summaries 972-5 + 972-main (delete new-steps/972/), 971's owed close, offer the review
+(release-template lesson). Then 970 (the router) — talk only, his say-back owed.
 
 **970 — the router: TALK ONLY, after 972.** His say-back answer (1346–1347) is owed. The provider refused «say your steps aloud» —
 never retry it in any form (provider-rules).
