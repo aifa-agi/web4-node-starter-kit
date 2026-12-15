@@ -17,7 +17,9 @@ conversation.
    step>" --at "YYYY-MM-DD HH:MM"`. A matter that is not closed always holds its next time.
 4. **Answer the person once, at the end:** the run's task names the command — `npm run projects -- reply "<your answer>" --chat <their
    Telegram chat> --open {chat}` sends it to their Telegram with a button into this matter and keeps it in this talk. Their language,
-   living and short; what you looked at and what it means; at most one question. Nothing after it.
+   living and short; what you looked at and what it means; at most one question. Nothing after it. A task that names no Telegram chat is
+   answered only in this talk, by the command it gives: never look a chat up yourself — a bot may admit several people, and this
+   matter is one person's.
 5. **Never:** another matter; this element's code, a commit, a rebuild — a change of code is said in the answer («это сборка — её сделает
    агент элемента») and stops there; a payment, an order or a publication without the person's clear yes in this matter; a message to
    anyone but the person; waiting — the run ends with your answer, and their next words start the next run.
