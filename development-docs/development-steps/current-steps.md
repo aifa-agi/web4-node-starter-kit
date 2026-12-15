@@ -36,8 +36,8 @@ negatives; both test matters → cancelled (pattern logs/968-live-close.mjs) BEF
 - (j) his Mini App in English — BUILT AND TESTED, core 2ef9bc17, waits for the next core build; on «Рома 2» it is right already.
 
 **971 — a schematic cover for every matter, the same picture in its snippet (Roma 1322–1323, 11:07 UTC), under discussion:** words, what I
-answered, facts and the open question (the scheme or his real photo in the snippet; my pick — the scheme): pre-steps/2026-12-15-971-
-matter-cover.md. After the fixes: a mock of several covers drawn by Sonnet. His 60/40: PICTURE_WIDTH 500 → 480 in lib/snippet/render.mjs
+answered, facts: pre-steps/2026-12-15-971-matter-cover.md. DECIDED (1325): the drawn scheme always, never a person's photo, one standard
+for every snippet of the project. After the fixes: a mock of several covers drawn by Sonnet. His 60/40: PICTURE_WIDTH 500 → 480 in lib/snippet/render.mjs
 (check the words' column) rides in v0.3.299 BEFORE step 1 of the next action above.
 
 **970 — the router of matters (Roma 1303, 10:06 UTC), a SEPARATE step, under discussion, after G1a-1:** one phrase in the element's main
