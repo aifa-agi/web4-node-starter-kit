@@ -16,7 +16,7 @@ const usage = (i, cw, cr, out) => ({ input_tokens: i, cache_creation_input_token
 const said = (text) => JSON.stringify({ type: 'user', message: { role: 'user', content: text } })
 const tool = (id) => JSON.stringify({ type: 'user', message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: id, content: 'ok' }] } })
 const meta = JSON.stringify({ type: 'user', isMeta: true, message: { role: 'user', content: 'a hook line' } })
-const ans = (id, model, us, block = 'text') => JSON.stringify({ type: 'assistant', requestId: `req-${id}`, message: { id, model, usage: us, content: [{ type: block }] } })
+const ans = (id, model, us, part = 'text') => JSON.stringify({ type: 'assistant', requestId: `req-${id}`, message: { id, model, usage: us, content: [{ type: part }] } })
 const lines = [
   said('the previous prompt'),
   ans('m0', 'claude-sonnet-5-5', usage(9, 9, 9, 9)),
@@ -31,7 +31,7 @@ const lines = [
 
 t('a turn: the calls since the person\'s last prompt, each message once; a tool\'s answer and a hook line never end the turn', () => {
   const turn = u.turnOf(lines)
-  assert.equal(turn.calls, 3, 'm1 written twice (two blocks) is one call; m0 belongs to the previous turn')
+  assert.equal(turn.calls, 3, 'm1 written twice (two content parts) is one call; m0 belongs to the previous turn')
   assert.deepEqual(turn.models['claude-sonnet-5-5'], { in: 4, cw: 46329, cr: 65013, out: 764, calls: 2 })
   assert.deepEqual(turn.models['claude-haiku-5-5'], { in: 5, cw: 0, cr: 100, out: 7, calls: 1 })
 })
