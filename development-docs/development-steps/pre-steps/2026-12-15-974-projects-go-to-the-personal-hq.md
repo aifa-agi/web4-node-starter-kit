@@ -57,3 +57,11 @@ and from v0.3.304 it works on Sonnet medium while the main agent stays on Opus h
 3. **Found on the way, a defect of the template:** its Mini App reads no start parameter (git grep StartParam - nothing), so every
    `?startapp=<matter>` - the reminder window's «Mini App» button too (`reminder-window.cjs:60`) - opens the home, never the matter.
 4. The skills `proactivity` §3 and `route-to-element` say the same in one line each.
+
+## 2026-12-16 00:23–00:25 — the shape approved by his eye
+
+After two failures in the main chat (00:00 «go to Рома 2» in words; 00:18 handed over silently, no button) he asked (1614) «рисуй кнопку
+и повтори правильный ответ». Sent 1615 by the main bot's own API: the help first, then one line why («дело на несколько дней … ведёт твой
+Личный Штаб … с максимальной экономией токенов. А я занят координацией узла»), the URL button «🏠 Перейти в Личный Штаб». His 1618: «Да вот
+теперь прекрасно надеюсь мы это зафиксировали.» → this is the sample of 974. Still owed: the rule's text for CLAUDE.md §4 to him before
+the edit; the button opening THE MATTER (today it opens the HQ bot's chat), a matter proposed in the HQ by the main agent.

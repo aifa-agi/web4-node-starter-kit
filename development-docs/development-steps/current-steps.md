@@ -71,6 +71,7 @@ knew) whatever Telegram's theme; the title was black on dark green. NOT started.
 сначала» → sent 1615 by the main bot's own API (scratchpad hq-answer.cjs): the help, the reason line, a URL button «🏠 Перейти в Личный
 Штаб» → t.me/roma_2_840a_bot (the bot chat, NOT the matter itself — opening the matter is 974's build). He asked (1612) whether 974 goes
 next after 978 — his answer owed.
+**00:26:** his 1618 «Да вот теперь прекрасно … зафиксировали» = 1615 is the sample of 974 (recorded in its pre-step); «пришло время … маршрутизатор» → 970 TALK opened (1619: where we stand + Q1 «words to a clear matter at once or after the press?», my leaning «at once»). No plan, no code until he says so.
 **Next, in order:** (1) ✅ **977 DONE 20:42** — the wart (PDF route kept a 501 five minutes) fixed: no segment config on `[id]/page.pdf`,
 v0.3.305 (pin 716b81f0, dqtfc 7b16e17, deployed); live: no `x-nextjs-cache` on page.pdf, the neighbour still MISS/HIT
 (completed-steps/977-main.md). (2) ✅ summaries 972-7, 972-8, 975-main (with 976) written (ddf3b39d); 972-5/972-main wait his live test of 1442; 971 waits his word on
