@@ -50,6 +50,10 @@ Opus max — long reasoning and every build («cheaper in the end»); a build bo
   when its sheet lists every screen with desktop + 390-px shots and motion). Its «done» wakes me → read `npm run state -- kub97`, then
   the BUILD task (Opus max): the landing at kub97's home page by that sheet + the 980 material below; then eyes at 390 px and desktop.
   Limits at 02:16: 5 h 73 %, 7 d 93 % — he switches the account himself when they end; never comment.
+  **02:23 study done** (kub97 `study/2026-12-16-design-fractera-ai/notes.md`: 13 screens, 1440+390 shots, tokens, motion; NOT seen
+  live: the film and flights — REA not installed, read from CSS/script). **~02:55 the BUILD task went to kub97** (home page = the
+  landing; the Duet facts + our difference + honesty inside the task). Its done → I deploy (`POST /api/node/deploy {ids:["kub97"]}`),
+  eyes 1440 + 390, then the router release. Report to Roma only in the morning summary (he sleeps).
 - **980 material** (was «after 970»): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
   he asked to keep (`pre-steps/2026-12-16-980-…md`).
 - **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the
