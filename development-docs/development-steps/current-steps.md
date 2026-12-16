@@ -85,6 +85,12 @@ the old «Рома» with 62 memory facts, fc4vk, hrutb, sgnou, j58fl; ~10.5 MB)
 spaces -- forget …` (memory kept: forget is all five stores today — then ask the memory to be skipped by hand: call the four doors only);
 2) his yes to 970 (plan new-steps/970/970-main.md, 8 substeps; 1640 told him the shape); 3) ONE core build carrying 978-5 (deletion step 8,
 `element-delete.ts` is in the Next build) + 970-1 (the ledger in `matter-run.cjs`, a runtime module) — ask «Ухожу на сборку» first.
+**01:22 STATE:** 970-1 committed (4f5cf298 + 1e5… words fix), core prebuild RC=0 (logs/978-970-core-prebuild.log). The face ledger is LIVE
+(logs/turns-build.jsonl: my own turns — 2 calls ≈ 0.99 M cache read: each tool call re-reads ~0.5 M of this conversation; told him 1645).
+Card 69b70399 (checklist l079c3d7f step 3) asks the core build. **On his yes:** `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`
+(detached), then `npm run serve:status`; proofs: (a) a test element born and deleted → `npm run spaces -- held <id>` all zeros, the
+deletion's steps show «spaces»; (b) a matter run's line in logs/matters-*.jsonl carries `result.tokens`. **Then offer him my reset**
+(prepare + `session -- clear --continue`): the per-call cost drops ~10×.
 **Next, in order:** (1) ✅ **977 DONE 20:42** — the wart (PDF route kept a 501 five minutes) fixed: no segment config on `[id]/page.pdf`,
 v0.3.305 (pin 716b81f0, dqtfc 7b16e17, deployed); live: no `x-nextjs-cache` on page.pdf, the neighbour still MISS/HIT
 (completed-steps/977-main.md). (2) ✅ summaries 972-7, 972-8, 975-main (with 976) written (ddf3b39d); 972-5/972-main wait his live test of 1442; 971 waits his word on
