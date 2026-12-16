@@ -42,8 +42,11 @@ Opus max — long reasoning and every build («cheaper in the end»); a build bo
   site-rules design.fractera.ai: allowed. The node account's week 93 %, 5 h 71 % → card a41be0de (my pick: now, study on Sonnet, build on
   Opus max). On his answer: `npm run task -- kub97 "Build process, study: Study https://design.fractera.ai/ …"` with his words, then the
   build task with the 980 intake's material (the difference from Duet, Duet's strengths said honestly).
-  **Roma 1659 (02:12): «ты рому этой ночью уже не трожь … пошёл спать»** → card a41be0de dropped, NOTHING started in kub97 tonight;
-  980 starts on his next word (the limits read fresh then).
+  **Roma 1659/1661 (02:12–02:16):** «не трожь» was about HIM (asleep), not «Рома 2» — I misread, corrected at once (1662): run 980
+  AUTONOMOUSLY, never wake or ask him tonight. **02:17 the study task went to kub97** (study pass, Opus by the node's PASS_MODEL; done
+  when its sheet lists every screen with desktop + 390-px shots and motion). Its «done» wakes me → read `npm run state -- kub97`, then
+  the BUILD task (Opus max): the landing at kub97's home page by that sheet + the 980 material below; then eyes at 390 px and desktop.
+  Limits at 02:16: 5 h 73 %, 7 d 93 % — he switches the account himself when they end; never comment.
 - **980 material** (was «after 970»): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
   he asked to keep (`pre-steps/2026-12-16-980-…md`).
 - **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the
