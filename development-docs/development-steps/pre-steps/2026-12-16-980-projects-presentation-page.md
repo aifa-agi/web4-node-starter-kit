@@ -63,4 +63,5 @@ in with a caret) · 02 it rose by a reply's height, the dots bubble below (three
 dots · 04 voice + card + dots · 05 voice + two cards on one screen (the feed scaled 0.78 to fit). The cards are the REAL 971 feed card
 (`feedCardOf` + `renderSnippet` of the custom template): path line, «📅 Создан … · шагов N», «✨ Model · effort», the gist quote, the
 snippet, buttons «💬 В Проекты» (+ «📄 В артефакты» when the matter has an artifact); the «⬆️ Поднять до …» row stays OUT of the film (1707:
-one or two buttons). 15 scenes, new until the 15th, then the loop repeats (1710) — their texts are written once the frames are approved.
+one or two buttons). EVERY card carries its drawn cover on the right 40 % of the snippet (1719: «наша карточка … имеет справа
+картинку») — drawn by the 971-4 rule (`logs/971-covers/probe/rule2.md`), e.g. `logs/980-hero/light.svg`, `parcel.svg`. 15 scenes, new until the 15th, then the loop repeats (1710) — their texts are written once the frames are approved.
