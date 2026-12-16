@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-16 16:36 UTC)
+## Letter to my next session (2026-12-16 16:45 UTC)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment.
 
@@ -19,8 +19,14 @@ His go for the build and for putting it live — 1876; his words verbatim and my
 - **Seen live:** 86 of 86 approved strings in both languages and in the twins, no width over the screen at 360–1920, every border of the sky ≤ 4.2 of 255, every ru and
   en screen at 1440, the four scenes and the beach on a phone in ru. Told to him with two pictures (1891–1893). Not changed: the Pult and the projects menu
   inside the pictures are English on the ru page (two Russian screenshots are missing).
-- **WAITING: the card 1e3320d1** (16:33) — my say-back of his Telegram 1884 (search words, the Duet comparison in the meta, the English files for machines; §20) and
-  «Начинаю?». His yes → that work, by kub97's agent, on this very page; a change → his words first. Nothing of it is started.
+- **SEARCH AND MACHINE FILES — his «Ок» 16:33 (card 1e3320d1), in kub97's hands since 16:41:** `logs/980-step6/task-seo.txt` (titles, descriptions, keywords, h1 > h2 > h3,
+  llms files in English only, /ru ones 308) + my full description `logs/980-step6/fractera-projects-full-description.md` (13334 bytes, sha256 30fb1024…1d5c, sent in two
+  parts 16:41 and 16:43). NOT deployed. After its report: deploy → `curl` the four llms addresses, the tail of /llms-full.txt byte for byte against my file, the head of
+  /ru and /en, /ru/snippet.png seen, the screens' heights unchanged.
+- **WAITING: the card beeba894** (16:44) — five corrections from his messages 1896 (with a photo of Safari), 1898, 1901 (§21). His yes → 1–4 are the core's tool
+  `_tools/phone-film` (FilmAnatomy; then kub97 takes it), 5 is kub97's; all ride in ONE deploy with the search work. Nothing of them is started.
+- **✗ I looked only in Chrome:** in Safari the sheet of step 4 cuts through the tablet (3D layers cross there). Every scene is seen in Safari too before «готово».
+- **To ask him after that, one card:** the Russian page is noindex (the node's language setting opens only English) — open Russian for search?
 - **The checks, kept for the next build:** `logs/980-step5/live-check.mjs words|shape`, `seam-look.mjs <base> <lang> <width>`, `live-scenes.mjs`, all pictures —
   `live-pictures.sh` in the background (two windows at once: eleven starve the pictures). kub97's draft answers on port 3999 while it works — look there BEFORE its commit.
 - **What it must look like:** stills `logs/980-step1/still/`, `logs/980-step3/still/`, `logs/980-step4/still/`; films `logs/980-step1/{routing,fork}.mp4`,

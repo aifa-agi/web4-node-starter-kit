@@ -373,3 +373,18 @@ Received in Telegram (1884, 2026-12-16 15:59 UTC, verbatim; NOT started, my say-
 Facts read for it (live, 16:33): the titles name no Duet («Проекты Fractera: дела, которые агент ведёт до конца», “Fractera projects: matters an agent carries to the end”),
 both descriptions end with the honest comparison; `/llms.txt` speaks of «Agentic Engineering Infrastructure», not of this page; `/llms-full.txt` has 135 lines; Russian
 `/ru/llms.txt` and `/ru/llms-full.txt` exist too, he wants English only; seven of the screens' titles are h3 right under the h1, the beach's title is a paragraph.
+
+Answered «Ок» on the card, 16:33. The words were chosen without frequency numbers (no account of Yandex Wordstat or Google here; DuckDuckGo forbids programs), and the
+English page is the only one open to search: /ru is noindex by the node's language setting.
+
+**21. Corrections after the page went live (received in Telegram 2026-12-16, verbatim; my say-back in five points waits for his yes on the card beeba894):**
+
+> 1896, 16:38, with a photo of his MacBook, Safari: Нашел проблему на анимации из чего состоит дело. Дело в том что лист поездка в Барселону рвётся о планшет iOS телефон
+> такое ощущение что его наклон находится в реальной плоскости как будто верхняя часть его находится на уровне зет ниже а нижняя часть на уровне Z выше. Посмотри
+> внимательно и переделай. Также пожалуйста вначале анимации у тебя из карточки вылетает три листочка бумаги а потом на их месте появляется планшет. Я не вижу в этом
+> надобности эти три листочка бумаги не должны вылетать
+>
+> 1898, 16:40: Также заниматься есть заключительная часть где сверху появляется цветной раздел общий чат и из него летит в телефон что-то. Это тоже избыточно не надо чтобы
+> верхней шерсти что-то было. Также посмотри что через телефон просвечивается саграда фамилия
+>
+> 1901, 16:41: Также на вкладке начните с Telegram сделай пожалуйста два QR-кода и две ссылки на магазины для Apple и Android чтобы они установили Telegram
