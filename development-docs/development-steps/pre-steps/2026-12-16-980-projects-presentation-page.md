@@ -77,3 +77,10 @@ typing in the input · a user bubble · a voice note (mic, equalizer, typed word
 `feedCardOf` + `renderSnippet` with its drawn cover) · choice cards with «Выбрать этот» · a tap · dissolve into the gradient · rise ·
 a reminder card (time, place, map) · scroll bottom → up · a loop of N scenes. A model only for covers and map pictures, drawn once and
 kept as files. Its home: a core tool (`_tools/`), any element takes a copy.
+
+**7. Roma 1733:** the tool also renders ONE card alone, without the phone (a still for talk and for the page). The reminder card stays an
+idea of the main film: it comes after the design talk, drawn in the film's own feed look — `reminder.png` is not its final design. Its
+continuation, each action ≈ 2 s with 1 s pauses: the card's button flashes orange (a tap) → the Telegram Mini App opens with the
+reminder's real buttons (967-1: «Подробнее», «Отложить», «Выполнено») → «Отложить» flashes → its list (`laterOpts`: через 30 минут …
+через месяц) → «Через 30 минут» flashes → «✓ Напомню через 30 минут» → the Mini App's «Закрыть» flashes → back to the chat.
+New step kinds: a press (orange flash) · the Mini App opening over the chat and closing · a list of choices · a confirmation line.
