@@ -1,6 +1,6 @@
 # 980 — the hero of «Проекты Fractera»: the card swarm and the phone film, and the tool that makes such phones
 
-Status: PLAN, waiting for Roma's yes (Telegram 1735: «Подведи итог и поставь план разработки … В работу жду план»). The talk, the
+Status: IN WORK (Roma 1739, 11:42 UTC: «реализовал именно так как я тебе описал»; the plan was asked in 1735 (Telegram 1735: «Подведи итог и поставь план разработки … В работу жду план»). The talk, the
 agreed spec and the mocks: `pre-steps/2026-12-16-980-projects-presentation-page.md` (sections 1–7), `logs/980-hero/`. His messages of
 this talk verbatim: `pre-steps/2026-12-16-980-talk-verbatim.md` (his 1736: a new session gets the whole talk).
 
@@ -41,9 +41,8 @@ a page of the core needs it — a tool used by scripts needs none); asked before
 
 ## 3. Known limits
 
-- **🔴 Scene 4 shows what is not built yet** — a WhatsApp element and the «⚠️ Внимание» notice. An indexed page never promises what does
-  not work (law, section 6). My pick: the scene is drawn and kept, and goes on the live page together with the real warning notice
-  (980-2's step); until then the loop runs scenes 1–3. Roma decides.
+- **Scene 4 goes live as Roma described it** (Roma 1739, 2026-12-16 11:42 UTC, the owner's decision over the «never promise» law
+  for this page: «я требую чтобы ты это реализовал именно так как я тебе описал»). The real «⚠️ Внимание» is specified in 980-2.
 - The core is Fractera's: the tool lands in the core here (the owner's node) and reaches other nodes only with a Fractera release.
 - No model in the tool: covers, the map, the design previews are pictures drawn once (by me now, by an element's agent in the product).
 - Interface rules: the interface skills before any `.tsx`, `parts_find` first (done: only the chat composites exist — the film's
