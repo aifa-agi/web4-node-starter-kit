@@ -51,7 +51,13 @@ a page of the core needs it — a tool used by scripts needs none); asked before
   twice at once (60 moments). Still `logs/980-hero/hero/swarm-7000.png` sent (1749).
 - 980-4: the four scenes exist (`logs/980-hero/build-hero.mjs`, one voice variant); the 15 voice texts sent as a list (1749) — waiting for
   Roma's edits, then 17 new covers by the 971 rule and the 15 variants in the scenario.
-- Then 980-6: kub97's agent takes the tool (`tool:take phone-film` there) with the scenario, the swarm's services and the texts.
+- 1.2.0 (f5ed05201): eased slow swarm fades (Roma 1751); the hero scenario travels with the tool (`scenarios/fractera-hero/`, webp, 132 KB);
+  a folder tool's body now holds its CSS module and pictures (`lib/parts/parts-map.mjs`; the running core's take door reads PARTS.json from
+  disk, so no rebuild is needed for the take; its built bodyHash still reads text only — an update of this copy may look like a fork until
+  the next core build).
+- 980-6 IN WORK (12:10 UTC): `npm run task -- kub97 "Build process: …"` quoting Roma 1751 — take the tool, texts, floats out, PhoneFilm in
+  the phone (frame={false}), FilmSwarm behind, commit, tell-core; NOT deploy. On its «done»: `node scripts/deploy-elements.mjs kub97`
+  (background), eyes at 1440 and 390, then the link to Roma (he waits for it: «В работу жду ссылку»).
 
 ## 3. Known limits
 
