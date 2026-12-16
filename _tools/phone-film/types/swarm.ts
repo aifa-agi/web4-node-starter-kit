@@ -24,8 +24,9 @@ export type SwarmCardAt = {
 
 /** The zones' look (the approved mock, `logs/980-hero/hero-swarm-o0.2.png`): opacity and blur; L's blur grows with the card's size. */
 export const ZONES = { L: { o: 0.2, b: -1 }, R: { o: 1, b: 0 }, F: { o: 0.9, b: 0.7 }, E: { o: 0.7, b: 9 } } as const
-const FADE_IN = 500
-const FADE_OUT = 600
+// Roma 1751: «плавную вспыхивающий плавную затухающую чтобы их мерцание не отвлекало» — long, eased fades
+const FADE_IN = 1600
+const FADE_OUT = 1800
 const GAP = 2000
 
 /** A number 0…1 from integers — the same every time (mulberry32 of a mixed seed). */
@@ -53,7 +54,8 @@ export function swarmAt(slots: SwarmSlot[], services: SwarmService[], t: number)
     while (at >= cycleOf(i, k)) { at -= cycleOf(i, k); k += 1 }
     const life = lifeOf(i, k)
     const zone = ZONES[s.zone]
-    const shown = at < FADE_IN ? at / FADE_IN : at < FADE_IN + life ? 1 : at < FADE_IN + life + FADE_OUT ? 1 - (at - FADE_IN - life) / FADE_OUT : 0
+    const ease = (x: number) => x * x * (3 - 2 * x) // smoothstep: no jump at the start or the end of a fade
+    const shown = at < FADE_IN ? ease(at / FADE_IN) : at < FADE_IN + life ? 1 : at < FADE_IN + life + FADE_OUT ? ease(1 - (at - FADE_IN - life) / FADE_OUT) : 0
     return { ...base(s, i, k, pool, slots.length), opacity: Math.round(zone.o * shown * 1000) / 1000 }
   })
 }
