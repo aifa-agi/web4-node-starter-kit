@@ -55,7 +55,9 @@ a page of the core needs it — a tool used by scripts needs none); asked before
   a folder tool's body now holds its CSS module and pictures (`lib/parts/parts-map.mjs`; the running core's take door reads PARTS.json from
   disk, so no rebuild is needed for the take; its built bodyHash still reads text only — an update of this copy may look like a fork until
   the next core build).
-- 980-6 IN WORK (12:10 UTC): `npm run task -- kub97 "Build process: …"` quoting Roma 1751 — take the tool, texts, floats out, PhoneFilm in
+- 980-6 LIVE (12:20 UTC): kub97 commits 9516607 + b9059a1 (it took `tool:own` — the template parts map does not count the tool's CSS and
+  pictures yet, BACKLOG 980), deployed by me (191 s, ok), seen at 1440 (film + 31 swarm cards) and 390 (5 faint cards), console only
+  the guest's 401 /api/me; `logs/980-hero/live-*.png`; the link sent to Roma (1755). Was: `npm run task -- kub97 "Build process: …"` quoting Roma 1751 — take the tool, texts, floats out, PhoneFilm in
   the phone (frame={false}), FilmSwarm behind, commit, tell-core; NOT deploy. On its «done»: `node scripts/deploy-elements.mjs kub97`
   (background), eyes at 1440 and 390, then the link to Roma (he waits for it: «В работу жду ссылку»).
 

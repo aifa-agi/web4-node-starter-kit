@@ -14,7 +14,8 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He did /login to another Claude account — never comment.
 
-**NOW — 980 hero IN WORK (Roma 1739): 980-1/3 done (97a9e80e0, the tool phone-film), 980-2 written; next 980-4 voice texts, 980-5 swarm, 980-6 kub97 — see `new-steps/980/980-main.md` §2a.** The whole talk verbatim (his 1736):
+**NOW — 980 hero LIVE on kub97 (12:20 UTC, link sent). Open: Roma's edits to the 15 voice texts (1749) → 17 covers → the 15 variants;
+the template parts-map fix (BACKLOG 980); his word on the page — see `new-steps/980/980-main.md` §2a.** The whole talk verbatim (his 1736):
 `pre-steps/2026-12-16-980-talk-verbatim.md`; the agreed spec: `pre-steps/2026-12-16-980-projects-presentation-page.md` §1–7; mocks and
 scripts: `logs/980-hero/` (mock.mjs swarm, phone.mjs, frames.mjs real 971 cards with covers, reminder.mjs + map.svg). On his yes: 980-1
 (the card kit as a core tool `_tools/phone-film/`), load the interface skills first.
