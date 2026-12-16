@@ -29,10 +29,10 @@ His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentat
   homepage, topics of fractera-projects and fractera-design (gh). The audit (kub97): no keys/.env/db in files or 601 commits (by patterns); his verbatim messages
   removed from documents, still in history; both author e-mails are already public in the public template (251 + 334 commits). Told him 21:10 (1947/1948): the push
   keeps the history unless he says «one clean commit» before he types the key.
-  **22:00 UTC, Telegram 1949 (screenshot: Telegram's OLD previews, the English one with the template's «hello, agentic world»):** the live tags are right on /en, /ru and /
-  (checked as TelegramBot); kub97 has `logs/980-step6/task-og-version.txt` (og:image ?v=<sha8> + the uncommitted passport OWN-SERVICE-PROPS.json) → on its report:
-  deploy, check the tags, send him the EN link with ?v=980 (a fresh preview) and the @WebpageBot way for the plain link (t.me/WebpageBot exists; what it does is
-  from my knowledge, say so). Told him «ещё нет» to «Залил на гит?» (1953).
+  **22:10 UTC:** kub97 **64ac820** live (og:image ?v=171b94a5 en / 4d090e50 ru, 200, the new picture; told him 22:10 with /en?v=980 and the @WebpageBot way).
+  Core fixes waiting for the 1.3.44 build: e0426f1d0 (the window dropped a GitHub key) and **c35b93bb8** (the GitHub door would commit the node's `telegramBots` of a
+  passport into the repository). The running core still has the old door: kub97's passport holds an uncommitted `telegramBots` — BEFORE the push, kub97 runs
+  `git update-index --skip-worktree OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json` (GET /api/architect/items/kub97/github → dirty 0), push, then `--no-skip-worktree`.
   **NEXT, on person-done of card c4a4e8f4** (Telegram form, a fine-grained token for fractera-projects):
   `POST /api/architect/items/kub97/github {"repo":"Fractera/fractera-projects","token":""}` → `node scripts/element-github-push.mjs kub97` (background) → look at the
   repository page (README, picture) → ONE Telegram message.
