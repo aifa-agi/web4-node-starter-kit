@@ -14,6 +14,13 @@ const { checkScenario, stateAt, timelineOf, stepsOf } = await import(pathToFileU
 const swarmSrc = readFileSync(new URL("../_tools/phone-film/types/swarm.ts", import.meta.url), "utf8")
 writeFileSync(join(dir, "s.mjs"), ts.transpileModule(swarmSrc, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
 const { swarmAt, HERO_SLOTS, levelAt, IGNITIONS, swarmKeyframes, litIn, CALM_AFTER } = await import(pathToFileURL(join(dir, "s.mjs")).href)
+// the scenes «one message, several matters» and «a model for every matter» (Roma 1817, 1822): their modules import one another
+for (const name of ["motion", "swarm", "routing", "fork"]) {
+  const code = ts.transpileModule(readFileSync(new URL(`../_tools/phone-film/types/${name}.ts`, import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
+  writeFileSync(join(dir, `${name}.mjs`), code.replace(/from "\.\/([a-z-]+)"/g, 'from "./$1.mjs"'))
+}
+const { checkRouting, piecesOf, typedCount, beatsOf, routingAt, WIDE } = await import(pathToFileURL(join(dir, "routing.mjs")).href)
+const { forkAt, forkBeats, pointOf, neon, FORK_WIDE } = await import(pathToFileURL(join(dir, "fork.mjs")).href)
 rmSync(dir, { recursive: true, force: true })
 
 let fails = 0
@@ -62,6 +69,37 @@ const lit = (k) => HERO_SLOTS.filter((_, i) => litIn(i, k, n)).length
 eq("round 1 lights every card", lit(0), n)
 eq("each next round lights fewer, round 5 one card, then none", [lit(1) < n && lit(1) > lit(2), lit(2) >= lit(3), lit(4), lit(5)], [true, true, 1, 0])
 eq("after the calm the swarm is dark for good", swarmAt(HERO_SLOTS, svc, 600000).every((c) => c.opacity === 0 && c.k >= CALM_AFTER && c.length === Infinity), true)
+
+// ── the scene «one message, several matters» ──
+const matterCard = { kind: "matter", path: "p", created: "c", gist: "g", picture: "p.webp", buttons: [] }
+const matter = (words, more = {}) => ({ color: "#fff", words, title: "Дело", topic: "t", stage: "Шаг 1 из 1", steps: [0, 1], done: "Создано", card: matterCard, model: { name: "Haiku", effort: "medium", step: 2, power: 2, line: "" }, ...more })
+const scene = { chat: {}, placeholder: "", phrase: "Напомни про встречу. Узнай срок. Увеличь кнопку.", matters: [matter("Напомни про встречу."), matter("Узнай срок.", { steps: [5, 6] }), matter("Увеличь кнопку.", { steps: undefined, grows: { picture: "g.webp", x: 0.5, y: 0.6, from: 0.5 } })] }
+const B = beatsOf(scene)
+eq("a sound scene passes", checkRouting(scene), null)
+eq("words out of order are refused", checkRouting({ ...scene, matters: [scene.matters[1], scene.matters[0]] }), "matter 2: its words are not in the phrase after the words before it")
+eq("words not of the phrase are refused", checkRouting({ ...scene, matters: [matter("Купи хлеб.")] }), "matter 1: its words are not in the phrase after the words before it")
+eq("a step lit before it comes is refused", checkRouting({ ...scene, matters: [matter("Узнай срок.", { steps: [6, 6] })] }), "matter 1: steps are [lit before, all], at most 12")
+eq("a matter's card without its cover is refused", checkRouting({ ...scene, matters: [matter("Узнай срок.", { card: { ...matterCard, picture: "" } })] }), "matter 1: a matter's card with its cover")
+eq("the pieces give the phrase back, every word with its matter", [piecesOf(scene).map((w) => w.text).join(""), piecesOf(scene).filter((w) => w.text === "срок.")[0].matter, piecesOf(scene).filter((w) => w.matter < 0).length], [scene.phrase, 1, 2])
+eq("the typing: nothing, part, all", [typedCount(scene.phrase, 0), typedCount(scene.phrase, 0.5) > 10 && typedCount(scene.phrase, 0.5) < 45, typedCount(scene.phrase, 1)], [0, true, scene.phrase.length])
+const at = (t) => routingAt(scene, t)
+eq("the message types itself in three seconds (Roma 1817)", [at(B.type).typed, at(B.type + 3000).typed, at(B.sent - 1).sent, at(B.sent).sent], [0, scene.phrase.length, false, true])
+eq("it stands for a second before the marker", at(B.mark - 1).marks, [0, 0, 0])
+eq("the marker goes matter by matter", [at(B.mark + 660).marks, at(B.mark + 2 * 700 + 660).marks], [[1, 0, 0], [1, 1, 1]])
+eq("the callouts are gone before the cards fall", [at(B.off - 10).calls, at(B.fall).calls.every((c) => c <= 0)], [[1, 1, 1], true])
+eq("the phone halves into the corner, then comes back", [at(B.off).phone.s, at(B.fall).phone.s, Math.round(at(B.total - 1).phone.s * 100)], [1, 0.5, 100])
+eq("no card before the fall, all three after it", [at(B.fall).cards.map((c) => c.o), at(B.pile).cards.map((c) => c.o)], [[0, 0, 0], [1, 1, 1]])
+eq("a card shown lies above the others and full size", [at(B.show[1] + 2000).cards[1].z, Math.round(at(B.show[1] + 2000).cards[1].s * 100), Math.round(at(B.show[1] + 2000).cards[0].s * 100)], [20, WIDE.show.s * 100, WIDE.pile[0].s * 100])
+eq("a check stays on a matter that had its turn", at(B.show[2]).cards.map((c) => c.badge > 0.9), [true, true, false])
+eq("the part of the cover grows only in its own turn", [at(B.show[2]).cards[2].grow, Math.round(at(B.show[2] + 2500).cards[2].grow)], [0, 1])
+
+// ── the fork of models ──
+const F = forkBeats(scene)
+eq("a matter's way ends at its own place", [0, 1, 2].map((i) => { const p = pointOf(FORK_WIDE, i, 1); return [Math.round(p.x), Math.round(p.y)] }), FORK_WIDE.ends.map((e) => [e.x, e.y]))
+eq("the points turn left, straight, right", F.trips.map((t) => Math.round(forkAt(scene, t + 900).lever)), [38, 0, -38])
+eq("a matter opens into its card only at the end of its way", [forkAt(scene, F.trips[0] + 1100).cards[0].open, forkAt(scene, F.trips[0] + 1800).cards[0].open, forkAt(scene, F.trips[0] + 1800).cards[1].open], [0, 1, 0])
+eq("the models light after the last card, one by one", [forkAt(scene, F.names[0] - 1).names.map((n) => n.o), forkAt(scene, F.names[1] - 1).names.map((n) => n.o > 0)], [[0, 0, 0], [true, false, false]])
+eq("the neon follows its script and stays lit", [neon("hum", 0), neon("hum", 1300) > 0.4 && neon("hum", 1300) < 0.55, neon("hum", 9999)], [0, true, 1])
 
 if (fails) { console.error(`phone-film: ${fails} miss(es)`); process.exit(1) }
 console.log("phone-film: all samples pass")

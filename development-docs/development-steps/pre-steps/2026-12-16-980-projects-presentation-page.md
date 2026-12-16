@@ -150,3 +150,35 @@ pills in the same colours → a drawn fork of three ways → pill 1 left, 2 stra
 under them the models light like the hero's neon: Haiku · medium, Sonnet · medium, Opus · max, the stronger the brighter. «Календарь» becomes
 step 3. Asked: what on the site doubles (my pick — the booking button). Promised: both scenes in motion (MP4) with the left texts.
 
+**13. After the scenario (Roma, 2026-12-16, verbatim):** 1824, 14:13: «Этот экран прекрасный запланируем следующий?» (the second screen live).
+1827, 14:16: «Сейчас сначала выкате первые два экрана чтобы я их посмотреть а затем сделаешь вторые два экрана для анализа?» 1829, 14:18:
+«Вижу что первые два экрана уже на месте». Films of both scenes sent 14:30 (1831–1833: `logs/980-step1/routing.mp4` 30 s, `fork.mp4` 15 s) with
+my choices named (each model lights in its own way; step 2 has the scene left, the text right, as the page alternates; step 1's cards have no
+model line; «Визитка» changes before the eyes) and one question: what to fix, and is it the booking button that doubles.
+
+**The texts of both screens** (humanized; ru shown in the films, en not shown yet):
+- Step 1 ru — kicker «Шаг 1 · Маршрутизация и задачи»; title «Одно сообщение, несколько дел»; how «Пишите как думаете, обо всём сразу. Агент
+  сам разложит сообщение по делам: новое заведёт, старое найдёт и продолжит, законченное закроет, а правку сайта отдаст в разработку.»; get
+  «Не нужно помнить, где лежит какое дело, и открывать их по одному. Чат один, а история у каждого дела своя.»; example «из этого сообщения
+  вышло три дела: собеседование создано, визитка дополнена, кнопка на сайте ушла в разработку.»
+- Step 1 en — «Step 1 · Routing and matters»; «One message, several matters»; «Write the way you think, everything at once. The agent sorts the
+  message into matters: it opens a new one, finds and continues an old one, closes a finished one, and sends a change to the site into
+  development.»; «You don't have to remember where each matter lives or open them one by one. There is one chat, and every matter keeps its own
+  history.»; «this message turned into three matters: the interview is created, the business card is updated, the button on the site has gone
+  into development.»
+- Step 2 ru — «Шаг 2 · Оптимизация»; «Каждому делу своя модель»; «Перед работой агент смотрит, насколько дело сложное, и подбирает модель. О
+  встрече напомнит быстрая Haiku, письмо в типографию напишет Sonnet, страницу сайта соберёт Opus на максимальном усилии.»; «Лимит подписки
+  уходит туда, где сильная модель и правда нужна. Её имя видно на карточке, а поднять модель можно одним нажатием.»; «одно сообщение разошлось
+  на три модели: собеседование ведёт Haiku, визитку Sonnet, кнопку на сайте делает Opus.»
+- Step 2 en — «Step 2 · Optimisation»; «Each matter gets its own model»; «Before any work starts, the agent looks at how hard the matter is and
+  picks a model. Quick Haiku will remind you of the meeting, Sonnet will write to the printer, and Opus at maximum effort will build the
+  page.»; «Your plan's limit goes where a strong model is really needed. The card shows its name, and one tap raises it to a stronger one.»;
+  «one message went to three models: Haiku keeps the interview, Sonnet the business card, and Opus builds the button on the site.»
+- The phrase en — «Remind me about the interview with the waiter today at 4 pm. Also find out where our business card stands. And try making
+  the booking button on the site twice as big.»
+
+**The phone layout (390, not drawn yet) — my plan:** step 1, a box 350 × 664: the phone at 0.82 in the middle while typing, then it moves to
+the left edge (≈ 0.72) and all three callouts stand on its right, two lines each; put aside — 0.36 in the top-left corner, the pile to its right at
+the top (cards at 0.36, stepping right and down), the show below at full width (card ≈ 285 px, the title above, the check under it). Step 2: cards
+240 px, centres 122 / 175 / 228, each 36 px lower than the one before so every path line is seen; the models in one row under them.
+

@@ -10,55 +10,44 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-16 13:30 UTC, written at 58 % of the window)
+## Letter to my next session (2026-12-16 14:35 UTC, written at 60 % of the window)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He did /login to another Claude account — never comment.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment.
 
-**NOW (13:30 UTC) — 980, the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en), built with Roma in Telegram.**
-Read FIRST: the whole talk verbatim to 11:39 `pre-steps/2026-12-16-980-talk-verbatim.md` (his 1736: a new session gets the whole talk —
-the later messages 1751–1773 are quoted in `pre-steps/2026-12-16-980-projects-presentation-page.md` §8–9), the plan and progress
-`new-steps/980/980-main.md` §2a. The core tool `_tools/phone-film/` (1.5.0: the film in the phone, the neon swarm that calms 31→15→7→2→1,
-English scenario; `scripts/phone-film.mjs` stills / `--video` MP4; `scripts/phone-film.test.mjs` in prebuild). kub97 holds it as its
-OWN copy (the template's parts map does not count the tool's CSS/pictures — BACKLOG 980): every update = remove its `_tools/phone-film`,
-`tool:take -- phone-film`, `tool:own -- tool-phone-film`. kub97 builds, commits, tell-core, never deploys; I deploy
-(`node scripts/deploy-elements.mjs kub97`, background) and check live with Playwright (Chrome channel; a headless page runs ~7 fps).
-- DONE 13:31: kub97 d539edf live — /en film and swarm English (no Cyrillic, no errors), told Roma (link sent). Was: check
-  /en live (film words English, swarm English), tell Roma «живо» with the link.
-- **Second screen — Roma LIKES it, with edits (his 1779, 13:27, verbatim):** «Мне нравится Личный Штаб вишенка единственное что кнопки у
-  тебя содержат тексты с переносом это некрасиво можешь убрать эмоджи оставить только текст в одну линию. Ярлычки давай сделаем сносками
-  как в чертежах анимировано появляются линия от телефона и потом на этой линии появляются текст дальше будем в этом стиле оформлять
-  следующие экраны используй контрастные жёлтый цвет как в описании на первом экране». So: the HQ tabs — text only, one line, no emoji;
-  the labels become drawing-style callouts: a line grows from the phone, then the text appears on it, in the hero sub's yellow; this
-  callout style is the style of the next screens too. DONE 13:33: `logs/980-hero/screen2-mock.mjs` redone (tabs plain one line; SVG
-  callouts rgb(255,217,164) = the hero sub's colour: dot → leader → shelf → text, Pult at 0.3 s, HQ at 1.5 s; still + MP4 via
-  `screen2-mock.mp4`, `--still` for the picture only), sent (1783–1785), his «Продолжай» (1788, 13:36) = yes → kub97 task given 13:40 (ru+en words, callouts reusable, «lean on tokens»); WAITING its
-  tell-core → I deploy + check live. Fuel 13:36: the node's subscription 5 h 4 %, week 96 % used (reset 20.12 11:00); kub97 has none of its own. Words in §9.
-  On yes: `npm run task -- kub97 "Build process: …"` quoting him; ask him for two Russian screenshots (Pult + an HQ) or keep «Данные
-  примерные».
-- **14:10 — the second screen is LIVE** (kub97 40b654e, deploy ok:true 146 s; the first deploy of 3ab3d40 FAILED on an unclosed CSS block
-  while its wrapper said «exit 0» and I told him it was live — corrected in 1819; read `logs/deploy-state.json` results.ok, never the exit
-  code). Seen at 1440, 1280, 390, ru+en: snap none, the wheel lands exactly, the hero phone 85..754. Two small defects told to him (1821), they
-  ride in the next kub97 build: on desktop the callouts' dots hang ≈ 60 px above the phones (in the mock they sit ON the phone), the caption
-  under the stage goes under the right phone.
-- **NOW: the screens «Шаг 1» (routing and matters, Roma 1817) and «Шаг 2» (optimisation, 1822)** — his words and my scenario: the pre-step
-  §10–12. Sent 14:14 with the cards' picture; he saw the first two screens live (1829) and asked the next two «для анализа» (1827): drafts
-  to look at BEFORE any build. Written and working on the bench (NOT committed as released: tool.json still 1.5.0, `check:parts-map` wants
-  1.6.0): `_tools/phone-film/` types/motion.ts, routing.ts, fork.ts · client/chat-phone.tsx, routing.client.tsx (FilmRouting), routing-draw.ts,
-  fork.client.tsx (FilmFork), scene-clock.ts, scene.module.css; tests in `scripts/phone-film.test.mjs`. The bench over the live page:
-  `node logs/980-step1/bench.mjs routing|fork --stills <ms,…> | --video`; the scenario `logs/980-step1/scene.json` (build-scene.mjs, real 971
-  cards), the left texts `texts.json`. Open question to him: what on the site doubles (my pick — the booking button).
-  NEXT after his yes: the narrow layout (390 px), English scenario and texts, tool 1.6.0 (tool.json, README, parts map), prebuild, then ONE
-  task to kub97: both screens into fp203/fp204 (the calendar becomes step 3), the callouts' dots ON the phones and the caption of the second
-  screen; deploy; live check; the link.
-- **981 (Roma 1795, 1797: «в следующем обновлении ушло решение»)** — plan `new-steps/981/981-main.md`. DONE in code: 981-1…4 = eff1cf9f5
-  (whole prebuild RC=0, `logs/981-prebuild-2.log`), 981-6 = the commit after it (journal-since: `/login` is no start of work; its own
-  test ✓, negative control ✗, the whole prebuild NOT yet re-run with it). Lives only after the 1.3.44 core build: ask Roma first, prebuild
-  first. The last proof is his next /login: one card, one press. Until the build the OLD code runs: after a /login never trust «работа
-  началась» — look at the element's terminal (`npm run eyes -- http://localhost:24680/ru/architect/<id>/terminal`).
-- Open from earlier: his edits to the 15 voice texts (1749) → 17 covers by the 971 rule → the voice variants in hero.json/hero.en.json;
-  three bakery previews are my drawings (real shots from design.fractera.ai if he wants).
-- His standing rules today: a question/answer in one Telegram message, short, no message storm; ask before any core build; texts only
-  his idea, my words (humanizer); «ready» only after I saw it live.
+**NOW — 980, the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en), built with Roma in Telegram, screen by screen.**
+Read FIRST: `pre-steps/2026-12-16-980-projects-presentation-page.md` §9a–13 (his words verbatim, my scenario, the texts ru+en, the phone
+layout), then `new-steps/980/980-main.md` §2a; the talk before 11:39 — `pre-steps/2026-12-16-980-talk-verbatim.md`.
+- **LIVE (14:10): the first two screens** — kub97 40b654e. He: «Этот экран прекрасный» (1824), «Вижу что первые два экрана уже на месте» (1829).
+  Two small defects I named to him (1821), they ride in the next kub97 build: on desktop the callouts' dots hang ≈ 60 px above the phones (in
+  the approved mock they sit ON the phone), the caption under the stage goes under the right phone.
+- **WAITING FOR HIS ANSWER: the films of the next two screens**, sent 14:30 (1831–1833): «Шаг 1 · Маршрутизация и задачи» and «Шаг 2 ·
+  Оптимизация». He asked them «для анализа» (1827): nothing goes to the site before his «да». My question: what to fix, and is it the booking
+  button that doubles (the dictation lost the word). He may dictate the next screens meanwhile — keep his words verbatim in the pre-step.
+- **The code of both scenes is real, in the core's tool `_tools/phone-film/` 1.6.0** (committed here, pushed nowhere, kub97 still holds 1.5.0):
+  `FilmRouting` (client/routing.client.tsx + routing-draw.ts + chat-phone.tsx), `FilmFork` (client/fork.client.tsx), the pure rules
+  types/routing.ts, types/fork.ts, types/motion.ts, the clock client/scene-clock.ts, the look client/scene.module.css, the scenario
+  `scenarios/fractera-routing/routing.json` with its 4 webp; samples in `scripts/phone-film.test.mjs`. Only the desktop layout (`WIDE`,
+  `FORK_WIDE`); both components take `layout`.
+- **The bench (nothing of kub97 changes — the scenes over the live page):** `node logs/980-step1/bench.mjs routing|fork --stills <ms,ms>` or
+  `--video` (≈ 3 min and 1 min, in the background; two at once need two bundle folders — `bench-fork.mjs`); it reads `scene.json` (made by
+  `build-scene.mjs`: real 971 cards, covers `*.svg` by rule 2) and `texts.json`. After a change of the scenario copy it into the tool's folder.
+- **NEXT on his «да» (with his edits):** 1) the phone layout (a `layout` by the box's width, §13) — its stills at 390 to him first; 2) the English
+  scenario (`routing.en.json`: the snippets carry their titles) ; 3) tool version + maps (`build:tools-map`, then `build:parts-map`), prebuild;
+  4) ONE task to kub97: take the tool (remove its copy, `tool:take -- phone-film`, `tool:own -- tool-phone-film`), «Шаг 1» into the screen fp203,
+  «Шаг 2» into fp204 (scene left), the calendar becomes step 3 and the rest shift, the stage without its own `perspective`, the two defects
+  above, every CSS file parsed with postcss before the commit (✗ 3ab3d40: an unclosed block, a green prebuild, a failed deploy); 5) deploy, live
+  check in both languages (`node logs/980-hero/live-check.mjs ru|en <w> <h>`, one size a run), the link.
+- **Deploy truth:** `node scripts/deploy-elements.mjs kub97` in the background, then read `logs/deploy-state.json` → results.ok. ✗ 14:03: the
+  wrapper said «exit 0», the build had failed, I told him «выложен» and had to take it back (1819).
+- **A task's truth:** after a /login the running core says «работа началась» falsely and loses pasted tasks — look at the element's terminal
+  (`npm run eyes -- "http://localhost:24680/ru/architect/<id>/terminal" --wait 5000 --out logs/eyes/x.png`) until 981 is built.
+- **981 (Roma 1795, 1797: «подумай как это решить чтобы больше этих ошибок не было и в следующем обновлении ушло решение»)** — plan
+  `new-steps/981/981-main.md`; DONE in code (eff1cf9f5, cb6e19784), lives after the 1.3.44 core build (ask him first). Last proof: his next
+  /login gives one card, one press.
+- Open from earlier: his edits to the 15 voice texts (1749) → 17 covers by the 971 rule → the voice variants in hero.json/hero.en.json.
+- His rules today: a short answer in one message, no message storm; a message with files stays, others vanish; texts — his idea, my words
+  (humanizer); a mock shows only REAL screens; «ready» only after I saw it live; ask before any core build.
+- Fuel 13:51: the week 49 %, kub97 runs on the same subscription.
 
 **Waiting after the page (do not start before he says):**
 - **Fractera 1.3.44** — the core build here + the release: 284 commits 962–980 (the matter executor `lib/agent-kit/matter-run.cjs`

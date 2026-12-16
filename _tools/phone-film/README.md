@@ -11,12 +11,20 @@ a button, the Telegram Mini App with buttons, a list, a confirmation, a scrolled
 | `client/film-screen.tsx` | the screen at one moment: the feed anchored to the bottom, the field, the Mini App sheet |
 | `client/film-cards.tsx` | the voice note, a bubble, the dots, the buttons and every card kind |
 | `client/phone-film.module.css` | the look: the film's own roles `--film-*` (Telegram's dark chat by default) |
+| `types/routing.ts` · `client/routing.client.tsx` | the scene «one message, several matters» (`FilmRouting`): typed text, a marker, callouts, cards that fall like a deck and show what became of each |
+| `types/fork.ts` · `client/fork.client.tsx` | the scene «a model for every matter» (`FilmFork`): a track with points, cards that unroll over one another, the models lit like neon |
+| `types/motion.ts` · `client/scene-clock.ts` · `client/chat-phone.tsx` · `client/routing-draw.ts` · `client/scene.module.css` | the scenes' motions, clock, phone, layers and look |
 | `../../scripts/phone-film.mjs` | the stills: key frames per step, one moment (`--at`) or one card (`--card`), PNG, no model |
 
 Use: `<PhoneFilm scenario={film} />` in a client island over a static page. A scenario is data:
 `{ step: 2000, pause: 1000, zoom: 0.78, words: { close, placeholder }, scenes: [{ name, steps: [{ do: "voice", text }, { do: "dots" },
 { do: "card", id, card }, { do: "press", on: id | "miniapp", label }, …] } | { name, variants: [[…], […]] }] }` — a scene with
 variants plays its next variant on every loop. Every word and picture comes from the caller; a matter card without its cover is refused.
+
+Scenes (1.6.0): `<FilmRouting scenario={s} />` and `<FilmFork scenario={s} />` take ONE scenario — the phrase and its matters, each with its own
+words of the phrase, colour, step, outcome, card (`was` — the card before the phrase reached it; `grows` — a part of its cover that grows) and
+model. `checkRouting` names the first wrong thing. A scene starts from its beginning when it comes before the eyes, stands still while nobody
+looks, moves only transforms and opacities, and shows one clear moment to a person who asked for no motion. `at` freezes it.
 
 Build cost: nothing at runtime but React; no network, no model. The pictures (covers, maps, previews) are files drawn once.
 Caching: the scenario and its pictures are static files of the page that uses it.
