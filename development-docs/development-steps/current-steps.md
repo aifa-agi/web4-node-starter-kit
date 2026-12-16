@@ -59,6 +59,10 @@ Opus max — long reasoning and every build («cheaper in the end»); a build bo
   «continue» (02:4x, fresh conversation; its current-step.md holds Step 2 «landing») + the Duet material re-sent (queued).
   The router release is ready: `bash logs/970-release.sh` (custom v0.3.306, pin, push workbench, offer kub97) — at 06:00 UTC or after
   the landing's done, whichever is later; then `template taken custom kub97 v0.3.306`, deploy kub97, the live proof.
+  **Roma 1671 (02:35, awake): «Продолжай … до конца пока не сделаешь все задачи если останутся токены, то перепроверит у себя».**
+  → released at once: **custom v0.3.306 on GitHub, pinned 173aa8844, workbench pushed, offered to kub97 (19 paths, queued behind the
+  landing).** Its two reports (landing, take) → `template taken custom kub97 v0.3.306` → deploy kub97 → eyes 1440/390 → live router
+  proof → then re-check everything myself (his «перепроверит у себя»).
 - **980 material** (was «after 970»): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
   he asked to keep (`pre-steps/2026-12-16-980-…md`).
 - **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the
