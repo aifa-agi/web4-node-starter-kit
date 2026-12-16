@@ -56,6 +56,16 @@ born from a matter («не умею» → a tool) is Opus max, always (1628). By
 | 970-7 | «разбор маршрутизатора»: the week's table → one Opus pass → ≤3 edits with numbers → his card | core command + skill | one dry run on the first week |
 | 970-8 | a build task from a matter starts its element on Opus max; a low week asks, never cuts | core `task` + router | a test each |
 
+## 4a. Progress
+
+- **970-1 code done, 4f5cf298** (core): `matter-run.cjs` keeps each run's `modelUsage` → `result.tokens` {model: in, cw, cr, out, usd} plus
+  `kind` and `by` (person | router | default; a queued merge keeps the person's choice); `turn-usage.cjs` + `pulse.cjs` (turn-end) write the
+  face's turns to `logs/turns-<element>.jsonl` from the transcript (each API call once; the turn bounded by the person's prompt; no words
+  copied). Tests: `scripts/matter-run.test.mjs` 12/12 (a broken split → 2 fail), `scripts/turn-usage.test.mjs` 3/3 (no dedupe → all fail);
+  in the core prebuild. A real face turn of «Рома 2» read: 3 calls, cache written 47 387, cache read 121 033, output 1 117 — the answer is
+  ~1 % of what was moved. The face ledger is live now (hooks read the source); the matter half waits for the core restart (one build with
+  978-5).
+
 ## 5. Not in 970
 
 The main chat → «Личный Штаб» with a button is 974 (the core's side). The landing is 980. A second message store or a copy of the
