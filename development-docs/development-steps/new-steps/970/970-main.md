@@ -1,0 +1,59 @@
+# 970 — the router: every phrase finds its matter, every matter its model, and the choice learns from the architect's own actions
+
+Status: PLAN, waiting for Roma's yes (card). Nothing is built. The talk and every word of his: `pre-steps/2026-12-15-970-matter-router.md`
+(1303 … 1639). Order he set: 978 closes → 970 → 980 (the landing «Fractera and Claude Duet», like design.fractera.ai).
+
+## 1. His goal, in his words
+
+«маршрутизатор стал нашим самым сильным инструментом» (1634) · «идеальный результат дёшево» (1625) · «пользователь который начинает
+диалог попадает на маршрутизатор в итоге он получает дело из той или иной модели с той или иной степенью усилий» and «систему его
+эволюции … архитектора мог вызвать разбор, обратиться к Dashboard Logi вызовов модели» (1639). His three loves (1632): fast and cheap for a
+hint and a short talk · the middle one for texts · the maximum for long reasoning and builds, «потому что … всегда экономичнее». A build
+born from a matter («не умею» → a tool) is Opus max, always (1628). By contradiction (1634): a matter's talk may start on Haiku with
+«не нравится — подними модель» one tap away; the raise is recorded.
+
+## 2. What is there (read 2026-12-16, not guessed)
+
+- The element's face reads its bot (the official plugin, one poller): every phrase of the main feed reaches the face anyway — so the
+  face's own turn IS the router; no second model call per phrase (the plugin cannot be bypassed: channels are a research preview).
+- A matter's work runs in its own session: `runMatter` (template `lib/matters/dispatch.mjs`) → the core's `/api/agents/matter` →
+  `lib/agent-kit/matter-run.cjs` (Opus keeps its effort, Sonnet/Haiku run on medium — 840-4; no choice → `launch-model.txt`, sonnet).
+- The person's choice: the Mini App field sends model/effort with EVERY message (its default too) → `chat_messages.metadata`; a clock and
+  a press take the last one (`matterModel`). The gap: «Рома выбрал» and «по умолчанию» look the same.
+- The ledger: `logs/matters-<element>.jsonl` — model, effort, cost, turns, time, ok per run. Covers pick by the week's remainder (971-4).
+- Measured: the node's week 87 % used (resets 2026-12-20 11:00 UTC); a resumed run of a long matter ≈ $0.7–1.4 on ANY model, a fresh short
+  one cents → the hypothesis: the money is in what a run re-reads, not in the model (not proven: no token split in the ledger).
+- Claude Duet (its page, read 2026-12-16): Opus 5.5 by default, proactive work on the plan's limits — the place the router differs.
+
+## 3. The shape
+
+1. **Understanding is the model's, policy is data.** The face names the KIND of each part of a phrase: talk · hint · text · one
+   matter's plan · comparison/research · build/long planning. A table `routing.json` (the element's, edited only through 970-7) maps a
+   kind to a model and an effort. Starting table = his three loves; build/long planning = Opus max, never routed down.
+2. **The person's choice is sacred.** Marked `by: person` only when they touched the picker or pressed ⬆️; the router never changes it.
+3. **Three knobs, not one:** model · effort · context (a run starts from the matter's short summary + its last messages when the step
+   allows — 970-1 decides by numbers whether it pays).
+4. **His actions are the satisfaction** — no ratings: ✅ moved on / pressed «В работу» / closed · ✏️ «не то», a correction · ⬆️ raised
+   the model after an answer (the strongest) · ↩️ reopened or repeated · silence counts for nothing. The face stamps the matter's last
+   run in the same turn it reads the phrase.
+5. **Learning is rare, strong and approved:** a script builds the week's table (no model); «разбор маршрутизатора» — one Opus pass
+   reads it and proposes ≤3 edits of `routing.json`, each with its numbers; his yes or no in a card.
+6. **A low week never cuts silently:** below 20 % left the card asks.
+
+## 4. Substeps (each its commit, its proof; one template release where it can ride)
+
+| # | Result | Where | Proof |
+|---|---|---|---|
+| 970-1 | the ledger says where the money goes: per run input · cache write · cache read · output by model, plus `kind`, `by`, `rung`; a day of real runs | core `matter-run.cjs` (runtime module — a core restart, his yes) | a table of the day: face vs matter runs, resume vs fresh |
+| 970-2 | `by: person` kept apart from the default; `matterModel` returns who chose; a test: the choice survives a run, a clock, a repair, a restart | template field + `dispatch.mjs` | the test, red without the fix |
+| 970-3 | the router turn: the face splits a phrase into talk / existing matters / new ones, hands each part to its matter (`projects hand`, why `words`) with the model the table gives, answers «Рома, в сообщении два дела 👇» + a card per matter | template sealed instruction §2 + `projects hand` + `routing.json` | his 1303/1379/1442 phrases on a sandbox — expected answers written BEFORE the run; then live on «Рома 2» |
+| 970-4 | the card's ⬆️ «Поднять модель»: redoes the last answer one rung up, marks `by: person` and stamps ⬆️ | template card + door | press on the bench (390 px) and live |
+| 970-5 | the stamps ✅ ✏️ ⬆️ ↩️ into the ledger by the face's turn | template + core ledger | a week of real stamps |
+| 970-6 | the Pult page «Расход моделей»: kind of work · model · runs · price · % «не то» · % raised, by week | core Pult (mock to him first) | eyes 390 px, his look |
+| 970-7 | «разбор маршрутизатора»: the week's table → one Opus pass → ≤3 edits with numbers → his card | core command + skill | one dry run on the first week |
+| 970-8 | a build task from a matter starts its element on Opus max; a low week asks, never cuts | core `task` + router | a test each |
+
+## 5. Not in 970
+
+The main chat → «Личный Штаб» with a button is 974 (the core's side). The landing is 980. A second message store or a copy of the
+talk in the ledger: never — the ledger keeps ids, the words stay in the matter's chat (the one door).
