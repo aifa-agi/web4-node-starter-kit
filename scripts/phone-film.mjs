@@ -5,6 +5,7 @@
 //   node scripts/phone-film.mjs <scenario.json> [--out <dir>] [--loop <n>]          — a key frame per step: frame-01.png …
 //   node scripts/phone-film.mjs <scenario.json> --at <ms> [--loop <n>] [--out <dir>] — one moment
 //   node scripts/phone-film.mjs <scenario.json> --card <id> [--out <dir>]            — one card alone, without the phone (1733)
+//   node scripts/phone-film.mjs <services.json> --swarm [--at <ms>] [--out <dir>]     — the swarm of notification cards, 1440 × 1075
 // Pictures in the scenario are paths beside the scenario file (or addresses); they are inlined for the shot.
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync, existsSync } from "node:fs"
 import { tmpdir } from "node:os"
@@ -42,6 +43,8 @@ import PhoneFilm, { FilmCard } from ${JSON.stringify(join(ROOT, "_tools/phone-fi
 export { checkScenario, timelineOf, stepsOf } from ${JSON.stringify(join(ROOT, "_tools/phone-film/types/phone-film.ts"))}
 export const film = (scenario, at, loop) => renderToStaticMarkup(<PhoneFilm scenario={scenario} at={at} loop={loop} />)
 export const card = (data) => renderToStaticMarkup(<FilmCard card={data} />)
+import { FilmSwarm } from ${JSON.stringify(join(ROOT, "_tools/phone-film/client/film-swarm.client.tsx"))}
+export const swarm = (services, at) => renderToStaticMarkup(<FilmSwarm services={services} at={at} />)
 `)
 await build({ entryPoints: [entry], bundle: true, platform: "node", format: "esm", outfile: join(tmp, "film.mjs"), jsx: "automatic",
   loader: { ".module.css": "local-css" }, nodePaths: [join(ROOT, "node_modules")], logLevel: "error", banner: { js: "import { createRequire } from 'module'; const require = createRequire(import.meta.url);" } })
@@ -49,12 +52,16 @@ const mod = await import(pathToFileURL(join(tmp, "film.mjs")).href)
 const style = readFileSync(join(tmp, "film.css"), "utf8")
 rmSync(tmp, { recursive: true, force: true })
 
-const bad = mod.checkScenario(scenario)
+const isSwarm = args.includes("--swarm")
+const bad = isSwarm ? null : mod.checkScenario(scenario)
 if (bad) { console.error(`phone-film: ${bad}`); process.exit(1) }
 
 // the moments: one, one card, or a key frame per step — the end of a step, the middle of a press, a dissolve, an opening or a close
 const shots = []
-if (opt("card")) {
+if (isSwarm) {
+  const at = Number(opt("at") ?? 6000)
+  shots.push({ name: `swarm-${at}.png`, html: `<div style="position:relative;width:1440px;height:1075px;background:#14112b">${mod.swarm(scenario, at)}</div>`, wide: true })
+} else if (opt("card")) {
   const hit = mod.stepsOf(scenario, loop).find(({ step }) => step.do === "card" && step.id === opt("card"))
   if (!hit) { console.error(`phone-film: no card «${opt("card")}» in loop ${loop}`); process.exit(1) }
   shots.push({ name: `card-${opt("card")}.png`, html: mod.card(hit.step.card) })
@@ -72,7 +79,7 @@ const { chromium } = await import(pathToFileURL(join(ROOT, "node_modules/playwri
 let browser
 for (const o of [{}, { channel: "chrome" }]) { try { browser = await chromium.launch({ headless: true, ...o }); break } catch {} }
 if (!browser) { console.error("phone-film: no browser for the shots (npx playwright install chromium, or Chrome)"); process.exit(1) }
-const page = await browser.newPage({ viewport: { width: 420, height: 760 }, deviceScaleFactor: 3 })
+const page = await browser.newPage({ viewport: { width: isSwarm ? 1480 : 420, height: isSwarm ? 1120 : 760 }, deviceScaleFactor: isSwarm ? 1 : 3 })
 for (const s of shots) {
   await page.setContent(`<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:20px;background:#0b0d1a;display:inline-block}${style}</style><body>${s.html}`)
   await page.evaluate(async () => { await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))) })

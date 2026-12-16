@@ -9,6 +9,7 @@ import { FilmScreen } from "./film-screen"
 import css from "./phone-film.module.css"
 
 export type { FilmCard as FilmCardData, FilmScenario, FilmStep } from "../types/phone-film"
+export { FilmSwarm, type SwarmService, type SwarmSlot } from "./film-swarm.client"
 
 const TICK_MS = 50
 

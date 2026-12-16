@@ -11,6 +11,9 @@ const dir = mkdtempSync(join(tmpdir(), "phone-film-"))
 const src = readFileSync(new URL("../_tools/phone-film/types/phone-film.ts", import.meta.url), "utf8")
 writeFileSync(join(dir, "f.mjs"), ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
 const { checkScenario, stateAt, timelineOf, stepsOf } = await import(pathToFileURL(join(dir, "f.mjs")).href)
+const swarmSrc = readFileSync(new URL("../_tools/phone-film/types/swarm.ts", import.meta.url), "utf8")
+writeFileSync(join(dir, "s.mjs"), ts.transpileModule(swarmSrc, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
+const { swarmAt, HERO_SLOTS } = await import(pathToFileURL(join(dir, "s.mjs")).href)
 rmSync(dir, { recursive: true, force: true })
 
 let fails = 0
@@ -39,6 +42,13 @@ eq("a matter card without its cover is refused (980, Roma 1719)", checkScenario(
 eq("a dissolve of a card that never came is refused", checkScenario({ scenes: [{ name: "s", steps: [{ do: "dissolve", id: "z" }] }] }), "scene «s», step 1: no card «z» before it")
 eq("a press in a closed Mini App is refused", checkScenario({ scenes: [{ name: "s", steps: [{ do: "press", on: "miniapp", label: "Закрыть" }] }] }), "scene «s», step 1: a press in the Mini App while it is closed")
 eq("an unknown step is named", checkScenario({ scenes: [{ name: "s", steps: [{ do: "fly" }] }] }), "scene «s», step 1: unknown step «fly»")
+
+// the swarm (Roma 1690): the same still at the same moment; a faint zone never brighter than its 20 %; no matter twice at once
+const svc = Array.from({ length: 40 }, (_, n) => ({ name: `s${n}`, color: "#000", mark: "S", cards: Array.from({ length: 5 }, (_, c) => [`t${n}-${c}`, "c", "x", "1 ч"]) }))
+eq("the swarm is the same at the same moment", JSON.stringify(swarmAt(HERO_SLOTS, svc, 9000)) === JSON.stringify(swarmAt(HERO_SLOTS, svc, 9000)), true)
+eq("a faint card never passes its zone's 20 %", Math.max(...Array.from({ length: 60 }, (_, s) => swarmAt(HERO_SLOTS, svc, s * 777)).flat().filter((c) => HERO_SLOTS[c.slot].zone === "L").map((c) => c.opacity)) <= 0.2, true)
+const dup = Array.from({ length: 60 }, (_, s) => swarmAt(HERO_SLOTS, svc, s * 777).filter((c) => c.opacity > 0).map((c) => c.card[0])).filter((v) => new Set(v).size !== v.length).length
+eq("no matter shows twice at one moment (60 moments)", dup, 0)
 
 if (fails) { console.error(`phone-film: ${fails} miss(es)`); process.exit(1) }
 console.log("phone-film: all samples pass")
