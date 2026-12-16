@@ -237,5 +237,53 @@ await test('the limit\'s menu is a stop: noted for the Pult and said in the bot,
   assert.equal(sl.kindOf('rate_limit'), 'limit')
 })
 
+// ✗ 2026-12-16 13:37 (Roma 1795): the node's spare Enter after a paste pressed «Exit Claude Code» in the account question
+await test('981-1: a question of Claude Code on the lines stops the node\'s spare Enter; a plain prompt does not', () => {
+  for (const l of [WIDE, NARROW, TRUST, VALUE]) assert.equal(dialog.questionStands(l), true)
+  assert.equal(dialog.questionStands(['╭──────────╮', '│ > │', '╰──────────╯', '  ? for shortcuts']), false)
+  const src = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
+  assert.equal(/proc\.write\('\\r'\)/.test(src.replace(/async function spareEnter[\s\S]*?\n}\n/, '').replace(/function pressTrust[\s\S]*?\n}\n/, '')), false, 'every Enter of the node after a paste goes through spareEnter')
+  const gate = /async function spareEnter[\s\S]*?\n}\n/.exec(src)?.[0] ?? ''
+  assert.match(gate, /questionOnScreen\(liveScreen\(s\)\) \|\| dialog\.questionStands\(l\)/)
+})
+
+await test('981-2: a press that finds no session closes the dead card', async () => {
+  const r = root()
+  const a = await tq.ask(r, 'kub97', { kind: 'account', from: 'first@gmail.com', to: 'second@gmail.com', options: [] })
+  globalThis.__web4AnswerQuestion = async () => ({ ok: false, reason: 'no-session' })
+  assert.deepEqual(await tq.answer(r, a.id, 0), { ok: false, reason: 'no-session' })
+  assert.equal(asks.open(r).length, 0, 'the question left with its session — the card goes')
+  delete globalThis.__web4AnswerQuestion
+  rmSync(r, { recursive: true, force: true })
+})
+
+await test('981-3: one press on an account card answers every agent of that login standing on the same pair; another pair keeps its card', async () => {
+  const r = root()
+  const q = { kind: 'account', from: 'first@gmail.com', to: 'second@gmail.com', options: [] }
+  const a = await tq.ask(r, 'build', q)
+  await tq.ask(r, 'kub97', q)
+  await tq.ask(r, 'memory', q)
+  await tq.ask(r, 'cck60', { ...q, to: 'third@gmail.com' })
+  const pressed = []
+  globalThis.__web4AnswerQuestion = async (key, want) => { pressed.push([key, String(want)]); return key === 'memory' ? { ok: false, reason: 'cursor' } : { ok: true } }
+  assert.deepEqual(await tq.answer(r, a.id, 0), { ok: true })
+  assert.deepEqual(pressed.map((p) => p[0]).sort(), ['build', 'kub97', 'memory'])
+  assert.ok(pressed.every((p) => /Continue, and don't ask again/.test(p[1])))
+  assert.deepEqual(asks.open(r).map((x) => x.check).sort(), ['term:cck60', 'term:memory'], 'a failed press keeps its card; another pair is another answer')
+  assert.equal(move.consentFor(r, 'kub97', 'first@gmail.com', 'second@gmail.com'), true, 'the next agent to start meets the answer already given')
+  assert.equal(move.consentFor(r, 'kub97', 'first@gmail.com', 'third@gmail.com'), false)
+  delete globalThis.__web4AnswerQuestion
+  rmSync(r, { recursive: true, force: true })
+})
+
+// ✗ 2026-12-16 13:42:23: the kept answer met a dialog still being drawn («no-option») — a card flew, the node answered it 6 s later
+await test('981-4: with the person\'s answer kept, a failed press is tried again before any card', () => {
+  const src = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
+  const at = src.indexOf("const r = await dialog.choose(s, /^Continue, and don't ask again/)")
+  const body = src.slice(at, src.indexOf("await questions().ask(process.cwd(), s.service, { kind: 'account'", at))
+  assert.match(body, /const retry = !r\.ok && \(s\.accountTries \?\? 0\) < 2/)
+  assert.match(body, /if \(retry\) \{[\s\S]*s\.questionKey = null[\s\S]*setTimeout\(\(\) => \{ void seeQuestion\(s\)[\s\S]*return\n/)
+})
+
 rmSync(home, { recursive: true, force: true })
 console.log(`terminal-question: ${passed} passed${process.exitCode ? ' — FAILED' : ''}`)

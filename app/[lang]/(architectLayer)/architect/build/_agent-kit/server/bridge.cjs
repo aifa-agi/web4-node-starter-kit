@@ -520,6 +520,9 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
     if (born.channel && mode !== 'work' && !replaced && born.endReason !== 'channel-failed' && born.endReason !== 'channel-heal') health.writeState(process.cwd(), element, { state: 'asleep', service, why: born.endReason ?? 'exited' })
     // 639: «выключить?» и «ждёт ответа в терминале» этой сессии потеряли смысл — исчезают через 30 с
     telegram.sessionEnded(service)
+    // 981-2 (✗ 2026-12-16 13:37: Roma pressed «Продолжить» on the card of a session that had already quit — «агент выключен»): the
+    // question of Claude Code left with its session, its card goes too; a session that replaced this one keeps its own card
+    if (!replaced) void questions().gone(process.cwd(), service).catch(() => {})
     startQueuedPass(element)
   })
   // 946-2: a message of the person waiting in the queue of a busy session gets one line of the node (not behind a wall: its transcript is
@@ -757,8 +760,18 @@ async function seeQuestion(s, busy = false) {
     // ✗ 2026-12-11 02:26: a conversation STARTED as A, moved to B, asked again on C as «A → C» — the person's answer names where it goes (C)
     if (moves().consentFor(process.cwd(), id, q.from, q.to) || moves().consentTo(process.cwd(), id, q.to)) {
       const r = await dialog.choose(s, /^Continue, and don't ask again/)
-      console.log(`[claude] ${id}: ${r.ok ? `the conversation goes on under ${q.to} — the person's answer in the switch form` : `the account question could not be answered (${r.reason}) — the person is asked`}`)
-      if (r.ok) return
+      // 981-4 (✗ 2026-12-16 13:42:23: «no-option» — the dialog was still being drawn; a card flew to Telegram and the node answered
+      // 6 s later): with the person's answer kept, a failed press is tried again on a fresh look, twice, before a card is ever sent
+      const retry = !r.ok && (s.accountTries ?? 0) < 2
+      console.log(`[claude] ${id}: ${r.ok ? `the conversation goes on under ${q.to} — the person's answer in the switch form` : `the account question could not be answered (${r.reason}) — ${retry ? 'tried again in 1.5 s' : 'the person is asked'}`}`)
+      if (r.ok) { s.accountTries = 0; return }
+      if (retry) {
+        s.accountTries = (s.accountTries ?? 0) + 1
+        s.questionKey = null
+        const t = setTimeout(() => { void seeQuestion(s).catch(() => {}) }, 1500)
+        t.unref?.()
+        return
+      }
     }
     await questions().ask(process.cwd(), s.service, { kind: 'account', from: q.from, to: q.to, options: q.options.map((x) => x.text) })
     return
@@ -1006,6 +1019,23 @@ function watchTerm(s, element, at, about, within) {
   t.unref?.()
 }
 
+/**
+ * 981-1 (✗ 2026-12-16 13:37, Roma 1795: «Каждый раз вижу такую ерунду»): after a /login the node pasted a task into an idle session; its
+ * submit made Claude Code ask «This session belongs to another account» with the cursor on «Exit Claude Code», and the node's spare Enter
+ * (409-3) pressed it — the agent quit, its card answered «агент выключен». Every Enter the node types after a paste comes through here:
+ * never while a question of Claude Code stands on the screen — that question is the person's card or the node's own road (seeQuestion).
+ */
+async function spareEnter(s, why) {
+  if (session.current(s.service) !== s) return false
+  const l = await dialog.lines(s).catch(() => [])
+  if (session.current(s.service) !== s) return false
+  if (questionOnScreen(liveScreen(s)) || dialog.questionStands(l)) {
+    console.log(`[agents/wake] ${s.service}: Enter (${why}) not typed — a question of Claude Code stands on the screen`)
+    return false
+  }
+  try { s.proc.write('\r'); return true } catch { return false }
+}
+
 function pasteWhenReady(s, text, { quietMs = 3000, maxMs = 120_000, ready = null, busy = null, maxBusyMs = 30 * 60_000 } = {}) {
   return new Promise((resolve) => {
     const t0 = Date.now()
@@ -1042,7 +1072,7 @@ function pasteWhenReady(s, text, { quietMs = 3000, maxMs = 120_000, ready = null
         s.proc.write(`\x1b[200~${text}\x1b[201~`)
         // 409-3: один Enter через 400 мс терялся у сессии с каналом Telegram (экран владельца: задача стоит во вводе, не
         // отправлена). Повтор безопасен: пустой Enter в Claude Code ничего не делает.
-        for (const ms of [400, 2500, 6000]) setTimeout(() => { if (session.current(s.service) === s) s.proc.write('\r') }, ms)
+        for (const ms of [400, 2500, 6000]) setTimeout(() => { void spareEnter(s, 'paste') }, ms)
         resolve(true)
       }
     }, 500)
@@ -1180,7 +1210,7 @@ function sessionCommand(service, { action, model, effort, ultracode = false, con
       const typedAt = Date.now()
       live.proc.write('\x1b[200~/clear\x1b[201~')
       if (modes.modeOfKey(service) !== 'work') watchNewConversation(service, live, element, home, before)
-      for (const ms of [400, 2500]) setTimeout(() => { if (session.current(service) === live) live.proc.write('\r') }, ms)
+      for (const ms of [400, 2500]) setTimeout(() => { void spareEnter(live, 'clear') }, ms)
       console.log(`[agents/session] ${service}: /clear — контекст очищен${pending.cont ? '' : ' (без письма: новую сессию разбудят слова человека)'}`)
       // 700-3: the same process, a clean window — and the node wakes it with its letter (no question on the screen, or nothing is typed).
       // 728: only into the conversation born after /clear. ✗ 2026-11-11 18:21: a fixed 5 s pause pasted the letter into the OLD

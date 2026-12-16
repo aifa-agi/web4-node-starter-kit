@@ -35,6 +35,14 @@ OWN copy (the template's parts map does not count the tool's CSS/pictures — BA
   tell-core → I deploy + check live. Fuel 13:36: the node's subscription 5 h 4 %, week 96 % used (reset 20.12 11:00); kub97 has none of its own. Words in §9.
   On yes: `npm run task -- kub97 "Build process: …"` quoting him; ask him for two Russian screenshots (Pult + an HQ) or keep «Данные
   примерные».
+- **13:53 — kub97 WORKS on ONE consolidated task** (seen in its terminal by eyes; the two earlier texts never ran): A the hero phone 200 px
+  up (1811; 12 px under the header), B no scroll snapping (1809; proven: wheel 2250 → 2000, off → 2250; `StageMotion` sets «y proximity»),
+  C the second screen with its REAL «Проекты» app + yellow callouts. Next: its tell-core → deploy → check live (1440, 390, ru, en, the
+  five wheel steps) → the link to Roma («Очень жду», 1812). Fuel: the week 49 % (13:51, the new account).
+- **981 (Roma 1795, 1797: «подумай как это решить … в следующем обновлении ушло решение»)** — plan `new-steps/981/981-main.md`: the
+  node's spare Enter pressed «Exit Claude Code» in the account question after his /login (kub97 died 13:37, a dead card). Code + tests
+  written (terminal-question 18 ✓, negative control ✗ on the old bridge), kit copied to all 13 groups; the whole prebuild →
+  `logs/981-prebuild.log` (read its RC line), then commit; rides in the 1.3.44 core build (ask him first). kub97 task re-given 13:42.
 - Open from earlier: his edits to the 15 voice texts (1749) → 17 covers by the 971 rule → the voice variants in hero.json/hero.en.json;
   three bakery previews are my drawings (real shots from design.fractera.ai if he wants).
 - His standing rules today: a question/answer in one Telegram message, short, no message storm; ask before any core build; texts only
@@ -51,6 +59,9 @@ OWN copy (the template's parts map does not count the tool's CSS/pictures — BA
   970-7 the weekly review, 970-8 a build on Opus max / a low week asks. His Telegram phrase in «Рома 2»'s bot = the router's last plane.
 - **Backlog:** the Mini App's languages (his 1685) — recorded in `development-docs/BACKLOG.md`, not now.
 
+**16 Dec 13:44 (1806, «ты второй телефончик … выдумал? Ай-ай-ай безобразие»):** my screen-2 mock drew an INVENTED Personal HQ (dark, tabs
+Вишенка/Анна/Семья) and a sentence about tabs that do not exist; «Данные примерные» does not cover a made-up interface. A mock shows only
+REAL screens (real markup or a real screenshot), sample data only in the data. kub97 corrected 13:45 before it built.
 **Night lessons (2026-12-16):** «ты рому этой ночью уже не трожь» was about HIM sleeping, not «Рома 2» — I stopped the work and he was
 upset (1661): when a word can name him or an element, the one that stops work is the wrong reading — keep working, ask nothing. He was
 upset that the router was not finished when he gave the landing (1663): say plainly what is NOT finished before taking a new task.
