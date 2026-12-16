@@ -10,28 +10,27 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-16 ~10:15 UTC, by me for myself before a reset Roma asked for)
+## Letter to my next session (2026-12-16 13:30 UTC, written at 58 % of the window)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He did /login to another Claude account — never comment.
 
-**NOW — 980 hero LIVE on kub97 (12:20 UTC, link sent). Open: Roma's edits to the 15 voice texts (1749) → 17 covers → the 15 variants;
-the template parts-map fix (BACKLOG 980); his word on the page — see `new-steps/980/980-main.md` §2a.** The whole talk verbatim (his 1736):
-`pre-steps/2026-12-16-980-talk-verbatim.md`; the agreed spec: `pre-steps/2026-12-16-980-projects-presentation-page.md` §1–7; mocks and
-scripts: `logs/980-hero/` (mock.mjs swarm, phone.mjs, frames.mjs real 971 cards with covers, reminder.mjs + map.svg). On his yes: 980-1
-(the card kit as a core tool `_tools/phone-film/`), load the interface skills first.
-
-**NOW — a LONG DISCUSSION with Roma about the REDESIGN of the landing** (his 1683, 1685: «прежде проработать с тобой дефекты страницы
-которые ты создал … приступаем к продолжительным дискуссии по поводу редизайна страницы. Сбрасывай контекст и мы начнём диалог»).
-It is a TALK: no card, no plan to approve, no build until he asks (9 Dec lesson below). Listen, say back his shapes, give my leaning,
-one question at a time. The page: https://kub97.throughsongs.com/ru (and /en) — the home page of «Рома 2» (kub97), built at night by
-kub97's agent from its study `study/2026-12-16-design-fractera-ai/notes.md` (13 screens of design.fractera.ai, 1440 + 390 shots,
-tokens, motion). Commits in kub97: e2725d7 (landing), eb1c1c0 (fixes). The material: `pre-steps/2026-12-16-980-…md` (Duet facts, his
-thesis, honesty where Duet is stronger). Defects I KNOW: the phone screens show the Mini App in ENGLISH on /ru (kub97 refused to fake
-them — needs two Russian screenshots from him); the film and motion were copied from code, never watched live; «fractera.ai» in the
-hero became a text link on its own line (a workaround). Fixed at night (live 03:04): the «Карта» section contrast/order, image widths,
-the third hero button. Any change is kub97's work: `npm run task -- kub97 "Build process: …"` with his words; then I deploy
-(`node scripts/deploy-elements.mjs kub97`, background) and look with my own eyes (Playwright: scroll to the place — a full-page shot
-does not load lazy images; Chrome's capture repeats past 16k px).
+**NOW (13:30 UTC) — 980, the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en), built with Roma in Telegram.**
+Read FIRST: the whole talk verbatim to 11:39 `pre-steps/2026-12-16-980-talk-verbatim.md` (his 1736: a new session gets the whole talk —
+the later messages 1751–1773 are quoted in `pre-steps/2026-12-16-980-projects-presentation-page.md` §8–9), the plan and progress
+`new-steps/980/980-main.md` §2a. The core tool `_tools/phone-film/` (1.5.0: the film in the phone, the neon swarm that calms 31→15→7→2→1,
+English scenario; `scripts/phone-film.mjs` stills / `--video` MP4; `scripts/phone-film.test.mjs` in prebuild). kub97 holds it as its
+OWN copy (the template's parts map does not count the tool's CSS/pictures — BACKLOG 980): every update = remove its `_tools/phone-film`,
+`tool:take -- phone-film`, `tool:own -- tool-phone-film`. kub97 builds, commits, tell-core, never deploys; I deploy
+(`node scripts/deploy-elements.mjs kub97`, background) and check live with Playwright (Chrome channel; a headless page runs ~7 fps).
+- In flight at 13:30: the deploy of kub97 d539edf (English film + swarm on /en, tool 1.5.0 incl. the 1.4.1 real-time fix). Next: check
+  /en live (film words English, swarm English), tell Roma «живо» with the link.
+- **Second screen — proposed, waiting for Roma's yes** (his 1770): mock `logs/980-hero/screen2-mock.png`, words in §9 of the pre-step.
+  On yes: `npm run task -- kub97 "Build process: …"` quoting him; ask him for two Russian screenshots (Pult + an HQ) or keep «Данные
+  примерные».
+- Open from earlier: his edits to the 15 voice texts (1749) → 17 covers by the 971 rule → the voice variants in hero.json/hero.en.json;
+  three bakery previews are my drawings (real shots from design.fractera.ai if he wants).
+- His standing rules today: a question/answer in one Telegram message, short, no message storm; ask before any core build; texts only
+  his idea, my words (humanizer); «ready» only after I saw it live.
 
 **Waiting after the page (do not start before he says):**
 - **Fractera 1.3.44** — the core build here + the release: 284 commits 962–980 (the matter executor `lib/agent-kit/matter-run.cjs`
