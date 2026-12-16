@@ -8,11 +8,11 @@
   "time": "10:24"
  },
  "placeholder": "Message",
- "phrase": "Remind me today at 4 pm about the interview with the waiter. Also find out where we are with our business card. And try making the booking button on the site twice as big.",
+ "phrase": "Remind me tomorrow at 11 am about the interview with the waiter. Also find out where we are with our business card. And try making the booking button on the site twice as big.",
  "matters": [
   {
    "color": "#ffd65c",
-   "words": "Remind me today at 4 pm about the interview with the waiter.",
+   "words": "Remind me tomorrow at 11 am about the interview with the waiter.",
    "title": "Matter 1",
    "topic": "interview",
    "stage": "Step 1 of 1",
@@ -25,7 +25,7 @@
     "kind": "matter",
     "path": "💼 Business › Staff and HR",
     "created": "📅 Created 16.12.26 · steps 1",
-    "gist": "Today at 4 pm. I’ll remind you 15 minutes before, with questions.",
+    "gist": "Tomorrow at 11 am. I’ll remind you 15 minutes before, with questions.",
     "picture": "waiter.en.webp",
     "buttons": [
      "💬 To Projects"

@@ -76,6 +76,14 @@ export function useSceneScale(box: Box, { w, h, grow }: Room) {
 /** The room a scene keeps before its first draw (no jump of the page under it): its two measures for the CSS of `.scene`. */
 export const roomOf = (wide: Room, narrow: Room, now: Room) => ({ "--scene-wide": `${wide.w} / ${wide.h}`, "--scene-narrow": `${narrow.w} / ${narrow.h}`, maxWidth: now.w * now.grow })
 
+export type SceneLayer = (HTMLElement & SVGElement) | null
+/** One layer moved and lit: only its transform and opacity, nothing that re-lays the page. */
+export const put = (el: SceneLayer, transform: string | null, opacity?: number) => {
+  if (!el) return
+  if (transform !== null) el.style.transform = transform
+  if (opacity !== undefined) el.style.opacity = String(Math.round(opacity * 1000) / 1000)
+}
+
 /** The scene's layers by their names (`data-p`), looked up once. */
 export function layersOf(root: HTMLElement | null) {
   const map = new Map<string, HTMLElement & SVGElement>()

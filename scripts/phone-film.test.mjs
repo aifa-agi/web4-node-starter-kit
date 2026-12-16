@@ -15,12 +15,13 @@ const swarmSrc = readFileSync(new URL("../_tools/phone-film/types/swarm.ts", imp
 writeFileSync(join(dir, "s.mjs"), ts.transpileModule(swarmSrc, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
 const { swarmAt, HERO_SLOTS, levelAt, IGNITIONS, swarmKeyframes, litIn, CALM_AFTER } = await import(pathToFileURL(join(dir, "s.mjs")).href)
 // the scenes «one message, several matters» and «a model for every matter» (Roma 1817, 1822): their modules import one another
-for (const name of ["motion", "swarm", "routing", "fork"]) {
+for (const name of ["motion", "swarm", "routing", "fork", "plan"]) {
   const code = ts.transpileModule(readFileSync(new URL(`../_tools/phone-film/types/${name}.ts`, import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
   writeFileSync(join(dir, `${name}.mjs`), code.replace(/from "\.\/([a-z-]+)"/g, 'from "./$1.mjs"'))
 }
 const { checkRouting, piecesOf, typedCount, beatsOf, routingAt, WIDE, NARROW } = await import(pathToFileURL(join(dir, "routing.mjs")).href)
 const { forkAt, forkBeats, pointOf, neon, FORK_WIDE, FORK_NARROW } = await import(pathToFileURL(join(dir, "fork.mjs")).href)
+const { checkPlan, planAt, planBeats, tapeOf, timeOf, PLAN_WIDE, PLAN_NARROW } = await import(pathToFileURL(join(dir, "plan.mjs")).href)
 rmSync(dir, { recursive: true, force: true })
 
 let fails = 0
@@ -118,6 +119,34 @@ eq("a matter's way ends at its own place there too", [0, 1, 2].map((i) => { cons
 const ex = ["", ".en"].map((l) => JSON.parse(readFileSync(new URL(`../_tools/phone-film/scenarios/fractera-routing/routing${l}.json`, import.meta.url), "utf8")))
 eq("both languages of the example pass", ex.map(checkRouting), [null, null])
 eq("they tell the same matters", ex.map((e) => JSON.stringify(e.matters.map((m) => [m.color, m.steps, m.model?.name, Boolean(m.was), Boolean(m.grows)]))).every((x, _, a) => x === a[0]), true)
+
+// ── the plan: every matter has its own time (Roma 1836, 1840) ──
+const plans = ["", ".en"].map((l) => JSON.parse(readFileSync(new URL(`../_tools/phone-film/scenarios/fractera-plan/plan${l}.json`, import.meta.url), "utf8")))
+const [plan] = plans
+const P = planBeats(plan)
+const pl = (t, L) => planAt(plan, t, L)
+eq("both languages of the plan pass", plans.map(checkPlan), [null, null])
+eq("they plan the same days and dots", plans.map((e) => JSON.stringify([e.hours, e.now, e.till, e.lanes.map((m) => [m.color, m.from, m.to, m.dots, m.hero?.dot]), e.fresh.dots.map((d) => d.at)])).every((x, _, a) => x === a[0]), true)
+eq("a task at a dot that is not there is refused", checkPlan({ ...plan, lanes: [{ ...plan.lanes[0], hero: { ...plan.lanes[0].hero, dot: 9 } }] }), `«${plan.lanes[0].name}»: its task stands at a dot it does not have`)
+eq("a tape that runs to a nameless day is refused", checkPlan({ ...plan, till: [7, 10] }), "the tape runs to a day that has no name")
+eq("a new matter needs both its dots", checkPlan({ ...plan, fresh: { ...plan.fresh, dots: plan.fresh.dots.slice(0, 1) } }), "the new matter has two dots: made, and its hour")
+eq("the tape and the clock say the same moment, the night is folded", [[0, 10.5], [1, 10.75], [2, 19]].map((m) => timeOf(plan, PLAN_WIDE, tapeOf(plan, PLAN_WIDE, m)).map((x) => Math.round(x * 100) / 100)), [[0, 10.5], [1, 10.75], [2, 19]])
+eq("from the evening to the morning — only the night's few px", tapeOf(plan, PLAN_WIDE, [1, plan.hours[0]]) - tapeOf(plan, PLAN_WIDE, [0, plan.hours[1]]), PLAN_WIDE.night)
+eq("fifteen matters fly down from above and stop at the first one", [plan.lanes.length, Math.round(pl(P.reel).scroll), Math.round(pl(P.flash[0]).scroll)], [15, -15 * PLAN_WIDE.row, 0])
+eq("the matter begun before and the last but one seen flash", P.heroes, [0, PLAN_WIDE.seen - 2])
+eq("both names are big together, then both are as they were", [pl(P.flash[1] + 900).lanes, pl(P.dots).lanes].map((l) => P.heroes.map((i) => Math.round(l[i].big))), [[1, 1], [0, 0]])
+eq("the dots come after the names, today's tasks after the dots", [pl(P.dots).lanes[0].dots[0] <= 0, pl(P.calls).lanes[0].dots.every((d) => Math.round(d) === 1), pl(P.calls).calls, pl(P.off - 10).calls], [true, true, [0, 0], [1, 1]])
+eq("everything goes one row lower, and a placeholder keeps the free row", [pl(P.down).shift, pl(P.holder).shift > PLAN_WIDE.row * 0.8, pl(P.strip - 10).holder.o, pl(P.strip + 400).holder.o], [0, true, 1, 0])
+const [made, hour] = plan.fresh.dots.map((d) => d.at)
+eq("the new strip goes through the night: made today, its hour tomorrow", [made[0], hour[0], tapeOf(plan, PLAN_WIDE, made) > tapeOf(plan, PLAN_WIDE, [0, plan.now])], [0, 1, true])
+eq("time stands while the canvas is told, then runs to the hour", [pl(P.quiet).time, pl(P.hit).time].map((x) => x.map((y) => Math.round(y * 100) / 100)), [[0, plan.now], plan.till])
+eq("the agent writes only when the line has come to the dot", [pl(P.hit).message <= 0, Math.round(pl(P.hit + 1000).message)], [true, 1])
+for (const [name, L] of [["wide", PLAN_WIDE], ["narrow", PLAN_NARROW]]) {
+  const x0 = tapeOf(plan, L, [0, plan.now])
+  const dots = [...P.heroes.map((i) => plan.lanes[i].dots[plan.lanes[i].hero.dot]), made, hour].map((m) => tapeOf(plan, L, m) - x0 + L.line)
+  eq(`${name}: every callout and the new matter's hour are inside the scene`, dots.every((x, k) => { const c = L.calls[k]; return x > 8 && x < L.w - 12 && [x + c.dx, x + c.dx + c.length].every((e) => e >= 0 && e <= L.w) }), true)
+  eq(`${name}: the rows seen fit the canvas`, L.canvas.y + L.canvas.pad + L.seen * L.row - 12 <= L.h + 1, true)
+}
 
 if (fails) { console.error(`phone-film: ${fails} miss(es)`); process.exit(1) }
 console.log("phone-film: all samples pass")

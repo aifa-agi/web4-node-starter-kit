@@ -13,6 +13,7 @@ a button, the Telegram Mini App with buttons, a list, a confirmation, a scrolled
 | `client/phone-film.module.css` | the look: the film's own roles `--film-*` (Telegram's dark chat by default) |
 | `types/routing.ts` · `client/routing.client.tsx` | the scene «one message, several matters» (`FilmRouting`): typed text, a marker, callouts, cards that fall like a deck and show what became of each |
 | `types/fork.ts` · `client/fork.client.tsx` | the scene «a model for every matter» (`FilmFork`): a track with points, cards that unroll over one another, the models lit like neon |
+| `types/plan.ts` · `client/plan.client.tsx` · `client/plan-draw.ts` · `client/plan.module.css` | the scene «every matter has its own time» (`FilmPlan`): a scale of days over a canvas of matters, a line «now» that stands while the tape runs |
 | `types/motion.ts` · `client/scene-clock.ts` · `client/chat-phone.tsx` · `client/routing-draw.ts` · `client/scene.module.css` | the scenes' motions, clock, phone, layers and look |
 | `../../scripts/phone-film.mjs` | the stills: key frames per step, one moment (`--at`) or one card (`--card`), PNG, no model |
 
@@ -28,6 +29,12 @@ looks, moves only transforms and opacities, and shows one clear moment to a pers
 Its room decides the layout: under 480 px the narrow one (350 × 640, up to 1.15 of it), else the wide one (590 × 656); the parent gives the
 width and needs no height, and no `perspective` of its own. Gists of one length keep the cards of the fork equal. Both languages of the
 example: `scenarios/fractera-routing/routing.json`, `routing.en.json` (a snippet's picture carries its title, so the pictures go in pairs).
+
+The plan (1.8.0): `<FilmPlan scenario={plan} />` takes `{ days, hours: [9, 20], now, till, lanes, fresh, message, twelve? }` — a moment is
+`[day, hour]` (0 — today, −3 — three days ago), the night between the hours drawn is folded into a narrow band. A lane with `hero` is a matter
+of this message: its name flashes with `since`, a callout tells its task at `dot`; give the first lane and the last but one SEEN (the 7th of
+8). `fresh` is the new matter: two dots, made and its hour; `message` — the card that falls out of the line when the tape reaches it.
+`checkPlan` names the first wrong thing. Example in both languages: `scenarios/fractera-plan/plan.json`, `plan.en.json`.
 
 Build cost: nothing at runtime but React; no network, no model. The pictures (covers, maps, previews) are files drawn once.
 Caching: the scenario and its pictures are static files of the page that uses it.

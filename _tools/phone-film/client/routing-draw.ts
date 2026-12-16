@@ -3,16 +3,11 @@
 import { back, clamp, mix, out, run } from "../types/motion"
 import { routingAt, type Piece, type RoutingLayout, type RoutingScenario } from "../types/routing"
 import { keyOf } from "./chat-phone"
+import { put, type SceneLayer } from "./scene-clock"
 
-type Layer = (name: string) => (HTMLElement & SVGElement) | null
+type Layer = (name: string) => SceneLayer
 const INK = "#1a1230"
 const KEYBOARD = 214
-
-const put = (el: (HTMLElement & SVGElement) | null, transform: string | null, opacity?: number) => {
-  if (!el) return
-  if (transform !== null) el.style.transform = transform
-  if (opacity !== undefined) el.style.opacity = String(Math.round(opacity * 1000) / 1000)
-}
 
 /** Where a callout takes hold of a matter's words: the end of the line nearest to their middle, among the lines that reach out far enough. */
 function edgeOf(words: NodeListOf<HTMLElement>, side: "left" | "right", frame: DOMRect, k: number) {
