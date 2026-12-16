@@ -10,21 +10,19 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-16 16:00 UTC, written at 79 % of the window)
+## Letter to my next session (2026-12-16 16:36 UTC)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment.
 
-**NOW — 980, the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en): THE WHOLE PAGE IS BEING BUILT by kub97's agent since 15:52.**
-Roma told every screen today and closed it himself (1876, 15:47): «На этом всё после выполнения завершающего шага приступает к сборке» — the go for the build
-AND for putting it live; nothing more to ask him. Read: `pre-steps/2026-12-16-980-projects-presentation-page.md` §10–19 (his words verbatim, my decisions),
-`logs/980-step5/task-kub97.txt` (the whole task, ten items: the order of the page, the words ru+en, the numbers).
-- **FIRST ACTION:** wait for kub97's report (⟦node · from element kub97⟧ or `npm run state -- kub97`; its commit after 40b654e). It has items 1–3 and 6–10 and works
-  (15:57, seen); the missing end of 3 with 4 and 5 (`logs/980-step5/task-missing.txt`, 4,644 letters) was QUEUED at 15:56 — its queue holds ONE task: send nothing
-  else until it says it got them (look: `npm run eyes -- "http://localhost:24680/ru/architect/kub97/terminal" --wait 5000 --out logs/eyes/x.png`).
-- **THEN:** `node scripts/deploy-elements.mjs kub97` in the background → READ `logs/deploy-state.json` → results.ok (✗ 14:03: «exit 0» over a failed build, I told
-  him «выложен» and took it back, 1819) → look live in both languages at 1440 and 390, screen by screen against the stills and mocks below (two moments of every
-  scene, nothing overlaps, the sky flows without a seam, no horizontal scroll, the console) → what is wrong goes back to kub97 in ONE list → deploy again →
-  the link to Roma with one or two pictures. Never «готово» before I saw it live.
+**NOW — 980, the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en) IS LIVE since 16:25** (kub97 03ee31d, deploy ok, builtAt 16:23:18).
+His go for the build and for putting it live — 1876; his words verbatim and my decisions — `pre-steps/2026-12-16-980-projects-presentation-page.md` §10–20.
+- **Seen live:** 86 of 86 approved strings in both languages and in the twins, no width over the screen at 360–1920, every border of the sky ≤ 4.2 of 255, every ru and
+  en screen at 1440, the four scenes and the beach on a phone in ru. Told to him with two pictures (1891–1893). Not changed: the Pult and the projects menu
+  inside the pictures are English on the ru page (two Russian screenshots are missing).
+- **WAITING: the card 1e3320d1** (16:33) — my say-back of his Telegram 1884 (search words, the Duet comparison in the meta, the English files for machines; §20) and
+  «Начинаю?». His yes → that work, by kub97's agent, on this very page; a change → his words first. Nothing of it is started.
+- **The checks, kept for the next build:** `logs/980-step5/live-check.mjs words|shape`, `seam-look.mjs <base> <lang> <width>`, `live-scenes.mjs`, all pictures —
+  `live-pictures.sh` in the background (two windows at once: eleven starve the pictures). kub97's draft answers on port 3999 while it works — look there BEFORE its commit.
 - **What it must look like:** stills `logs/980-step1/still/`, `logs/980-step3/still/`, `logs/980-step4/still/`; films `logs/980-step1/{routing,fork}.mp4`,
   `logs/980-step3/plan.mp4`, `logs/980-step4/anatomy.mp4`; mocks `logs/980-step5/{map-chat,duet,last-who,last-start,last-made}-{1440,390}-ru.png`.
 - **The tool** `_tools/phone-film/` **1.9.4** (e7fb210e3): `FilmRouting`, `FilmFork`, `FilmPlan`, `FilmAnatomy`, `ChatCard`, the beach; every scene with a phone's layout

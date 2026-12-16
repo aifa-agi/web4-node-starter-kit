@@ -358,3 +358,18 @@ phone's page), in the tool as `scenarios/fractera-beach/`; the words `logs/980-s
 his telling: hero · two apps · steps 1–4 · the map · the comparison · «Кому что подходит» · «Начните с Telegram» · the beach. Sent 1879–1881; the task went to
 kub97 at 15:52 (`logs/980-step5/task-kub97.txt`), its tail again in two parts at 15:55: `/api/agents/wake` cuts a text at 8000 letters and says nothing.
 
+**20. Live, and what came next.** Live 16:25 (kub97 03ee31d). On the draft I found and kub97 fixed: the sun under the comparison cut by a straight line, the hard line before
+the beach on wide windows, the white glow of «Кому что подходит» cut by its lower edge, the sheet off the text column, its title in two lines, the caption under the two
+phones, the capitals of the small tags, three captions missing in the twins.
+
+Received in Telegram (1884, 2026-12-16 15:59 UTC, verbatim; NOT started, my say-back waits for his yes on the card 1e3320d1):
+
+> По заключению тебе предстоит написать страницы по поисковой оптимизации и нужно каким-то образом подобрать ключи чтобы в мета упоминалось о сравнении ai
+> ассистента в телеграм Фрактера против Claude Duet . Где это будет сделано не очень понятно но сделать надо. Также необходимо создать все необходимое связанные с
+> искусственным интеллектом файлы согласно нашей практике использования поисковой оптимизации это и Markdown документы и llms и ful llms причём в последнем файле
+> имеет смысл добавить намного больше информации которая не поместилось на сайт рассказать о работе о принципе то есть полное описание и оба этих файлов только
+> английская версия
+
+Facts read for it (live, 16:33): the titles name no Duet («Проекты Fractera: дела, которые агент ведёт до конца», “Fractera projects: matters an agent carries to the end”),
+both descriptions end with the honest comparison; `/llms.txt` speaks of «Agentic Engineering Infrastructure», not of this page; `/llms-full.txt` has 135 lines; Russian
+`/ru/llms.txt` and `/ru/llms-full.txt` exist too, he wants English only; seven of the screens' titles are h3 right under the h1, the beach's title is a paragraph.
