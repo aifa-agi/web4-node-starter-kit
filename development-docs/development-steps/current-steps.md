@@ -77,6 +77,10 @@ Opus max — long reasoning and every build («cheaper in the end»); a build bo
   LIVE ONLY AFTER A CORE BUILD (his explicit yes; ask in the morning). Old ledger lines: own = difference on read (970-6).
   **03:04 kub97 fixes deployed (eb1c1c0), my eyes: map readable + ordered, 0 requests w=3840, the third hero link a text link.**
   Open: Russian Mini App screens — kub97 refused to fake them, needs two Russian screenshots from Roma.
+  **03:1x core prebuild RC=0 (my re-check); the morning summary sent (1675–1677) + the build card 2712f87c** (the ledger fix 950c0833).
+  On his yes: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`, then serve:status, then the next resumed matter run must carry
+  `result.own`. Still open for 970: 970-5 stamps, 970-6 Pult page (mock first), 970-7 review, 970-8 build on Opus max + low week asks;
+  his own phrase in «Рома 2»'s bot = the router's Telegram plane.
 - **980 material** (was «after 970»): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
   he asked to keep (`pre-steps/2026-12-16-980-…md`).
 - **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the
