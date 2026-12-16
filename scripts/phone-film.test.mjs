@@ -13,7 +13,7 @@ writeFileSync(join(dir, "f.mjs"), ts.transpileModule(src, { compilerOptions: { m
 const { checkScenario, stateAt, timelineOf, stepsOf } = await import(pathToFileURL(join(dir, "f.mjs")).href)
 const swarmSrc = readFileSync(new URL("../_tools/phone-film/types/swarm.ts", import.meta.url), "utf8")
 writeFileSync(join(dir, "s.mjs"), ts.transpileModule(swarmSrc, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
-const { swarmAt, HERO_SLOTS, levelAt, IGNITIONS, swarmKeyframes } = await import(pathToFileURL(join(dir, "s.mjs")).href)
+const { swarmAt, HERO_SLOTS, levelAt, IGNITIONS, swarmKeyframes, litIn, CALM_AFTER } = await import(pathToFileURL(join(dir, "s.mjs")).href)
 rmSync(dir, { recursive: true, force: true })
 
 let fails = 0
@@ -55,6 +55,13 @@ eq("every ignition starts dark and ends fully on", Object.values(IGNITIONS).ever
 eq("blink2 and blink3 really blink", ["blink2", "blink3"].map((n) => IGNITIONS[n].keys.filter(([, v], j, a) => j > 0 && v < a[j - 1][1]).length), [2, 3])
 eq("the hum holds half-bright", levelAt(IGNITIONS.hum.keys, 0.5) > 0.4 && levelAt(IGNITIONS.hum.keys, 0.5) < 0.55, true)
 eq("the keyframes name every light", ["pf-snap", "pf-blink2", "pf-blink3", "pf-hum", "pf-off"].every((n) => swarmKeyframes().includes(`@keyframes ${n}{`)), true)
+
+// 1766: order grows — every card in round 1, about half in round 2, fewer in 3 and 4, one single card in round 5, then nothing
+const n = HERO_SLOTS.length
+const lit = (k) => HERO_SLOTS.filter((_, i) => litIn(i, k, n)).length
+eq("round 1 lights every card", lit(0), n)
+eq("each next round lights fewer, round 5 one card, then none", [lit(1) < n && lit(1) > lit(2), lit(2) >= lit(3), lit(4), lit(5)], [true, true, 1, 0])
+eq("after the calm the swarm is dark for good", swarmAt(HERO_SLOTS, svc, 600000).every((c) => c.opacity === 0 && c.k >= CALM_AFTER && c.length === Infinity), true)
 
 if (fails) { console.error(`phone-film: ${fails} miss(es)`); process.exit(1) }
 console.log("phone-film: all samples pass")
