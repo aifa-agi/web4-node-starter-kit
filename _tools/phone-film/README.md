@@ -43,6 +43,8 @@ card of a matter with its model's line and BOTH buttons (the chat, then the arti
 layers with their meaning; `artifact.groups` — up to three groups of three options, `pick` is the one chosen; `paper` — a line for every
 group; `backdrop` — a see-through picture behind everything. `checkAnatomy` names the first wrong thing. Example in both languages with its
 pictures: `scenarios/fractera-anatomy/`.
+`scenarios/fractera-beach/` — the evening on Playa de Fañabé drawn by code (`beach.webp` 2000 × 1250, `beach-phone.webp` the same cut for a phone), the
+background of a landing's last screen; its left half is quiet, words stand there.
 `<ChatCard title sub mark />` is a server component with no script: it fills the width it is given (277 : 364), or a parent that has a height.
 
 Build cost: nothing at runtime but React; no network, no model. The pictures (covers, maps, previews) are files drawn once.

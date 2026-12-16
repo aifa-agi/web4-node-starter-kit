@@ -1,7 +1,7 @@
 {
   "id": "phone-film",
   "entry": "client/phone-film.client.tsx",
-  "version": "1.9.3",
+  "version": "1.9.4",
   "parts": [],
   "scope": "any",
   "needs": [

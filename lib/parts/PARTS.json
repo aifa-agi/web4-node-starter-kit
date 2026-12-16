@@ -1480,7 +1480,7 @@
         "en": "Phone film",
         "ru": "Телефон-фильм"
       },
-      "version": "1.9.3",
+      "version": "1.9.4",
       "parts": [],
       "scope": "any",
       "what": {
@@ -1545,6 +1545,8 @@
         "_tools/phone-film/scenarios/fractera-anatomy/barcelona.en.webp",
         "_tools/phone-film/scenarios/fractera-anatomy/barcelona.webp",
         "_tools/phone-film/scenarios/fractera-anatomy/sagrada.webp",
+        "_tools/phone-film/scenarios/fractera-beach/beach-phone.webp",
+        "_tools/phone-film/scenarios/fractera-beach/beach.webp",
         "_tools/phone-film/scenarios/fractera-hero/drawer.en.webp",
         "_tools/phone-film/scenarios/fractera-hero/drawer.webp",
         "_tools/phone-film/scenarios/fractera-hero/hero.en.json",
@@ -1579,7 +1581,7 @@
         "_tools/phone-film/types/swarm.ts"
       ],
       "requires": [],
-      "bodyHash": "ade9de16c038a79e"
+      "bodyHash": "26332671e37a165f"
     },
     {
       "id": "tool-shell-kit",
