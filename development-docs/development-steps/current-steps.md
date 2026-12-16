@@ -72,6 +72,13 @@ knew) whatever Telegram's theme; the title was black on dark green. NOT started.
 Штаб» → t.me/roma_2_840a_bot (the bot chat, NOT the matter itself — opening the matter is 974's build). He asked (1612) whether 974 goes
 next after 978 — his answer owed.
 **00:26:** his 1618 «Да вот теперь прекрасно … зафиксировали» = 1615 is the sample of 974 (recorded in its pre-step); «пришло время … маршрутизатор» → 970 TALK opened (1619: where we stand + Q1 «words to a clear matter at once or after the press?», my leaning «at once»). No plan, no code until he says so.
+**00:40 970 TALK, his 1625 (model choice):** he wants the router to pick model + effort when a matter (or a build) is born — «идеальный
+результат дёшево»; his rule: development / architecture / multi-level planning = Opus max (cheaper models ended dearer in his tests); a
+person's switch inside a matter must be kept for good. My say-back 1626 (5 points: a line why · his rule as law · one rung up after a
+miss, never down silently · the person's choice sticky with a test · a ledger of model/price/outcome to tune by facts) + Q «does a build
+go under the router too, or always Opus max?». NEXT: switched to Opus max (his «включить режим максимального размышления»), read how a
+matter's model is stored and picked today (template: the field's picker, dispatch.mjs runMatter model, 972-8 launch-model.txt, the core's
+matter-run.cjs) and bring him ONE page of the procedure — no code until his «да».
 **Next, in order:** (1) ✅ **977 DONE 20:42** — the wart (PDF route kept a 501 five minutes) fixed: no segment config on `[id]/page.pdf`,
 v0.3.305 (pin 716b81f0, dqtfc 7b16e17, deployed); live: no `x-nextjs-cache` on page.pdf, the neighbour still MISS/HIT
 (completed-steps/977-main.md). (2) ✅ summaries 972-7, 972-8, 975-main (with 976) written (ddf3b39d); 972-5/972-main wait his live test of 1442; 971 waits his word on
