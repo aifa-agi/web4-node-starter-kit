@@ -80,6 +80,11 @@ go under the router too, or always Opus max?». NEXT: switched to Opus max (his 
 matter's model is stored and picked today (template: the field's picker, dispatch.mjs runMatter model, 972-8 launch-model.txt, the core's
 matter-run.cjs) and bring him ONE page of the procedure — no code until his «да».
 **00:47 970:** the procedure sent (1629; intake 970 has it whole); his 1628: a build born from a matter («не умею» → a tool) = Opus max always. Waiting his «да» to step 1 (the ledger writes modelUsage + input/cache-write/cache-read/output per matter run). 978 still owes: his yes to wipe the leftovers, the core build.
+**01:10 THE CHAIN (checklist l079c3d7f, one card at a time):** 1) card b55480fd — wipe the leftovers of 7 dead ids (dqtfc, nzy4a, zkya7 =
+the old «Рома» with 62 memory facts, fc4vk, hrutb, sgnou, j58fl; ~10.5 MB) — his answer «стереть всё» / «всё, кроме памяти» → `npm run
+spaces -- forget …` (memory kept: forget is all five stores today — then ask the memory to be skipped by hand: call the four doors only);
+2) his yes to 970 (plan new-steps/970/970-main.md, 8 substeps; 1640 told him the shape); 3) ONE core build carrying 978-5 (deletion step 8,
+`element-delete.ts` is in the Next build) + 970-1 (the ledger in `matter-run.cjs`, a runtime module) — ask «Ухожу на сборку» first.
 **Next, in order:** (1) ✅ **977 DONE 20:42** — the wart (PDF route kept a 501 five minutes) fixed: no segment config on `[id]/page.pdf`,
 v0.3.305 (pin 716b81f0, dqtfc 7b16e17, deployed); live: no `x-nextjs-cache` on page.pdf, the neighbour still MISS/HIT
 (completed-steps/977-main.md). (2) ✅ summaries 972-7, 972-8, 975-main (with 976) written (ddf3b39d); 972-5/972-main wait his live test of 1442; 971 waits his word on
