@@ -23,14 +23,16 @@ His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentat
   text column, the swarm fades at the hero's lower edge, no prefetch of «Войти и начать»). Proofs: `logs/980-step6/live-after*.log`, `overlap-before.log` (the old build: sharp
   cards on h1 and buttons at 1280–1920) against `overlap-after.log`; scripts `live-110.mjs head|hero|qr|buttons`, `hero-overlap.mjs`, `hero-press.mjs`, `hero-probe.mjs`.
   Not checked: Safari (no WebKit here — he looks on his iPhone/MacBook), widths 1100–1240.
-- **21:02 UTC — where the handover stands.** The key typed at 18:10 was DROPPED by the panel window (only env/openai keys were saved; the card closed and the wake
-  line said «GitHub accepted it»): FIXED e0426f1d0 (test:github-key-form 9/9), lives after the 1.3.44 core build. A NEW card sent with the Telegram form only
-  (fine-grained token: only fractera-projects, Contents + Workflows write, 7 days). DONE and verified with gh: fractera-projects About + homepage
-  https://kub97.throughsongs.com/en + 13 topics; fractera-design 12 topics. kub97 has the task `logs/980-step6/task-repo-publish.txt` (20:59): audit tracked files
-  AND history before the public push; /ru|/en/snippet.png = 1200×630 screenshot of the hero with the voice card and two matter cards (end of the film's first
-  scene), copy public/repo/snippet.png; README.md (my text: title «a self-hosted alternative to Claude Duet», comparison table, FAQ of three). **NEXT:** its report →
-  look at both pictures and the audit → deploy → then, with the key: `POST /api/architect/items/kub97/github {"repo":"Fractera/fractera-projects","token":""}` →
-  `node scripts/element-github-push.mjs kub97` (background) → look at the repository page → ONE Telegram message with the picture.
+- **21:10 UTC — where the handover stands.** The key typed at 18:10 was DROPPED by the panel window (FIXED e0426f1d0, lives after the 1.3.44 build). DONE and proven:
+  kub97 **004f50d** deployed — /ru|/en/snippet.png = the first screen with the voice card + two matter cards, the same from the element and through Cloudflare
+  (ru 923112, en 925384 bytes), public/repo/snippet.png, README.md (title «a self-hosted alternative to Claude Duet», comparison, FAQ of three), LICENSE MIT; About,
+  homepage, topics of fractera-projects and fractera-design (gh). The audit (kub97): no keys/.env/db in files or 601 commits (by patterns); his verbatim messages
+  removed from documents, still in history; both author e-mails are already public in the public template (251 + 334 commits). Told him 21:10 (1947/1948): the push
+  keeps the history unless he says «one clean commit» before he types the key.
+  **NEXT, on person-done of card c4a4e8f4** (Telegram form, a fine-grained token for fractera-projects): the passport `OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json` is
+  uncommitted (`GET /api/node/deploy` → code.changes) — a short `npm run task -- kub97` «commit or restore your passport, nothing private in it» → then
+  `POST /api/architect/items/kub97/github {"repo":"Fractera/fractera-projects","token":""}` → `node scripts/element-github-push.mjs kub97` (background) → look at the
+  repository page (README, picture) → ONE Telegram message.
 - **After the push, no card:** /ru is noindex by the node's language setting (INDEXED_LANGUAGES = en + the default + NEXT_PUBLIC_INDEXED_LANGUAGES from APP-CONFIG languages.indexed);
   opening it = that setting + a rebuild of kub97 only, ru/llms* stay 308. His choice, not urgent.
 - **✗ today:** I looked only in Chrome (Safari tore step 4); I asked «Делаю?» on his direct orders — his corrections are done, not asked; the node's hook refuses a foreground command ≥ 70 s.
