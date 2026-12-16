@@ -52,3 +52,20 @@ Caching: the scenario and its pictures are static files of the page that uses it
 
 Proof: `node scripts/phone-film.test.mjs` (the rules, with negatives); `node scripts/phone-film.mjs <scenario.json>` — the frames looked at.
 Example: `logs/980-hero/hero/hero.json` (the landing's hero, built by `logs/980-hero/build-hero.mjs` from the real 971 cards).
+
+## The round button (1.10.0)
+
+Every film has a round see-through button at its bottom right (Roma, Telegram 1908, 1911): it stops the film where it is, keeps that moment
+when the film leaves the eyes and comes back, and plays it on from there. Its look is the film button of design.fractera.ai: 46 px, white
+at 14 % (26 % on hover), a ring of 1.5 px. Its words come with the scenario, `controls: { "pause": "…", "play": "…" }`; a scenario without
+them has no button, and a still (`at`) never has one. The scene itself is `aria-hidden`; the button beside it is a real control.
+
+- `FilmRouting`, `FilmFork`, `FilmPlan`, `FilmAnatomy` draw their own button.
+- The hero's `PhoneFilm` often stands inside the page's own phone, so the page puts `<FilmHeroPause words={scenario.controls} />` where it
+  wants (it is placed absolutely: right −6 px, bottom −12 px of its positioned parent); the hero's film and `FilmSwarm` both stand still
+  while it holds them. `FilmPause` is the same button for a page that keeps its own state.
+- A person who asked for no motion sees no button under the scenes: they do not play.
+
+«What a matter is made of» since 1.10.0 (Roma 1896, 1898): the tablet, the printed sheet and the phone lean flat (a turn and a slant,
+no depth), so Safari cannot lay the sheet through the tablet or the backdrop over the phone; no sheets fly out of the pressed button, and
+the common chat with its flying pieces is gone. The scenario lost `color` and `common`.

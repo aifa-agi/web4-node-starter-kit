@@ -165,7 +165,8 @@ eq("the names come one after another, overlapping a little, and all stand togeth
 eq("one button is lit at a time: the artifacts, then the chat (Roma 1854)", [A.calls, A.paper + 1000, A.phone + 900].map((t) => an(t).keys.map((k) => k.lit)), [[0, 0], [0, 1], [1, 0]])
 eq("group by group: picked, then the page goes on", A.groups.map((t) => [an(t + 1100).view, an(t + 1100).groups.map((b) => Math.round(b.check))]), [[0, [1, 0, 0]], [1, [1, 1, 0]], [2, [1, 1, 1]]])
 eq("the sheet falls after the last pick and a pause", [A.paper - (A.groups[2] + 1500) >= 500, an(A.paper).paper.o, an(A.paper + 950).paper.p], [true, 0, 1])
-eq("a mixed message falls apart only when the matter's chat is there, and its part lands in it", [A.common > A.phone + 1500, an(A.part).landed <= 0, Math.round(an(A.land + 500).landed)], [true, true, 1])
+eq("the page opens straight from the press, and the scene rests on the matter's own chat (Roma 1896, 1898: no flying sheets, no common chat)", [["sheets", "common", "fly", "landed", "homes"].filter((k) => k in an(A.phone + 1500)), A.tablet - A.press < 600, A.end - A.phone >= 620 + 3 * 260 + 420, an(A.end - 10).chat.every((c) => c === 1)], [[], true, true, true])
+eq("every film names the words of its round button, in both languages (Roma 1908, 1911)", ["fractera-anatomy/anatomy", "fractera-routing/routing", "fractera-plan/plan", "fractera-hero/hero"].flatMap((n) => ["", ".en"].map((l) => JSON.parse(readFileSync(new URL(`../_tools/phone-film/scenarios/${n}${l}.json`, import.meta.url), "utf8")).controls)).every((c) => c && c.pause && c.play && c.pause !== c.play), true)
 const rect = (p, { w, h }) => [p.x - (w * p.s) / 2, p.y - (h * p.s) / 2, p.x + (w * p.s) / 2, p.y + (h * p.s) / 2]
 const meet = (a, b) => Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 30 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 30
 for (const [name, L] of [["wide", ANATOMY_WIDE], ["narrow", ANATOMY_NARROW]]) {
