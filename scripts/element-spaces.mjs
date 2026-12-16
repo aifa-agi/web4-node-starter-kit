@@ -22,6 +22,9 @@ function namedIds() {
   const out = new Set()
   for (const s of ls(join(ROOT, 'data', 'services', 'graph', 'spaces'))) { const m = s.match(/^(?:el|memory)-([a-z][a-z0-9]{4,23})(?:\.|$)/); if (m) out.add(m[1]) }
   for (const f of ls(join(ROOT, 'data', 'services', 'memory'))) { const m = f.match(/--([a-z][a-z0-9]{4,23})\./); if (m) out.add(m[1]) }
+  // a dead element's own folder of the node (before 978-1 its copy removal made it again) and the removal copies the deletion keeps
+  for (const d of ls(join(ROOT, 'data', 'services'))) if (/^[a-z][a-z0-9]{4,23}$/.test(d) && d !== 'build') out.add(d)
+  for (const f of ls(join(ROOT, 'logs'))) { const m = f.match(/^static-copy-removal-([a-z][a-z0-9]{4,23})\.json$/); if (m) out.add(m[1]) }
   return out
 }
 
