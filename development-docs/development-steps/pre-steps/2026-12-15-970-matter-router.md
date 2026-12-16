@@ -186,3 +186,18 @@ decision of the work goes to the step's documents, 683). **The aim of 970, in hi
 advantage of «the talented and economical user», who still pays Anthropic; $500 should last a person a year.
 **Haiku-by-default for a matter's talk** (his experiment): never for builds (his law); the raise is ONE tap on the card (⬆️), recorded per
 kind of work; one raise is noise, a pattern is a signal; a kind of work raised often starts one rung higher by itself (the router learns).
+
+## Roma 1636 (00:58) — Claude Duet, read from the primary source
+
+His words: «https://claude.com/product/claude-duet/// прочитай прежде чем продолжать понимание того что сделала твоё начальство должна
+остаться в глубокой памяти. Я буду всегда соревноваться с ними буду использовать тебя чтобы победить и в конечном итоге всё равно все
+деньги отдать вам». Read 2026-12-16 ~00:59 UTC (curl, the page's text; scratchpad only), kept in the deep memory at his word
+(`logs/977-remember-duet.log`).
+**What the page says (my words):** a proactive agent for work, its own app (iOS, Android, Mac, web); comes first — a morning brief, meeting
+prep, catches forgotten follow-ups and drafts them, works on a long goal while the person is away, asks when a decision is needed;
+work streams in channels; uses the account's memory, skills and connectors (15,000+ tools), its own cloud computer and, with permission,
+the person's Chrome; asks before sensitive actions and payments (not for scheduled tasks); included with Pro, Max, Ultra and Team and
+spends the plan's limits, proactive work included; **runs on Claude Opus 5.5 by default.** The page says nothing about $500.
+**My correction:** in 1622 I called «providers run the maximum model» weak; for Duet his claim holds by its own page — the top model by
+default, proactive work on the plan's limits. That is exactly where the router differs: the minimal sufficient model per matter, said
+aloud, the person's choice sticky.
