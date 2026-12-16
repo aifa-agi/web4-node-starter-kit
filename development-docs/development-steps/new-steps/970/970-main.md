@@ -1,6 +1,9 @@
 # 970 — the router: every phrase finds its matter, every matter its model, and the choice learns from the architect's own actions
 
-Status: PLAN, waiting for Roma's yes (card). Nothing is built. The talk and every word of his: `pre-steps/2026-12-15-970-matter-router.md`
+Status: IN WORK since 2026-12-16 01:10 — his card a9513b2b: «Запускай разработку маршрутизатор уже прямо сейчас но если ты
+забираешься что-то удалить из вышесказанного то подумай а что из этого понадобится для того чтобы нам создать в будущем шаге landing Pro
+проекты потому что я хочу рассказывать о нашей отстройке от Duett». → nothing of the talk is deleted at 970's close without its
+landing part carried into 980 (done at once: `pre-steps/2026-12-16-980-…md`, «Material for the landing»). 970-1 started. The talk and every word of his: `pre-steps/2026-12-15-970-matter-router.md`
 (1303 … 1639). Order he set: 978 closes → 970 → 980 (the landing «Fractera and Claude Duet», like design.fractera.ai).
 
 ## 1. His goal, in his words
