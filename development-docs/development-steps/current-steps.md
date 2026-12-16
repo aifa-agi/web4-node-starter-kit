@@ -79,6 +79,7 @@ miss, never down silently · the person's choice sticky with a test · a ledger 
 go under the router too, or always Opus max?». NEXT: switched to Opus max (his «включить режим максимального размышления»), read how a
 matter's model is stored and picked today (template: the field's picker, dispatch.mjs runMatter model, 972-8 launch-model.txt, the core's
 matter-run.cjs) and bring him ONE page of the procedure — no code until his «да».
+**00:47 970:** the procedure sent (1629; intake 970 has it whole); his 1628: a build born from a matter («не умею» → a tool) = Opus max always. Waiting his «да» to step 1 (the ledger writes modelUsage + input/cache-write/cache-read/output per matter run). 978 still owes: his yes to wipe the leftovers, the core build.
 **Next, in order:** (1) ✅ **977 DONE 20:42** — the wart (PDF route kept a 501 five minutes) fixed: no segment config on `[id]/page.pdf`,
 v0.3.305 (pin 716b81f0, dqtfc 7b16e17, deployed); live: no `x-nextjs-cache` on page.pdf, the neighbour still MISS/HIT
 (completed-steps/977-main.md). (2) ✅ summaries 972-7, 972-8, 975-main (with 976) written (ddf3b39d); 972-5/972-main wait his live test of 1442; 971 waits his word on

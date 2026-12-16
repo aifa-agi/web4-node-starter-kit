@@ -131,3 +131,8 @@ run takes the matter's brief instead of the whole talk when the step allows); th
 touched (a test: it survives a run, a clock, a repair, a restart); a low week (<20 %) never cuts silently — the card asks; two weeks of
 the ledger → a table → rules tuned with his yes. **Proposed first step:** the ledger writes where the tokens go (modelUsage and the four
 kinds of tokens) — a day of measuring before any saving. Open: does a build go under the router (asked 1626).
+**His 1628 (00:39) on «does a build go under the router»:** «Если ты не здесь в чате попытался бы сказать: Рома я не могу вызвать
+эдуарда для ремонта машины это бы же обозначало что? Что у тебя нет инструмента для вызова Эдуарда? … То что это требует разработки? Так
+вот да конечно я требую чтобы отсюда в разработку … модели максимум» → a matter that hits «I cannot» (a missing tool: WhatsApp, mail, a
+call) is a BUILD, and a build always runs on Opus max; the router leads the matter, the build under it is never routed down. Sent the
+procedure (1629) with that; waiting for his «да» to the first step (the ledger of where the tokens go).
