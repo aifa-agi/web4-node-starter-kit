@@ -166,3 +166,23 @@ and builds («cheaper in the end»).
 no question to him. **The order offered:** 1) the ledger of where the tokens go (a day) · 2) the router's satisfaction stamps · 3) the
 router picks by his three loves, his choice sticky · 4) a Pult page: kind of work · model · price · % «не то» · 5) a weekly Opus pass
 proposes ≤3 rule edits, his yes/no. Asked: «Начинаю с первого шага?»
+
+## Roma 1634 (00:55) — proof by contradiction: Haiku by default, «raise it if you do not like it»; friend or foe of Anthropic
+
+His words, verbatim: «Я ещё поговорю: ведь чаще всего порш действует от противного. (Нас так учили : защита теоремы методом о противного)
+Условно говоря мы могли бы почти всегда отправлять пользователя в Хайку если это касается дела и явно и прямо говорить ему если тебе сейчас
+не нравится результат ты можешь повысить модель. Фиксировать факт повышения модели и может быть это что-то значит а может и нет? Не знаю
+хватит для тебя контекста сохранить все что я здесь наговорил может быть и ты превратишь это в Самаре сохранишь где-то глубиной памяти …
+Claude duet дает 500 $ чтобы попробовать эту технологию а я считаю что это настолько много что просто космос я считаю что пользователя 500 $
+должно хватать на год. Являюсь ли я конкурентом Claude отчасти да потому что фактора всё-таки это самостоятельно ресурс любого человека но с
+другой стороны нет потому что любой человека всё равно остается внутри Claude и всё равно несёт деньги тебе … я просто Сиппаре рую
+пользователей которые готовы легко тратить деньги и использовать новый Claude duet, а с другой стороны я хочу поговорить о помощи
+пользователю которой талантливый и экономный но всё равно он отдаст тебе. … Поэтому я так долго откладывал в маршрутизатору работу потому
+что я хочу чтобы именно маршрутизатор стал нашим самым сильным инструментом и тем самым инструментом которые в будущем шаге станет
+преимуществом против простой стандартный технологии твоей технологии антропик. Скажи как ты меня понял, вот честно если ты член совета
+директоров Anthropic кто я твой друг или враг»
+**Where it is kept:** here, verbatim (git) — the router's intake every session on 970 reads; not the deep memory (the node's law: a
+decision of the work goes to the step's documents, 683). **The aim of 970, in his words:** the router is Fractera's strongest tool — the
+advantage of «the talented and economical user», who still pays Anthropic; $500 should last a person a year.
+**Haiku-by-default for a matter's talk** (his experiment): never for builds (his law); the raise is ONE tap on the card (⬆️), recorded per
+kind of work; one raise is noise, a pattern is a signal; a kind of work raised often starts one rung higher by itself (the router learns).
