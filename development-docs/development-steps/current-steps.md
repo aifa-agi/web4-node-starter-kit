@@ -22,7 +22,7 @@ English scenario; `scripts/phone-film.mjs` stills / `--video` MP4; `scripts/phon
 OWN copy (the template's parts map does not count the tool's CSS/pictures — BACKLOG 980): every update = remove its `_tools/phone-film`,
 `tool:take -- phone-film`, `tool:own -- tool-phone-film`. kub97 builds, commits, tell-core, never deploys; I deploy
 (`node scripts/deploy-elements.mjs kub97`, background) and check live with Playwright (Chrome channel; a headless page runs ~7 fps).
-- In flight at 13:30: the deploy of kub97 d539edf (English film + swarm on /en, tool 1.5.0 incl. the 1.4.1 real-time fix). Next: check
+- DONE 13:31: kub97 d539edf live — /en film and swarm English (no Cyrillic, no errors), told Roma (link sent). Was: check
   /en live (film words English, swarm English), tell Roma «живо» with the link.
 - **Second screen — proposed, waiting for Roma's yes** (his 1770): mock `logs/980-hero/screen2-mock.png`, words in §9 of the pre-step.
   On yes: `npm run task -- kub97 "Build process: …"` quoting him; ask him for two Russian screenshots (Pult + an HQ) or keep «Данные
