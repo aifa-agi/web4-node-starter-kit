@@ -70,6 +70,13 @@ Opus max — long reasoning and every build («cheaper in the end»); a build bo
   /api/me for a guest (normal); a repeated hero at the bottom = Chrome's 16k capture limit. **~03:05 the fixes + a quiet router check
   (`projects hand … --kind hint`, no --chat) went to kub97.** Its report → redeploy → eyes again → read logs/matters-kub97.jsonl for
   `kind`,`by` and `result.tokens` (also 970-1's last proof).
+  **03:00 the router LIVE on kub97:** `projects hand <drawer> … --kind hint` → ===PROJECTS_HANDED=== haiku · medium (router, hint),
+  the ledger line has kind hint, by router, result.tokens (970-1 matter half PROVEN). **Found:** `claude -p --resume` reports the WHOLE
+  conversation's cost/modelUsage — the Haiku run carried the previous Sonnet run number for number ($0.2275 total, $0.0147 own) → 970's
+  «resumed runs cost $0.7–1.4 on any model» was partly this artifact. Fix 950c0833 (`ownOf`, `result.own`; tests red without it) —
+  LIVE ONLY AFTER A CORE BUILD (his explicit yes; ask in the morning). Old ledger lines: own = difference on read (970-6).
+  **03:04 kub97 fixes deployed (eb1c1c0), my eyes: map readable + ordered, 0 requests w=3840, the third hero link a text link.**
+  Open: Russian Mini App screens — kub97 refused to fake them, needs two Russian screenshots from Roma.
 - **980 material** (was «after 970»): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
   he asked to keep (`pre-steps/2026-12-16-980-…md`).
 - **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the
