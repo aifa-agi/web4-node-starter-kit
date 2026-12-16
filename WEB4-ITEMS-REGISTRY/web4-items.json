@@ -151,7 +151,7 @@
     {
       "id": "memory",
       "repo": "https://github.com/Fractera/fractera-memory-starter.git",
-      "version": "v2.2.60",
+      "version": "v2.2.61",
       "port": 24690,
       "provides": [
         "memory",
