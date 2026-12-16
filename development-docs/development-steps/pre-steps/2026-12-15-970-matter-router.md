@@ -136,3 +136,17 @@ kinds of tokens) — a day of measuring before any saving. Open: does a build go
 вот да конечно я требую чтобы отсюда в разработку … модели максимум» → a matter that hits «I cannot» (a missing tool: WhatsApp, mail, a
 call) is a BUILD, and a build always runs on Opus max; the router leads the matter, the build under it is never routed down. Sent the
 procedure (1629) with that; waiting for his «да» to the first step (the ledger of where the tokens go).
+
+## Roma 1630 (00:42) — a self-evolving choice of model, effort and context
+
+His words: «Здесь ты подошел к очень важные вещи когда обратил внимание на то сколько контекста сжирает модель … я хочу построить вместе с
+тобой сама эволюционирующей систему. Я хочу чтобы даже на простых моделях модель понимала как куда она может обратиться чтобы понять
+последние шаги были эффективны или нет … создать внутри Dashboard … логи которые писать: идентификатор дела, модель, усилия, вопрос,
+ответ, деньги чтобы когда-то агент вернулся в эту схему перечитал её и оптимизировал навык для выбора усилия и контекста. Хотя я сомневаюсь
+что это возможность текущих вычислители личностях? … давай поговори со мной немножко потому что я задолбался сам с собой разговаривать»
+**My answer (1631), a talk, no plan:** possible with one condition — a QUALITY signal beside the price (no «не то», the matter moved or
+closed, no escalation, turns per step); price alone makes it cheap and dumb. Small models follow rules; a weekly script (no model) builds
+the table from the ledger, ONE Opus pass proposes ≤3 edits to the routing skill, he says yes/no (the self-review pattern). Questions and
+answers stay in the matter's chat (the one door) — the ledger keeps ids, model, effort, money, outcome; the table shown as a Pult page.
+My idea on top: a matter's short summary updated after each run, the next run starts from it + the last few messages. Asked one
+question: what is «an effective step» for him — cheap, fast, or one he did not have to correct.
