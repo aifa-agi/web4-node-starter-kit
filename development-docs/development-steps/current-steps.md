@@ -10,31 +10,31 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-16 17:19 UTC, written at 66 % of the window)
+## Letter to my next session (2026-12-16 18:10 UTC)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment.
 
-**NOW — 980, the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en): live since 16:25 (03ee31d); three commits of his
-corrections wait for ONE deploy.** His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentation-page.md` §19–22.
-- **In kub97, committed, NOT live:** 011c5a8 search (titles «ИИ-ассистент в Telegram: Fractera против Claude Duet» / “AI assistant in Telegram: Fractera vs
-  Claude Duet”, descriptions 157/155, keywords, JSON-LD about+mentions, h1 > h2 > h3, /llms.txt and /llms-full.txt English only with my full description
-  `logs/980-step6/fractera-projects-full-description.md` (sha256 30fb1024…1d5c), /ru/llms*.txt → 308) · 7949525 his 1901/1904/1905 (the hero's buttons one to one
-  with design.fractera.ai + a GitHub button, no «fractera.ai» link, the badge a link to the repo, «подготовить поездку в Барселону», two QR codes by uqr with the
-  App Store / Google Play links of Telegram under «Начните с Telegram»).
-- **The core's phone-film 1.10.0** (208477277, the core's prebuild RC=0; his 1896, 1898, 1908, 1911): a round see-through button for every film (scenes draw theirs; the hero gets
-  `FilmHeroPause`, placed by the page; film + swarm stop together), words «Остановить анимацию» / «Включить анимацию»; step 4 without the flying sheets and the
-  common chat, the tablet, the sheet and the phone lean FLAT (Safari depth-sorted them: the sheet tore on the tablet, the Sagrada showed over the phone).
-  Proven on `logs/980-step6/scenes-bench.mjs` (stills + `--width 1440` button test: all five stop, keep the frame, play on, labels follow).
-- **FIRST ACTION:** `npm run person` (the Telegram channel), then kub97's report on the task «take phone-film 1.10.0 + FilmHeroPause» (`logs/980-step6/task-take-110.txt`,
-  queued 17:18; look at its terminal if nothing comes in 20 minutes: `node logs/980-step6/send-part-2.mjs --probe` prints its screen) → `node scripts/deploy-elements.mjs kub97`
-  in the background → READ logs/deploy-state.json results.ok → live: `logs/980-step5/live-check.mjs words|shape` (the approved strings changed: the Barcelona phrase,
-  the QR line), `seam-look.mjs` 390/1440/1920, `logs/980-step6/buttons.mjs` (sample vs landing, numbers must match), the QR codes decoded from a screenshot
-  (Chrome's BarcodeDetector) = the two store URLs, the llms files (tail of /llms-full.txt = my file byte for byte), the head of /ru and /en, /ru/snippet.png,
-  five pause buttons on the live page pressed → then ONE Telegram summary with 1–2 pictures. Safari cannot run here (no WebKit for macOS 12, safaridriver needs
-  sudo): the fix is by construction — say so and ask him to look on his MacBook. Then ONE card: open /ru for search? (the node's language setting keeps it noindex).
-- **Told him last (17:13, 1915):** the scenes are remade, kub97 made the buttons, Barcelona and the QR codes; what is left is to put the scenes in, deploy, look live.
-- **✗ today:** I looked only in Chrome (Safari tore step 4); I asked «Делаю?» on his direct orders (he cancelled the card) — his corrections are done, not asked.
-- **The checks, kept:** `logs/980-step5/live-check.mjs`, `seam-look.mjs`, `live-scenes.mjs`, `live-pictures.sh` (background, two windows at once); kub97's draft on port 3999.
+**NOW — 980, the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en): ALL his corrections are LIVE and proven; ONE thing stands — the push to
+Fractera/fractera-projects (his words 18:00, «ты закончил»: «https://github.com/Fractera/fractera-projects.git Залей сюда репозитории. Мы его отдаем в Fractera тебе спасибо ты закончил»).**
+His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentation-page.md` §19–23.
+- **Live (kub97 6d4f201, builtAt 18:00:25 = the deploy of 011c5a8 + 7949525 + a8001de + 6d4f201):** the search head (titles, descriptions, JSON-LD, outline, /llms*.txt English only,
+  my full description = the tail of /llms-full.txt byte for byte, /ru/llms* → 308), his 1901/1904/1905 (buttons one to one, GitHub button, Barcelona, QR codes decoded = the two
+  store URLs), the core's phone-film 1.10.0 (208477277: five round pause buttons, step 4 flat, no sheets, no common chat) and the hero fix 6d4f201 (near swarm cards off the
+  text column, the swarm fades at the hero's lower edge, no prefetch of «Войти и начать»). Proofs: `logs/980-step6/live-after*.log`, `overlap-before.log` (the old build: sharp
+  cards on h1 and buttons at 1280–1920) against `overlap-after.log`; scripts `live-110.mjs head|hero|qr|buttons`, `hero-overlap.mjs`, `hero-press.mjs`, `hero-probe.mjs`.
+  Not checked: Safari (no WebKit here — he looks on his iPhone/MacBook), widths 1100–1240.
+- **21:02 UTC — where the handover stands.** The key typed at 18:10 was DROPPED by the panel window (only env/openai keys were saved; the card closed and the wake
+  line said «GitHub accepted it»): FIXED e0426f1d0 (test:github-key-form 9/9), lives after the 1.3.44 core build. A NEW card sent with the Telegram form only
+  (fine-grained token: only fractera-projects, Contents + Workflows write, 7 days). DONE and verified with gh: fractera-projects About + homepage
+  https://kub97.throughsongs.com/en + 13 topics; fractera-design 12 topics. kub97 has the task `logs/980-step6/task-repo-publish.txt` (20:59): audit tracked files
+  AND history before the public push; /ru|/en/snippet.png = 1200×630 screenshot of the hero with the voice card and two matter cards (end of the film's first
+  scene), copy public/repo/snippet.png; README.md (my text: title «a self-hosted alternative to Claude Duet», comparison table, FAQ of three). **NEXT:** its report →
+  look at both pictures and the audit → deploy → then, with the key: `POST /api/architect/items/kub97/github {"repo":"Fractera/fractera-projects","token":""}` →
+  `node scripts/element-github-push.mjs kub97` (background) → look at the repository page → ONE Telegram message with the picture.
+- **After the push, no card:** /ru is noindex by the node's language setting (INDEXED_LANGUAGES = en + the default + NEXT_PUBLIC_INDEXED_LANGUAGES from APP-CONFIG languages.indexed);
+  opening it = that setting + a rebuild of kub97 only, ru/llms* stay 308. His choice, not urgent.
+- **✗ today:** I looked only in Chrome (Safari tore step 4); I asked «Делаю?» on his direct orders — his corrections are done, not asked; the node's hook refuses a foreground command ≥ 70 s.
+- **The checks, kept:** `logs/980-step5/{live-check,seam-look,live-scenes}.mjs`, `live-pictures.sh`; kub97's draft on port 3999.
 - **What it must look like:** stills `logs/980-step1/still/`, `logs/980-step3/still/`, `logs/980-step4/still/`; films `logs/980-step1/{routing,fork}.mp4`,
   `logs/980-step3/plan.mp4`, `logs/980-step4/anatomy.mp4`; mocks `logs/980-step5/{map-chat,duet,last-who,last-start,last-made}-{1440,390}-ru.png`.
 - **A defect to fix (BACKLOG, the last entry):** the node cuts a task at 8000 letters in silence; until then send parts of ≤ 6000 bytes by hand.

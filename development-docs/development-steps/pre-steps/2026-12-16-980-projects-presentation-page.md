@@ -406,3 +406,30 @@ ring 1.5 px, right −6 / bottom −12 of the hero's visual, «Останови�
 Done: kub97 7949525 (the buttons one to one, the badge as a link, «подготовить поездку в Барселону» / “plan a trip to Barcelona”, two QR codes by uqr with the two store
 links); the core's phone-film 1.10.0 (every film's round button, words «Остановить анимацию» / «Включить анимацию»; step 4 flat-leaned without the sheets and the common chat).
 
+
+**23. The handover (Roma, 2026-12-16 ~18:00 UTC, verbatim; the terminal, after /model sonnet):**
+
+> https://github.com/Fractera/fractera-projects.git Залей сюда репозитории. Мы его отдаем в Fractera тебе спасибо ты закончил
+
+Read as: kub97's repository (the landing, the tool phone-film inside it) goes to Fractera/fractera-projects; the core is not part of it. Measured at 18:03: the repository exists,
+is EMPTY and PUBLIC (made 17:59); the node's shared GitHub key answers 401 `token-rejected`; the element has no key of its own; the element's folder is closed to the main agent
+(a `cd` into it was refused), so only the node's own door can push (`/api/architect/items/kub97/github` + `scripts/element-github-push.mjs`). I do not type the owner's gh token into
+the node's field. Asked him for the element's own key by the secure form (`ask-person --secret github --element kub97`); the push runs on his answer.
+The hero fix 6d4f201 went live 18:00 (builtAt 18:00:25) and was proven: before — sharp near cards on the h1 and the buttons at 1280/1440/1920 (`overlap-before.log`); after — none
+at 1024–1920, ru/en, at 1.5/3.5/6.5 s (`overlap-after.log`), the CORS error in 4 of 4 runs before and in 0 of 2 after (ru 1440, en 390), the lower edge without a straight cut (`live/hero-edge-*.png`). Left: the card «Тренер Дима» stands
+close to the end of the paragraph at 1440 without covering a letter.
+
+**24. The handover's further words (Telegram, 2026-12-16, verbatim; «go» in the terminal after):**
+
+> 1929, 18:12: Только пожалуйста для СНИПета сделай обновление картинки. Этой картинке представлена цены в которой на телефоне всего одна карточка голоса. Я хочу чтобы
+> телефон не был пустым дождись того момента когда у телефона будет карточка и две карточки дела и потом делай скриншот хорошо? Таким образом можно объяснить это и такую
+> же картинку поставим в репозитории
+>
+> 1931, 18:13 (sent again several times): Тексты для репозитории а также название используй сравнение с Клод дует и прямо говори что это решение представляет из себя Self в
+> Hosted навыках с точки зрения задачи которую решает автоматизация дел при помощи клот код
+>
+> 1941, 20:01: И faq не а три вопроса
+
+Read as: the OG picture of /ru and /en becomes a screenshot of the first screen with the voice card and two matter cards on the phone, the same picture in the README; the
+README and the repository's name compare with Claude Duet and call it a self-hosted alternative for automating matters with Claude Code («Self в Hosted навыках» = self-hosted
+alternative); an FAQ of three questions. The example «читай меня для дизайна» = Fractera/fractera-design's README; «оба репозитории» = fractera-design and fractera-projects.
