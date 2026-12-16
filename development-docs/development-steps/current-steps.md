@@ -31,10 +31,11 @@ Opus max — long reasoning and every build («cheaper in the end»); a build bo
   `pulse.cjs` writes `logs/turns-<element>.jsonl`. The face half is LIVE (logs/turns-build.jsonl: my turns ~0.5 M cache read per call —
   told him 1645: the money is in long talk × steps). The matter half is live since the build 01:26: check the next line of
   `logs/matters-*.jsonl` has `result.tokens` (no matter run happened yet at 01:35) — that is 970-1's last proof; then a day of numbers.
-- **970-2 DONE in code, workshop a9cd163 (not released):** the person's choice is `by: person`, the default `by: default`; one rule
-  `lib/matters/choice.mjs`; tests red without the fix. **Next: 970-3** (the router turn in the template's sealed instruction §2 +
-  `projects hand` + `routing.json`; his 1303/1379/1442 phrases on a sandbox, expected answers written BEFORE the run) → one custom release
-  with 970-2/4. Interface files → load interface-design, use-primitives, use-shadcn first; a screen → a 390-px mock BEFORE a release.
+- **970-2 + 970-3 DONE in code, workshop (not released):** 970-2 the person's choice `by: person` vs `default` (a9cd163); 970-3 the
+  router: the face's turn hands each part to its matter (`projects hand --kind`), the model from `lib/matters/routing.json`, the sealed
+  law «The router» (core source `lib/instructions/element/element-instruction.src.md`). Harness Sonnet 8/8, Haiku 7/8 (his 1303 split
+  missed). **Next: 970-4** (the card's ⬆️ «Поднять модель»: a 390-px mock to him FIRST) → one custom release with 970-2/3/4 → live on
+  «Рома 2» with his phrases. Interface files → load interface-design, use-primitives, use-shadcn first.
 - **980** (after 970): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
   he asked to keep (`pre-steps/2026-12-16-980-…md`).
 - **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the

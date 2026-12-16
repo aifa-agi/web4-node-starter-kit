@@ -70,6 +70,14 @@ born from a matter («не умею» → a tool) is Opus max, always (1628). By
   restores their own choice, else `by: default`; the door keeps `by` beside the model; `matterModel` → `{ model, effort, by }`; the clock
   and the press pass it; `runMatter` sends `by` (person | router | default) only with a model. A talk kept before 970-2: a model other than
   Sonnet counts as theirs, a bare Sonnet as default. Tests in `dispatch.test.mjs` 10/10 (without the fix: 2 fail); narrow tsc 0 errors.
+- **970-3 code done, workshop (after a9cd163)** (not released): `npm run projects -- hand <id> "<words>" --kind …` (`lib/matters/hand.mjs`):
+  the part kept in the matter's talk as the person's words with `route: { kind, pick, effort, by }` (never `model`), its executor started
+  on `lib/matters/routing.json` (his three loves); the person's choice wins, a build Opus max always. The sealed law «The router» in
+  `lib/instructions/element/element-instruction.src.md` → the custom template's CLAUDE.md + seal. A defect the test found: `matterModel`
+  read the newest row with «"model"» — a hand-over hid the person's choice; fixed (newest 50, `lastChoice` reads only an own `model`).
+  Tests `hand.test.mjs` 4/4, whole template prebuild RC=0. **Behaviour plane** (`logs/970-3-router-kind.mjs`, expected answers written
+  before the run; his 1303/1379/1442 + five kind probes): **Sonnet 8/8** ($0.076), **Haiku 7/8** ($0.005; miss = his 1303: the drawer
+  part lost, one new matter — the same miss as probe2). The live plane: «Рома 2» after the release.
 
 ## 5. Not in 970
 
