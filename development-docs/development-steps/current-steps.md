@@ -60,6 +60,11 @@ doors every store says `no-door` (proven). Next: the five reports → release ea
 **00:10 found (Roma 1596, a photo «Что за хрень»):** the new bot @roma_2_840a_bot answers /start with the official plugin's fixed English
 pairing text (server.ts 0.0.7 l.691 — no access check, the same for an admitted person); he IS admitted (access.json allowlist his id).
 A first-impression hole of every element bot — to fix later (a node-side answer before the plugin, or a bot menu without /start). Not started.
+**00:17 979 DONE (his 1598, 1600 «пятый раз без приложения»):** an element bot's «App» button now comes at the person's first Telegram
+message whoever polls it — `lib/agent-kit/pulse.cjs` menuFirst → detached `lib/agent-kit/menu-first.cjs` → tg-menu ensureElement (3b204ad7,
+live without a build: the hook reads the source). Cause: the factory set it at birth → «user not found»; the fallback lived only in the
+core's poller, and the running agent's plugin took the first message. kub97's button read back from Telegram (getChatMenuButton web_app
+…/ru/tg); he sees it (1602). Proof of the path: kub97's record removed → menu-first set it again. A summary 979-main owed.
 **Next, in order:** (1) ✅ **977 DONE 20:42** — the wart (PDF route kept a 501 five minutes) fixed: no segment config on `[id]/page.pdf`,
 v0.3.305 (pin 716b81f0, dqtfc 7b16e17, deployed); live: no `x-nextjs-cache` on page.pdf, the neighbour still MISS/HIT
 (completed-steps/977-main.md). (2) ✅ summaries 972-7, 972-8, 975-main (with 976) written (ddf3b39d); 972-5/972-main wait his live test of 1442; 971 waits his word on
