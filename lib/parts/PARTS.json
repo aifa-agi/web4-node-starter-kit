@@ -1480,7 +1480,7 @@
         "en": "Phone film",
         "ru": "Телефон-фильм"
       },
-      "version": "1.4.0",
+      "version": "1.4.1",
       "parts": [],
       "scope": "any",
       "what": {
@@ -1524,7 +1524,7 @@
         "_tools/phone-film/types/swarm.ts"
       ],
       "requires": [],
-      "bodyHash": "be8046e240928a92"
+      "bodyHash": "21a1a44127fea3f7"
     },
     {
       "id": "tool-shell-kit",
