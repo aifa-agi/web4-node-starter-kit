@@ -66,7 +66,8 @@ a page of the core needs it — a tool used by scripts needs none); asked before
   Each prebuild RC=0 (✗ 15:17: 1.8.0 was committed before its log was read — it was red: the maps were built before the last edit; amended,
   never pushed). Proof: `scripts/phone-film.test.mjs` (the rules, with negatives), `logs/980-step1/run-check.mjs` (running in a phone's
   viewport: the room kept before the script, the layout by the room, the start on sight, no motion for who asked for none), the stills and
-  films looked at. Not in kub97 yet: the task is written, the publication waits for Roma's word.
+  films looked at. 1.9.3 (04ea57d2c) step 4 (`FilmAnatomy`, Roma 1854, 1856) and
+  the dark chat card (1858, 1871) · 1.9.4 the beach (1876). The whole page is in kub97's hands since 15:52 on Roma's go (1876).
 
 ## 3. Known limits
 

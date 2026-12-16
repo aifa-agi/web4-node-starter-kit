@@ -232,3 +232,129 @@ Six captioned screens sent 15:05 (1842–1848). Roma 1849, 15:06 UTC: «Да э�
 молчит» and «Модель по размеру задачи» — these three go away whole, the new ones say the same; «Результат», «Качество», «Скрипты» keep their
 numbers 4, 5, 6. The ready task for kub97: `logs/980-step3/task-kub97.txt` (the tool, the words ru+en, the stage, the two defects of the second
 screen measured at 1440: the dots 24 px above the phones, the caption centred on the page).
+
+**16. «Шаг 4», what a matter is (Roma 1854, 2026-12-16 15:18 UTC, dictated, verbatim):**
+
+> Расскажем о том что такое дело в нашем приложении: я вижу такой экран в котором мы рисуем карточку в которой называется мою путешествие в
+> Барселону карточку нарисуем без телефона она появляется вертикально лицом а затем разворачивается по диагонали и разделяются на слои все
+> надписи мы даем определение для каждой сначала : - верхние это путь – время и шаг – модель усилия – Самаре дело – сниппет дело – –
+> заголовок – – иллюстрация – кнопки – – в проект – – артефакты.
+> После того как по очереди с небольшим перекрёстком по времени появится все эти сноски сначала загорится оранжевым как будто бы нажали
+> кнопку артефакт и появится несколько листов справа телефона где будет появится планшет где будет открыта страница артефактами я могу быть
+> видно первую вкладку артефакт с хорошо читаемым текстом поездка в Барселону. Внизу будут три блока варианты билетов Варианты отелей Варианты
+> экскурсии. Сами варианты не будут читаемые а будут представлять из себя хорошо визуально видимый круг для чек бокса и справа две или три
+> строчки скелетон для каждого будет три варианта перелётов отелей и экскурсии. Так как в планшете все такая большая лента не поместится то
+> будем показывать по очереди прокруткой сначала билеты потом например второй контейнер отмечается большой зелёным галочкой и весь скилл
+> заливается зелёным цветом затем идёт прокрутка до варианты отелей и все повторяется затем идёт прокрутка до вариантов экскурсий и все
+> повторяется потом небольшая пауза и сверху появляется лист бумаги с псевдо 3D эффектом где вся эта информация продублированы на одном листе.
+> Там уже нету выбора потому что условно говоря пользователь как будто бы печатал выбор который был сделан на планшете и на этом листе
+> отчётливо читается поездка в Барселоне. Перелёт, а дальше Skeler, аналогично для отелей и экскурсий.
+>
+> Дальше кнопка артефакты перестают быть оранжевой и оранжевой становится кнопка в проект появляется ещё один телефон который перекрывает с
+> собой планшет и бумагу. На телефоне сверху написано чат проекта и наре Скон нные скелет электронны изображений как будто блоки с текстом и
+> перепиской..
+>
+> Идеи этого блока нужно изобразить что каждому делу есть вот факт и свой чат . И что можно писать в один общий чат а сообщения автоматически
+> попадают в нужный чат дела, даже если включают в себя микс разных заданий
+
+Read as: «вот факт» = артефакт, «Самаре» = саммари, «Skeler», «скелет электронны» = скелетон. The card is the product's real 971 card with both its
+buttons (💬 В Проекты, 📄 В артефакты). The last idea is to be DRAWN, not only written: one mixed message of the common chat falls apart, its part
+about Barcelona lands in this matter's chat, the others go to theirs.
+Roma 1856, 15:24 UTC, to the same screen: «На этом экране можно поставить Саграда-Фамилия как полупрозрачный задни Background. Для области где будет
+находиться анимация.» → our own drawing by code (`logs/980-step4/sagrada.mjs`), the scenario's `backdrop`.
+
+Six captioned screens sent 15:37 (1860–1866): facing · the layers with their names · the tablet with a picked option · the printed sheet · the
+chat of the matter with a mixed message above · the message landed in three chats. The scene is real: `FilmAnatomy` of phone-film 1.9.0, 29 s, the
+bench `logs/980-step4/bench.mjs`, the card and its cover `logs/980-step4/build-scene.mjs` (`barcelona.svg` by rule 2). On the page the path is shown
+whole («❤️ Жизнь › Путешествия и релокация»): 971 cuts it only for a phone's narrow photo card.
+**Its texts** (`logs/980-step4/texts.json`, ru+en): «Шаг 4 · Дело» · «Из чего состоит дело» · how «Дело приходит вам карточкой: где оно лежит,
+сколько шагов пройдено, какая модель его ведёт и что сейчас важно. Под картинкой две кнопки. Одна открывает готовые результаты, страницу или PDF,
+другая чат этого дела.» · get «Пишите в один общий чат и сразу обо всём. Агент сам разнесёт сообщение по чатам дел, даже если в нём вперемешку
+поездка, собеседование и сайт.» · example «в деле о поездке в Барселону лежат варианты билетов, отелей и экскурсий, а переписка о ней не мешается
+с остальными.»
+**A truth to tell him:** picking options by a tick on an artifact's page is NOT in the product (an artifact has a page and a PDF, `lib/artifacts` of the
+template); the scene shows it as he described, the text does not promise it.
+**Its place on the page (my decision):** it takes the place of «Результат» («У результата свой адрес», fp206), which goes away: the new step says it.
+
+**17. The screen after it — «Куда ложатся дела» (Roma 1858, 2026-12-16 15:26 UTC, verbatim):**
+
+> Следующий экран у тебя уже почти создан он называется куда ложатся дела мы его используем почти полностью кроме левой верхней карточки там у
+> тебя нарисован пульт он не имеет никакого отношения к визуализации там должен быть нарисован чат можно использовать максимально похоже
+> интерфейс телеграмма например этот: только текст превратить в Skeleron вверху написать Telegram бота чат.
+
+His picture (a Telegram chat to follow): `data/services/build/channel/telegram/inbox/1797434779907-AQADMBBrG2M7GFF-.jpg`. The live screen is fp212 of
+kub97 («Карта · Куда ложатся дела»).
+My plan: the first card of the grid (the picture of the Pult, fp377) becomes `ChatCard` of phone-film — Telegram's light chat drawn by code: the green
+wallpaper with doodles, the round head «Чат Telegram-бота», white and green bubbles of skeleton lines, the field; under it the name «Общий чат»
+(step 4 has just taught this word). Everything else of the screen stays. The bench: `node logs/980-step5/bench.mjs --width 1440|390 --lang ru|en`.
+An idea to offer, not to build unasked: a message in this chat lights up the sections it goes to.
+
+**18. The comparison with Claude Duet (Roma 1867, 2026-12-16 15:35 UTC, verbatim):**
+
+> Сравнении сClaude duet я попрошу тебя делать фокус на других вещах:
+> Claude duet :
+> +:
+> Лёгкий старт
+> Облачный компьютер
+> Сильный бренд
+> -:
+> Контроль над процессами
+> Стоимость использования
+> Возможность масштабирования.
+>
+> Fractera:
+> +:
+> непрерывная оптимизация
+> Встраивание тяжелых приложений
+> Экономия
+> -:
+> Требуется свой компьютер или vps
+> Требуется телеграм
+> Больше ответственности.
+>
+> – – Попробуй остаться в рамках моих определений вместо того чтобы их оспаривать в защиту Anthropic лучше подумай что именно я имею в виду.
+>
+> Также раздел одинаково я с тобой согласен его нужно оставить но так как у нас будет по шесть записей то в разделе одинаково нужно добавить ещё три
+
+Read as: the live screen is fp207 («Честное сравнение · Claude Duet и проекты Fractera»). Each side gets his six entries, three «+» and three «−», in
+his words; every entry gets one short line that says what HE means (control: what runs, when and by which model is decided by them, not by you ·
+cost: a strong model by default for everything, proactive work included · scale: one assistant, not a thousand elements with their own sites ·
+continuous optimisation: the smallest sufficient model, repeated work leaves the model for a script · heavy apps: sites, databases, shops live beside
+the matters · saving). Never an argument with him in Duet's defence, and nothing false about Duet (facts: `claude.com/product/claude-duet`, §«Material»
+above). «Одинаково» stays, three entries more → six.
+Roma 1871, 15:39 UTC, to the map: «Куда ложатся дела пожалуйста используй тёмную тему для чата очень сильно выбивается из общей композиции.» → `ChatCard` is
+Telegram's DARK chat since 1.9.1. The comparison's words and look: `logs/980-step5/duet.json`, the mock `duet-mock.mjs`, sent with the dark chat (1873–1875).
+
+**19. The last screens and the go for the build (Roma 1876, 2026-12-16 15:47 UTC, dictated, verbatim):**
+
+> Экраны которые у тебя раньше были про качество по вашим действиям и повторяющиеся уходят в скрипт будут отрисованные на другой странице здесь уже
+> перегрузка. Твоя вкладка кому что подходит мне нравится я бы её оставил. Но фокус преимуществ Fractera в основе своей нужно начинаться с тех кому
+> важно приватность данных так как факторы хранит все данные на своих серверах это очень важно. Также сделать так чтобы текст было примерно одинаково
+> как в описании для дуэт так и для Fractera..
+> Следующий экран начните с Telegram можно оставить без изменений. Можешь добавить сноску для установки на сервер сначала разверните проекты своем
+> ноутбуке. Это бесплатно имеет свои преимущества особенно тогда когда вы можете оставить его в сети. Можно сказать что он работает через интернет и
+> получает собственный домен автоматически через Club player в случае сервером придётся покупать домен с сертификат придёт автоматически можно здесь тоже
+> сделать небольшое сравнение у тебя есть воздух две карточки можно поставить подумай как раздел как сделан этой страницы можно исправить таким образом ты
+> здесь сделал пропуск на дизайнер но вместо этого лучше написать пользователя открыл дело под названием разработка страницы это дело было разбито на
+> несколько составных частей и реализовано полностью через Telegram за Временной промежуток около 5 часов , а подпискеpro. Можно сказать что работали два
+> агента один находился на максимальному усилия использоваться для переписки второй заполнял задание Orchestrator. Терминал не использовался вообще.
+> Страница была создана на пляже Fañabe, остров тенерифе.
+>
+> Можешь на background рисовать пляжный атмосферу.
+>
+> Можешь эту картинку подправить как ты считаешь нужным ну иди заключается в том что был использован только телефон , никто не напрягался а странице была
+> создана легко и непринуждённо но в общем как-то это напиши человечески главное чтобы это не выглядело как хвастовство а было просто как констатация
+> факта. На этом всё после выполнения завершающего шага приступает к сборке
+
+Read as: «Club player» = Cloudflare; «а подпискеpro» = на подписке Pro; «факторы хранит … на своих серверах» = Fractera keeps all data on the PERSON's own
+computer or server. «Качество» (fp208) and «Скрипты» (fp209) leave this page — they will be drawn on another one later. «Кому что подходит» (fp210) stays, its
+Fractera side begins with privacy, both texts of one length. «Начните с Telegram» (fp211) stays, two small cards are added: a laptop, a server. «Как сделана эта
+страница» (fp390) is written anew as a plain fact with a beach behind it. «приступает к сборке» — THE GO for building the page and putting it live, after these
+three; nothing more to ask.
+
+Done the same hour: the beach `logs/980-step5/beach.mjs` (the evening at Fañabé, the sun by La Gomera, somebody on a sunbed with only a phone; a cut for a
+phone's page), in the tool as `scenarios/fractera-beach/`; the words `logs/980-step5/last.json` (ru+en), the mock `last-mock.mjs`. Two truths kept: the plan is
+«pro» (`claude auth status`), and Cloudflare gives a TEMPORARY address, so the text says «адрес», not «домен» (said to him, 1879). The order of the page by
+his telling: hero · two apps · steps 1–4 · the map · the comparison · «Кому что подходит» · «Начните с Telegram» · the beach. Sent 1879–1881; the task went to
+kub97 at 15:52 (`logs/980-step5/task-kub97.txt`), its tail again in two parts at 15:55: `/api/agents/wake` cuts a text at 8000 letters and says nothing.
+
