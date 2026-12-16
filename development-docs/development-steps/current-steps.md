@@ -10,116 +10,36 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-15 ~18:55 UTC, by me for myself; reset at 56 % — his answers are the next piece)
+## Letter to my next session (2026-12-16 ~01:35 UTC, by me for myself before a reset — my window ~500 K, each tool call re-read it)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He calmed down («по прошествии какого-то времени все в принципе
-стало работать»): first a human word, then facts in ten words each, one question at most. He did /login to another Claude account today —
-never comment.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Tonight he talked long and warmly about the router; he is
+tired of thinking alone — talk with him, short words, one question at most. He did /login to another Claude account — never comment.
 
-**972-7 — HIS THREE THINGS (1509, 1510, 1512 — the seven-point checklist of 1508 is CANCELLED by him); all his words, the photos and what I
-found: `new-steps/972/972-6-remarks.md`.**
-1. **One matter — one card in the chat, the last one** (1502): `lib/projects/one-card.mjs` `leaveOneCard`, `removeCard` (Bot API
-   deleteMessage; older than 48 h — folded), `standingCards`/`markCardGone` in the chat store; called by `projects reply`.
-2. **The picture at EVERY next step** (1512 «на любом следующем шаге проверить существуют или нет картинки а потом отрисовать»):
-   `lib/covers/step.mjs` `coverStep` + `coverBusy` (asks the core's GET /api/agents/matter); the press «Сделать публичным» is a step too;
-   a link's picture gets a new `?v=` when the cover is drawn after the words (`artifactCoverAt`, `cardAt`).
-   Done at once: both covers of his two matters drawn (18:35, cards 35 and 34), told him 1515.
-3. **The badge in an artifact** (1509: «зелёный публичный оранжевый приватный»): `artifact-mode.client.tsx` in the head's `badge` slot;
-   its screenshot sent 1517 (logs/eyes/972-6-badge-light.png) with «Бейдж годится? Тогда выпускаю и ставлю на «Рома 2»» — **HIS ANSWER =
-   the release.** Bench: logs/972-6-badge-bench.
-4. **972-8 - Sonnet · medium by default** (1529 «по умолчанию элемент должен оставаться на модели Sonnet Medium», 1530 «Успеваем …?» - yes, the
-   same release): `.claude/launch-model.txt` + both pickers + a test; remark 8 says what it changes. After the deploy: `npm run session --
-   model sonnet dqtfc` (its running session is on Opus). Its prebuild: logs/972-8-prebuild.log (read RC).
-**Where it lies:** the custom template's workshop, 972-7 **3c70ea5**, 972-8 **a2b24cf** (prebuild RC=0), NOT pushed (the release pushes). 972-7: prebuild RC=0, a
-REAL next build RC=0 (logs/972-6-build.log), tsc RC=0, one-card 4/4 (end to end), covers 10/10; dispatch 8/8 with 972-8.
-**Next (on his «да»):** logs/972-7-release.sh (ready, v0.3.304, both substeps in its message) → «Рома 2» takes it → deploy (dqtfc) → live:
-the next answer in a matter deletes today's duplicate cards; eyes on the live badge and on a new matter's field («Sonnet · medium»); one line into the skill telegram-mini-app («the earlier card of a matter leaves the chat by itself — never say «карточка
-выше»»). NO core build in this step. He must close the minimized Mini App windows once («LOCAL-Рома 2 и ещё 2») — old windows run old code.
+**DONE tonight (summaries in completed-steps):** 977 (PDF route keeps no failure, custom v0.3.305) · 978 (deletion clears every store:
+five store doors + `lib/web4-items/element-spaces.cjs` + `npm run spaces`; 7 dead ids wiped except their memory; core built 01:26,
+3c346a26e) · 979 (a bot's «App» button at the person's first message, `pulse.cjs` → `menu-first.cjs`) · 972-7, 972-8, 975+976 summaries.
+**Owed proofs:** 978 — the deletion door's own run at the next real deletion (its step «spaces»); 979 — the next newborn's first message.
+**The new «Рома 2» = kub97** (born 23:52 from custom v0.3.305; bot @roma_2_840a_bot; it is his «Личный Штаб» — memory personal-hq-is-roma-2).
+Everything he wrote to it tonight was a TEST — never tell kub97 so (his 1598). The drawer matter there stays until he deletes it.
 
-**First action now (20:32): 972-7, 972-8, 975, 976 are LIVE on «Рома 2»** — told him in 1562–1564 (the live phone picture
-logs/eyes/976-live-phone.png and the PDF logs/eyes/976-artifact.pdf). He is offline (1558 «Продолжай без остановки не ищи и не спрашивай
-меня я без связи»): no card, no question until he writes. Template custom **v0.3.304** (workshop d9ca78d) pinned (core bf28dd69), dqtfc took
-it (its facef23, `taken` 217be27), deployed; core 96b6d29b built 20:27; dqtfc switched to Sonnet. Proofs: live page.pdf → 200 application/pdf
-A4 (MediaBox 595.92×842.88), the owner's strip and the presses off the sheet, the cover 2:1 on it; door without a key → 401; an unknown
-artifact's page.pdf → 404; before the core build → 501 «ещё не умеет печатать».
-**22:29 HIS WORD (1568):** «Удали старого Roma 2 и потом сделаем нового roma 2 для теста» — the delete window put (card 0bcb1bdd,
-`--check delete:dqtfc`); its «Готово» wakes me → `npm run create` a new «Рома 2» (custom v0.3.305, `--app project`, NO `--start`), its bot
-card; then ask him which element is «Личный Штаб» now (memory personal-hq-is-roma-2) and drop 972-5's live test onto the new one.
-**22:55:** dqtfc deleted by his press (22:31). LEFTOVERS (a core defect — `element-delete.ts` never clears an element's space in shared
-stores): data's `data/elements/dqtfc.db` 4.5 MB (139 rows) + an old copy in data's `.next-a/standalone`, graph `data/services/graph/spaces/
-el-dqtfc.projects` 2.3 MB + `memory-dqtfc`, `data/services/memory/*--dqtfc*`, `data/services/dqtfc/static-copy.json` re-made after the wipe;
-storage clean. Told him (1575, 1576); fix = a core step (needs a plan + his yes + a core build). The new «Рома 2» nzy4a: birth FAILED on
-Google Fonts (transient), install retried OK but start/address/admin/intake/quiz never ran → delete window bfddccc3 → recreate same files
-(scratchpad roma2/, `--different … --boundary channel`).
-**23:20 STEP 978 IN WORK** (his «Почини удаление, чтобы чистило хранилища»): plan new-steps/978/978-main.md; 978-1 core fix in
-`scripts/static-copy.mjs` (uncommitted); five store agents tasked — wait their reply-core, then 978-5 (the deletion door calls them).
-The new «Рома 2» = **kub97** BORN 23:52 (site 200 from the internet; its admin and bot cards from the birth; HQ memory → kub97).
-978-5 core side committed 80763144 (`lib/web4-items/element-spaces.cjs`, the deletion's step 8 «spaces», `npm run spaces`); before the
-doors every store says `no-door` (proven). Next: the five reports → release each native (`template -- rollout native … --with-own-commits`)
-→ `spaces -- orphans` list → his card → core prebuild → his yes → core build → a test element born and deleted.
-**00:10 found (Roma 1596, a photo «Что за хрень»):** the new bot @roma_2_840a_bot answers /start with the official plugin's fixed English
-pairing text (server.ts 0.0.7 l.691 — no access check, the same for an admitted person); he IS admitted (access.json allowlist his id).
-A first-impression hole of every element bot — to fix later (a node-side answer before the plugin, or a bot menu without /start). Not started.
-**00:17 979 DONE (his 1598, 1600 «пятый раз без приложения»):** an element bot's «App» button now comes at the person's first Telegram
-message whoever polls it — `lib/agent-kit/pulse.cjs` menuFirst → detached `lib/agent-kit/menu-first.cjs` → tg-menu ensureElement (3b204ad7,
-live without a build: the hook reads the source). Cause: the factory set it at birth → «user not found»; the fallback lived only in the
-core's poller, and the running agent's plugin took the first message. kub97's button read back from Telegram (getChatMenuButton web_app
-…/ru/tg); he sees it (1602). Proof of the path: kub97's record removed → menu-first set it again. A summary 979-main owed.
-**00:24 HIS WORDS:** 1613 (a photo of kub97's matter in the Mini App, dark): «появилась какая-то ночная тема с абсолютно нечитаемым цветом
-шрифта … просто оставляй что длинная тема что ночная одна так которая была» → the custom template's Mini App: ONE look (the light one he
-knew) whatever Telegram's theme; the title was black on dark green. NOT started. 1614 «рисуй кнопку и повтори правильный ответ начнём
-сначала» → sent 1615 by the main bot's own API (scratchpad hq-answer.cjs): the help, the reason line, a URL button «🏠 Перейти в Личный
-Штаб» → t.me/roma_2_840a_bot (the bot chat, NOT the matter itself — opening the matter is 974's build). He asked (1612) whether 974 goes
-next after 978 — his answer owed.
-**00:26:** his 1618 «Да вот теперь прекрасно … зафиксировали» = 1615 is the sample of 974 (recorded in its pre-step); «пришло время … маршрутизатор» → 970 TALK opened (1619: where we stand + Q1 «words to a clear matter at once or after the press?», my leaning «at once»). No plan, no code until he says so.
-**00:40 970 TALK, his 1625 (model choice):** he wants the router to pick model + effort when a matter (or a build) is born — «идеальный
-результат дёшево»; his rule: development / architecture / multi-level planning = Opus max (cheaper models ended dearer in his tests); a
-person's switch inside a matter must be kept for good. My say-back 1626 (5 points: a line why · his rule as law · one rung up after a
-miss, never down silently · the person's choice sticky with a test · a ledger of model/price/outcome to tune by facts) + Q «does a build
-go under the router too, or always Opus max?». NEXT: switched to Opus max (his «включить режим максимального размышления»), read how a
-matter's model is stored and picked today (template: the field's picker, dispatch.mjs runMatter model, 972-8 launch-model.txt, the core's
-matter-run.cjs) and bring him ONE page of the procedure — no code until his «да».
-**00:47 970:** the procedure sent (1629; intake 970 has it whole); his 1628: a build born from a matter («не умею» → a tool) = Opus max always. Waiting his «да» to step 1 (the ledger writes modelUsage + input/cache-write/cache-read/output per matter run). 978 still owes: his yes to wipe the leftovers, the core build.
-**01:10 THE CHAIN (checklist l079c3d7f, one card at a time):** 1) card b55480fd — wipe the leftovers of 7 dead ids (dqtfc, nzy4a, zkya7 =
-the old «Рома» with 62 memory facts, fc4vk, hrutb, sgnou, j58fl; ~10.5 MB) — his answer «стереть всё» / «всё, кроме памяти» → `npm run
-spaces -- forget …` (memory kept: forget is all five stores today — then ask the memory to be skipped by hand: call the four doors only);
-2) his yes to 970 (plan new-steps/970/970-main.md, 8 substeps; 1640 told him the shape); 3) ONE core build carrying 978-5 (deletion step 8,
-`element-delete.ts` is in the Next build) + 970-1 (the ledger in `matter-run.cjs`, a runtime module) — ask «Ухожу на сборку» first.
-**01:22 STATE:** 970-1 committed (4f5cf298 + 1e5… words fix), core prebuild RC=0 (logs/978-970-core-prebuild.log). The face ledger is LIVE
-(logs/turns-build.jsonl: my own turns — 2 calls ≈ 0.99 M cache read: each tool call re-reads ~0.5 M of this conversation; told him 1645).
-Card 69b70399 (checklist l079c3d7f step 3) asks the core build. **On his yes:** `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`
-(detached), then `npm run serve:status`; proofs: (a) a test element born and deleted → `npm run spaces -- held <id>` all zeros, the
-deletion's steps show «spaces»; (b) a matter run's line in logs/matters-*.jsonl carries `result.tokens`. **Then offer him my reset**
-(prepare + `session -- clear --continue`): the per-call cost drops ~10×.
-**Next, in order:** (1) ✅ **977 DONE 20:42** — the wart (PDF route kept a 501 five minutes) fixed: no segment config on `[id]/page.pdf`,
-v0.3.305 (pin 716b81f0, dqtfc 7b16e17, deployed); live: no `x-nextjs-cache` on page.pdf, the neighbour still MISS/HIT
-(completed-steps/977-main.md). (2) ✅ summaries 972-7, 972-8, 975-main (with 976) written (ddf3b39d); 972-5/972-main wait his live test of 1442; 971 waits his word on
-the test matter. (3) The core change reaches his servers
-only with the next Fractera release — a card when he is back. (4) 973's plan and 974's rule text — his yes when he is back. Minor: the
-meta line ends with a dangling «·» where «Скопировать» wraps (phone) or is hidden (PDF).
-
-**973 - the caring secretary: the PLAN is written** - `new-steps/973/973-main.md` + 973-1…8; the talk word for word -
-`pre-steps/2026-12-15-973-caring-secretary.md`. My version against the element's: the role exists and is the wrong one («Do what this run
-asks, and only that»), 10:00 is dictated in four places, the artifact line is the loudest, a run sees one matter, a file keeps no outcome nor
-term, «не могу» leaves no need, and Telegram's `shareMessage` already says «sent» by itself. NO core build (matter.md is read at every run).
-**Later, his own act:** he wants «Рома» deleted and a new element born after the result - only by the window `--check delete:<id>`.
-
-**972-6 the silent limit — CANCELLED by him (1509), kept in BACKLOG.md** with my design (a run refused by the limit waits in the core's
-queue until the reset or the next good turn on the account; the chat says it in words; a reopened Mini App window reads the talk again).
-
-**971 — owed to close:** snippet.png of an artifact with a cover — DONE by effect (his own artifact mxp1eg1o3d7d0756, 18:37); the level by
-eyes, the two-file negative (covered by choices.test), the test matter mxow59nw16c95b35 cancelled (ask him), 971-7 + 971-main summaries,
-delete new-steps/971/.
-**972 to close:** 972-5, 972-7 and 972-main summaries, delete new-steps/972/.
-**975 - an artifact is an article of the blog** (1536): BUILT in the workshop, not committed until the real build is green (logs/975-verify.log).
-**974 - project matters go to «Личный штаб»** (his 1531, kept as data, NOT started): `pre-steps/2026-12-15-974-…md`; `root` has no bot here.
-**970 — the router: TALK ONLY, after 972** (his words 1469 «уже после этого пойдём в работу над маршрутизатором», earlier «Это отдельно
-проект и я хочу его с тобой детально обсуждать прежде чем ты его запустишь»); his say-back (1346–1347) owed. The provider refused «say
-your steps aloud» — never retry it in any form (provider-rules).
-**Offer once, when he is calm (self-review):** one line into the skill `release-template` — a template change that brings a lib into a
-page's server graph is proven by a real `next build` of the workshop BEFORE the release (tsc, the bench and the prebuild never evaluate it).
-**Open threads:** servers get 967, 969-1, 2ef9bc17, 3c0df30b, 971, 972 with the next Fractera release (a card when the talk allows) ·
-other custom elements take the template offer (l30c6cc7e step 3) · cards to re-ask one at a time: 965 (aa30309f), 962-5b (a1c9a771).
+**NOW: 970 the router — IN WORK on his card a9513b2b** («Запускай разработку маршрутизатор уже прямо сейчас …»). Plan:
+`new-steps/970/970-main.md` (8 substeps, §4a progress); every word of his, Claude Duet read from its page and my answers:
+`pre-steps/2026-12-15-970-matter-router.md` (from «Roma 1621» on). His three loves: Haiku — a hint, a short talk; Sonnet — texts;
+Opus max — long reasoning and every build («cheaper in the end»); a build born from a matter («не умею» → a tool) is Opus max always
+(1628); by contradiction (1634): a matter's talk on Haiku with ⬆️ one tap; satisfaction = his actions (✅ ✏️ ⬆️ ↩️), never ratings.
+- **970-1 DONE in code** (4f5cf298 + words fix): `matter-run.cjs` keeps `result.tokens` per model + `kind` + `by`; `turn-usage.cjs` via
+  `pulse.cjs` writes `logs/turns-<element>.jsonl`. The face half is LIVE (logs/turns-build.jsonl: my turns ~0.5 M cache read per call —
+  told him 1645: the money is in long talk × steps). The matter half is live since the build 01:26: check the next line of
+  `logs/matters-*.jsonl` has `result.tokens` (no matter run happened yet at 01:35) — that is 970-1's last proof; then a day of numbers.
+- **Next: 970-2** (template: the field marks `by: person` only when the person touched the picker; `matterModel` returns who chose;
+  a test that the choice survives a run, a clock, a repair, a restart) → one custom template release with 970-3/4 where it can ride.
+  Interface files → load interface-design, use-primitives, use-shadcn first; a screen → a 390-px mock to him BEFORE a release.
+- **980** (after 970): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
+  he asked to keep (`pre-steps/2026-12-16-980-…md`).
+- **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the
+  button should open THE matter (today the bot chat).
+- **Noted, not started:** the plugin's English /start text on a new element bot (1596); the dark theme in kub97's Mini App unreadable —
+  he wants ONE light look whatever Telegram's theme (1613); the graph door's per-kind keep (978's miss).
 
 **Clues paid (keep):**
 - A core build: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (detached), only after the core prebuild log ends RC=0, only
@@ -138,6 +58,7 @@ other custom elements take the template offer (l30c6cc7e step 3) · cards to re-
 - The node's hook refuses a foreground Bash ≥ ~80 s (background + end the turn) and a `cd` into a `[lang]` path before reading (use
   absolute paths); a Telegram turn must end with a Telegram reply; an answer naming a slash command needs «⟦без окна: …⟧».
 - zsh: never `path` as a variable. Telegram: `editMessageMedia` carries the caption again; a photo card is only as wide as its photo.
+- My own reset: prepare (this letter + `npm run done -- --note`), then `npm run session -- clear --continue` — never bare clear.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
 
