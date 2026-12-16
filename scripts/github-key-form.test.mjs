@@ -3,6 +3,7 @@
 // Negative controls: a refused token, a wrong shape, a key that may write to Fractera's own repository as the NODE's key, a kind asked by
 // the wrong asker; the token looked for in every refusal and in the asker's wake line.
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -80,6 +81,19 @@ await t('938-2: the asker\'s wake line names the login, the right and the end �
   const line = asks.secretDoneText(a, { tail: GOOD.slice(-4), via: 'telegram', github: { login: 'someone', canWrite: true, repo: 'aifa-agi/site', expires: null } })
   assert.match(line, /own GitHub key of «root» in the Telegram form/); assert.match(line, /GitHub knows it as someone; it may write to aifa-agi\/site; it has no end date/)
   assert.ok(!line.includes(GOOD.slice(0, 20)), 'the token in the wake line')
+})
+
+await t('980 negative: a github card closed with no saved key never says GitHub accepted it (✗ Roma 2026-12-16)', async () => {
+  const a = { text: 'Ключ GitHub', at: '2026-12-16T18:10:00Z', secret: { kind: 'github', element: 'kub97' } }
+  const line = asks.secretDoneText(a, { via: 'window' })
+  assert.match(line, /no key was saved/); assert.ok(!/accepted/.test(line), line)
+})
+
+await t('980: the panel window saves a GitHub key — every key kind its field posts goes to saveSecret, and only the architect puts a GitHub one', async () => {
+  const route = readFileSync(join(ROOT, 'app', 'api', 'node', 'person-asks', 'route.ts'), 'utf8')
+  const saving = route.split('\n').find((l) => l.includes('pending?.secret?.kind === "env"') && l.includes('pending?.secret?.kind === "openai"'))
+  assert.ok(saving?.includes('pending?.secret?.kind === "github"'), 'the window route drops a GitHub key')
+  assert.match(route, /if \(pending\?\.secret\?\.kind === "github"\) \{\s*const onlyArchitect = await requireRoles\(req, \["architect"\]\)/)
 })
 
 console.log(process.exitCode ? `===GITHUB_KEY_FORM_FAILED=== ${passed} passed` : `===GITHUB_KEY_FORM_OK=== ${passed} passed`)

@@ -126,7 +126,7 @@ async function fromElement(req: NextRequest, caller: Caller) {
   // 761-16b: the person answered «Готово · <id>» in Telegram and the element's running agent got it — it closes its own request, no wake
   if (typeof body.done === "string") {
     // 881-3: a payer's window (`market`) closes only through the core's check of the payment (`closeAsk`), never by its asker's word
-    const mine = (asks.open(ROOT) as (Ask & { market?: string })[]).some((a) => a.id === body.done && a.by === from && a.secret?.kind !== "env" && a.secret?.kind !== "openai" && !a.market)
+    const mine = (asks.open(ROOT) as (Ask & { market?: string })[]).some((a) => a.id === body.done && a.by === from && a.secret?.kind !== "env" && a.secret?.kind !== "openai" && a.secret?.kind !== "github" && !a.market)
     const out = mine ? (asks.done(ROOT, body.done) as Ask | null) : null
     return NextResponse.json({ ok: true, done: !!out, ...(out ? {} : { already: true }) }, noStore)
   }
@@ -203,7 +203,13 @@ export async function POST(req: NextRequest) {
   // (the same road as the Telegram form, `lib/node/person-secret-save.ts`).
   let saved: Saved | null = null
   const pending = (asks.open(ROOT) as Ask[]).find((x) => x.id === id) ?? null
-  if (pending?.secret?.kind === "env" || pending?.secret?.kind === "openai") {
+  // 980 (✗ Roma 2026-12-16: a GitHub key typed here was dropped, the card closed and the asker heard «GitHub accepted it»): a GitHub key is
+  // saved by the same road — the node's or an element's credential, so only the architect puts one
+  if (pending?.secret?.kind === "github") {
+    const onlyArchitect = await requireRoles(req, ["architect"])
+    if (onlyArchitect) return onlyArchitect
+  }
+  if (pending?.secret?.kind === "env" || pending?.secret?.kind === "openai" || pending?.secret?.kind === "github") {
     const r = await saveSecret(pending, body.secret)
     if (!r.ok) return NextResponse.json({ ok: false, reason: r.reason }, { status: r.status, ...noStore })
     saved = r.saved
