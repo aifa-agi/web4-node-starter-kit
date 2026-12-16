@@ -24,6 +24,15 @@ const folder = (lines) => { const d = join(tmp, `p${++n}`); mkdirSync(d, { recur
 let passed = 0
 const ok = (cond, what) => { assert.ok(cond, what); passed++ }
 
+// 981-6 ✗ 2026-12-16 13:45, kub97: after the paste the journal held only the person's /login — the node said «работа началась»
+const LOGIN = [
+  user(0.2, '<local-command-caveat>The command below was run directly in Claude Code</local-command-caveat>'),
+  user(0.2, '<command-name>/login</command-name>\n<command-message>login</command-message>\n<command-args></command-args>'),
+  user(0.2, '<local-command-stdout>Login successful</local-command-stdout>'),
+]
+ok(scan(folder(LOGIN), AT).state === 'not', 'a /login in the terminal is not a start of work')
+ok(scan(folder([...LOGIN, user(1, 'Build process: the landing')]), AT).tookAt === Date.parse(iso(1)), 'the task after a /login is the start')
+
 // The marketplace's morning (negative control of the old rule): the running turn wrote tool results and an answer after the paste, then the
 // person's two messages were enqueued and never dequeued. The file moved — the old rule said «started»; the content says «waiting».
 const lidt5 = folder([

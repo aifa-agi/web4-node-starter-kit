@@ -39,10 +39,11 @@ OWN copy (the template's parts map does not count the tool's CSS/pictures — BA
   up (1811; 12 px under the header), B no scroll snapping (1809; proven: wheel 2250 → 2000, off → 2250; `StageMotion` sets «y proximity»),
   C the second screen with its REAL «Проекты» app + yellow callouts. Next: its tell-core → deploy → check live (1440, 390, ru, en, the
   five wheel steps) → the link to Roma («Очень жду», 1812). Fuel: the week 49 % (13:51, the new account).
-- **981 (Roma 1795, 1797: «подумай как это решить … в следующем обновлении ушло решение»)** — plan `new-steps/981/981-main.md`: the
-  node's spare Enter pressed «Exit Claude Code» in the account question after his /login (kub97 died 13:37, a dead card). Code + tests
-  written (terminal-question 18 ✓, negative control ✗ on the old bridge), kit copied to all 13 groups; the whole prebuild →
-  `logs/981-prebuild.log` (read its RC line), then commit; rides in the 1.3.44 core build (ask him first). kub97 task re-given 13:42.
+- **981 (Roma 1795, 1797: «в следующем обновлении ушло решение»)** — plan `new-steps/981/981-main.md`. DONE in code: 981-1…4 = eff1cf9f5
+  (whole prebuild RC=0, `logs/981-prebuild-2.log`), 981-6 = the commit after it (journal-since: `/login` is no start of work; its own
+  test ✓, negative control ✗, the whole prebuild NOT yet re-run with it). Lives only after the 1.3.44 core build: ask Roma first, prebuild
+  first. The last proof is his next /login: one card, one press. Until the build the OLD code runs: after a /login never trust «работа
+  началась» — look at the element's terminal (`npm run eyes -- http://localhost:24680/ru/architect/<id>/terminal`).
 - Open from earlier: his edits to the 15 voice texts (1749) → 17 covers by the 971 rule → the voice variants in hero.json/hero.en.json;
   three bakery previews are my drawings (real shots from design.fractera.ai if he wants).
 - His standing rules today: a question/answer in one Telegram message, short, no message storm; ask before any core build; texts only
