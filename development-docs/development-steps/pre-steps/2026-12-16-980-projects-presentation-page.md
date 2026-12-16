@@ -65,3 +65,15 @@ dots · 04 voice + card + dots · 05 voice + two cards on one screen (the feed s
 snippet, buttons «💬 В Проекты» (+ «📄 В артефакты» when the matter has an artifact); the «⬆️ Поднять до …» row stays OUT of the film (1707:
 one or two buttons). EVERY card carries its drawn cover on the right 40 % of the snippet (1719: «наша карточка … имеет справа
 картинку») — drawn by the 971-4 rule (`logs/971-covers/probe/rule2.md`), e.g. `logs/980-hero/light.svg`, `parcel.svg`. 15 scenes, new until the 15th, then the loop repeats (1710) — their texts are written once the frames are approved.
+
+**5. The final scene — a reminder by time and place (1730; `logs/980-hero/reminder.mjs`, `map.svg`, frame `reminder.png`):** the core's
+notice look «⏰ Напоминание · <element>» as a feed card: «📍 <i>Сегодня 08:30 · у вашего дома</i>», the quote «Такси, которое вы заказывали
+вчера, будет в этом месте через 30 минут.», the picture a schematic map in the 971 palette (blocks, a park, a blue route, a dark taxi
+seen from above, an orange pin with a pulse — no text in the picture), one button «💬 В Проекты».
+
+**6. The phone-film tool (1728–1729, my proposal, not yet approved — a plan goes to Roma before code):** a script that takes a scenario
+(steps) and returns an animated phone for a page plus its key frames as PNG for approval, no model. The step kinds known so far:
+typing in the input · a user bubble · a voice note (mic, equalizer, typed words) · the dots · an agent bubble · a matter card (the real
+`feedCardOf` + `renderSnippet` with its drawn cover) · choice cards with «Выбрать этот» · a tap · dissolve into the gradient · rise ·
+a reminder card (time, place, map) · scroll bottom → up · a loop of N scenes. A model only for covers and map pictures, drawn once and
+kept as files. Its home: a core tool (`_tools/`), any element takes a copy.
