@@ -46,8 +46,12 @@ a page of the core needs it — a tool used by scripts needs none); asked before
   scenario `logs/980-hero/hero/hero.json` (built by `logs/980-hero/build-hero.mjs` from the real 971 cards) → 35 key frames looked at
   (`logs/980-hero/hero/sheet-1..3.png`), sent to Roma (1741–1748).
 - 980-2 DONE (text) — `pre-steps/2026-12-16-980-2-warning-notice.md`.
-- 980-4: the scenario of the four scenes exists (one voice variant); the 15 voice texts still to write and send as a list.
-- Next: 980-5 the swarm, then 980-6 into kub97.
+- 980-5 DONE — commits faff99b6f, a95827a3a (tool 1.1.0): `types/swarm.ts` (seeded swarmAt, HERO_SLOTS of the approved mock, each slot
+  its own share of the pool), `client/film-swarm.client.tsx`, `--swarm` stills; samples: same still at the same moment, L ≤ 20 %, no matter
+  twice at once (60 moments). Still `logs/980-hero/hero/swarm-7000.png` sent (1749).
+- 980-4: the four scenes exist (`logs/980-hero/build-hero.mjs`, one voice variant); the 15 voice texts sent as a list (1749) — waiting for
+  Roma's edits, then 17 new covers by the 971 rule and the 15 variants in the scenario.
+- Then 980-6: kub97's agent takes the tool (`tool:take phone-film` there) with the scenario, the swarm's services and the texts.
 
 ## 3. Known limits
 
