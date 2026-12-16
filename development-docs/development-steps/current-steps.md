@@ -41,9 +41,15 @@ OWN copy (the template's parts map does not count the tool's CSS/pictures — BA
   ride in the next kub97 build: on desktop the callouts' dots hang ≈ 60 px above the phones (in the mock they sit ON the phone), the caption
   under the stage goes under the right phone.
 - **NOW: the screens «Шаг 1» (routing and matters, Roma 1817) and «Шаг 2» (optimisation, 1822)** — his words and my scenario: the pre-step
-  §10–12. Sent 14:14 with the cards' picture; asked what on the site doubles (my pick — the booking button). NEXT: the moving draft of both
-  (an overlay on the live page, `logs/980-step1/`), MP4s to him; on his yes — the scenes as a part of the tool `_tools/phone-film`, then one
-  task to kub97 (+ the two defects above), deploy, live check, the link.
+  §10–12. Sent 14:14 with the cards' picture; he saw the first two screens live (1829) and asked the next two «для анализа» (1827): drafts
+  to look at BEFORE any build. Written and working on the bench (NOT committed as released: tool.json still 1.5.0, `check:parts-map` wants
+  1.6.0): `_tools/phone-film/` types/motion.ts, routing.ts, fork.ts · client/chat-phone.tsx, routing.client.tsx (FilmRouting), routing-draw.ts,
+  fork.client.tsx (FilmFork), scene-clock.ts, scene.module.css; tests in `scripts/phone-film.test.mjs`. The bench over the live page:
+  `node logs/980-step1/bench.mjs routing|fork --stills <ms,…> | --video`; the scenario `logs/980-step1/scene.json` (build-scene.mjs, real 971
+  cards), the left texts `texts.json`. Open question to him: what on the site doubles (my pick — the booking button).
+  NEXT after his yes: the narrow layout (390 px), English scenario and texts, tool 1.6.0 (tool.json, README, parts map), prebuild, then ONE
+  task to kub97: both screens into fp203/fp204 (the calendar becomes step 3), the callouts' dots ON the phones and the caption of the second
+  screen; deploy; live check; the link.
 - **981 (Roma 1795, 1797: «в следующем обновлении ушло решение»)** — plan `new-steps/981/981-main.md`. DONE in code: 981-1…4 = eff1cf9f5
   (whole prebuild RC=0, `logs/981-prebuild-2.log`), 981-6 = the commit after it (journal-since: `/login` is no start of work; its own
   test ✓, negative control ✗, the whole prebuild NOT yet re-run with it). Lives only after the 1.3.44 core build: ask Roma first, prebuild
