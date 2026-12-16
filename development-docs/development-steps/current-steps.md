@@ -63,6 +63,13 @@ Opus max — long reasoning and every build («cheaper in the end»); a build bo
   → released at once: **custom v0.3.306 on GitHub, pinned 173aa8844, workbench pushed, offered to kub97 (19 paths, queued behind the
   landing).** Its two reports (landing, take) → `template taken custom kub97 v0.3.306` → deploy kub97 → eyes 1440/390 → live router
   proof → then re-check everything myself (his «перепроверит у себя»).
+  **02:49 kub97 reported both:** landing e2725d7 + template taken 5ee828c (no conflicts); recorded taken aebc634; **deployed 02:53**
+  (233 s, builtAt 02:51:38). My eyes on the LIVE page: 1440 hero strong; at 390 the «Карта · Куда ложатся дела» section unreadable
+  (white on peach, lead above the heading), phone screens fetched at w=3840 (no sizes), Mini App screens English on /ru, the third
+  hero button wraps at 1440. Black phones in a full-page shot = lazy images never scrolled to (scrolled: they load); the 401s are
+  /api/me for a guest (normal); a repeated hero at the bottom = Chrome's 16k capture limit. **~03:05 the fixes + a quiet router check
+  (`projects hand … --kind hint`, no --chat) went to kub97.** Its report → redeploy → eyes again → read logs/matters-kub97.jsonl for
+  `kind`,`by` and `result.tokens` (also 970-1's last proof).
 - **980 material** (was «after 970»): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
   he asked to keep (`pre-steps/2026-12-16-980-…md`).
 - **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the
