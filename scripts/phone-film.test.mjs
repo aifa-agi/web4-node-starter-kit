@@ -15,13 +15,14 @@ const swarmSrc = readFileSync(new URL("../_tools/phone-film/types/swarm.ts", imp
 writeFileSync(join(dir, "s.mjs"), ts.transpileModule(swarmSrc, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
 const { swarmAt, HERO_SLOTS, levelAt, IGNITIONS, swarmKeyframes, litIn, CALM_AFTER } = await import(pathToFileURL(join(dir, "s.mjs")).href)
 // the scenes «one message, several matters» and «a model for every matter» (Roma 1817, 1822): their modules import one another
-for (const name of ["motion", "swarm", "routing", "fork", "plan"]) {
+for (const name of ["motion", "swarm", "routing", "fork", "plan", "anatomy"]) {
   const code = ts.transpileModule(readFileSync(new URL(`../_tools/phone-film/types/${name}.ts`, import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
   writeFileSync(join(dir, `${name}.mjs`), code.replace(/from "\.\/([a-z-]+)"/g, 'from "./$1.mjs"'))
 }
 const { checkRouting, piecesOf, typedCount, beatsOf, routingAt, WIDE, NARROW } = await import(pathToFileURL(join(dir, "routing.mjs")).href)
 const { forkAt, forkBeats, pointOf, neon, FORK_WIDE, FORK_NARROW } = await import(pathToFileURL(join(dir, "fork.mjs")).href)
 const { checkPlan, planAt, planBeats, tapeOf, timeOf, PLAN_WIDE, PLAN_NARROW } = await import(pathToFileURL(join(dir, "plan.mjs")).href)
+const { checkAnatomy, anatomyAt, anatomyBeats, ANATOMY_WIDE, ANATOMY_NARROW, LAYERS, TABLET, PAPER, PHONE } = await import(pathToFileURL(join(dir, "anatomy.mjs")).href)
 rmSync(dir, { recursive: true, force: true })
 
 let fails = 0
@@ -146,6 +147,31 @@ for (const [name, L] of [["wide", PLAN_WIDE], ["narrow", PLAN_NARROW]]) {
   const dots = [...P.heroes.map((i) => plan.lanes[i].dots[plan.lanes[i].hero.dot]), made, hour].map((m) => tapeOf(plan, L, m) - x0 + L.line)
   eq(`${name}: every callout and the new matter's hour are inside the scene`, dots.every((x, k) => { const c = L.calls[k]; return x > 8 && x < L.w - 12 && [x + c.dx, x + c.dx + c.length].every((e) => e >= 0 && e <= L.w) }), true)
   eq(`${name}: the rows seen fit the canvas`, L.canvas.y + L.canvas.pad + L.seen * L.row - 12 <= L.h + 1, true)
+}
+
+// ── the anatomy: what a matter is made of (Roma 1854, 1856) ──
+const bodies = ["", ".en"].map((l) => JSON.parse(readFileSync(new URL(`../_tools/phone-film/scenarios/fractera-anatomy/anatomy${l}.json`, import.meta.url), "utf8")))
+const [body] = bodies
+const A = anatomyBeats(body)
+const an = (t, L) => anatomyAt(body, t, L)
+eq("both languages of the anatomy pass", bodies.map(checkAnatomy), [null, null])
+eq("a card without its artifacts button is refused", checkAnatomy({ ...body, card: { ...body.card, buttons: ["В Проекты"] } }), "the card has two buttons: the chat and the artifacts")
+eq("a card without its model is refused", checkAnatomy({ ...body, card: { ...body.card, model: "" } }), "the card shows its model")
+eq("a nameless layer is refused", checkAnatomy({ ...body, parts: body.parts.slice(1) }), "8 parts have names: path, time, model, gist, title, picture, two buttons")
+eq("a pick past the third option is refused", checkAnatomy({ ...body, artifact: { ...body.artifact, groups: [{ title: "t", pick: 3 }] } }), "a group has three options, the pick is 0, 1 or 2")
+eq("the card comes facing, turns, then stands aside", [an(A.turn).pose, an(A.calls).pose, an(A.press).pose].map((p) => [p.x, p.ry]), ANATOMY_WIDE.card.map((p) => [p.x, p.ry]))
+eq("its layers part only while they are named", [an(A.split).layers, an(A.calls).layers, an(A.press).layers].map((l) => l.map((x) => Math.round(x.e * 100) / 100)).map((l) => [Math.min(...l), Math.max(...l)]), [[0, 0], [1, 1], [0, 0]])
+eq("the names come one after another, overlapping a little, and all stand together", [an(A.calls + 700).calls.map((c) => c > 0), an(A.off - 10).calls], [[true, true, true, false, false, false, false, false], Array(LAYERS.length).fill(1)])
+eq("one button is lit at a time: the artifacts, then the chat (Roma 1854)", [A.calls, A.paper + 1000, A.phone + 900].map((t) => an(t).keys.map((k) => k.lit)), [[0, 0], [0, 1], [1, 0]])
+eq("group by group: picked, then the page goes on", A.groups.map((t) => [an(t + 1100).view, an(t + 1100).groups.map((b) => Math.round(b.check))]), [[0, [1, 0, 0]], [1, [1, 1, 0]], [2, [1, 1, 1]]])
+eq("the sheet falls after the last pick and a pause", [A.paper - (A.groups[2] + 1500) >= 500, an(A.paper).paper.o, an(A.paper + 950).paper.p], [true, 0, 1])
+eq("a mixed message falls apart only when the matter's chat is there, and its part lands in it", [A.common > A.phone + 1500, an(A.part).landed <= 0, Math.round(an(A.land + 500).landed)], [true, true, 1])
+const rect = (p, { w, h }) => [p.x - (w * p.s) / 2, p.y - (h * p.s) / 2, p.x + (w * p.s) / 2, p.y + (h * p.s) / 2]
+const meet = (a, b) => Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 30 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 30
+for (const [name, L] of [["wide", ANATOMY_WIDE], ["narrow", ANATOMY_NARROW]]) {
+  const phone = rect(L.phone, PHONE)
+  eq(`${name}: the phone covers a part of the tablet and of the sheet, all of it inside the scene`, [meet(phone, rect(L.tablet, TABLET)), meet(phone, rect(L.paper, PAPER)), phone[0] >= 0 && phone[2] <= L.w && phone[3] <= L.h + 1], [true, true, true])
+  eq(`${name}: every name fits the scene and has a layer that lies by it`, [L.along.length, L.calls.top + 7 * L.calls.step + 30 <= L.h, L.calls.end <= L.w], [8, true, true])
 }
 
 if (fails) { console.error(`phone-film: ${fails} miss(es)`); process.exit(1) }

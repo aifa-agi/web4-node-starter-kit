@@ -14,6 +14,8 @@ a button, the Telegram Mini App with buttons, a list, a confirmation, a scrolled
 | `types/routing.ts` · `client/routing.client.tsx` | the scene «one message, several matters» (`FilmRouting`): typed text, a marker, callouts, cards that fall like a deck and show what became of each |
 | `types/fork.ts` · `client/fork.client.tsx` | the scene «a model for every matter» (`FilmFork`): a track with points, cards that unroll over one another, the models lit like neon |
 | `types/plan.ts` · `client/plan.client.tsx` · `client/plan-draw.ts` · `client/plan.module.css` | the scene «every matter has its own time» (`FilmPlan`): a scale of days over a canvas of matters, a line «now» that stands while the tape runs |
+| `types/anatomy.ts` · `client/anatomy.client.tsx` · `client/anatomy-parts.tsx` · `client/anatomy-draw.ts` · `client/anatomy.module.css` | the scene «what a matter is made of» (`FilmAnatomy`): a card opens into named layers, its buttons open an artifact on a tablet, a printed sheet, the matter's own chat |
+| `client/chat-card.tsx` · `client/chat-card.module.css` | `ChatCard`: Telegram's dark chat as one still card, every word a skeleton |
 | `types/motion.ts` · `client/scene-clock.ts` · `client/chat-phone.tsx` · `client/routing-draw.ts` · `client/scene.module.css` | the scenes' motions, clock, phone, layers and look |
 | `../../scripts/phone-film.mjs` | the stills: key frames per step, one moment (`--at`) or one card (`--card`), PNG, no model |
 
@@ -35,6 +37,13 @@ The plan (1.8.0): `<FilmPlan scenario={plan} />` takes `{ days, hours: [9, 20], 
 of this message: its name flashes with `since`, a callout tells its task at `dot`; give the first lane and the last but one SEEN (the 7th of
 8). `fresh` is the new matter: two dots, made and its hour; `message` — the card that falls out of the line when the tape reaches it.
 `checkPlan` names the first wrong thing. Example in both languages: `scenarios/fractera-plan/plan.json`, `plan.en.json`.
+
+The anatomy (1.9.0): `<FilmAnatomy scenario={a} />` takes `{ color, backdrop?, card, parts, artifact, paper, chat, common }` — `card` is the real
+card of a matter with its model's line and BOTH buttons (the chat, then the artifacts) and a gist of two lines; `parts` — eight names of its
+layers with their meaning; `artifact.groups` — up to three groups of three options, `pick` is the one chosen; `paper` — a line for every
+group; `backdrop` — a see-through picture behind everything. `checkAnatomy` names the first wrong thing. Example in both languages with its
+pictures: `scenarios/fractera-anatomy/`.
+`<ChatCard title sub mark />` is a server component with no script: it fills the width it is given (277 : 364), or a parent that has a height.
 
 Build cost: nothing at runtime but React; no network, no model. The pictures (covers, maps, previews) are files drawn once.
 Caching: the scenario and its pictures are static files of the page that uses it.
