@@ -31,11 +31,14 @@ Opus max — long reasoning and every build («cheaper in the end»); a build bo
   `pulse.cjs` writes `logs/turns-<element>.jsonl`. The face half is LIVE (logs/turns-build.jsonl: my turns ~0.5 M cache read per call —
   told him 1645: the money is in long talk × steps). The matter half is live since the build 01:26: check the next line of
   `logs/matters-*.jsonl` has `result.tokens` (no matter run happened yet at 01:35) — that is 970-1's last proof; then a day of numbers.
-- **970-2 + 970-3 DONE in code, workshop (not released):** 970-2 the person's choice `by: person` vs `default` (a9cd163); 970-3 the
-  router: the face's turn hands each part to its matter (`projects hand --kind`), the model from `lib/matters/routing.json`, the sealed
-  law «The router» (core source `lib/instructions/element/element-instruction.src.md`). Harness Sonnet 8/8, Haiku 7/8 (his 1303 split
-  missed). **Next: 970-4** (the card's ⬆️ «Поднять модель»: a 390-px mock to him FIRST) → one custom release with 970-2/3/4 → live on
-  «Рома 2» with his phrases. Interface files → load interface-design, use-primitives, use-shadcn first.
+- **970-2 + 970-3 + 970-4 DONE in code, workshop (not released):** 970-2 `by: person` vs `default` (a9cd163); 970-3 the router
+  (`projects hand --kind`, `lib/matters/routing.json`, the sealed law «The router»; harness Sonnet 8/8, Haiku 7/8) (e619e6b); 970-4 ⬆️
+  «Поднять до …» under the card, its own row → `?up=` → the field one rung up as theirs + the question asked again (884150f). Whole
+  prebuild RC=0 each. **Roma 1663 (02:18): the router is MAX priority, «следующей волной после завершения дизайна запускай этот
+  маршрутизатор автоматически когда я проснусь утром я хочу видеть и Lining и работающее маршрутизатор».** Mock 970-4-up.png sent
+  (1665): no «поправь» → release at 06:00 UTC or after the landing, whichever is later: logs/972-release.sh (bump V) → `template taken
+  custom kub97 <v>` → push workbench → deploy kub97 → LIVE proof on «Рома 2»: a two-matter phrase in its feed (the face hands, the cards
+  come, the ledger line has `kind`+`by`), and ⬆️ pressed by eyes. Never ask him at night.
 - **980 NOW (Roma 1656, 02:10: «изучил … design.fractera.ai … снимал все патерны … включая видео анимацию для Desktop и отсутствии
   анимации для mobile … создать как минимум ровно точно такой же решение … что такое проекты Fractera. Сегодня сделаю это внутри poma 2
   … фанаты Claude duet … просто теперь возьми и сделай этот landing»).** 970 paused after 970-3. Builder: «Рома 2» = kub97 (his word).
