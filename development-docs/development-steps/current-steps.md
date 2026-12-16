@@ -31,7 +31,8 @@ OWN copy (the template's parts map does not count the tool's CSS/pictures — BA
   the labels become drawing-style callouts: a line grows from the phone, then the text appears on it, in the hero sub's yellow; this
   callout style is the style of the next screens too. DONE 13:33: `logs/980-hero/screen2-mock.mjs` redone (tabs plain one line; SVG
   callouts rgb(255,217,164) = the hero sub's colour: dot → leader → shelf → text, Pult at 0.3 s, HQ at 1.5 s; still + MP4 via
-  `screen2-mock.mp4`, `--still` for the picture only), sent (1783–1785), asked «нравится? отдаю kub97». WAITING his answer. Words in §9.
+  `screen2-mock.mp4`, `--still` for the picture only), sent (1783–1785), his «Продолжай» (1788, 13:36) = yes → kub97 task given 13:40 (ru+en words, callouts reusable, «lean on tokens»); WAITING its
+  tell-core → I deploy + check live. Fuel 13:36: the node's subscription 5 h 4 %, week 96 % used (reset 20.12 11:00); kub97 has none of its own. Words in §9.
   On yes: `npm run task -- kub97 "Build process: …"` quoting him; ask him for two Russian screenshots (Pult + an HQ) or keep «Данные
   примерные».
 - Open from earlier: his edits to the 15 voice texts (1749) → 17 covers by the 971 rule → the voice variants in hero.json/hero.en.json;
