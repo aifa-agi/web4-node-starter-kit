@@ -6,6 +6,7 @@
 //   node scripts/phone-film.mjs <scenario.json> --at <ms> [--loop <n>] [--out <dir>] — one moment
 //   node scripts/phone-film.mjs <scenario.json> --card <id> [--out <dir>]            — one card alone, without the phone (1733)
 //   node scripts/phone-film.mjs <services.json> --swarm [--at <ms>] [--out <dir>]     — the swarm of notification cards, 1440 × 1075
+//   add --video <seconds> [--fps <n>] [--from <ms>] — every frame drawn as a still (the same pure moment), joined into an MP4 by ffmpeg
 // Pictures in the scenario are paths beside the scenario file (or addresses); they are inlined for the shot.
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync, existsSync } from "node:fs"
 import { tmpdir } from "node:os"
@@ -58,7 +59,17 @@ if (bad) { console.error(`phone-film: ${bad}`); process.exit(1) }
 
 // the moments: one, one card, or a key frame per step — the end of a step, the middle of a press, a dissolve, an opening or a close
 const shots = []
-if (isSwarm) {
+const video = opt("video") ? Number(opt("video")) : 0
+const fps = Number(opt("fps") ?? 25)
+if (video) {
+  // a video is stills of every moment: the same drawing as a still, so what is seen is what plays (no screen recorder in between)
+  const from = Number(opt("from") ?? 0)
+  for (let n = 0; n < Math.round(video * fps); n++) {
+    const at = from + Math.round((n * 1000) / fps)
+    shots.push({ name: `v-${String(n).padStart(5, "0")}.png`, quiet: true,
+      html: isSwarm ? `<div style="position:relative;width:1440px;height:1075px;background:#14112b">${mod.swarm(scenario, at)}</div>` : mod.film(scenario, at, loop) })
+  }
+} else if (isSwarm) {
   const at = Number(opt("at") ?? 6000)
   shots.push({ name: `swarm-${at}.png`, html: `<div style="position:relative;width:1440px;height:1075px;background:#14112b">${mod.swarm(scenario, at)}</div>`, wide: true })
 } else if (opt("card")) {
@@ -79,12 +90,22 @@ const { chromium } = await import(pathToFileURL(join(ROOT, "node_modules/playwri
 let browser
 for (const o of [{}, { channel: "chrome" }]) { try { browser = await chromium.launch({ headless: true, ...o }); break } catch {} }
 if (!browser) { console.error("phone-film: no browser for the shots (npx playwright install chromium, or Chrome)"); process.exit(1) }
-const page = await browser.newPage({ viewport: { width: isSwarm ? 1480 : 420, height: isSwarm ? 1120 : 760 }, deviceScaleFactor: isSwarm ? 1 : 3 })
+const page = await browser.newPage({ viewport: { width: isSwarm ? 1480 : 420, height: isSwarm ? 1120 : 760 }, deviceScaleFactor: isSwarm || video ? 1 : 3 })
 for (const s of shots) {
   await page.setContent(`<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:20px;background:#0b0d1a;display:inline-block}${style}</style><body>${s.html}`)
   await page.evaluate(async () => { await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))) })
   await page.waitForTimeout(80)
-  await page.locator("[data-block^='phone-film']").first().screenshot({ path: join(out, s.name), animations: "disabled" })
-  console.log(`${join(out, s.name)}${s.what ? `  ${s.what}` : ""}`)
+  // a swarm still keeps its paused keyframes (its light is the animation); the film's own loops are frozen
+  await page.locator("[data-block^='phone-film']").first().screenshot({ path: join(out, s.name), ...(isSwarm ? {} : { animations: "disabled" }) })
+  if (!s.quiet) console.log(`${join(out, s.name)}${s.what ? `  ${s.what}` : ""}`)
 }
 await browser.close()
+if (video) {
+  const { execFileSync } = await import("node:child_process")
+  const mp4 = join(out, `${isSwarm ? "swarm" : "film"}-${video}s.mp4`)
+  try {
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(fps), "-i", join(out, "v-%05d.png"), "-vf", "scale=1280:-2,format=yuv420p", "-c:v", "libx264", "-crf", "23", mp4])
+    for (const s of shots) rmSync(join(out, s.name), { force: true })
+    console.log(mp4)
+  } catch { console.error(`phone-film: no ffmpeg — the frames stay in ${out} (v-00000.png …)`) }
+}

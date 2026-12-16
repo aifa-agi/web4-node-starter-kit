@@ -13,7 +13,7 @@ writeFileSync(join(dir, "f.mjs"), ts.transpileModule(src, { compilerOptions: { m
 const { checkScenario, stateAt, timelineOf, stepsOf } = await import(pathToFileURL(join(dir, "f.mjs")).href)
 const swarmSrc = readFileSync(new URL("../_tools/phone-film/types/swarm.ts", import.meta.url), "utf8")
 writeFileSync(join(dir, "s.mjs"), ts.transpileModule(swarmSrc, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
-const { swarmAt, HERO_SLOTS } = await import(pathToFileURL(join(dir, "s.mjs")).href)
+const { swarmAt, HERO_SLOTS, levelAt, IGNITIONS, swarmKeyframes } = await import(pathToFileURL(join(dir, "s.mjs")).href)
 rmSync(dir, { recursive: true, force: true })
 
 let fails = 0
@@ -49,6 +49,12 @@ eq("the swarm is the same at the same moment", JSON.stringify(swarmAt(HERO_SLOTS
 eq("a faint card never passes its zone's 20 %", Math.max(...Array.from({ length: 60 }, (_, s) => swarmAt(HERO_SLOTS, svc, s * 777)).flat().filter((c) => HERO_SLOTS[c.slot].zone === "L").map((c) => c.opacity)) <= 0.2, true)
 const dup = Array.from({ length: 60 }, (_, s) => swarmAt(HERO_SLOTS, svc, s * 777).filter((c) => c.opacity > 0).map((c) => c.card[0])).filter((v) => new Set(v).size !== v.length).length
 eq("no matter shows twice at one moment (60 moments)", dup, 0)
+
+// 1758: the neon lights — every ignition ends fully on, starts dark, and blinks (goes back down) except the snap; keyframes come from them
+eq("every ignition starts dark and ends fully on", Object.values(IGNITIONS).every((g) => levelAt(g.keys, 0) === 0 && levelAt(g.keys, 1) === 1), true)
+eq("blink2 and blink3 really blink", ["blink2", "blink3"].map((n) => IGNITIONS[n].keys.filter(([, v], j, a) => j > 0 && v < a[j - 1][1]).length), [2, 3])
+eq("the hum holds half-bright", levelAt(IGNITIONS.hum.keys, 0.5) > 0.4 && levelAt(IGNITIONS.hum.keys, 0.5) < 0.55, true)
+eq("the keyframes name every light", ["pf-snap", "pf-blink2", "pf-blink3", "pf-hum", "pf-off"].every((n) => swarmKeyframes().includes(`@keyframes ${n}{`)), true)
 
 if (fails) { console.error(`phone-film: ${fails} miss(es)`); process.exit(1) }
 console.log("phone-film: all samples pass")
