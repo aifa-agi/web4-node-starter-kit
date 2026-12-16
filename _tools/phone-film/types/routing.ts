@@ -100,23 +100,48 @@ export type Place = { x: number; y: number; s: number; r: number }
 export type RoutingLayout = {
   w: number
   h: number
-  /** the phone's top-left corner and size: talking, put aside */
-  phone: [Place, Place]
+  /** the most it may grow over its own measure when the room is wider */
+  grow: number
+  /** the phone's top-left corner and size: talking, beside its callouts, put aside */
+  phone: [Place, Place, Place]
+  /** how much the message grows while the marker works on it, out of the glass */
+  lift: number
+  /** how high over its place a card starts to fall */
+  drop: number
   /** centres of the cards: fallen, put aside, shown */
   deck: Place[]
   pile: Place[]
   show: Place
   text: { x: number; title: number; stage: number; check: number }
+  /** when a shown card's story comes, ms after the card left the pile: its name, its step, the notch, the check, the word */
+  story: [number, number, number, number, number]
   calls: { side: "left" | "right"; knee: number; end: number; dy: number }[]
+  /** letters: a matter's name, its step, the word of the check, a callout's name and topic */
+  type: [number, number, number, number, number]
 }
+const TALK = { x: 143, y: 4, s: 1, r: -14 }
+/** Beside a column of text: the phone and the pile on the left, the show on the right. */
 export const WIDE: RoutingLayout = {
-  w: 590, h: 656,
-  phone: [{ x: 143, y: 4, s: 1, r: -14 }, { x: 4, y: 6, s: 0.5, r: -20 }],
+  w: 590, h: 656, grow: 1,
+  phone: [TALK, TALK, { x: 4, y: 6, s: 0.5, r: -20 }], lift: 0.13, drop: 470,
   deck: [{ x: 352, y: 262, s: 1, r: -9 }, { x: 384, y: 312, s: 1, r: 1.5 }, { x: 414, y: 366, s: 1, r: 9 }, { x: 396, y: 400, s: 1, r: -3 }],
   pile: [{ x: 84, y: 424, s: 0.46, r: -4 }, { x: 88, y: 486, s: 0.46, r: 2 }, { x: 82, y: 548, s: 0.46, r: -1.5 }, { x: 88, y: 590, s: 0.46, r: 3 }],
   show: { x: 392, y: 342, s: 1.05, r: 0 },
-  text: { x: 226, title: 64, stage: 122, check: 540 },
+  text: { x: 226, title: 64, stage: 122, check: 540 }, story: [380, 680, 1080, 1480, 1760],
   calls: [{ side: "left", knee: 122, end: 0, dy: -46 }, { side: "right", knee: 468, end: 590, dy: -14 }, { side: "left", knee: 122, end: 0, dy: 42 }, { side: "right", knee: 468, end: 590, dy: 46 }],
+  type: [46, 18, 27, 21, 14.5],
+}
+/** On a phone's page: what stood on the left stands at the top — the small phone with the pile beside it, the show under them at full
+ *  width; before its callouts the phone steps to the edge, and all of them stand on its right. */
+export const NARROW: RoutingLayout = {
+  w: 350, h: 640, grow: 1.15,
+  phone: [{ x: 46, y: 44, s: 0.84, r: -14 }, { x: -10, y: 66, s: 0.76, r: -12 }, { x: 4, y: 0, s: 0.325, r: -20 }], lift: 0.22, drop: 330,
+  deck: [{ x: 158, y: 378, s: 0.84, r: -8 }, { x: 176, y: 420, s: 0.84, r: 1.5 }, { x: 194, y: 464, s: 0.84, r: 8 }, { x: 180, y: 480, s: 0.84, r: -3 }],
+  pile: [{ x: 170, y: 62, s: 0.36, r: -4 }, { x: 227, y: 95, s: 0.36, r: 2 }, { x: 286, y: 128, s: 0.36, r: -1.5 }, { x: 290, y: 146, s: 0.36, r: 3 }],
+  show: { x: 175, y: 448, s: 0.9, r: 0 },
+  text: { x: 32, title: 227, stage: 275, check: 597 }, story: [620, 860, 1200, 1550, 1820], // the card passes over the place of its name first
+  calls: [{ side: "right", knee: 246, end: 352, dy: -50 }, { side: "right", knee: 246, end: 352, dy: 0 }, { side: "right", knee: 246, end: 352, dy: 50 }, { side: "right", knee: 246, end: 352, dy: 96 }],
+  type: [38, 16.5, 24, 19, 13],
 }
 
 export type CardState = { x: number; y: number; s: number; r: number; o: number; z: number; /** how high it is above the table */ air: number; badge: number; turn: number; grow: number }
@@ -129,14 +154,16 @@ const HIT = 0.42
 export function routingAt(s: RoutingScenario, t: number, L: RoutingLayout = WIDE) {
   const b = beatsOf(s)
   const aside = both(run(t, b.shrink, 1050)) - both(run(t, b.home, 1150))
-  const phone = place(L.phone[0], L.phone[1], aside)
+  const talk = t < b.home ? place(L.phone[0], L.phone[1], both(run(t, b.call - 480, 600))) : L.phone[0]
+  const phone = place(talk, L.phone[2], aside)
   const fell = s.matters.map((_, i) => run(t, b.fall + i * 430, 900))
   const shake = fell.map((p) => settle((p - HIT) / (1 - HIT)))
   const shows: ShowState[] = s.matters.map((m, i) => {
     const u = t - b.show[i]
     const long = m.grows ? SHOW_GROWS : SHOW
     const late = m.grows ? 800 : 0
-    return { title: run(u, 380, 450), stage: run(u, 680, 360), notch: run(u, 1080, 420), check: run(u, 1480 + late, 420), word: run(u, 1760 + late, 320), off: run(u, long - 980, 280) }
+    const [title, stage, notch, check, word] = L.story
+    return { title: run(u, title, 450), stage: run(u, stage, 360), notch: run(u, notch, 420), check: run(u, check + late, 420), word: run(u, word + late, 320), off: run(u, long - 980, 280) }
   })
   const cards: CardState[] = s.matters.map((m, i) => {
     const u = t - b.show[i]
@@ -146,7 +173,7 @@ export function routingAt(s: RoutingScenario, t: number, L: RoutingLayout = WIDE
     const d = L.deck[i]
     // thrown on the table from above: bigger and turned in the air, it lands, trembles, and the cards under it feel every next one
     const under = shake.slice(i + 1).reduce((a, x) => a + x, 0)
-    let c = { x: d.x + mix(40, 0, f) + under * 1.5, y: d.y + mix(-470, 0, f) + w * 8 + under * 4, s: mix(1.3, 1, f) - w * 0.02, r: d.r + mix(-20, 0, f) + w * 2.4 + under * 0.8 }
+    let c = { x: d.x + mix(40, 0, f) + under * 1.5, y: d.y + mix(-L.drop, 0, f) + w * 8 + under * 4, s: d.s * mix(1.3, 1, f) - w * 0.02, r: d.r + mix(-20, 0, f) + w * 2.4 + under * 0.8 }
     const p = both(run(t, b.pile + i * 200, 780))
     c = place(c, L.pile[i], p)
     const k = both(run(u, 0, 800)) - both(run(u, long - 780, 780))
@@ -159,7 +186,7 @@ export function routingAt(s: RoutingScenario, t: number, L: RoutingLayout = WIDE
     const done = run(u, long - 300, 300)
     return {
       ...c, o: clamp(f * 6) * (1 - run(home, 0.75, 0.25)), z: k > 0.35 ? 20 : 8 + i, air: Math.max(1 - f, wave(p) * 0.4, wave(k) * 0.7, k * 0.5),
-      badge: back(done) * (done > 0 ? 1 : 0), turn: run(u, 1120, 380), grow: back(run(u, 1150, 950), 1.1),
+      badge: back(done) * (done > 0 ? 1 : 0), turn: run(u, L.story[2] + 40, 380), grow: back(run(u, L.story[2] + 70, 950), 1.1),
     }
   })
   const marks = s.matters.map((_, i) => run(t, b.mark + i * 700, 650) * (1 - run(t, b.home + 500, 400)))

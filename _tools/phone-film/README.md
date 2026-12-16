@@ -21,10 +21,13 @@ Use: `<PhoneFilm scenario={film} />` in a client island over a static page. A sc
 { do: "card", id, card }, { do: "press", on: id | "miniapp", label }, …] } | { name, variants: [[…], […]] }] }` — a scene with
 variants plays its next variant on every loop. Every word and picture comes from the caller; a matter card without its cover is refused.
 
-Scenes (1.6.0): `<FilmRouting scenario={s} />` and `<FilmFork scenario={s} />` take ONE scenario — the phrase and its matters, each with its own
+Scenes (1.6.0, for a phone's page too since 1.7.0): `<FilmRouting scenario={s} />` and `<FilmFork scenario={s} />` take ONE scenario — the phrase and its matters, each with its own
 words of the phrase, colour, step, outcome, card (`was` — the card before the phrase reached it; `grows` — a part of its cover that grows) and
 model. `checkRouting` names the first wrong thing. A scene starts from its beginning when it comes before the eyes, stands still while nobody
 looks, moves only transforms and opacities, and shows one clear moment to a person who asked for no motion. `at` freezes it.
+Its room decides the layout: under 480 px the narrow one (350 × 640, up to 1.15 of it), else the wide one (590 × 656); the parent gives the
+width and needs no height, and no `perspective` of its own. Gists of one length keep the cards of the fork equal. Both languages of the
+example: `scenarios/fractera-routing/routing.json`, `routing.en.json` (a snippet's picture carries its title, so the pictures go in pairs).
 
 Build cost: nothing at runtime but React; no network, no model. The pictures (covers, maps, previews) are files drawn once.
 Caching: the scenario and its pictures are static files of the page that uses it.

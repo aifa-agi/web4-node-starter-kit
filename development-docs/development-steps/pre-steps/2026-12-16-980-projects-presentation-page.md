@@ -170,15 +170,50 @@ model line; «Визитка» changes before the eyes) and one question: what t
   встрече напомнит быстрая Haiku, письмо в типографию напишет Sonnet, страницу сайта соберёт Opus на максимальном усилии.»; «Лимит подписки
   уходит туда, где сильная модель и правда нужна. Её имя видно на карточке, а поднять модель можно одним нажатием.»; «одно сообщение разошлось
   на три модели: собеседование ведёт Haiku, визитку Sonnet, кнопку на сайте делает Opus.»
-- Step 2 en — «Step 2 · Optimisation»; «Each matter gets its own model»; «Before any work starts, the agent looks at how hard the matter is and
+- Step 2 en — «Step 2 · Optimization»; «Each matter gets its own model»; «Before any work starts, the agent looks at how hard the matter is and
   picks a model. Quick Haiku will remind you of the meeting, Sonnet will write to the printer, and Opus at maximum effort will build the
   page.»; «Your plan's limit goes where a strong model is really needed. The card shows its name, and one tap raises it to a stronger one.»;
   «one message went to three models: Haiku keeps the interview, Sonnet the business card, and Opus builds the button on the site.»
 - The phrase en — «Remind me about the interview with the waiter today at 4 pm. Also find out where our business card stands. And try making
   the booking button on the site twice as big.»
 
-**The phone layout (390, not drawn yet) — my plan:** step 1, a box 350 × 664: the phone at 0.82 in the middle while typing, then it moves to
-the left edge (≈ 0.72) and all three callouts stand on its right, two lines each; put aside — 0.36 in the top-left corner, the pile to its right at
-the top (cards at 0.36, stepping right and down), the show below at full width (card ≈ 285 px, the title above, the check under it). Step 2: cards
-240 px, centres 122 / 175 / 228, each 36 px lower than the one before so every path line is seen; the models in one row under them.
+**14. The films approved, and «Шаг 3» — planning (Roma 1836, 2026-12-16 14:41 UTC, dictated, verbatim):**
 
+> Это просто божественно следующий шаг номер три я представляю как планирование тут мне нужно от тебя какой-то совет прежде чем мы это
+> нарисуем как обычно в горизонтальной шкале времени рисуют схему планирования? Я так понимаю что мы попадаем на некоторые процессы который
+> представляет из себя два контейнера верхней контейнер это шкала времени которая показывает дни часы и минуты в ближе к левому краю
+> находится текущая дата которая опускает вниз линию это линия проходит сверху вниз через весь второй контейнер а во втором контейнере мы
+> изначально видим цветные полосы высотой например в 30 пикселей в которых есть определённые круги по центру в разных местах это события
+> которые запланированы для этих дел. Весь правый контейнер представляет из себя скольжение с право налево. Ты меня щас понимаешь нет можешь
+> схематически отобразить картинку внизу чтобы я предположил правильно мы мысли или нет?
+
+Answered 1838–1839 with `logs/980-step3/sketch.png` (script `sketch.mjs`, the page's own fonts). His four points drawn as he said them: the
+scale above (days, hours, ticks of 15 minutes), the line «now» still near the left edge, the strips of 30 px with circles, everything else
+sliding right to left under the line. Mine, named as mine: a circle that reaches the line flashes and the agent's message falls out of it ·
+the night folded into a narrow dark band with a moon · the matters' names pinned over their strips · what has passed the line goes dark and
+gets a tick. The events in the sketch are examples (said so). Waiting: «Так? Если да, рисую в движении».
+Facts for its words (live page, the old «Календарь»): the first check of a new matter — tomorrow at 10:00; with no news the agent comes back
+after 1, 3, 7 and 30 days; only «не напоминай» or closing the matter stops it; the reminder carries a button into the matter.
+
+**The phone layout — DRAWN (2026-12-16, real code):** `NARROW` in types/routing.ts and `FORK_NARROW` in types/fork.ts, taken by the room's width
+(< 480 px) with no word from the page; stills at 390 `logs/980-step1/still/{routing,fork}-390s-*.png`.
+
+**15. «Шаг 3», his scenario (Roma 1840, 2026-12-16 14:55 UTC, dictated, verbatim):**
+
+> Да мы друг друга хорошо понимаем теперь представим что мы уже попадаем на холст где есть множество других дел на первом этапе анимации мы
+> видим скролл вниз всех этих дел например пусть их будет 15 а они быстро анимированы пролетят вниз в каждый из них будет разного размера. А
+> верхний самый это дело связанное с визитками поэтому нужно чтобы сильно вспыхнул и увеличился в размере название дела чтобы пользователь
+> сразу понял что речь идёт о отделе который было раньше начато и точно также предпоследний вспыхивает и там написано разработка сайта потом
+> надписи становится нормальными затем появляются круги где-то этой линии которые уходят далеко вправо и одна этих кругах появляются сноски на
+> которых написаны задания которым мы только что сегодня создали затем все эта линия опускаются вниз и появляются пространство для создания ещё
+> одной новой линии она сначала подгружаются как Place Holder. Некоторое время а затем если неё на некотором опережении в будущем появляется
+> короткая линия проходящая через ночь. Первый шарик этой линии это задание которое мы создали сегодня второй шарик на этой линии это дата
+> предполагаемого собеседования то есть сегодня мы планируем создать дело связанное с собеседованием а в будущем мы планируем провести это само
+> собеседование. Если ты меня правильно понял покажи несколько экранов
+
+Read as: 15 matters of different length fly down, the reel stops at the top; the first («Визитка») and the last but one SEEN («Разработка
+сайта») flash with a big name and «начато …»; the names go back; dots come on these two strips, running far right; at one dot of each a callout
+with today's task; everything goes one row lower; a placeholder; the new strip, a little ahead of now, through the night: dot 1 — made today,
+dot 2 — the interview. FOLLOWS FROM IT: the interview must be TOMORROW, so the phrase of «Шаг 1» changes «сегодня в 16:00» → «завтра в 11:00»
+(and the first card's gist, the hero's words of step 2 stay) — said to him with the screens. Mine, after his end: time runs, the line stands,
+the second dot reaches it and the agent's reminder falls out.

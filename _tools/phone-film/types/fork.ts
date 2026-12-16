@@ -7,6 +7,8 @@ import type { RoutingScenario } from "./routing"
 export type ForkLayout = {
   w: number
   h: number
+  /** the most it may grow over its own measure when the room is wider */
+  grow: number
   /** the row of matters at the top; the track's first point, its points, its ends */
   row: { y: number; step: number }
   start: { x: number; y: number }
@@ -18,11 +20,19 @@ export type ForkLayout = {
   names: { x: number[]; y: number }
 }
 export const FORK_WIDE: ForkLayout = {
-  w: 590, h: 656,
+  w: 590, h: 656, grow: 1,
   row: { y: 24, step: 122 }, start: { x: 295, y: 68 }, points: 124,
   ends: [{ x: 148, y: 232 }, { x: 295, y: 232 }, { x: 442, y: 232 }],
   card: 292, pill: { w: 106, h: 38 },
   names: { x: [75, 222, 442], y: 567 },
+}
+/** On a phone's page the cards go down like steps: each opens lower than the one before it, so the first lines of all of them are seen. */
+export const FORK_NARROW: ForkLayout = {
+  w: 350, h: 640, grow: 1.15,
+  row: { y: 20, step: 112 }, start: { x: 175, y: 60 }, points: 98,
+  ends: [{ x: 124, y: 166 }, { x: 175, y: 208 }, { x: 226, y: 250 }],
+  card: 244, pill: { w: 102, h: 38 },
+  names: { x: [60, 175, 290], y: 560 },
 }
 
 /** The way of matter `i`: down to the points, then its own curve. */

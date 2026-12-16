@@ -3,11 +3,11 @@
 // finds the words of every matter, its card falls on the table like a card of a deck, flies up and shows what became of it. The layers are
 // drawn once here; routing-draw.ts moves them, types/routing.ts says where they are at a moment, so `at` is the same frame the scene plays.
 import { useCallback, useEffect, useMemo, useRef, type CSSProperties } from "react"
-import { beatsOf, checkRouting, piecesOf, WIDE, type Matter, type RoutingLayout, type RoutingScenario } from "../types/routing"
+import { beatsOf, checkRouting, NARROW, piecesOf, WIDE, type Matter, type RoutingLayout, type RoutingScenario } from "../types/routing"
 import { ChatPhone } from "./chat-phone"
 import { FilmCardView } from "./film-cards"
 import { drawRouting } from "./routing-draw"
-import { layersOf, useSceneClock, useSceneScale } from "./scene-clock"
+import { layersOf, roomOf, useSceneClock, useSceneLayout, useSceneScale } from "./scene-clock"
 import film from "./phone-film.module.css"
 import css from "./scene.module.css"
 
@@ -47,11 +47,12 @@ const Tick = () => (
 )
 
 /** What became of a matter, beside its card: the name, the step with its notches, the green check. */
-function Story({ m, i, at }: { m: Matter; i: number; at: RoutingLayout["text"] }) {
+function Story({ m, i, L }: { m: Matter; i: number; L: RoutingLayout }) {
+  const { x, title, stage, check } = L.text
   return (
     <div data-block="phone-film-story" style={{ "--mark": m.color } as CSSProperties}>
-      <p data-p={`title${i}`} className={css.title} style={{ left: at.x, top: at.title }}>{[...m.title].map((c, j) => <span key={j}>{c === " " ? "\u00a0" : c}</span>)}</p>
-      <p data-p={`stage${i}`} className={css.stage} style={{ left: at.x, top: at.stage }}>
+      <p data-p={`title${i}`} className={css.title} style={{ left: x, top: title, fontSize: L.type[0] }}>{[...m.title].map((c, j) => <span key={j}>{c === " " ? "\u00a0" : c}</span>)}</p>
+      <p data-p={`stage${i}`} className={css.stage} style={{ left: x, top: stage, fontSize: L.type[1] }}>
         {m.stage}
         {m.steps ? (
           <span className={css.notches}>{Array.from({ length: m.steps[1] }, (_, j) => <i key={j}><b data-p={`notch${i}-${j}`} /></i>)}</span>
@@ -59,10 +60,10 @@ function Story({ m, i, at }: { m: Matter; i: number; at: RoutingLayout["text"] }
           <span className={css.stripes}><b data-p={`stripe${i}`} /></span>
         )}
       </p>
-      <p data-p={`check${i}`} className={css.check} style={{ left: at.x, top: at.check }}>
+      <p data-p={`check${i}`} className={css.check} style={{ left: x, top: check, fontSize: L.type[2] }}>
         <span className={css.ring}>
           <i data-p={`glow${i}`} />
-          <svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <svg width="100%" height="100%" viewBox="0 0 38 38" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <circle data-p={`ring${i}`} cx="19" cy="19" r="16" pathLength={1} strokeDasharray={1} transform="rotate(-90 19 19)" />
             <path data-p={`tick${i}`} d="M11.5 19.6l5.2 5.2L27 14.2" pathLength={1} strokeDasharray={1} />
           </svg>
@@ -76,13 +77,15 @@ function Story({ m, i, at }: { m: Matter; i: number; at: RoutingLayout["text"] }
 /**
  * @param scenario the phrase and its matters; a broken one draws nothing and says why on the console once
  * @param at a frozen moment in ms — a still; without it the scene plays from the beginning when it comes before the eyes, and loops
+ * @param layout fixes one; without it the scene takes the narrow one in a phone's room
  */
-export default function FilmRouting({ scenario, at, layout = WIDE, className }: { scenario: RoutingScenario; at?: number; layout?: RoutingLayout; className?: string }) {
+export default function FilmRouting({ scenario, at, layout: fixed, className }: { scenario: RoutingScenario; at?: number; layout?: RoutingLayout; className?: string }) {
   const broken = useMemo(() => checkRouting(scenario), [scenario])
   const pieces = useMemo(() => (broken ? [] : piecesOf(scenario)), [scenario, broken])
   const beats = useMemo(() => (broken ? null : beatsOf(scenario)), [scenario, broken])
   const root = useRef<HTMLDivElement>(null)
   const layers = useRef<{ of: HTMLElement; get: ReturnType<typeof layersOf> } | null>(null)
+  const layout = useSceneLayout(root, WIDE, NARROW, fixed)
   useEffect(() => { if (broken) console.warn(`[phone-film] ${broken}`) }, [broken])
 
   const draw = useCallback((t: number) => {
@@ -91,16 +94,16 @@ export default function FilmRouting({ scenario, at, layout = WIDE, className }: 
     if (layers.current?.of !== el) layers.current = { of: el, get: layersOf(el) }
     drawRouting(el, layers.current.get, scenario, pieces, layout, t)
   }, [scenario, pieces, layout, broken])
-  useSceneScale(root, layout.w, layout.h)
+  useSceneScale(root, layout)
   useSceneClock({ box: root, total: beats?.total ?? 1000, still: beats?.still ?? 0, at, draw })
 
   if (broken) return null
   return (
-    <div ref={root} data-block="phone-film-routing" className={[css.scene, className].filter(Boolean).join(" ")} aria-hidden>
+    <div ref={root} data-block="phone-film-routing" className={[css.scene, className].filter(Boolean).join(" ")} style={roomOf(WIDE, NARROW, layout) as CSSProperties} aria-hidden>
       <div data-block="phone-film-routing-box" className={css.box} style={{ width: layout.w, height: layout.h }}>
         <ChatPhone scenario={scenario} pieces={pieces} />
         {scenario.matters.map((m, i) => <TableCard key={m.title} m={m} i={i} />)}
-        {scenario.matters.map((m, i) => <Story key={m.title} m={m} i={i} at={layout.text} />)}
+        {scenario.matters.map((m, i) => <Story key={m.title} m={m} i={i} L={layout} />)}
         <svg className={css.lines} width={layout.w} height={layout.h} aria-hidden>
           {scenario.matters.map((m, i) => (
             <g key={m.title} data-p={`call${i}`} stroke={m.color} fill="none">
@@ -114,8 +117,8 @@ export default function FilmRouting({ scenario, at, layout = WIDE, className }: 
           const [a, b] = [Math.min(c.knee, c.end), Math.max(c.knee, c.end)]
           return (
             <p key={m.title} data-p={`label${i}`} className={css.label} style={{ left: a, width: b - a, textAlign: c.side, color: m.color }}>
-              <b>{m.title}</b>
-              <span>{m.topic}</span>
+              <b style={{ fontSize: layout.type[3] }}>{m.title}</b>
+              <span style={{ fontSize: layout.type[4] }}>{m.topic}</span>
             </p>
           )
         })}

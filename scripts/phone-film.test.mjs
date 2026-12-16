@@ -19,8 +19,8 @@ for (const name of ["motion", "swarm", "routing", "fork"]) {
   const code = ts.transpileModule(readFileSync(new URL(`../_tools/phone-film/types/${name}.ts`, import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
   writeFileSync(join(dir, `${name}.mjs`), code.replace(/from "\.\/([a-z-]+)"/g, 'from "./$1.mjs"'))
 }
-const { checkRouting, piecesOf, typedCount, beatsOf, routingAt, WIDE } = await import(pathToFileURL(join(dir, "routing.mjs")).href)
-const { forkAt, forkBeats, pointOf, neon, FORK_WIDE } = await import(pathToFileURL(join(dir, "fork.mjs")).href)
+const { checkRouting, piecesOf, typedCount, beatsOf, routingAt, WIDE, NARROW } = await import(pathToFileURL(join(dir, "routing.mjs")).href)
+const { forkAt, forkBeats, pointOf, neon, FORK_WIDE, FORK_NARROW } = await import(pathToFileURL(join(dir, "fork.mjs")).href)
 rmSync(dir, { recursive: true, force: true })
 
 let fails = 0
@@ -100,6 +100,24 @@ eq("the points turn left, straight, right", F.trips.map((t) => Math.round(forkAt
 eq("a matter opens into its card only at the end of its way", [forkAt(scene, F.trips[0] + 1100).cards[0].open, forkAt(scene, F.trips[0] + 1800).cards[0].open, forkAt(scene, F.trips[0] + 1800).cards[1].open], [0, 1, 0])
 eq("the models light after the last card, one by one", [forkAt(scene, F.names[0] - 1).names.map((n) => n.o), forkAt(scene, F.names[1] - 1).names.map((n) => n.o > 0)], [[0, 0, 0], [true, false, false]])
 eq("the neon follows its script and stays lit", [neon("hum", 0), neon("hum", 1300) > 0.4 && neon("hum", 1300) < 0.55, neon("hum", 9999)], [0, true, 1])
+
+// ── on a phone's page (the narrow layouts) ──
+const small = (t) => routingAt(scene, t, NARROW)
+// a card measures 318 × 314 at size 1; the corners of every card, turned as it stands
+const boxOf = (c) => { const r = (Math.abs(c.r) * Math.PI) / 180; const w = (318 * Math.cos(r) + 314 * Math.sin(r)) * c.s / 2; const h = (314 * Math.cos(r) + 318 * Math.sin(r)) * c.s / 2; return [c.x - w, c.y - h, c.x + w, c.y + h] }
+const inside = (t) => small(t).cards.every((c) => { const [a, b, d, e] = boxOf(c); return a >= -8 && b >= -8 && d <= NARROW.w + 8 && e <= NARROW.h + 8 })
+eq("a resting card stays inside the narrow scene: fallen, put aside, shown", [B.pile - 1, B.show[0] - 1, ...B.show.map((x) => x + 2200)].map(inside), [true, true, true, true, true])
+eq("the phone steps aside before its callouts only there", [[B.mark, B.call + 200].map((t) => small(t).phone.x), [B.mark, B.call + 200].map((t) => at(t).phone.x)], [[NARROW.phone[0].x, NARROW.phone[1].x], [WIDE.phone[0].x, WIDE.phone[0].x]])
+const shown = boxOf({ ...NARROW.show })
+const [nameTop, stepEnd, checkTop, checkEnd] = [NARROW.text.title, NARROW.text.stage + NARROW.type[1] * 1.2, NARROW.text.check, NARROW.text.check + NARROW.type[2] * 1.4]
+eq("under the small phone and the pile: the name, the step, the card, the check — nothing over another", [NARROW.phone[2].y + 646 * NARROW.phone[2].s < nameTop, Math.max(...NARROW.pile.slice(0, 3).map((p) => boxOf(p)[3])) < nameTop, stepEnd < shown[1], shown[3] < checkTop, checkEnd <= NARROW.h], [true, true, true, true, true])
+eq("a card has passed the place of its name before the name comes", [small(B.show[0] + 600).shows[0].title, boxOf(small(B.show[0] + 760).cards[0])[1] > stepEnd], [0, true])
+eq("the fork's cards go down like steps and end above the models", [FORK_NARROW.ends.every((e, i, a) => !i || e.y - a[i - 1].y >= 40), FORK_NARROW.ends[2].y - FORK_NARROW.pill.h / 2 + 313 < FORK_NARROW.names.y, FORK_NARROW.names.y + 78 <= FORK_NARROW.h], [true, true, true])
+eq("a matter's way ends at its own place there too", [0, 1, 2].map((i) => { const p = pointOf(FORK_NARROW, i, 1); return [Math.round(p.x), Math.round(p.y)] }), FORK_NARROW.ends.map((e) => [e.x, e.y]))
+// the example that travels with the tool is sound in both languages, and both tell the same matters
+const ex = ["", ".en"].map((l) => JSON.parse(readFileSync(new URL(`../_tools/phone-film/scenarios/fractera-routing/routing${l}.json`, import.meta.url), "utf8")))
+eq("both languages of the example pass", ex.map(checkRouting), [null, null])
+eq("they tell the same matters", ex.map((e) => JSON.stringify(e.matters.map((m) => [m.color, m.steps, m.model?.name, Boolean(m.was), Boolean(m.grows)]))).every((x, _, a) => x === a[0]), true)
 
 if (fails) { console.error(`phone-film: ${fails} miss(es)`); process.exit(1) }
 console.log("phone-film: all samples pass")

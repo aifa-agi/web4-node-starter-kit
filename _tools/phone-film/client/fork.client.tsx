@@ -3,11 +3,11 @@
 // track one by one, the points turn each to its own way, it opens into its card over the one before it, and the models light up under the
 // cards like the hero's neon, the stronger the brighter. types/fork.ts says what a moment is; here its layers are drawn once and moved.
 import { useCallback, useEffect, useMemo, useRef, type CSSProperties } from "react"
-import { FORK_WIDE, forkAt, forkBeats, wayOf, type ForkLayout } from "../types/fork"
+import { FORK_NARROW, FORK_WIDE, forkAt, forkBeats, wayOf, type ForkLayout } from "../types/fork"
 import { mix } from "../types/motion"
 import { checkRouting, type Matter, type RoutingScenario } from "../types/routing"
 import { FilmCardView } from "./film-cards"
-import { layersOf, useSceneClock, useSceneScale } from "./scene-clock"
+import { layersOf, roomOf, useSceneClock, useSceneLayout, useSceneScale } from "./scene-clock"
 import film from "./phone-film.module.css"
 import css from "./scene.module.css"
 
@@ -42,12 +42,14 @@ function ForkCard({ m, i, L }: { m: Matter; i: number; L: ForkLayout }) {
 /**
  * @param scenario the same scenario as the routing scene; its matters carry their `model`
  * @param at a frozen moment in ms — a still; without it the scene plays from the beginning when it comes before the eyes, and loops
+ * @param layout fixes one; without it the scene takes the narrow one in a phone's room
  */
-export default function FilmFork({ scenario, at, layout: L = FORK_WIDE, className }: { scenario: RoutingScenario; at?: number; layout?: ForkLayout; className?: string }) {
+export default function FilmFork({ scenario, at, layout: fixed, className }: { scenario: RoutingScenario; at?: number; layout?: ForkLayout; className?: string }) {
   const broken = useMemo(() => checkRouting(scenario) ?? (scenario.matters.every((m) => m.model) ? null : "the fork needs a model for every matter"), [scenario])
   const beats = useMemo(() => (broken ? null : forkBeats(scenario)), [scenario, broken])
   const root = useRef<HTMLDivElement>(null)
   const layers = useRef<{ of: HTMLElement; get: ReturnType<typeof layersOf> } | null>(null)
+  const L = useSceneLayout(root, FORK_WIDE, FORK_NARROW, fixed)
   useEffect(() => { if (broken) console.warn(`[phone-film] ${broken}`) }, [broken])
 
   const draw = useCallback((t: number) => {
@@ -78,12 +80,12 @@ export default function FilmFork({ scenario, at, layout: L = FORK_WIDE, classNam
       for (let j = 0; j < 5; j++) style(`bar${i}-${j}`, { transform: `scaleX(${Math.min(1, Math.max(0, n.bars - j))})` })
     })
   }, [scenario, L, broken])
-  useSceneScale(root, L.w, L.h)
+  useSceneScale(root, L)
   useSceneClock({ box: root, total: beats?.total ?? 1000, still: beats?.still ?? 0, at, draw })
 
   if (broken) return null
   return (
-    <div ref={root} data-block="phone-film-fork" className={[css.scene, className].filter(Boolean).join(" ")} aria-hidden>
+    <div ref={root} data-block="phone-film-fork" className={[css.scene, className].filter(Boolean).join(" ")} style={roomOf(FORK_WIDE, FORK_NARROW, L) as CSSProperties} aria-hidden>
       <div data-block="phone-film-fork-box" className={css.box} style={{ width: L.w, height: L.h }}>
         <svg className={css.track} width={L.w} height={L.h} fill="none" strokeLinecap="round" aria-hidden>
           {/* the track: a wide faint bed, a thin gold line, and the light a matter leaves behind */}

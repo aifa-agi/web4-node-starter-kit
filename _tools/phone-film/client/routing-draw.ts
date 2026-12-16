@@ -61,7 +61,7 @@ export function drawRouting(root: HTMLElement, layer: Layer, s: RoutingScenario,
 
   // the message: from the field into the chat, then out of the glass under the marker
   const up = mix(mix(-64, -112, bubble.rise), 0, bubble.fall) - 50 * bubble.lift
-  put(layer("bubble"), `translate(${mix(-10, 0, bubble.rise)}px, ${up}px) scale(${mix(0.94, 1, bubble.rise) + 0.13 * bubble.lift})`, bubble.o)
+  put(layer("bubble"), `translate(${mix(-10, 0, bubble.rise)}px, ${up}px) scale(${mix(0.94, 1, bubble.rise) + L.lift * bubble.lift})`, bubble.o)
   const b = layer("bubble")
   if (b) b.dataset.up = bubble.lift > 0.02 ? "1" : "0"
   put(layer("dots"), null, st.dots)
