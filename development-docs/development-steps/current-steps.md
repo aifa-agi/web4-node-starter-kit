@@ -10,88 +10,39 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-16 ~01:35 UTC, by me for myself before a reset — my window ~500 K, each tool call re-read it)
+## Letter to my next session (2026-12-16 ~10:15 UTC, by me for myself before a reset Roma asked for)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). Tonight he talked long and warmly about the router; he is
-tired of thinking alone — talk with him, short words, one question at most. He did /login to another Claude account — never comment.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He did /login to another Claude account — never comment.
 
-**DONE tonight (summaries in completed-steps):** 977 (PDF route keeps no failure, custom v0.3.305) · 978 (deletion clears every store:
-five store doors + `lib/web4-items/element-spaces.cjs` + `npm run spaces`; 7 dead ids wiped except their memory; core built 01:26,
-3c346a26e) · 979 (a bot's «App» button at the person's first message, `pulse.cjs` → `menu-first.cjs`) · 972-7, 972-8, 975+976 summaries.
-**Owed proofs:** 978 — the deletion door's own run at the next real deletion (its step «spaces»); 979 — the next newborn's first message.
-**The new «Рома 2» = kub97** (born 23:52 from custom v0.3.305; bot @roma_2_840a_bot; it is his «Личный Штаб» — memory personal-hq-is-roma-2).
-Everything he wrote to it tonight was a TEST — never tell kub97 so (his 1598). The drawer matter there stays until he deletes it.
+**NOW — a LONG DISCUSSION with Roma about the REDESIGN of the landing** (his 1683, 1685: «прежде проработать с тобой дефекты страницы
+которые ты создал … приступаем к продолжительным дискуссии по поводу редизайна страницы. Сбрасывай контекст и мы начнём диалог»).
+It is a TALK: no card, no plan to approve, no build until he asks (9 Dec lesson below). Listen, say back his shapes, give my leaning,
+one question at a time. The page: https://kub97.throughsongs.com/ru (and /en) — the home page of «Рома 2» (kub97), built at night by
+kub97's agent from its study `study/2026-12-16-design-fractera-ai/notes.md` (13 screens of design.fractera.ai, 1440 + 390 shots,
+tokens, motion). Commits in kub97: e2725d7 (landing), eb1c1c0 (fixes). The material: `pre-steps/2026-12-16-980-…md` (Duet facts, his
+thesis, honesty where Duet is stronger). Defects I KNOW: the phone screens show the Mini App in ENGLISH on /ru (kub97 refused to fake
+them — needs two Russian screenshots from him); the film and motion were copied from code, never watched live; «fractera.ai» in the
+hero became a text link on its own line (a workaround). Fixed at night (live 03:04): the «Карта» section contrast/order, image widths,
+the third hero button. Any change is kub97's work: `npm run task -- kub97 "Build process: …"` with his words; then I deploy
+(`node scripts/deploy-elements.mjs kub97`, background) and look with my own eyes (Playwright: scroll to the place — a full-page shot
+does not load lazy images; Chrome's capture repeats past 16k px).
 
-**NOW: 970 the router — IN WORK on his card a9513b2b** («Запускай разработку маршрутизатор уже прямо сейчас …»). Plan:
-`new-steps/970/970-main.md` (8 substeps, §4a progress); every word of his, Claude Duet read from its page and my answers:
-`pre-steps/2026-12-15-970-matter-router.md` (from «Roma 1621» on). His three loves: Haiku — a hint, a short talk; Sonnet — texts;
-Opus max — long reasoning and every build («cheaper in the end»); a build born from a matter («не умею» → a tool) is Opus max always
-(1628); by contradiction (1634): a matter's talk on Haiku with ⬆️ one tap; satisfaction = his actions (✅ ✏️ ⬆️ ↩️), never ratings.
-- **970-1 DONE in code** (4f5cf298 + words fix): `matter-run.cjs` keeps `result.tokens` per model + `kind` + `by`; `turn-usage.cjs` via
-  `pulse.cjs` writes `logs/turns-<element>.jsonl`. The face half is LIVE (logs/turns-build.jsonl: my turns ~0.5 M cache read per call —
-  told him 1645: the money is in long talk × steps). The matter half is live since the build 01:26: check the next line of
-  `logs/matters-*.jsonl` has `result.tokens` (no matter run happened yet at 01:35) — that is 970-1's last proof; then a day of numbers.
-- **970-2 + 970-3 + 970-4 DONE in code, workshop (not released):** 970-2 `by: person` vs `default` (a9cd163); 970-3 the router
-  (`projects hand --kind`, `lib/matters/routing.json`, the sealed law «The router»; harness Sonnet 8/8, Haiku 7/8) (e619e6b); 970-4 ⬆️
-  «Поднять до …» under the card, its own row → `?up=` → the field one rung up as theirs + the question asked again (884150f). Whole
-  prebuild RC=0 each. **Roma 1663 (02:18): the router is MAX priority, «следующей волной после завершения дизайна запускай этот
-  маршрутизатор автоматически когда я проснусь утром я хочу видеть и Lining и работающее маршрутизатор».** Mock 970-4-up.png sent
-  (1665): no «поправь» → release at 06:00 UTC or after the landing, whichever is later: logs/972-release.sh (bump V) → `template taken
-  custom kub97 <v>` → push workbench → deploy kub97 → LIVE proof on «Рома 2»: a two-matter phrase in its feed (the face hands, the cards
-  come, the ledger line has `kind`+`by`), and ⬆️ pressed by eyes. Never ask him at night.
-- **980 NOW (Roma 1656, 02:10: «изучил … design.fractera.ai … снимал все патерны … включая видео анимацию для Desktop и отсутствии
-  анимации для mobile … создать как минимум ровно точно такой же решение … что такое проекты Fractera. Сегодня сделаю это внутри poma 2
-  … фанаты Claude duet … просто теперь возьми и сделай этот landing»).** 970 paused after 970-3. Builder: «Рома 2» = kub97 (his word).
-  site-rules design.fractera.ai: allowed. The node account's week 93 %, 5 h 71 % → card a41be0de (my pick: now, study on Sonnet, build on
-  Opus max). On his answer: `npm run task -- kub97 "Build process, study: Study https://design.fractera.ai/ …"` with his words, then the
-  build task with the 980 intake's material (the difference from Duet, Duet's strengths said honestly).
-  **Roma 1659/1661 (02:12–02:16):** «не трожь» was about HIM (asleep), not «Рома 2» — I misread, corrected at once (1662): run 980
-  AUTONOMOUSLY, never wake or ask him tonight. **02:17 the study task went to kub97** (study pass, Opus by the node's PASS_MODEL; done
-  when its sheet lists every screen with desktop + 390-px shots and motion). Its «done» wakes me → read `npm run state -- kub97`, then
-  the BUILD task (Opus max): the landing at kub97's home page by that sheet + the 980 material below; then eyes at 390 px and desktop.
-  Limits at 02:16: 5 h 73 %, 7 d 93 % — he switches the account himself when they end; never comment.
-  **02:23 study done** (kub97 `study/2026-12-16-design-fractera-ai/notes.md`: 13 screens, 1440+390 shots, tokens, motion; NOT seen
-  live: the film and flights — REA not installed, read from CSS/script). **~02:55 the BUILD task went to kub97** (home page = the
-  landing; the Duet facts + our difference + honesty inside the task). Its done → I deploy (`POST /api/node/deploy {ids:["kub97"]}`),
-  eyes 1440 + 390, then the router release. Report to Roma only in the morning summary (he sleeps).
-  **02:33 kub97's turn cut** (an account switch: «This session belongs to another account»). Restarted: close → (my `wake` made
-  its BOT ASK Roma to turn it on — a night ping, say it in the morning summary; `task` turns an agent on by itself, use only it) → task
-  «continue» (02:4x, fresh conversation; its current-step.md holds Step 2 «landing») + the Duet material re-sent (queued).
-  The router release is ready: `bash logs/970-release.sh` (custom v0.3.306, pin, push workbench, offer kub97) — at 06:00 UTC or after
-  the landing's done, whichever is later; then `template taken custom kub97 v0.3.306`, deploy kub97, the live proof.
-  **Roma 1671 (02:35, awake): «Продолжай … до конца пока не сделаешь все задачи если останутся токены, то перепроверит у себя».**
-  → released at once: **custom v0.3.306 on GitHub, pinned 173aa8844, workbench pushed, offered to kub97 (19 paths, queued behind the
-  landing).** Its two reports (landing, take) → `template taken custom kub97 v0.3.306` → deploy kub97 → eyes 1440/390 → live router
-  proof → then re-check everything myself (his «перепроверит у себя»).
-  **02:49 kub97 reported both:** landing e2725d7 + template taken 5ee828c (no conflicts); recorded taken aebc634; **deployed 02:53**
-  (233 s, builtAt 02:51:38). My eyes on the LIVE page: 1440 hero strong; at 390 the «Карта · Куда ложатся дела» section unreadable
-  (white on peach, lead above the heading), phone screens fetched at w=3840 (no sizes), Mini App screens English on /ru, the third
-  hero button wraps at 1440. Black phones in a full-page shot = lazy images never scrolled to (scrolled: they load); the 401s are
-  /api/me for a guest (normal); a repeated hero at the bottom = Chrome's 16k capture limit. **~03:05 the fixes + a quiet router check
-  (`projects hand … --kind hint`, no --chat) went to kub97.** Its report → redeploy → eyes again → read logs/matters-kub97.jsonl for
-  `kind`,`by` and `result.tokens` (also 970-1's last proof).
-  **03:00 the router LIVE on kub97:** `projects hand <drawer> … --kind hint` → ===PROJECTS_HANDED=== haiku · medium (router, hint),
-  the ledger line has kind hint, by router, result.tokens (970-1 matter half PROVEN). **Found:** `claude -p --resume` reports the WHOLE
-  conversation's cost/modelUsage — the Haiku run carried the previous Sonnet run number for number ($0.2275 total, $0.0147 own) → 970's
-  «resumed runs cost $0.7–1.4 on any model» was partly this artifact. Fix 950c0833 (`ownOf`, `result.own`; tests red without it) —
-  LIVE ONLY AFTER A CORE BUILD (his explicit yes; ask in the morning). Old ledger lines: own = difference on read (970-6).
-  **03:04 kub97 fixes deployed (eb1c1c0), my eyes: map readable + ordered, 0 requests w=3840, the third hero link a text link.**
-  Open: Russian Mini App screens — kub97 refused to fake them, needs two Russian screenshots from Roma.
-  **03:1x core prebuild RC=0 (my re-check); the morning summary sent (1675–1677) + the build card 2712f87c** (the ledger fix 950c0833).
-  On his yes: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`, then serve:status, then the next resumed matter run must carry
-  `result.own`. Still open for 970: 970-5 stamps, 970-6 Pult page (mock first), 970-7 review, 970-8 build on Opus max + low week asks;
-  his own phrase in «Рома 2»'s bot = the router's Telegram plane.
-  **10:04 tinhp's letter** (Roma's personal HQ on a server, 9 Fractera matters paused): answered by a file (1680) — the chat is live
-  on the Mac only; Fractera main = 1.3.43 has NO matter executor (`lib/agent-kit/matter-run.cjs` absent on origin/main; 284 commits
-  962–980 unreleased); tinhp must not update until 1.3.44. **Card b51b4af5 (replaced 2712f87c): build here + release Fractera 1.3.44.**
-  On his yes: skill before-a-build → core build → release (skill release / RELEASE.json) → the walled-bot gate (memory) before his server
-  press → tell tinhp «update now».
-- **980 material** (was «after 970»): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
-  he asked to keep (`pre-steps/2026-12-16-980-…md`).
-- **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the
-  button should open THE matter (today the bot chat).
-- **Noted, not started:** the plugin's English /start text on a new element bot (1596); the dark theme in kub97's Mini App unreadable —
-  he wants ONE light look whatever Telegram's theme (1613); the graph door's per-kind keep (978's miss).
+**Waiting after the page (do not start before he says):**
+- **Fractera 1.3.44** — the core build here + the release: 284 commits 962–980 (the matter executor `lib/agent-kit/matter-run.cjs`
+  is NOT on origin/main = 1.3.43). Card b51b4af5 was DROPPED at his 1683 — ask again after the page. Before his server press: the
+  walled-bot gate (memory). Then tell tinhp «update now».
+- **tinhp** (his personal HQ element on a server, 9 Fractera matters paused) — answered by a file (1680): wait for 1.3.44.
+- **970 the router:** 970-2/3/4 released in custom **v0.3.306** (pinned 173aa8844), taken by kub97 (5ee828c), LIVE: `projects hand
+  … --kind hint` → Haiku, the ledger line with kind/by/tokens. Found: `claude -p --resume` reports the WHOLE conversation's cost and
+  modelUsage → fix 950c0833 (`ownOf`, `result.own`) waits for the core build. Not done: 970-5 stamps, 970-6 Pult page (a mock first),
+  970-7 the weekly review, 970-8 a build on Opus max / a low week asks. His Telegram phrase in «Рома 2»'s bot = the router's last plane.
+- **Backlog:** the Mini App's languages (his 1685) — recorded in `development-docs/BACKLOG.md`, not now.
+
+**Night lessons (2026-12-16):** «ты рому этой ночью уже не трожь» was about HIM sleeping, not «Рома 2» — I stopped the work and he was
+upset (1661): when a word can name him or an element, the one that stops work is the wrong reading — keep working, ask nothing. He was
+upset that the router was not finished when he gave the landing (1663): say plainly what is NOT finished before taking a new task.
+`npm run wake` makes an element's BOT ask him — at night use only `npm run task` (it turns the agent on by itself). Zsh eats
+`backticks` inside double quotes — single-quote task texts that hold code words.
 
 **Clues paid (keep):**
 - A core build: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (detached), only after the core prebuild log ends RC=0, only
