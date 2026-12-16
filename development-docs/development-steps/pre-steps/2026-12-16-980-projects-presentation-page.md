@@ -33,3 +33,34 @@
 - **Both a strength and a weakness (his 1639):** their cloud is always on but theirs; ours is the person's own and private but sleeps
   with the laptop unless a server.
 - Numbers the landing may use once 970 measures them: the price per kind of work by model, the share of «не то», the saving per week.
+
+## The hero redesign — the spec as agreed with Roma (Telegram 1687–1714, 2026-12-16), accumulated; mocks and scripts in `logs/980-hero/`
+
+The page: kub97's home (https://kub97.throughsongs.com/ru). The build is kub97's agent's work on Roma's word; these are the mocks it gets.
+
+**1. Texts (1692, 1697):** headline unchanged «Дела, которые агент ведёт до конца». Sub: «Одна фраза в Telegram, и каждое дело идёт своим
+путём: свои шаги, свой календарь, свой исполнитель». Body — at most THREE lines: «Всё живёт у вас, на вашем компьютере и домене. Агент сам
+работает в браузере: отвечает на письма, заполняет формы. Последнее слово за вами.» No phone calls until built (an indexed page never
+promises or says «soon»).
+
+**2. The swarm behind the hero (1690, 1700, 1703→1707 chose the 20 % variant; mock `hero-swarm-o0.2.png`, script `mock.mjs`):** cards in the
+look of iPhone notifications (frosted light glass, radius ≈ 20, own icon = service colour + letter — never a service's logo, bold «who did
+what», grey «service · context», one line of text, time top-right). Three depths as in Claude Duet's film frame (1687): right side under
+the phone — sharp, fully readable, the phone above them; far — small, slightly soft; right edge — big, blurred ≈ 9 px. LEFT side — 14
+cards at opacity 0.20, growing from the centre (≈ 80 px tall) to the left edge (up to ≈ 250 px tall), blur = 1.2 + (scale − 1) × 2.2 px.
+Motion: each card lives a random 2–6 s, fades; after 2 s a new card appears in its place shifted sideways and turned a few degrees,
+keeping its zone's opacity and blur. Content: 40 services (messengers, social networks, productivity, marketplaces) × 5 matters = 200,
+Russian only for now — `logs/980-hero/cards.mjs` / `cards-200.md`. Phone width (390): fewer cards, faint, only behind the phone (my
+default, not objected).
+
+**3. The phone (1700):** the phone and its shadow stay; its three floats («Хлеб, молоко…», «Проекты», «ваш домен») go; the screenshot inside
+is replaced by the film below (Roma redraws the phone later).
+
+**4. The film inside the phone (1707, 1710, 1714; `phone.mjs`, `frames.mjs`):** a feed scrolling bottom → up, in Telegram's dark look.
+One scene = a voice note → three bouncing dots → one or two matter cards appearing one after another. Frames agreed: 01 the voice widget
+at the screen's bottom (white, radius 22; left a red mic Ø48 with two pulse rings; 14 blue equalizer bars; the words, ≈ 22 chars, typed
+in with a caret) · 02 it rose by a reply's height, the dots bubble below (three 12-px dots, bouncing) · 03 the first card in place of the
+dots · 04 voice + card + dots · 05 voice + two cards on one screen (the feed scaled 0.78 to fit). The cards are the REAL 971 feed card
+(`feedCardOf` + `renderSnippet` of the custom template): path line, «📅 Создан … · шагов N», «✨ Model · effort», the gist quote, the
+snippet, buttons «💬 В Проекты» (+ «📄 В артефакты» when the matter has an artifact); the «⬆️ Поднять до …» row stays OUT of the film (1707:
+one or two buttons). 15 scenes, new until the 15th, then the loop repeats (1710) — their texts are written once the frames are approved.
