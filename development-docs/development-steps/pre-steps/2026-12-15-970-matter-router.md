@@ -150,3 +150,19 @@ the table from the ledger, ONE Opus pass proposes ≤3 edits to the routing skil
 answers stay in the matter's chat (the one door) — the ledger keeps ids, model, effort, money, outcome; the table shown as a Pult page.
 My idea on top: a matter's short summary updated after each run, the next run starts from it + the last few messages. Asked one
 question: what is «an effective step» for him — cheap, fast, or one he did not have to correct.
+
+## Roma 1632 (00:49) — his three loves and «how to get the architect's satisfaction natively?»
+
+His words: «дешёвые и быстро модель это моя любовь … разработчиков в принципе мог бы и сам найти решения если моби просто подсказал … другая
+моя любовь это средняя модель потому что они хорошо пишут тексты … а когда дело касается Лупа размышления то моя любовь это конечно же
+модели на максимум потому что несмотря на свою цену они всегда экономичнее … я не знаю как тебе дать задание для создания маршрутизатора …
+я понимаю как зафиксировать списание токенов на вопросы и деньги но я пока не понимаю как нативно достать удовлетворённость архитектора
+результата а ты понимаешь?»
+**The rules from his loves:** Haiku — a hint, a short talk (a person who needs only a nudge); Sonnet — texts; Opus max — long reasoning
+and builds («cheaper in the end»).
+**My answer (1633) — satisfaction from what he does next, never a rating:** ✅ moved on (next step, «В работу», closed) · ✏️ «не то» /
+«переделай» / a correction · ⬆️ he switched the model up after an answer (the strongest) · ↩️ reopened or repeated the same request ·
+🤷 silence counts for nothing. The router reads every phrase anyway, so the SAME answer stamps the matter's previous run — no extra call,
+no question to him. **The order offered:** 1) the ledger of where the tokens go (a day) · 2) the router's satisfaction stamps · 3) the
+router picks by his three loves, his choice sticky · 4) a Pult page: kind of work · model · price · % «не то» · 5) a weekly Opus pass
+proposes ≤3 rule edits, his yes/no. Asked: «Начинаю с первого шага?»
