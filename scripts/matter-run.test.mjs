@@ -255,5 +255,30 @@ await t('970-1 a run records its kind, its chooser and its token split in the le
   runs[1].end(0)
 })
 
+await t('970-1: a resumed run keeps its OWN share — the live kub97 numbers (03:00): Haiku $0.0147, not the conversation\'s $0.2275', () => {
+  const sonnet = { in: 6, cw: 47387, cr: 121033, out: 1117, usd: 0.212833 }
+  const first = { chat: 'c', why: 'words', resume: false, result: { costUsd: 0.2128333, tokens: { 'claude-sonnet-5-5': sonnet } } }
+  const second = { chat: 'c', why: 'words', resume: true, result: { costUsd: 0.22752935, tokens: { 'claude-sonnet-5-5': sonnet, 'claude-haiku-5-5': { in: 4, cw: 66564, cr: 84585, out: 1074, usd: 0.014696 } } } }
+  assert.deepEqual(m.ownOf(first, second), { costUsd: 0.014696, tokens: { 'claude-haiku-5-5': { in: 4, cw: 66564, cr: 84585, out: 1074, usd: 0.014696 } } }, 'only what this run added')
+  assert.deepEqual(m.ownOf(null, first), { costUsd: 0.2128333, tokens: { 'claude-sonnet-5-5': sonnet } }, 'a fresh run is its own share')
+  assert.equal(m.ownOf(null, second), null, 'negative: resumed with no record before it — unknown, never the total')
+  assert.equal(m.ownOf(second, first.result && { ...first, resume: true }), null, 'negative: a chain that does not add up (less than before) — unknown')
+  assert.deepEqual(m.ownOf({ result: { costUsd: 0.2128333 } }, second), { costUsd: 0.014696 }, 'the run before kept no tokens (before 970-1): the money only')
+})
+
+await t('970-1: the ledger writes `own` from the chat\'s previous record, skipping a cover and other chats', () => {
+  const { root, r, runs } = runner()
+  const res = (cost) => ({ type: 'result', subtype: 'success', is_error: false, num_turns: 1, total_cost_usd: cost, result: 'ok' })
+  r.submit('dqtfc', call('k9cc', U3, 'words', 'first'))
+  runs[0].say({ type: 'system', subtype: 'init', session_id: U3 }); runs[0].say(res(0.5)); runs[0].end(0)
+  const f = join(root, 'logs', 'matters-dqtfc.jsonl')
+  writeFileSync(f, readFileSync(f, 'utf8') + [{ chat: 'k9cc', why: 'cover', result: { costUsd: 0.02 } }, { chat: 'k9zz', why: 'words', resume: true, result: { costUsd: 9 } }].map((x) => JSON.stringify(x)).join('\n') + '\n')
+  r.submit('dqtfc', call('k9cc', U3, 'words', 'again'))
+  runs[1].say(res(0.62)); runs[1].end(0)
+  const kept = readFileSync(f, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).filter((x) => x.chat === 'k9cc' && x.why === 'words')
+  assert.deepEqual([kept[0].resume, kept[0].result.own], [false, { costUsd: 0.5 }], 'the fresh run: its own share is its total')
+  assert.deepEqual([kept[1].resume, kept[1].result.costUsd, kept[1].result.own], [true, 0.62, { costUsd: 0.12 }], 'the resumed run: 0.62 − 0.5, never the cover\'s nor another chat\'s')
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(`${passed} passed${process.exitCode ? ', FAILED' : ''}`)
