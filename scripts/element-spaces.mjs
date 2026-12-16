@@ -1,4 +1,4 @@
-// npm run spaces -- held <id> | orphans | forget <id> [<id> …]
+// npm run spaces -- held <id> | orphans | forget <id> [<id> …] [--keep memory,graph]
 //
 // AN ELEMENT'S PLACE IN THE NODE'S STORES, by the stores' own doors (node step 978; Roma, 2026-12-15: «Почини удаление, чтобы чистило
 // хранилища»). No model. `held` — what each store keeps of one id; `orphans` — every id this node's registry once listed (its git history)
@@ -46,10 +46,13 @@ if (cmd === 'held' && ids.length === 1) {
   }
   console.log(`===SPACES_ORPHANS=== ${found} of ${candidates.size} dead id(s) still hold something or could not be asked`)
 } else if (cmd === 'forget' && ids.length) {
+  // --keep <store,…>: the stores the person chose to keep are named, never asked
+  const at = ids.indexOf('--keep')
+  const keep = at >= 0 ? String(ids.splice(at, 2)[1] ?? '').split(',').map((x) => x.trim()).filter(Boolean) : []
   let bad = 0
   for (const id of ids) {
-    const r = await spaces.forget(ROOT, id)
-    if (r.some((x) => !x.ok)) bad += 1
+    const r = await spaces.forget(ROOT, id, { skip: keep })
+    if (r.some((x) => !x.ok && x.why !== 'kept')) bad += 1
     show(id, r)
   }
   console.log(bad ? `===SPACES_PARTIAL=== ${bad} id(s) left something named above` : '===SPACES_FORGOTTEN===')
