@@ -65,6 +65,11 @@ born from a matter («не умею» → a tool) is Opus max, always (1628). By
   in the core prebuild. A real face turn of «Рома 2» read: 3 calls, cache written 47 387, cache read 121 033, output 1 117 — the answer is
   ~1 % of what was moved. The face ledger is live now (hooks read the source); the matter half waits for the core restart (one build with
   978-5).
+- **970-2 code done, workshop a9cd163** (custom template, not released — rides with 970-3/4): `lib/matters/choice.mjs` is the one rule
+  (`lastChoice`, `byOf`, `RUN_BY`) for the field, the chat door and every run; the field sends `by: person` only after a touch or when it
+  restores their own choice, else `by: default`; the door keeps `by` beside the model; `matterModel` → `{ model, effort, by }`; the clock
+  and the press pass it; `runMatter` sends `by` (person | router | default) only with a model. A talk kept before 970-2: a model other than
+  Sonnet counts as theirs, a bare Sonnet as default. Tests in `dispatch.test.mjs` 10/10 (without the fix: 2 fail); narrow tsc 0 errors.
 
 ## 5. Not in 970
 
