@@ -39,6 +39,16 @@ in the phone a film that loops through four scenes; each action ≈ 2 s, a pause
 The order: 980-1 → 980-2 (text only, beside 980-1) → 980-3 → 980-4 → 980-5 → 980-6. One core build at the end of 980-5 at most (only if
 a page of the core needs it — a tool used by scripts needs none); asked before, as always.
 
+## 2a. Progress
+
+- 980-1 + 980-3 DONE — commit 97a9e80e0: `_tools/phone-film/` (types/phone-film.ts rules, client cards/screen/player, CSS module),
+  `scripts/phone-film.mjs` (stills), `scripts/phone-film.test.mjs` (in prebuild). Proof: the samples (with 4 negatives) green; the hero
+  scenario `logs/980-hero/hero/hero.json` (built by `logs/980-hero/build-hero.mjs` from the real 971 cards) → 35 key frames looked at
+  (`logs/980-hero/hero/sheet-1..3.png`), sent to Roma (1741–1748).
+- 980-2 DONE (text) — `pre-steps/2026-12-16-980-2-warning-notice.md`.
+- 980-4: the scenario of the four scenes exists (one voice variant); the 15 voice texts still to write and send as a list.
+- Next: 980-5 the swarm, then 980-6 into kub97.
+
 ## 3. Known limits
 
 - **Scene 4 goes live as Roma described it** (Roma 1739, 2026-12-16 11:42 UTC, the owner's decision over the «never promise» law
