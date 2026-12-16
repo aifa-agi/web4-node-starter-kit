@@ -95,3 +95,19 @@ projects, do they exist, should one be created → similar records, am I sure �
   and on the one debug run (2026-12-15 ~13:00 UTC). Never retried in other words (skill provider-rules); told him the rule, the price and
   the lawful way — its decisions, each with one line «why» (part of its answer, never refused).
 **My pick, told him:** the router on Sonnet (no miss, ≈ 3 s, ≈ $0.006 a phrase at API prices). Still open: 970's say-back (1346–1347).
+
+## Roma 1621 (2026-12-16 00:28 UTC) — «красная нить»: the router also picks the model and the effort
+
+His words, verbatim: «Я хочу тебе щас сказать глубокую вещь которую тебе надо зафиксировать она будет красной нитью проходить через
+множество наших идей в будущем сейчас появились проекты такие как… Claude duet, ChatGPT dots и все они во много степени очень похожи на
+нас. Но как просто сказать пользователю почему Fractera им может быть интересно? Ответ заключается в том что дает возможности создавать
+более долгие настройки так как все процессы принадлежат пользователю … Фактора может иметь маршрутизатор это означает что специальный
+инструмент может определять на какой модели и с каким усилием следует запускать запрос пользователя. В то время как для выше
+подвернутых провайдеров как правило движе весь проект Fractera зависимости от сложности вопроса при создании задачи изначально стремится
+поставить минимальный достаточную модель так как для неё экономия расход пользователя гораздо важнее.»
+**My answer (1622):** agreed — the router is the person's own code: it shows why Haiku or Sonnet, they can correct it, the saving stays in
+their shared limit; settings and memory live for years. Argued — «providers run the maximum model» is weak: on a flat subscription a
+provider has its own reason to save compute and some already pick a model automatically; the difference is whose interest the choice
+serves and who sees it. Stronger than routing: repeated work leaves the model for a script. Claude duet / ChatGPT dots: not seen by me —
+no claim. **So the router's answer per phrase gains a field:** the model and the effort for each matter's run, with one line why.
+**Candidate for the skill `fractera-vs-anthropic`** (only after his yes): «the minimal sufficient model, chosen by the person's own router».
