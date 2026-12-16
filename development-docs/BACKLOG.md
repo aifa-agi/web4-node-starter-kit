@@ -18,6 +18,19 @@ is a note.
 
 ---
 
+## 🔶 Control of the Telegram Mini App's languages — a server's Mini App came up half English (Roma, Telegram 1685, 2026-12-16)
+
+His words: «Отдельно зафиксируй требования к контролю за мультиязычность Telegram мини приложения. Сейчас делать это не будем но
+однажды я тебя спрошу что у нас не сделано дело в том что я сегодня открываю приложение на сервере и вдруг оно наполовину английское
+странно всегда было по-русски почему непонятно будем разбираться».
+**What works:** the Mini App's dictionaries (en, ru) and the person's language from the bot's `person.json`; on the Mac it shows Russian.
+**What is missing:** (1) the cause on the server — which strings are English and why (a language read from Telegram vs the node's
+person language, a dictionary missing a key falling back to en, new strings of 968–972 written only in en, or the site's own lang);
+(2) a guard: every Mini App string in every language of the element's set, a missing key fails the build, never a silent English
+fallback; (3) one rule which language a Mini App shows (the person's, kept) and a live check of it after every template release on a
+server. Also seen 2026-12-16 at night: the landing's phone screens show the Mini App in English on a Russian page.
+**Cost:** a study of his server's screen (his screenshot), a guard in the template's prebuild, one release. Not now — on his word.
+
 ## 🔶 The sign-in to Claude from Telegram does not finish — «Вход не подтвердился» (Roma, Telegram 4357, 2026-12-07)
 
 His words: «Зафиксируй ещё раз проблему которая у тебя либо стоит в списке либо ты её отметил как решенный но она не решена». His
