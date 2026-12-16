@@ -63,3 +63,9 @@ store door leaves the deletion «ok with a named leftover», never a lie.
 - **memory** 23:56 — `GET/DELETE /api/memory-element?element=<id>`, X-Data-Secret only (Element-Key 403, none 401, from the tunnel 404,
   bad id or node/build/core/memory 400); removes `<name>--<id>.<ext>` files and `messages_that_came_into_memory` rows space=<id> with their
   links; test:memory-element green with a neighbour control; prebuild RC=0; commit cbd67ed. Holds of dqtfc now: 2 files, 1570 B, 0 rows.
+
+## 6. Releases
+
+- 00:01 data v2.2.44, storage v1.1.64, vectors v1.2.36, graph v1.2.35 (their own commits + the native template's `scripts/ask-person.mjs`
+  v0.1.107 as the vehicle; `logs/978-release-stores.sh`), pinned in c4e84d1, workbench pushed. NOT deployed yet.
+- memory: its folder was v2.2.58 + cbd67ed while the pin says v2.2.59 → its agent merges v2.2.59 under cbd67ed (task 23:58), then its release.
