@@ -75,3 +75,9 @@ store door leaves the deletion «ok with a named leftover», never a lie.
   24/42 KB · graph 2/2.5 MB · memory 11/5 KB.
 - Waiting (cards held while he discusses 970 — 9 Dec lesson): his yes to the leftovers list (`spaces -- forget …`), then his yes to the
   core build that brings the deletion's step 8 live; then the end-to-end proof (a test element born and deleted).
+- 01:09 **the leftovers wiped** on his card b55480fd («Делай то что считаешь нужным» → my pick: everything except the deep memory — his
+  own words, 24 KB, deletable later, never recoverable): `npm run spaces -- forget dqtfc nzy4a zkya7 fc4vk hrutb sgnou j58fl --keep memory`
+  → `held` of each: data 0 · storage 0 · vectors 0 · graph 0 (memory 11 and 62 kept); the living kub97 untouched (data 3/1.5 MB, graph
+  2.2 MB); the graph's spaces folder has no el-dqtfc / el-nzy4a / memory-dqtfc / memory-zkya7 any more. **My miss:** `--keep memory`
+  skips the memory ELEMENT only — the graph's `memory-<id>` space (the links of those memories) went with the graph's door; the kept
+  records stay readable by table and meaning. A per-kind keep needs the graph door to take a kind — noted, not built.
