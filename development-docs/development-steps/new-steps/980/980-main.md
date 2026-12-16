@@ -61,6 +61,13 @@ a page of the core needs it — a tool used by scripts needs none); asked before
   the phone (frame={false}), FilmSwarm behind, commit, tell-core; NOT deploy. On its «done»: `node scripts/deploy-elements.mjs kub97`
   (background), eyes at 1440 and 390, then the link to Roma (he waits for it: «В работу жду ссылку»).
 
+- **The steps' screens (Roma 1817, 1822, 1836, 1840; §10–15 of the pre-step):** phone-film 1.6.0 the two scenes of steps 1 and 2 · 1.7.0
+  (44c7f60f4) their layouts for a phone's page, taken by the room, the example in English · 1.8.1 the timeline scene of step 3 (`FilmPlan`).
+  Each prebuild RC=0 (✗ 15:17: 1.8.0 was committed before its log was read — it was red: the maps were built before the last edit; amended,
+  never pushed). Proof: `scripts/phone-film.test.mjs` (the rules, with negatives), `logs/980-step1/run-check.mjs` (running in a phone's
+  viewport: the room kept before the script, the layout by the room, the start on sight, no motion for who asked for none), the stills and
+  films looked at. Not in kub97 yet: the task is written, the publication waits for Roma's word.
+
 ## 3. Known limits
 
 - **Scene 4 goes live as Roma described it** (Roma 1739, 2026-12-16 11:42 UTC, the owner's decision over the «never promise» law

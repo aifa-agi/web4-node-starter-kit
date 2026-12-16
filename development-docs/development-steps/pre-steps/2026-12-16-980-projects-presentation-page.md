@@ -217,3 +217,18 @@ with today's task; everything goes one row lower; a placeholder; the new strip, 
 dot 2 — the interview. FOLLOWS FROM IT: the interview must be TOMORROW, so the phrase of «Шаг 1» changes «сегодня в 16:00» → «завтра в 11:00»
 (and the first card's gist, the hero's words of step 2 stay) — said to him with the screens. Mine, after his end: time runs, the line stands,
 the second dot reaches it and the agent's reminder falls out.
+
+Six captioned screens sent 15:05 (1842–1848). Roma 1849, 15:06 UTC: «Да это просто замечательно скорее всего анимация получится ровно такой
+какой я её вижу готовь в работу шаг я тебе даю описание для следующего:». The film of the whole screen (24 s, `logs/980-step3/plan.mp4`) sent
+15:11 (1851–1852) with my text on its left. The real scene: `FilmPlan` of phone-film 1.8.1, the bench `logs/980-step3/bench.mjs`.
+
+**The texts of step 3** (ru shown in the film, en not shown yet; `logs/980-step3/texts.json`): «Шаг 3 · Планирование» · «У каждого дела своё время»
+· how «Все дела живут на одной ленте времени. Сказали «завтра в 11:00», и дело встало на своё место. Не назвали время, агент сам проверит дело
+завтра в 10:00, а если нового нет, вернётся через 1, 3, 7 и 30 дней.» · get «Держать дела в голове больше не нужно. В нужную минуту агент
+просыпается и пишет вам в Telegram, а кнопка в сообщении открывает само дело.» · example «собеседование встало на завтра, о визитке агент
+спросит в полдень, а кнопку на сайте покажет сегодня в 15:30.»
+
+**Into the page (my decision, to be said to him in the question):** the three new screens take the places of «Каждое дело — это файл», «Дело не
+молчит» and «Модель по размеру задачи» — these three go away whole, the new ones say the same; «Результат», «Качество», «Скрипты» keep their
+numbers 4, 5, 6. The ready task for kub97: `logs/980-step3/task-kub97.txt` (the tool, the words ru+en, the stage, the two defects of the second
+screen measured at 1440: the dots 24 px above the phones, the caption centred on the page).
