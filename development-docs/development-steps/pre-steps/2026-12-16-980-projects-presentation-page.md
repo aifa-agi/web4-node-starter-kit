@@ -84,3 +84,16 @@ continuation, each action ≈ 2 s with 1 s pauses: the card's button flashes ora
 reminder's real buttons (967-1: «Подробнее», «Отложить», «Выполнено») → «Отложить» flashes → its list (`laterOpts`: через 30 минут …
 через месяц) → «Через 30 минут» flashes → «✓ Напомню через 30 минут» → the Mini App's «Закрыть» flashes → back to the chat.
 New step kinds: a press (orange flash) · the Mini App opening over the chat and closing · a list of choices · a confirmation line.
+
+**8. Later the same day (Roma 1751–1773), done and live:** the neon swarm (each card its own fluorescent script, a stutter going dark),
+the calm (31 → 15 → 7 → 2 → 1 → clean), the press lit over any surface, the Mini App in 0.7 s, film and swarm still off screen, the
+phone entering from the right at 2 s with a small bounce (kub97's CSS), English film and swarm (tool 1.5.0, kub97 taking it).
+
+**9. The second screen — proposed (Roma 1770; mock `logs/980-hero/screen2-mock.png`, script `screen2-mock.mjs`), waiting for his yes:**
+two phones with a small overlap — the Pult left (the page's phone), a Personal HQ right, tilted the other way; on hover a label flies to
+each: «🎛 Пульт вашего сервера», «🍒 Личный Штаб». The HQ's screen: tabs on top to choose which HQ (Вишенка · Анна · Семья · +), the
+sections with counters, «Ждёт вас». Words (humanized from his idea): kicker «Два приложения», title «Пульт и Личный Штаб»; how: «У вашего
+узла в Telegram два приложения. Пульт следит за сервером: подписки, нагрузка, вопросы агентов. Личный Штаб ведёт проекты: дела, сайты и
+приложения. Дальше на этой странице речь о Личном Штабе.»; what you get: «На одном компьютере живёт до тысячи Личных Штабов: свой у
+каждого сотрудника и члена семьи, и у каждого своя жизнь. Нужный выбирается вкладкой вверху.»; example: «в Личном Штабе кофейни «Вишенка»
+вы ведёте её закупки, смены и заказы.» Open: two Russian screenshots from Roma (the Pult and an HQ) — else the caption says sample data.
