@@ -1,0 +1,44 @@
+// Samples of the phone film's pure rules (node step 980, tool `phone-film`): the scenario check names the bad step, the timeline, and
+// what the screen shows at a moment. The tool's TypeScript is transpiled by the project's `typescript` into a temporary folder (as
+// thread-timeline.test.mjs does). Exit code 1 on any miss.
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { pathToFileURL } from "node:url"
+import ts from "typescript"
+
+const dir = mkdtempSync(join(tmpdir(), "phone-film-"))
+const src = readFileSync(new URL("../_tools/phone-film/types/phone-film.ts", import.meta.url), "utf8")
+writeFileSync(join(dir, "f.mjs"), ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText)
+const { checkScenario, stateAt, timelineOf, stepsOf } = await import(pathToFileURL(join(dir, "f.mjs")).href)
+rmSync(dir, { recursive: true, force: true })
+
+let fails = 0
+const eq = (name, got, want) => {
+  const ok = JSON.stringify(got) === JSON.stringify(want)
+  if (!ok) { fails++; console.error(`✗ ${name}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`) } else console.log(`✓ ${name}`)
+}
+
+const card = (id) => ({ do: "card", id, card: { kind: "choice", title: id, note: "", picture: "p.png", button: "Выбрать этот" } })
+const film = { step: 1000, pause: 500, scenes: [
+  { name: "a", variants: [[{ do: "voice", text: "Свет" }], [{ do: "voice", text: "Посылка" }]] },
+  { name: "b", steps: [{ do: "dots" }, card("x"), card("y"), { do: "press", on: "y", label: "Выбрать этот" }, { do: "dissolve", id: "x" }] },
+] }
+
+eq("a sound scenario passes", checkScenario(film), null)
+eq("the timeline: 6 steps of 1 s with 0.5 s pauses", timelineOf(film).total, 9000)
+eq("loop 1 plays the second variant", stepsOf(film, 1)[0].step.text, "Посылка")
+eq("the voice half way shows half its words", stateAt(film, 400).feed[0].text, "Св")
+eq("a card takes the dots' place", stateAt(film, 3100).feed.map((f) => f.type), ["voice", "card"])
+eq("a press lights its button only during its step", [stateAt(film, 6200).pressed?.label, stateAt(film, 7100).pressed], ["Выбрать этот", null])
+eq("a dissolve fades, then the card is gone", [stateAt(film, 7500).feed.find((f) => f.key === "x")?.fading, stateAt(film, 8600).feed.some((f) => f.key === "x")], [0, false])
+
+// negatives: every one names its step
+eq("a matter card without its cover is refused (980, Roma 1719)", checkScenario({ scenes: [{ name: "s", steps: [{ do: "card", card: { kind: "matter", path: "p", created: "c", gist: "g", picture: "", buttons: [] } }] }] }),
+  "scene «s», step 1: a matter card has no picture (980: every card carries its cover)")
+eq("a dissolve of a card that never came is refused", checkScenario({ scenes: [{ name: "s", steps: [{ do: "dissolve", id: "z" }] }] }), "scene «s», step 1: no card «z» before it")
+eq("a press in a closed Mini App is refused", checkScenario({ scenes: [{ name: "s", steps: [{ do: "press", on: "miniapp", label: "Закрыть" }] }] }), "scene «s», step 1: a press in the Mini App while it is closed")
+eq("an unknown step is named", checkScenario({ scenes: [{ name: "s", steps: [{ do: "fly" }] }] }), "scene «s», step 1: unknown step «fly»")
+
+if (fails) { console.error(`phone-film: ${fails} miss(es)`); process.exit(1) }
+console.log("phone-film: all samples pass")
