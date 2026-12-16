@@ -14,6 +14,11 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He did /login to another Claude account — never comment.
 
+**NOW (11:40 UTC) — 980 hero: the plan `new-steps/980/980-main.md` waits for Roma's yes.** The whole talk verbatim (his 1736):
+`pre-steps/2026-12-16-980-talk-verbatim.md`; the agreed spec: `pre-steps/2026-12-16-980-projects-presentation-page.md` §1–7; mocks and
+scripts: `logs/980-hero/` (mock.mjs swarm, phone.mjs, frames.mjs real 971 cards with covers, reminder.mjs + map.svg). On his yes: 980-1
+(the card kit as a core tool `_tools/phone-film/`), load the interface skills first.
+
 **NOW — a LONG DISCUSSION with Roma about the REDESIGN of the landing** (his 1683, 1685: «прежде проработать с тобой дефекты страницы
 которые ты создал … приступаем к продолжительным дискуссии по поводу редизайна страницы. Сбрасывай контекст и мы начнём диалог»).
 It is a TALK: no card, no plan to approve, no build until he asks (9 Dec lesson below). Listen, say back his shapes, give my leaning,
