@@ -97,3 +97,56 @@ sections with counters, «Ждёт вас». Words (humanized from his idea): ki
 приложения. Дальше на этой странице речь о Личном Штабе.»; what you get: «На одном компьютере живёт до тысячи Личных Штабов: свой у
 каждого сотрудника и члена семьи, и у каждого своя жизнь. Нужный выбирается вкладкой вверху.»; example: «в Личном Штабе кофейни «Вишенка»
 вы ведёте её закупки, смены и заказы.» Open: two Russian screenshots from Roma (the Pult and an HQ) — else the caption says sample data.
+
+**9a. The second screen, what changed after §9 (Roma 1779, 1788, 1806, 1809, 1811):** the labels are drawing-style callouts in the hero
+sub's yellow `--gold` #ffd9a4 (a dot on the phone, a line grows to a shelf, the text on it) — the style of the next screens too; the right
+phone is kub97's REAL Mini App «Проекты» (✗ 1806: I had drawn an invented one with tabs), the sentence about tabs is out; the page no longer
+snaps to a screen's start (✗ 1809, proven: wheel 2250 → 2000); the hero phone is 200 px higher (1811).
+
+**10. The screen «Шаг 1» — routing and matters (Roma 1817, 2026-12-16 14:02 UTC, dictated, verbatim):**
+
+> После завершения этой задачи переходим к экрану которое называется шаг один и будем называть и описывать в нём то что называется
+> маршрутизации и задачи идея в том что пользователь может подать запрос который включает в себя создание нового дела, продолжение
+> предыдущего или его завершения а также может в одном запросе склеить несколько задач например: напомни сегодня провести собеседование с
+> кандидатом на должность официанта, также нужно узнать на какой стадии у нас находится разработка визитка, на сайте нужно попробовать
+> сделать больше в два раза.
+>
+> Как я это вижу справа прямо на общей части текста мы рисуем телефон с экраном Telegram где пользователь как будто набирает этот текст ну
+> он достаточно быстро за 3 секунды появляется полностью и отправляется (текст конечно нужно отредактировать и написать с навыком Humaneze.
+> Под текст появился происходит пауза в 1 секунду и с помощью жёлтого выделения мы подсвечивает все что относится к первой задаче с помощью
+> зелёной все что относится ко второй задаче и с помощью фиолетовый все что относится к третьей задаче выделение происходит анимировано а
+> затем появляются сноски в которых ты определяешь коротко дело один дело два дело три затем телефон уменьшается в размере в два раза сноски
+> исчезают телефон поднимается влево верхний угол на экран одна за другой как карты в карточной колоде с перекрёстком падают три задания
+> каждая карточка перекрывает друг друга. Затем карточки поочерёдно анимирована перемещаются в левую часть экрана уменьшаются в размера и
+> помещаются в правую часть экрана увеличивается в размере до исходного , сверху появляется надпись анимировано дело 1. Ниже появляется шаг.
+> Один из один. Потом идёт та самая карточка а под ней затем анимировано появляется зелёный чек  создано. Затем текст исчезает карточка
+> улетает в левая часть там где она находилась. Анимации повторяется с средней карточкой но только там появляется дело шесть и шести оче
+> внизу пишет: дополнено Затем заключительная карточка прилетает написано что-то этап строительство и внизу появляется чек: в разработку
+>
+> – – давай с тобой распишем ещё внимательность сценарий того как ты понимаешь что все анимированные сцены были по максимуму качественно и
+> эффектные
+
+Read as: the story is the café «Вишенка»; «дело шесть и шести» = «Шаг 6 из 6»; the thing on the site that doubles was lost by the dictation
+(asked; my pick — the booking button, its growth is seen on the card). The cards are the product's real ones (971: `feedCardOf` +
+`renderSnippet` + a cover by rule 2). Real places on the map: 💼 Персонал и HR · 📣 Бренд и упаковка · 📣 Платформа; real models by
+`lib/matters/routing.json`: hint/talk → Haiku · medium, build → Opus · max; closing a matter is real (`projects state <id> done`).
+
+**11. The screen «Шаг 2» — optimisation, the model for each matter (Roma 1822, 2026-12-16 14:11 UTC, dictated, verbatim):**
+
+> Шаг номер два оптимизация здесь мы рассказываем как раз о том что прежде чем приступить к работе для каждой карточки подбираются
+> подходящая модель искусственного интеллекта в вашем случае для планирования встречи с официантом у нас будет Хайку для второй задачи соннет
+> для третьей задачи будет опус максимум. Нужно разработать экран иллюстрирующий маршрутизацию анимированный таск сверху движение в развилку
+> вижу так верхней части экрана появляется впихивание тело один тело два дела три потом каждое из них едет вниз и разъезжается одно дело едет
+> влево и там расширяется в нашу карточку нормальную ширину второе дело едет в следу просто вниз и так как экрана нам мало она при расширении
+> перекрывает первую карточку а затем все повторяется с третьей карточкой она по этой разведке едет вправо и также расширяется перекрывая с
+> собой вторую карту а затем внизу вспыхивают надписи с названиями модели и усилиями размышлений. Текст надо придумать тебе сАмому …
+
+**12. The scenario of both, sent 14:14 (after his 1823) with `logs/980-step1/deck.png`; the cards `logs/980-step1/{cards.json,build-cards.mjs,
+*.svg}` (real 971 cards).** Step 1, 28 s: typing 3 s → sent → 1 s → the marker (yellow, green, violet) → callouts of the same colours →
+they withdraw, the phone halves into the top-left corner → three cards fall like a deck, the words of each flash on the phone at its landing →
+they shrink into a pile under the phone → each flies right and grows: «Дело 1 / Шаг 1 из 1 / ✓ Создано», «Дело 2 / Шаг 6 из 6 / ✓ Дополнено»
+(five notches lit, the sixth lights), «Дело 3 / Этап: строительство / ✓ В разработку» (the button on its cover doubles). Step 2, 14 s: three
+pills in the same colours → a drawn fork of three ways → pill 1 left, 2 straight, 3 right, each unfolds into its card over the one before →
+under them the models light like the hero's neon: Haiku · medium, Sonnet · medium, Opus · max, the stronger the brighter. «Календарь» becomes
+step 3. Asked: what on the site doubles (my pick — the booking button). Promised: both scenes in motion (MP4) with the left texts.
+

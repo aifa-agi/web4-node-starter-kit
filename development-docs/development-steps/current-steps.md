@@ -35,10 +35,15 @@ OWN copy (the template's parts map does not count the tool's CSS/pictures — BA
   tell-core → I deploy + check live. Fuel 13:36: the node's subscription 5 h 4 %, week 96 % used (reset 20.12 11:00); kub97 has none of its own. Words in §9.
   On yes: `npm run task -- kub97 "Build process: …"` quoting him; ask him for two Russian screenshots (Pult + an HQ) or keep «Данные
   примерные».
-- **13:53 — kub97 WORKS on ONE consolidated task** (seen in its terminal by eyes; the two earlier texts never ran): A the hero phone 200 px
-  up (1811; 12 px under the header), B no scroll snapping (1809; proven: wheel 2250 → 2000, off → 2250; `StageMotion` sets «y proximity»),
-  C the second screen with its REAL «Проекты» app + yellow callouts. Next: its tell-core → deploy → check live (1440, 390, ru, en, the
-  five wheel steps) → the link to Roma («Очень жду», 1812). Fuel: the week 49 % (13:51, the new account).
+- **14:10 — the second screen is LIVE** (kub97 40b654e, deploy ok:true 146 s; the first deploy of 3ab3d40 FAILED on an unclosed CSS block
+  while its wrapper said «exit 0» and I told him it was live — corrected in 1819; read `logs/deploy-state.json` results.ok, never the exit
+  code). Seen at 1440, 1280, 390, ru+en: snap none, the wheel lands exactly, the hero phone 85..754. Two small defects told to him (1821), they
+  ride in the next kub97 build: on desktop the callouts' dots hang ≈ 60 px above the phones (in the mock they sit ON the phone), the caption
+  under the stage goes under the right phone.
+- **NOW: the screens «Шаг 1» (routing and matters, Roma 1817) and «Шаг 2» (optimisation, 1822)** — his words and my scenario: the pre-step
+  §10–12. Sent 14:14 with the cards' picture; asked what on the site doubles (my pick — the booking button). NEXT: the moving draft of both
+  (an overlay on the live page, `logs/980-step1/`), MP4s to him; on his yes — the scenes as a part of the tool `_tools/phone-film`, then one
+  task to kub97 (+ the two defects above), deploy, live check, the link.
 - **981 (Roma 1795, 1797: «в следующем обновлении ушло решение»)** — plan `new-steps/981/981-main.md`. DONE in code: 981-1…4 = eff1cf9f5
   (whole prebuild RC=0, `logs/981-prebuild-2.log`), 981-6 = the commit after it (journal-since: `/login` is no start of work; its own
   test ✓, negative control ✗, the whole prebuild NOT yet re-run with it). Lives only after the 1.3.44 core build: ask Roma first, prebuild
