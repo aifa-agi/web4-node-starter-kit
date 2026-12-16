@@ -216,5 +216,44 @@ await t('971-4 a cover run: the model by the record at its START, on medium; the
   assert.ok(logs.some((l) => /cover run was cut/.test(l)))
 })
 
+await t('970-1 the ledger says where the money went: per model fresh input, cache written, cache read, output and its price; kind and who chose ride with the run', () => {
+  // the shape of a real run's result (a probe of 2026-12-16: `claude -p … --output-format stream-json`, its `modelUsage`)
+  const usage = { 'claude-haiku-5-5': { inputTokens: 2, outputTokens: 4, cacheReadInputTokens: 9682, cacheCreationInputTokens: 11807, costUSD: 0.00246042, contextWindow: 1000000 } }
+  assert.deepEqual(m.tokensOf(usage), { 'claude-haiku-5-5': { in: 2, cw: 11807, cr: 9682, out: 4, usd: 0.00246 } })
+  assert.equal(m.tokensOf(null), null, 'negative: no modelUsage — no split, never a made-up zero')
+  assert.equal(m.tokensOf({}), null)
+  const rec = m.readLine(JSON.stringify({ type: 'result', subtype: 'success', is_error: false, num_turns: 1, total_cost_usd: 0.00246042, duration_ms: 900, result: 'ok', modelUsage: usage }), { started: true, result: null })
+  assert.equal(rec.result.ok, true)
+  assert.deepEqual(rec.result.tokens['claude-haiku-5-5'], { in: 2, cw: 11807, cr: 9682, out: 4, usd: 0.00246 })
+  const old = m.readLine(JSON.stringify({ type: 'result', subtype: 'success', is_error: false, num_turns: 1, total_cost_usd: 0.1, result: 'ok' }), { result: null })
+  assert.equal('tokens' in old.result, false, 'an older CLI without modelUsage — the record stays as it was')
+  const chosen = m.jobOf(call('k9matter', U1, 'words', 'a letter', { model: 'sonnet', kind: 'text', by: 'person' })).job
+  assert.equal(chosen.kind, 'text'); assert.equal(chosen.by, 'person')
+  const plain = m.jobOf(call('k9matter', U1, 'words', 'x')).job
+  assert.equal(plain.by, 'default', 'no model asked — the element\'s default, said so')
+  assert.equal('kind' in plain, false)
+  assert.equal('kind' in m.jobOf(call('k9matter', U1, 'words', 'x', { kind: 'poetry' })).job, false, 'negative: an unknown kind is dropped')
+  assert.equal('by' in m.jobOf(call('k9matter', U1, 'words', 'x', { model: 'opus', by: 'boss' })).job, false, 'negative: an unknown chooser is dropped')
+})
+
+await t('970-1 a run records its kind, its chooser and its token split in the ledger; a queued merge keeps the person\'s choice above the router\'s', () => {
+  const { root, r, runs, ended } = runner()
+  assert.deepEqual(r.submit('dqtfc', call('k9aa', U1, 'words', 'first', { model: 'haiku', kind: 'hint', by: 'router' })), { ok: true, started: true })
+  assert.deepEqual(r.submit('dqtfc', call('k9bb', U2, 'words', 'one', { model: 'haiku', kind: 'hint', by: 'router' })), { ok: true, queued: 1 })
+  r.submit('dqtfc', call('k9bb', U2, 'words', 'two', { model: 'opus', effort: 'max', by: 'person' }))
+  const merged = m.readState(root, 'dqtfc').queue.find((x) => x.chat === 'k9bb')
+  assert.equal(merged.by, 'person', 'the person\'s choice wins the merge'); assert.equal(merged.model, 'opus'); assert.equal(merged.kind, 'hint')
+  runs[0].say({ type: 'system', subtype: 'init', session_id: U1 })
+  runs[0].say({ type: 'result', subtype: 'success', is_error: false, num_turns: 1, total_cost_usd: 0.01, result: 'ok', modelUsage: { 'claude-haiku-5-5': { inputTokens: 1, outputTokens: 2, cacheReadInputTokens: 3, cacheCreationInputTokens: 4, costUSD: 0.01 } } })
+  runs[0].end(0)
+  assert.equal(ended[0].kind, 'hint'); assert.equal(ended[0].by, 'router')
+  assert.deepEqual(ended[0].result.tokens, { 'claude-haiku-5-5': { in: 1, cw: 4, cr: 3, out: 2, usd: 0.01 } })
+  const kept = readFileSync(join(root, 'logs', 'matters-dqtfc.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l))
+  assert.equal(kept[0].kind, 'hint'); assert.deepEqual(kept[0].result.tokens['claude-haiku-5-5'].cw, 4)
+  assert.equal(runs.length, 2, 'the merged job of k9bb started next')
+  assert.equal(runs[1].args[runs[1].args.indexOf('--model') + 1], 'opus', 'it runs on the person\'s model')
+  runs[1].end(0)
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(`${passed} passed${process.exitCode ? ', FAILED' : ''}`)
