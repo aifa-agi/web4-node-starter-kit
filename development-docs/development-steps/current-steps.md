@@ -36,7 +36,13 @@ Opus max — long reasoning and every build («cheaper in the end»); a build bo
   law «The router» (core source `lib/instructions/element/element-instruction.src.md`). Harness Sonnet 8/8, Haiku 7/8 (his 1303 split
   missed). **Next: 970-4** (the card's ⬆️ «Поднять модель»: a 390-px mock to him FIRST) → one custom release with 970-2/3/4 → live on
   «Рома 2» with his phrases. Interface files → load interface-design, use-primitives, use-shadcn first.
-- **980** (after 970): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
+- **980 NOW (Roma 1656, 02:10: «изучил … design.fractera.ai … снимал все патерны … включая видео анимацию для Desktop и отсутствии
+  анимации для mobile … создать как минимум ровно точно такой же решение … что такое проекты Fractera. Сегодня сделаю это внутри poma 2
+  … фанаты Claude duet … просто теперь возьми и сделай этот landing»).** 970 paused after 970-3. Builder: «Рома 2» = kub97 (his word).
+  site-rules design.fractera.ai: allowed. The node account's week 93 %, 5 h 71 % → card a41be0de (my pick: now, study on Sonnet, build on
+  Opus max). On his answer: `npm run task -- kub97 "Build process, study: Study https://design.fractera.ai/ …"` with his words, then the
+  build task with the 980 intake's material (the difference from Duet, Duet's strengths said honestly).
+- **980 material** (was «after 970»): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
   he asked to keep (`pre-steps/2026-12-16-980-…md`).
 - **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the
   button should open THE matter (today the bot chat).
