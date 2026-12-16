@@ -23,7 +23,8 @@ layout), then `new-steps/980/980-main.md` §2a; the talk before 11:39 — `pre-s
 - **WAITING FOR HIS ANSWER: the films of the next two screens**, sent 14:30 (1831–1833): «Шаг 1 · Маршрутизация и задачи» and «Шаг 2 ·
   Оптимизация». He asked them «для анализа» (1827): nothing goes to the site before his «да». My question: what to fix, and is it the booking
   button that doubles (the dictation lost the word). He may dictate the next screens meanwhile — keep his words verbatim in the pre-step.
-- **The code of both scenes is real, in the core's tool `_tools/phone-film/` 1.6.0** (committed here, pushed nowhere, kub97 still holds 1.5.0):
+- **The code of both scenes is real, in the core's tool `_tools/phone-film/` 1.6.0** (ac3bce859, the whole prebuild RC=0 with 981-6
+  in it; pushed nowhere, kub97 still holds 1.5.0):
   `FilmRouting` (client/routing.client.tsx + routing-draw.ts + chat-phone.tsx), `FilmFork` (client/fork.client.tsx), the pure rules
   types/routing.ts, types/fork.ts, types/motion.ts, the clock client/scene-clock.ts, the look client/scene.module.css, the scenario
   `scenarios/fractera-routing/routing.json` with its 4 webp; samples in `scripts/phone-film.test.mjs`. Only the desktop layout (`WIDE`,
@@ -31,6 +32,8 @@ layout), then `new-steps/980/980-main.md` §2a; the talk before 11:39 — `pre-s
 - **The bench (nothing of kub97 changes — the scenes over the live page):** `node logs/980-step1/bench.mjs routing|fork --stills <ms,ms>` or
   `--video` (≈ 3 min and 1 min, in the background; two at once need two bundle folders — `bench-fork.mjs`); it reads `scene.json` (made by
   `build-scene.mjs`: real 971 cards, covers `*.svg` by rule 2) and `texts.json`. After a change of the scenario copy it into the tool's folder.
+- **FIRST ACTION:** his answer is in the chat → do what it says. No answer yet → draw the phone layout of both scenes (it is needed whatever he
+  edits), look at its stills at 390 yourself, keep them ready; write to him only when he answers the films.
 - **NEXT on his «да» (with his edits):** 1) the phone layout (a `layout` by the box's width, §13) — its stills at 390 to him first; 2) the English
   scenario (`routing.en.json`: the snippets carry their titles) ; 3) tool version + maps (`build:tools-map`, then `build:parts-map`), prebuild;
   4) ONE task to kub97: take the tool (remove its copy, `tool:take -- phone-film`, `tool:own -- tool-phone-film`), «Шаг 1» into the screen fp203,
