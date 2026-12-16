@@ -10,29 +10,33 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-16 16:45 UTC)
+## Letter to my next session (2026-12-16 17:19 UTC, written at 66 % of the window)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment.
 
-**NOW — 980, the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en) IS LIVE since 16:25** (kub97 03ee31d, deploy ok, builtAt 16:23:18).
-His go for the build and for putting it live — 1876; his words verbatim and my decisions — `pre-steps/2026-12-16-980-projects-presentation-page.md` §10–20.
-- **Seen live:** 86 of 86 approved strings in both languages and in the twins, no width over the screen at 360–1920, every border of the sky ≤ 4.2 of 255, every ru and
-  en screen at 1440, the four scenes and the beach on a phone in ru. Told to him with two pictures (1891–1893). Not changed: the Pult and the projects menu
-  inside the pictures are English on the ru page (two Russian screenshots are missing).
-- **SEARCH AND MACHINE FILES — his «Ок» 16:33 (card 1e3320d1), in kub97's hands since 16:41:** `logs/980-step6/task-seo.txt` (titles, descriptions, keywords, h1 > h2 > h3,
-  llms files in English only, /ru ones 308) + my full description `logs/980-step6/fractera-projects-full-description.md` (13334 bytes, sha256 30fb1024…1d5c, sent in two
-  parts 16:41 and 16:43). NOT deployed. After its report: deploy → `curl` the four llms addresses, the tail of /llms-full.txt byte for byte against my file, the head of
-  /ru and /en, /ru/snippet.png seen, the screens' heights unchanged.
-- **WAITING: the card beeba894** (16:44) — five corrections from his messages 1896 (with a photo of Safari), 1898, 1901 (§21). His yes → 1–4 are the core's tool
-  `_tools/phone-film` (FilmAnatomy; then kub97 takes it), 5 is kub97's; all ride in ONE deploy with the search work. Nothing of them is started.
-- **✗ I looked only in Chrome:** in Safari the sheet of step 4 cuts through the tablet (3D layers cross there). Every scene is seen in Safari too before «готово».
-- **To ask him after that, one card:** the Russian page is noindex (the node's language setting opens only English) — open Russian for search?
-- **The checks, kept for the next build:** `logs/980-step5/live-check.mjs words|shape`, `seam-look.mjs <base> <lang> <width>`, `live-scenes.mjs`, all pictures —
-  `live-pictures.sh` in the background (two windows at once: eleven starve the pictures). kub97's draft answers on port 3999 while it works — look there BEFORE its commit.
+**NOW — 980, the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en): live since 16:25 (03ee31d); three commits of his
+corrections wait for ONE deploy.** His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentation-page.md` §19–22.
+- **In kub97, committed, NOT live:** 011c5a8 search (titles «ИИ-ассистент в Telegram: Fractera против Claude Duet» / “AI assistant in Telegram: Fractera vs
+  Claude Duet”, descriptions 157/155, keywords, JSON-LD about+mentions, h1 > h2 > h3, /llms.txt and /llms-full.txt English only with my full description
+  `logs/980-step6/fractera-projects-full-description.md` (sha256 30fb1024…1d5c), /ru/llms*.txt → 308) · 7949525 his 1901/1904/1905 (the hero's buttons one to one
+  with design.fractera.ai + a GitHub button, no «fractera.ai» link, the badge a link to the repo, «подготовить поездку в Барселону», two QR codes by uqr with the
+  App Store / Google Play links of Telegram under «Начните с Telegram»).
+- **The core's phone-film 1.10.0** (208477277, the core's prebuild RC=0; his 1896, 1898, 1908, 1911): a round see-through button for every film (scenes draw theirs; the hero gets
+  `FilmHeroPause`, placed by the page; film + swarm stop together), words «Остановить анимацию» / «Включить анимацию»; step 4 without the flying sheets and the
+  common chat, the tablet, the sheet and the phone lean FLAT (Safari depth-sorted them: the sheet tore on the tablet, the Sagrada showed over the phone).
+  Proven on `logs/980-step6/scenes-bench.mjs` (stills + `--width 1440` button test: all five stop, keep the frame, play on, labels follow).
+- **FIRST ACTION:** `npm run person` (the Telegram channel), then kub97's report on the task «take phone-film 1.10.0 + FilmHeroPause» (`logs/980-step6/task-take-110.txt`,
+  queued 17:18; look at its terminal if nothing comes in 20 minutes: `node logs/980-step6/send-part-2.mjs --probe` prints its screen) → `node scripts/deploy-elements.mjs kub97`
+  in the background → READ logs/deploy-state.json results.ok → live: `logs/980-step5/live-check.mjs words|shape` (the approved strings changed: the Barcelona phrase,
+  the QR line), `seam-look.mjs` 390/1440/1920, `logs/980-step6/buttons.mjs` (sample vs landing, numbers must match), the QR codes decoded from a screenshot
+  (Chrome's BarcodeDetector) = the two store URLs, the llms files (tail of /llms-full.txt = my file byte for byte), the head of /ru and /en, /ru/snippet.png,
+  five pause buttons on the live page pressed → then ONE Telegram summary with 1–2 pictures. Safari cannot run here (no WebKit for macOS 12, safaridriver needs
+  sudo): the fix is by construction — say so and ask him to look on his MacBook. Then ONE card: open /ru for search? (the node's language setting keeps it noindex).
+- **Told him last (17:13, 1915):** the scenes are remade, kub97 made the buttons, Barcelona and the QR codes; what is left is to put the scenes in, deploy, look live.
+- **✗ today:** I looked only in Chrome (Safari tore step 4); I asked «Делаю?» on his direct orders (he cancelled the card) — his corrections are done, not asked.
+- **The checks, kept:** `logs/980-step5/live-check.mjs`, `seam-look.mjs`, `live-scenes.mjs`, `live-pictures.sh` (background, two windows at once); kub97's draft on port 3999.
 - **What it must look like:** stills `logs/980-step1/still/`, `logs/980-step3/still/`, `logs/980-step4/still/`; films `logs/980-step1/{routing,fork}.mp4`,
   `logs/980-step3/plan.mp4`, `logs/980-step4/anatomy.mp4`; mocks `logs/980-step5/{map-chat,duet,last-who,last-start,last-made}-{1440,390}-ru.png`.
-- **The tool** `_tools/phone-film/` **1.9.4** (e7fb210e3): `FilmRouting`, `FilmFork`, `FilmPlan`, `FilmAnatomy`, `ChatCard`, the beach; every scene with a phone's layout
-  it takes by itself, both languages. Pushed nowhere (goes with 1.3.44).
 - **A defect to fix (BACKLOG, the last entry):** the node cuts a task at 8000 letters in silence; until then send parts of ≤ 6000 bytes by hand.
 - **Put aside at his word:** «Качество» and «Скрипты» for another page (1876). Said to him honestly: ticks on an artifact's page are not in the product
   (1868), Cloudflare's address is temporary (1879). Frames a second cannot be measured here (headless Chrome: 15 fps to one square).

@@ -388,3 +388,21 @@ English page is the only one open to search: /ru is noindex by the node's langua
 > верхней шерсти что-то было. Также посмотри что через телефон просвечивается саграда фамилия
 >
 > 1901, 16:41: Также на вкладке начните с Telegram сделай пожалуйста два QR-кода и две ссылки на магазины для Apple и Android чтобы они установили Telegram
+
+**22. More corrections the same minutes (received in Telegram 2026-12-16, verbatim), and how they went:**
+
+> 1904, 16:45: Верхнее меню кнопок выглядит не так как на странице образца design.fractera.ai перенеси кнопки один в один. Соку на Fractera убери. Когда я
+> говорю один один я имею в виду дизайн. Кнопка сравнить Clade Duet точно должна остаться
+>
+> 1905, 16:45: На первом экране на вкладке например замени фразу про барахлит в машине на на идею подготовить путешествия в Барселону
+>
+> 1908, 16:45 (and again 1911, 16:50): Для каждой анимации справа сделай полупрозрачную кнопку play и пауза
+
+Read as: «Соку на Fractera» = «Ссылку на Fractera» (the «fractera.ai» link under the hero's buttons). The card beeba894 with my say-back of 1896–1901 was cancelled by
+him at 16:47: his corrections are orders, done without asking. Measured on design.fractera.ai (logs/980-step6/buttons.mjs, sample-controls.mjs, sample-hover.mjs):
+the row «Выбрать навык ↓» (56 high, radius 18, #d1203a, hover #b3122f and −2 px) · «Как это работает» (white 10 %, ring 1.5 px) · a 56 × 56 GitHub button; under 480 px
+the three stand full width, the GitHub one with its words; the badge is a link to github.com/Fractera/web4-node-starter-kit; the film button: 46 px round, white 14 % → 26 %,
+ring 1.5 px, right −6 / bottom −12 of the hero's visual, «Остановить фильм» ↔ «Включить фильм». The store links are where telegram.org/dl/ios and /dl/android lead.
+Done: kub97 7949525 (the buttons one to one, the badge as a link, «подготовить поездку в Барселону» / “plan a trip to Barcelona”, two QR codes by uqr with the two store
+links); the core's phone-film 1.10.0 (every film's round button, words «Остановить анимацию» / «Включить анимацию»; step 4 flat-leaned without the sheets and the common chat).
+
