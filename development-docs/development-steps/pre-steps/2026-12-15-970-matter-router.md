@@ -111,3 +111,23 @@ provider has its own reason to save compute and some already pick a model automa
 serves and who sees it. Stronger than routing: repeated work leaves the model for a script. Claude duet / ChatGPT dots: not seen by me —
 no claim. **So the router's answer per phrase gains a field:** the model and the effort for each matter's run, with one line why.
 **Candidate for the skill `fractera-vs-anthropic`** (only after his yes): «the minimal sufficient model, chosen by the person's own router».
+
+## 2026-12-16 00:45 — the model choice: what is there today (read, measured) and the one-page procedure sent to him (1628)
+
+**Read in the template (workshop v0.3.305):** a matter's run gets `model`/`effort` from the Mini App's field (`tg/api/chat/route.ts` →
+`runMatter` why `words`); a clock's run and a press take the person's last choice (`matterModel`, `lib/cron/wake.ts`,
+`lib/projects/choice-press.mjs`); the core (`lib/agent-kit/matter-run.cjs`) keeps Opus's effort, runs Sonnet/Haiku on medium (840-4); no
+choice → the folder's `launch-model.txt` (sonnet since 972-8). Covers already pick by the week's remainder (971-4, Roma 1340/1344: >50 %
+Opus, 20–50 Sonnet, <20 Haiku). **The gap:** the field sends its model with EVERY message (default sonnet/medium included), so «the
+person chose» and «the default» look alike in `chat_messages.metadata`.
+**Measured:** the node account's week 87 % used at 00:38 (resets 2026-12-20 11:00 UTC, `data/node/limits/node.json`). The ledger
+`logs/matters-*.jsonl` (24 word runs): a RESUMED run of a long matter costs ≈ $0.7–1.4 whatever the model (Haiku 2 turns $1.40, Sonnet
+2 turns $1.06) while a fresh short one is $0.01–0.3 → the hypothesis: the money goes on what a run re-reads (the whole talk, cold cache),
+not on the model. Not proven: the ledger keeps only `costUsd`, not `modelUsage` / input / cache-write / cache-read / output.
+**The procedure (sent as one page, no code):** three knobs — model (Haiku talk/errand/fact · Sonnet text/letter/one matter's plan/
+comparison · Opus max development/architecture/multi-level planning — his law), effort (Opus by depth; Sonnet/Haiku medium), CONTEXT (a
+run takes the matter's brief instead of the whole talk when the step allows); the router's one answer per phrase carries model + effort
++ one line why (no extra call); a miss → one rung up, said aloud, never down by itself; the person's choice marked «by person» and never
+touched (a test: it survives a run, a clock, a repair, a restart); a low week (<20 %) never cuts silently — the card asks; two weeks of
+the ledger → a table → rules tuned with his yes. **Proposed first step:** the ledger writes where the tokens go (modelUsage and the four
+kinds of tokens) — a day of measuring before any saving. Open: does a build go under the router (asked 1626).
