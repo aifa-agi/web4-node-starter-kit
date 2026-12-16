@@ -65,6 +65,12 @@ message whoever polls it — `lib/agent-kit/pulse.cjs` menuFirst → detached `l
 live without a build: the hook reads the source). Cause: the factory set it at birth → «user not found»; the fallback lived only in the
 core's poller, and the running agent's plugin took the first message. kub97's button read back from Telegram (getChatMenuButton web_app
 …/ru/tg); he sees it (1602). Proof of the path: kub97's record removed → menu-first set it again. A summary 979-main owed.
+**00:24 HIS WORDS:** 1613 (a photo of kub97's matter in the Mini App, dark): «появилась какая-то ночная тема с абсолютно нечитаемым цветом
+шрифта … просто оставляй что длинная тема что ночная одна так которая была» → the custom template's Mini App: ONE look (the light one he
+knew) whatever Telegram's theme; the title was black on dark green. NOT started. 1614 «рисуй кнопку и повтори правильный ответ начнём
+сначала» → sent 1615 by the main bot's own API (scratchpad hq-answer.cjs): the help, the reason line, a URL button «🏠 Перейти в Личный
+Штаб» → t.me/roma_2_840a_bot (the bot chat, NOT the matter itself — opening the matter is 974's build). He asked (1612) whether 974 goes
+next after 978 — his answer owed.
 **Next, in order:** (1) ✅ **977 DONE 20:42** — the wart (PDF route kept a 501 five minutes) fixed: no segment config on `[id]/page.pdf`,
 v0.3.305 (pin 716b81f0, dqtfc 7b16e17, deployed); live: no `x-nextjs-cache` on page.pdf, the neighbour still MISS/HIT
 (completed-steps/977-main.md). (2) ✅ summaries 972-7, 972-8, 975-main (with 976) written (ddf3b39d); 972-5/972-main wait his live test of 1442; 971 waits his word on
