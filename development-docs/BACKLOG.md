@@ -104,3 +104,9 @@ account wakes it at once, the person's own words always try once (a refused try 
 outward act»; the GET door gives `hold` and the last failure; `stop-line` once per outage. Template — the chat door's `?run=1` asks the core,
 the field says «работаю · лимит до 21:30, отвечу сам · ошибка» instead of guessing, the talk re-reads on `visibilitychange` / Telegram's
 `visibility_changed`. Cost: one core build (his yes), one template release, about half a day.
+
+- **980 (2026-12-16): the templates' parts map must count a folder tool's body like the core's.** Since f5ed05201 the core's
+  `lib/parts/parts-map.mjs` puts a folder tool's CSS module and pictures into its body (so `tool:take` copies them) and hashes pictures as
+  bytes; the custom and native templates still measure code files only — a taken copy then fails the element's PARTS_MAP as «edited»
+  (kub97, Telegram tell-core 12:13; it took `tool:own` as the stopgap). Fix: the same rule in both templates' parts map (a template
+  release), then the core build so the take door's bodyHash is the new one; kub97 may re-take phone-film afterwards.
