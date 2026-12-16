@@ -24,7 +24,13 @@ OWN copy (the template's parts map does not count the tool's CSS/pictures — BA
 (`node scripts/deploy-elements.mjs kub97`, background) and check live with Playwright (Chrome channel; a headless page runs ~7 fps).
 - DONE 13:31: kub97 d539edf live — /en film and swarm English (no Cyrillic, no errors), told Roma (link sent). Was: check
   /en live (film words English, swarm English), tell Roma «живо» with the link.
-- **Second screen — proposed, waiting for Roma's yes** (his 1770): mock `logs/980-hero/screen2-mock.png`, words in §9 of the pre-step.
+- **Second screen — Roma LIKES it, with edits (his 1779, 13:27, verbatim):** «Мне нравится Личный Штаб вишенка единственное что кнопки у
+  тебя содержат тексты с переносом это некрасиво можешь убрать эмоджи оставить только текст в одну линию. Ярлычки давай сделаем сносками
+  как в чертежах анимировано появляются линия от телефона и потом на этой линии появляются текст дальше будем в этом стиле оформлять
+  следующие экраны используй контрастные жёлтый цвет как в описании на первом экране». So: the HQ tabs — text only, one line, no emoji;
+  the labels become drawing-style callouts: a line grows from the phone, then the text appears on it, in the hero sub's yellow; this
+  callout style is the style of the next screens too. FIRST ACTION of the next session: redo `logs/980-hero/screen2-mock.mjs` with these
+  edits (show the callouts drawn), send the mock; on his yes — the kub97 task. Mock `logs/980-hero/screen2-mock.png`, words in §9.
   On yes: `npm run task -- kub97 "Build process: …"` quoting him; ask him for two Russian screenshots (Pult + an HQ) or keep «Данные
   примерные».
 - Open from earlier: his edits to the 15 voice texts (1749) → 17 covers by the 971 rule → the voice variants in hero.json/hero.en.json;
