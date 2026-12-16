@@ -48,7 +48,7 @@
     {
       "id": "data",
       "repo": "https://github.com/Fractera/fractera-data-starter.git",
-      "version": "v2.2.43",
+      "version": "v2.2.44",
       "port": 24682,
       "provides": [
         "tables",
@@ -65,7 +65,7 @@
     {
       "id": "storage",
       "repo": "https://github.com/Fractera/fractera-storage-starter.git",
-      "version": "v1.1.63",
+      "version": "v1.1.64",
       "port": 24693,
       "provides": [
         "media"
@@ -78,7 +78,7 @@
     {
       "id": "vectors",
       "repo": "https://github.com/Fractera/fractera-vectors-starter.git",
-      "version": "v1.2.35",
+      "version": "v1.2.36",
       "port": 24694,
       "provides": [
         "vectors"
@@ -117,7 +117,7 @@
     {
       "id": "graph",
       "repo": "https://github.com/Fractera/fractera-graph-lightrag-starter.git",
-      "version": "v1.2.34",
+      "version": "v1.2.35",
       "provides": [
         "knowledge-graph"
       ],
