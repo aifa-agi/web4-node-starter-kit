@@ -4,7 +4,7 @@ import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync }
 import { join } from "node:path"
 import paths from "@/lib/web4-items/paths.cjs"
 import { machineArgs } from "@/lib/deploy/git-identity.mjs"
-import { NODE_WRITES } from "@/lib/web4-items/element-code-state"
+import { NODE_WRITES, PASSPORT_PATHS, onlyNodePassportFields } from "@/lib/web4-items/element-code-state"
 import * as pull from "@/lib/web4-items/element-pull.mjs"
 import { checkAccess } from "@/app/[lang]/(architectLayer)/architect/build/github/_github/server/github.cjs"
 import { SHAPE, storedToken } from "@/app/[lang]/(architectLayer)/architect/build/github/_github/server/token.cjs"
@@ -71,7 +71,16 @@ const BUILD_OWNED = /(^|\/)(tsconfig\.json|next-env\.d\.ts)$/
 function changes(dir: string): string[] {
   return git(dir, ["status", "--porcelain", "--untracked-files=all"]).out.split(/\r?\n/).filter(Boolean)
     .map((l) => l.slice(3).trim().replace(/^"|"$/g, ""))
-    .filter((f) => !BUILD_OWNED.test(f) && !NODE_WRITES.some((re) => re.test(f)))
+    .filter((f) => !BUILD_OWNED.test(f) && !NODE_WRITES.some((re) => re.test(f)) && !nodeOnlyPassport(dir, f))
+}
+
+/** Паспорт, отличающийся от коммита только полями самого узла (837-1: имя бота, сеть, расписание, платежи), — не правка для выгрузки.
+ *  ✗ 980: «Отправить» закоммитила бы имя личного бота и унесла его в репозиторий элемента, даже публичный. */
+function nodeOnlyPassport(dir: string, file: string): boolean {
+  if (!PASSPORT_PATHS.has(file)) return false
+  const committed = git(dir, ["show", `HEAD:${file}`])
+  if (committed.rc !== 0) return false
+  try { return onlyNodePassportFields(committed.out, readFileSync(join(dir, file), "utf8")) } catch { return false }
 }
 
 function git(dir: string, args: string[]) {

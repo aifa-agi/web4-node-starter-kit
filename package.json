@@ -86,6 +86,7 @@
     "test:install-window": "node scripts/install-window.test.mjs",
     "test:install-base": "node scripts/install-base.test.mjs",
     "test:github-key-form": "node scripts/github-key-form.test.mjs",
+    "test:element-backup": "node scripts/element-backup-passport.test.mjs",
     "test:install-agent": "node scripts/install-agent.test.mjs",
     "test:admitted-channel": "node scripts/admitted-channel.test.mjs",
     "test:journal-since": "node scripts/journal-since.test.mjs",

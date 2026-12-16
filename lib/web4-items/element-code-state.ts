@@ -31,7 +31,7 @@ export const NODE_WRITES = [/^DESIGN-CONFIG\//, /^APP-CONFIG\//, /^PLATFORM-CONF
  *  whose only difference from its last commit is in these fields waits for no deployment. ✗ measured on the server 2026-11-22: the
  *  Telegram bots page wrote `telegramBots` into Marketplace's passport, and the deployments board asked to rebuild the element. */
 export const NODE_PASSPORT_FIELDS = new Set(["telegramBots", "visibility", "automation", "payments", "messengerSettings"])
-const PASSPORT_PATHS = new Set(["OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json", "OWN-SERVICE-PROPS.json"])
+export const PASSPORT_PATHS = new Set(["OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json", "OWN-SERVICE-PROPS.json"])
 
 /** Does the passport differ from its last commit ONLY in the node's own fields? `committed`/`now` — the two texts. */
 export function onlyNodePassportFields(committed: string | null, now: string | null): boolean {
