@@ -42,6 +42,8 @@ Opus max — long reasoning and every build («cheaper in the end»); a build bo
   site-rules design.fractera.ai: allowed. The node account's week 93 %, 5 h 71 % → card a41be0de (my pick: now, study on Sonnet, build on
   Opus max). On his answer: `npm run task -- kub97 "Build process, study: Study https://design.fractera.ai/ …"` with his words, then the
   build task with the 980 intake's material (the difference from Duet, Duet's strengths said honestly).
+  **Roma 1659 (02:12): «ты рому этой ночью уже не трожь … пошёл спать»** → card a41be0de dropped, NOTHING started in kub97 tonight;
+  980 starts on his next word (the limits read fresh then).
 - **980 material** (was «after 970»): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
   he asked to keep (`pre-steps/2026-12-16-980-…md`).
 - **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the
