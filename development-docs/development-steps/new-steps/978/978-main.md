@@ -69,3 +69,9 @@ store door leaves the deletion «ok with a named leftover», never a lie.
 - 00:01 data v2.2.44, storage v1.1.64, vectors v1.2.36, graph v1.2.35 (their own commits + the native template's `scripts/ask-person.mjs`
   v0.1.107 as the vehicle; `logs/978-release-stores.sh`), pinned in c4e84d1, workbench pushed. NOT deployed yet.
 - memory: its folder was v2.2.58 + cbd67ed while the pin says v2.2.59 → its agent merges v2.2.59 under cbd67ed (task 23:58), then its release.
+- 00:27 memory v2.2.60 FAILED its deploy build (TS2339 in its door's route; its prebuild has no typecheck) → its agent fixed it (0b69d5e,
+  literal ok types; a REAL `next build` into a scratch dist RC=0, the old file → TS2339 again as a negative) → v2.2.61 (pin in the core),
+  deployed into .next-b (86 s). **All five doors live:** `npm run spaces -- held dqtfc` → data 3/4.7 MB · storage 18/650 KB · vectors
+  24/42 KB · graph 2/2.5 MB · memory 11/5 KB.
+- Waiting (cards held while he discusses 970 — 9 Dec lesson): his yes to the leftovers list (`spaces -- forget …`), then his yes to the
+  core build that brings the deletion's step 8 live; then the end-to-end proof (a test element born and deleted).
