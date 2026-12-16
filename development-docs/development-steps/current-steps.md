@@ -81,6 +81,11 @@ Opus max — long reasoning and every build («cheaper in the end»); a build bo
   On his yes: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`, then serve:status, then the next resumed matter run must carry
   `result.own`. Still open for 970: 970-5 stamps, 970-6 Pult page (mock first), 970-7 review, 970-8 build on Opus max + low week asks;
   his own phrase in «Рома 2»'s bot = the router's Telegram plane.
+  **10:04 tinhp's letter** (Roma's personal HQ on a server, 9 Fractera matters paused): answered by a file (1680) — the chat is live
+  on the Mac only; Fractera main = 1.3.43 has NO matter executor (`lib/agent-kit/matter-run.cjs` absent on origin/main; 284 commits
+  962–980 unreleased); tinhp must not update until 1.3.44. **Card b51b4af5 (replaced 2712f87c): build here + release Fractera 1.3.44.**
+  On his yes: skill before-a-build → core build → release (skill release / RELEASE.json) → the walled-bot gate (memory) before his server
+  press → tell tinhp «update now».
 - **980 material** (was «after 970»): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
   he asked to keep (`pre-steps/2026-12-16-980-…md`).
 - **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the
