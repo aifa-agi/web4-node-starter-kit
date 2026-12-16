@@ -54,6 +54,11 @@ Opus max — long reasoning and every build («cheaper in the end»); a build bo
   live: the film and flights — REA not installed, read from CSS/script). **~02:55 the BUILD task went to kub97** (home page = the
   landing; the Duet facts + our difference + honesty inside the task). Its done → I deploy (`POST /api/node/deploy {ids:["kub97"]}`),
   eyes 1440 + 390, then the router release. Report to Roma only in the morning summary (he sleeps).
+  **02:33 kub97's turn cut** (an account switch: «This session belongs to another account»). Restarted: close → (my `wake` made
+  its BOT ASK Roma to turn it on — a night ping, say it in the morning summary; `task` turns an agent on by itself, use only it) → task
+  «continue» (02:4x, fresh conversation; its current-step.md holds Step 2 «landing») + the Duet material re-sent (queued).
+  The router release is ready: `bash logs/970-release.sh` (custom v0.3.306, pin, push workbench, offer kub97) — at 06:00 UTC or after
+  the landing's done, whichever is later; then `template taken custom kub97 v0.3.306`, deploy kub97, the live proof.
 - **980 material** (was «after 970»): the landing «projects in Fractera vs Claude Duet», like design.fractera.ai — its intake already holds the material
   he asked to keep (`pre-steps/2026-12-16-980-…md`).
 - **974:** the sample answer with «🏠 Перейти в Личный Штаб» approved by his eye (1618); the rule's text to him before the edit; the
