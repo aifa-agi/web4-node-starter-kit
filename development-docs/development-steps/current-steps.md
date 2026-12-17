@@ -14,10 +14,14 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment.
 
-**NOW (01:50 UTC, 17 Dec) — THE CORE BUILD for 982, on his «Да» (card 8a23f4f6, 01:47).** Order: `logs/982/build-wall.log` RC=0 → `node scripts/spawn-free.mjs
-scripts/serve.mjs rebuild` (detached). **When I come back:** `npm run serve:status`, a page of the core and of kub97 looked at, the key window (e0426f1d0) alive → tell him in
-one line → the release **1.3.44** (346+ commits since 1.3.43: 962–982): notes and its script like `logs/*-release.sh` of the last Fractera release, `--check`, then HIS card
-«Выполнить» — never released without it → Fractera first, then the fork → the servers' window only after ===RELEASE_DONE===; before his press the walled-bot gate (memory)
+**NOW (02:10 UTC, 17 Dec) — the core build for 982 is DONE (0aad323ca), the node is alive.** ✗ After it NO element started (01:55–02:00): kub97's forgotten `next dev`
+(pid 35096, since 16 Dec 02:56, port 24795) made a new WEB4-ITEMS while the real one was aside, and `itemsBack` answered false in silence. Put back by hand; what grew lies in
+`../web4-node-starter-kit-WEB4-ITEMS-made-during-build-1797472748685` (not opened; delete only on his word). FIXED in `lib/deploy/quiet-build.cjs` + `update-cut.cjs`, test
+`quiet-build-items` in the prebuild — no core build needed, it goes with the release. kub97 was told to stop the server. Clues: `npm run serve:start` from my session restarts
+the core and kills me — start elements alone (`pm2 start ecosystem.config.cjs --only fractera-svc-…`); listing WEB4-ITEMS is denied to me. Told him: 1988.
+The dev server is stopped (kub97 1c73196, its agent closed). The fix is **a02e01d49** (prebuild RC=0).
+**Next: the release 1.3.44** — `RELEASE.json` written, the script `logs/982-release-1344.sh` (`--check` first; its code guard lets pass quiet-build.cjs, update-cut.cjs and
+package.json: not compiled, proven by their test). HIS card «Выполнить» runs it — commit NOTHING to the core while the card waits or runs. It pushes Fractera first, then the fork → the servers' window only after ===RELEASE_DONE===; before his press the walled-bot gate (memory)
 → on a server the case matrix of `pre-steps/2026-12-17-982-off-element-static-pages.md` (cache.fractera.ai 503 → 200; a test subdomain on → off → on) → tell tinhp «update now».
 981's last proof lives after this build too: his next /login gives one card, one press. Told him: 1984 (what works, what waits).
 

@@ -1,12 +1,20 @@
 {
-  "version": "1.3.43",
-  "date": "2026-12-14",
+  "version": "1.3.44",
+  "date": "2026-12-17",
   "notes": {
     "en": [
-      "A skill of your own in your node no longer stops an update: the check before the build tests only Fractera's skills (the update to 1.3.42 stopped on it on a server)."
+      "An element you switch off on your own server keeps showing its public pages; sign-in and forms honestly say it is switched off. The pages stay open during a core build too.",
+      "A new matter in Telegram starts your way: a window asks when and how to begin, and every matter gets a model of its own size.",
+      "The result of a matter is an article with its own picture, and it downloads as a PDF.",
+      "Deleting an element clears its place in every store of the node.",
+      "A GitHub key typed in the panel's window is really saved, and elements always come back after a core build."
     ],
     "ru": [
-      "Ваш собственный навык на узле больше не останавливает обновление: проверка перед сборкой судит только навыки Fractera (на сервере обновление до 1.3.42 остановилось именно на этом)."
+      "Выключенный элемент на своём сервере продолжает показывать публичные страницы, а вход и формы честно говорят, что он выключен. Страницы открыты и во время сборки ядра.",
+      "Новое дело в Telegram начинается по-вашему: окно спрашивает, когда и как начать, а модель подбирается под каждое дело.",
+      "Результат дела — статья со своей картинкой, её можно скачать в PDF.",
+      "Удаление элемента очищает его место во всех хранилищах узла.",
+      "Ключ GitHub, введённый в окне пульта, действительно сохраняется, а элементы всегда возвращаются после сборки ядра."
     ]
   }
 }
