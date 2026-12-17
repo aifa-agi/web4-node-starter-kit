@@ -279,17 +279,21 @@ await t('the end of a build leaves no process in its copy; the end of a CHECK ta
   const agent = start(join(tmp, 'claude'), `require('node:child_process').spawn(${JSON.stringify(process.execPath)}, ['-e', ${JSON.stringify(idle)}], { stdio: 'ignore' }); ${idle}`)
   const check = start(process.execPath, idle)
   const beside = spawn(process.execPath, ['-e', idle], { cwd: dir, stdio: 'ignore' })
-  await new Promise((r) => setTimeout(r, 700))
-  const one = await b.act(ROOT, dir, 'sweep', { check: true })
-  assert.deepEqual([one.ok, one.stopped.length, one.left], [true, 1, []])
-  await settle()
-  assert.deepEqual(out, [check.pid], 'only the check\'s process went')
-  const all = await b.act(ROOT, dir, 'sweep')
-  assert.deepEqual([all.stopped.length >= 2, all.left, all.stopped.includes('claude')], [true, [], true])
-  await settle()
-  assert.ok(out.includes(agent.pid))
-  assert.equal(beside.exitCode, null, 'negative: a process of the main folder is nobody\'s leftover')
-  beside.kill('SIGKILL')
+  try {
+    await new Promise((r) => setTimeout(r, 700))
+    const one = await b.act(ROOT, dir, 'sweep', { check: true })
+    assert.deepEqual([one.ok, one.stopped.length, one.left], [true, 1, []])
+    await settle()
+    assert.deepEqual(out, [check.pid], 'only the check\'s process went')
+    const all = await b.act(ROOT, dir, 'sweep')
+    assert.deepEqual([all.stopped.length >= 2, all.left, all.stopped.includes('claude')], [true, [], true])
+    await settle()
+    assert.ok(out.includes(agent.pid))
+    assert.equal(beside.exitCode, null, 'negative: a process of the main folder is nobody\'s leftover')
+  } finally { // red must end, not hang: a live child would hold this program and the whole prebuild open
+    for (const c of [agent, check, beside]) { c.kill('SIGKILL'); c.unref() }
+    await b.act(ROOT, dir, 'sweep')
+  }
 })
 
 await t('the bridge: a build stands in its copy with its own laws, place, sweep and checks; an element without the builder is refused in words; a landing pushes commits only', () => {

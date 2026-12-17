@@ -10,17 +10,18 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-17 07:10 UTC: 983-4 in code — the runner's two lanes, the bridge, the door, the wall; the bench with the real claude is next)
+## Letter to my next session (2026-12-17 07:15 UTC: 983-4 in code and committed; I stopped building for the week's limit — his answer to the 09:00 card decides)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment. Work at MAXIMUM thinking (Opus, max): this step changes how every agent of the node starts.
 
-**THE LIMIT (07:02 UTC): the week 97 % (reset 21 Dec 21:00), five hours 11 % (reset 11:50).** By his own order (2006) a build gives way first and the chat goes silent last: I stopped building there and left the rest for the talk with him. Go on when the week has room again
-(read `data/node/limits/node.json`) or on his «строй всё равно».
+**THE LIMIT (07:10 UTC): the week 97 % (reset 21 Dec 21:00), five hours 14 % (reset 11:50).** By his own order (2006) a build gives way first and the chat goes silent last: I stopped building and keep the rest for the talk with him — every turn short, nothing read again without need.
+**The card:** at 09:00 (his clock) a detached script with no model sends him ONE card: what is ready, the limit, «строить дальше сейчас, рискуя тишиной до 21-го, или ждать?» (`logs/983/morning-card.txt`, `.log`, `.pid`). **Until he writes or answers — do nothing, end the turn in one line.** He writes before 09:00 → `kill $(cat logs/983/morning-card.pid)`,
+answer him and ask the same card yourself. «Строй» → the NEXT ACTION below. «Ждать» → a background wait to 21 Dec 21:01 UTC, then the NEXT ACTION.
 
 **NOW — 983, the builder beside the chat.** His go: 2007, 02:24 «Зафиксируй план сбрасывай контекст ещё раз проверь детальный план и запускаю разработку». The plan: `new-steps/983/983-main.md` + `983-1…9.md`; the talk with his
 words: `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`. His shape (§1) did not change.
 - **Done:** 983-1 — `c52c8821e` (its server half unproven) · 983-2 + 983-3 — `f478cc756` (the copy, the merge; 10 rules broken — 10 red) · 983-4 — `64ae585da` (the lane: `lib/agent-kit/matter-run.cjs`, laws `builder.md`, `scripts/build-lane.test.mjs`; 18 rules broken — 18 red,
-  `logs/983/neg-lane.py <scratch dir>`) and the commit of this letter: the bridge's `runLaunch`/`laneRunner`/`build` (13 groups updated), `globalThis.__web4AgentBuild` and the restart of `builds.json` in `mount.cjs`, the door `POST|GET /api/agents/build`, `--in .builder` and the new names over the wall,
+  `logs/983/neg-lane.py <scratch dir>`) and `ce120240a`: the bridge's `runLaunch`/`laneRunner`/`build` (13 groups updated), `globalThis.__web4AgentBuild` and the restart of `builds.json` in `mount.cjs`, the door `POST|GET /api/agents/build`, `--in .builder` and the new names over the wall,
   the role `FRACTERA_RUN_ROLE` = chat · matter · build in every session, a check's sweep that spares the builder. The runner's half of 983-8 is in it too. The template's line `ELEMENT_COPY` is committed in the workshop only (`7125aa7`, not pushed). Nothing on the node uses the builder before a core build and the template's part.
 - **NEXT ACTION:**
   1. the bench with the real `claude` on the stand-in API (983-4, proof 2): a build that changes a file and merges while a matter answers — times, memory written into 983-4.
@@ -51,7 +52,7 @@ The elements' return after a core build — fixed (afe0dbd25). The folder that g
 
 **Open, not now:** 981's proof — his next /login gives one card, one press (the code is live since the 01:55 build) · his edits to the 15 voice texts (1749) → 17 covers · 970-5…7 (970-8 is now part of 983) · 977/982 summaries after their live proofs · the Mini App's languages (BACKLOG).
 
-**Clues of this night:** the node refuses a foreground Bash of ≥ ~70 s (background it) and Claude Code refuses `rm` on `$VAR/*` (fresh folders instead) · a `cd` in a command moves the session's folder: start every command with the absolute one · `npm run serve:start` from my session restarts the core and kills me — elements alone: `pm2 start ecosystem.config.cjs --only fractera-svc-…` · listing or reading `WEB4-ITEMS` is refused to me: an element's state comes from `npm run state`, its ports, its own report ·
+**Clues of this night:** before renaming a function — `git grep` its name: guards read the bridge by names (a prebuild of 7 minutes lost) · a test that starts processes kills them in `finally`: red must end, not hang (`logs/983/neg-wire.py`, 6 of 6 red) · the node refuses a foreground Bash of ≥ ~70 s (background it) and Claude Code refuses `rm` on `$VAR/*` (fresh folders instead) · a `cd` in a command moves the session's folder: start every command with the absolute one · `npm run serve:start` from my session restarts the core and kills me — elements alone: `pm2 start ecosystem.config.cjs --only fractera-svc-…` · listing or reading `WEB4-ITEMS` is refused to me: an element's state comes from `npm run state`, its ports, its own report ·
 before a core build look for a living `next dev` of an element (`lsof -d cwd | grep WEB4-ITEMS`) · a Bash command cut by its timeout never reaches its last part — check `git show --stat` after a commit · a duration I did not measure is never said to him (I edited 2004 for that).
 
 **16 Dec 13:44 (1806, «ты второй телефончик … выдумал? Ай-ай-ай безобразие»):** my screen-2 mock drew an INVENTED Personal HQ (dark, tabs
