@@ -47,7 +47,8 @@ His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentat
   match. **NOTHING is running or waiting on 980** unless he writes; kub97's Telegram-task commits push to the public repository by the node's rule.
 - **01:25 17 Dec, Telegram 1977 (a question, answered 1978):** what a turned-off element answers on a server — 503 with the page «Сайт обновляется» (`lib/hosting/nginx.mjs`
   error_page 502 504 =503; seen live on cache.fractera.ai); no page copy there (the Cloudflare Worker copy needs the node's tunnel); asleep by the load rule — the gatekeeper
-  wakes it. Offered, NOT ordered: a snapshot of the public pages at turning off + an honest «временно выключен» instead of «через несколько минут». Wait for his word.
+  wakes it. Offered, NOT ordered: a snapshot of the public pages at turning off + an honest «временно выключен» instead of «через несколько минут». 1979: he wants it as static
+  files from nginx, like the Cloudflare copy — plan `pre-steps/2026-12-17-982-off-element-static-pages.md`, sent with a card; code only after his «yes».
 - **After the push, no card:** /ru is noindex by the node's language setting (INDEXED_LANGUAGES = en + the default + NEXT_PUBLIC_INDEXED_LANGUAGES from APP-CONFIG languages.indexed);
   opening it = that setting + a rebuild of kub97 only, ru/llms* stay 308. His choice, not urgent.
 - **✗ today:** I looked only in Chrome (Safari tore step 4); I asked «Делаю?» on his direct orders — his corrections are done, not asked; the node's hook refuses a foreground command ≥ 70 s.
