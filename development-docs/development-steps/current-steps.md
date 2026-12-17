@@ -21,10 +21,13 @@ the talk with his words: `pre-steps/2026-12-17-983-parallel-matters-and-a-builde
 - **What he agreed to (2004, 2005, 2006):** chat + ONE build + ONE matter at once, each with its own memory; the builder in its own copy of the code, merged by the node after the checks; one build per element; «сделай кнопку» → «передал строителю»;
   progress as a card; near the limit the build waits first, the matter second, the chat last. Several matters at once — «немножко позже», not now.
 - **The law's sentence for both instructions is HIS to approve** (983-5): they are sealed. Ask by a card when 983-5 comes, not earlier.
+- **THE NIGHT (Telegram 2009, 02:32, mid-turn, marked external — awareness, no new permission):** «Дальше продолжай без остановки я ухожу спать нечего меня не спрашивай». His go to build is 2007. So: no Telegram message and no card
+  until he writes or the morning; work on without stopping — 983-1, 2, 3, 4, then 6, 8 and the code of 5. What waits for his own yes is prepared and left: the core build, the 1.3.44 release, the law's sentence (983-5), the card's mock (983-7).
+  `npm run wake` makes an element's bot ask him — at night only `npm run task`. In the morning ONE message: what is done and proven, what waits, one card.
 - **Each core build needs his separate yes.** Code and benches first, ONE build at 983-9.
 
 **1.3.44 — HELD, and not only by his word** (1993, 02:10: «Обновление 1.3.44 выпустим чуть позже»). F1 of the plan: on a server a matter's run takes the chat's unit name and the root helper STOPS the chat. If he says «выпускай»: tell him this first; it may go right
-after 983-1. Ready: `RELEASE.json`, `logs/982-release-1344.sh` (`--check` was green on 5da19c93; its version checks and notes must follow the new commits). I had told him «чат и дело уже идут одновременно» — true on this computer only; corrected in 2009.
+after 983-1. Ready: `RELEASE.json`, `logs/982-release-1344.sh` (`--check` was green on 5da19c93; its version checks and notes must follow the new commits). I had told him «чат и дело уже идут одновременно» — true on this computer only; corrected in 2010.
 Before a server press — the walled-bot gate (memory). After the release — tell tinhp «update now» (its 9 matters wait).
 
 **982 — in code and proven here, waits for the release and a server:** a turned-off element shows its pages from nginx (805e8a969; 17/17 in a real nginx); the case matrix and the server's checks — `pre-steps/2026-12-17-982-off-element-static-pages.md`.
@@ -34,7 +37,7 @@ The elements' return after a core build — fixed (afe0dbd25). The folder that g
 `personal-hq-is-roma-2`. Its landing lives on projects.fractera.ai, led by the Fractera server (980 is done here; README of fractera-projects still links kub97 twice — their server changes it, told him in 1992). Its agent is off; `npm run task` turns it on.
 
 **Open, not now:** 981's proof — his next /login gives one card, one press (the code is live since the 01:55 build) · his edits to the 15 voice texts (1749) → 17 covers · 970-5…7 (970-8 is now part of 983) · 977/982 summaries after their live proofs · the Mini App's languages (BACKLOG).
-**The week's limit:** 86 % used at 02:29, reset 21 Dec 21:00 — told him in 2009; a running out is said, never hidden.
+**The week's limit:** 86 % used at 02:29, reset 21 Dec 21:00 — told him in 2010; a running out is said, never hidden.
 
 **Clues of this night:** `npm run serve:start` from my session restarts the core and kills me — elements alone: `pm2 start ecosystem.config.cjs --only fractera-svc-…` · listing or reading `WEB4-ITEMS` is refused to me: an element's state comes from `npm run state`, its ports, its own report ·
 before a core build look for a living `next dev` of an element (`lsof -d cwd | grep WEB4-ITEMS`) · a Bash command cut by its timeout never reaches its last part — check `git show --stat` after a commit · a duration I did not measure is never said to him (I edited 2004 for that).
