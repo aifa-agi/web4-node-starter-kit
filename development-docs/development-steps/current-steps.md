@@ -43,6 +43,9 @@ His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentat
   shots of both sites in `logs/980-step7/`. **NEXT on its report:** deploy → look at 1440/390 ru/en → push to the repository again (passport: skip-worktree) → report.
   Card 570909ea answered «Го» 00:59: README top like fractera-design (centred badges, picture, bold links; public/video/git-star.gif from that repo) — ONE task with the
   push after the shell deploy; `ask-person done 570909ea` only after it is seen on GitHub.
+  **01:10 17 Dec:** the frame **e38792d** live and checked (`logs/980-step7/frame-look.log`: ru/en 1440/1024/390/360, no «Войти», 3 questions + FAQPage, legal
+  links to fractera.ai 200, banner stays closed after reload, anchors and the phone menu fine); reported with two pictures. kub97 now has `logs/980-step7/task-readme-push.txt`
+  (README top like design + star gif, gated push). **NEXT:** its permission (allow only the gated command) and report → look at GitHub → `ask-person done 570909ea` → one line.
 - **After the push, no card:** /ru is noindex by the node's language setting (INDEXED_LANGUAGES = en + the default + NEXT_PUBLIC_INDEXED_LANGUAGES from APP-CONFIG languages.indexed);
   opening it = that setting + a rebuild of kub97 only, ru/llms* stay 308. His choice, not urgent.
 - **✗ today:** I looked only in Chrome (Safari tore step 4); I asked «Делаю?» on his direct orders — his corrections are done, not asked; the node's hook refuses a foreground command ≥ 70 s.
