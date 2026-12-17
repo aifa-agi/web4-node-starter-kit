@@ -41,7 +41,8 @@ His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentat
   нужно поставить куки файл». kub97 is «part of the project» (site settings from the shared CONFIG — never changed for one element), so it does it in its own code:
   `logs/980-step7/task-design-shell.txt` (header without «Войти» and the element menus, three FAQ cards before the beach, legal links to fractera.ai, the cookie banner);
   shots of both sites in `logs/980-step7/`. **NEXT on its report:** deploy → look at 1440/390 ru/en → push to the repository again (passport: skip-worktree) → report.
-  Card 570909ea (README top like design + star gif) still open — on «Готово» add it to the same push.
+  Card 570909ea answered «Го» 00:59: README top like fractera-design (centred badges, picture, bold links; public/video/git-star.gif from that repo) — ONE task with the
+  push after the shell deploy; `ask-person done 570909ea` only after it is seen on GitHub.
 - **After the push, no card:** /ru is noindex by the node's language setting (INDEXED_LANGUAGES = en + the default + NEXT_PUBLIC_INDEXED_LANGUAGES from APP-CONFIG languages.indexed);
   opening it = that setting + a rebuild of kub97 only, ru/llms* stay 308. His choice, not urgent.
 - **✗ today:** I looked only in Chrome (Safari tore step 4); I asked «Делаю?» on his direct orders — his corrections are done, not asked; the node's hook refuses a foreground command ≥ 70 s.
