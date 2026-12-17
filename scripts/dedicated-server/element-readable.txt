@@ -9,3 +9,11 @@ lib/agent-kit/hook-relay.cjs
 # links and its ask-core, tell-core, need and notices find the node by them; the node writes them, the element only reads.
 data/node-window/logs/domain.json
 data/node-window/logs/runtime.json
+# 983: the program that keeps the builder's copy of an element's code runs as the element itself — its three files and the three they import (what
+# the node writes in an element's folder, how two settings files meet, the machine's name in git): rules, no key, no data.
+lib/agent-kit/builder-act.mjs
+lib/agent-kit/builder-copy.mjs
+lib/agent-kit/builder-merge.mjs
+lib/web4-items/node-writes.cjs
+lib/deploy/node-records.cjs
+lib/deploy/git-identity.mjs

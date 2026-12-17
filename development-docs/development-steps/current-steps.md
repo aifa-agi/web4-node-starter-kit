@@ -10,17 +10,22 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-17 03:05 UTC, written at 60 % of the window: the plan is checked, 983-1 is done, 983-2 is half designed)
+## Letter to my next session (2026-12-17 03:45 UTC: 983-2 and 983-3 are code and proven on the template, 983-4 has begun)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment. Work at MAXIMUM thinking (Opus, max): this step changes how every agent of the node starts.
 
+**THE LIMIT (03:28 UTC): five hours 92 % (reset 06:50 UTC), the week 94 % (reset 21 Dec 21:00) — one hour of this work costs about 8 % of the week.** Big files are read in pieces, long outputs to a log. He hears it in the morning message.
+
 **NOW — 983, the builder beside the chat.** His go: 2007, 02:24 «Зафиксируй план сбрасывай контекст ещё раз проверь детальный план и запускаю разработку». The plan: `new-steps/983/983-main.md` + `983-1…9.md`; the talk with his
-words: `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`. The plan was checked with fresh eyes (§9, probes P1–P8 green); his shape (§1) did not change.
-- **Done:** 983-1 — `c52c8821e` (a unit of its own for a matter and a build, the task as a file on stdin, a real terminal, no background commands in a run; the bridge copied to 13 groups). Its server half is unproven.
-- **NEXT ACTION — 983-2, its file says exactly what to build and why** (the dangers found by reading the template: a server in the copy would start a second CLOCK and write to the person; `.env.local` must be turned to the copy; the main folder's
-  working data must be settled). Already in: `lib/web4-items/node-writes.cjs` (the one list of the node's own files, `element-code-state.ts` reads it). To write: `lib/agent-kit/builder-copy.cjs`, `scripts/builder.mjs` (`npm run builder --
-  copy|status|drop <id>`), `scripts/builder-copy.test.mjs` on scratch repositories with negatives, then a bench of it in the template's workshop (its prebuild and `next build` green in the copy).
-- Then 983-3 (the merge), 983-4 (lanes), 6, 8, the code of 5 and the template's part (`ELEMENT_COPY` in `instrumentation.ts`, `lib/matters/builder.mjs`, `npm run builder -- merge`, `projects -- build`). One commit per substep, the core's prebuild in the background
+words: `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`. His shape (§1) did not change.
+- **Done:** 983-1 — `c52c8821e` (its server half unproven). 983-2 and 983-3 — the copy and the merge: `lib/agent-kit/builder-act.mjs` (the program run AS the element: take, status, drop, ready, land, sweep), `builder-copy.mjs`, `builder-merge.mjs`,
+  the core's side `builder.cjs` (`act`) and `builder-check.cjs` (`createChecker`: prebuild + next build in the copy, then the landing), `npm run builder`, `npm run test:builder` (26 tests, in the prebuild, ~55 s). The bench on the real template
+  (`logs/983/bench-copy.mjs`, `.result`): the copy 32 s, again 0.9 s, its prebuild 64 s and `next build` 70 s green and clean, a page of it 200 with no second clock. The template's line is committed in the workshop only (`7125aa7`, not pushed).
+- **NEXT ACTION — 983-4, half written:** `lib/agent-kit/matter-run.cjs` already knows LANES (`matter` · `build`: `jobOf(body, now, lane)`, `buildSession(session, pass)`, `BUILD_ENV`, state `builds.json`, ledger `logs/builds-<id>.jsonl`, `taskText(job, at, note)`,
+  laws `builder.md` — not written yet); `createRunner` itself is still the old one. To write in it, once for 983-4, 983-6 and 983-8: options `lane`, `prepare(element, job)` (async, the slot held, phase `preparing`), `after` (sweep before the slot is
+  free), `stop(element, chat)`, `waiting {why, until}` with one timer (`limitHold`: build 85/95 %, matter 95/98 %, a renewed window = free, no record = start, `force` passes), memory → back to the head of the queue and tried when any run ends, a run cut by the
+  limit → back to the head in its own conversation, `state.running.text` so a run cut before its conversation began gets its task again. The old 17 tests must stay green: the matter lane stays synchronous.
+- Then the bridge (`matterLaunch` → one launch for both lanes: cwd `.builder`, unit `build`, `--in .builder`, port, `FRACTERA_RUN_ROLE`), the door `/api/agents/build`, 6, 8, the code of 5 and the template's part (`lib/matters/builder.mjs`, `npm run builder -- merge`, `projects -- build`; `eyes`, `rea`, `study`, `ledger` count folders up to the node — in the copy one level more, and `eyes` must never show the LIVE page instead of the copy's). One commit per substep, the core's prebuild in the background
   before each (`npm run prebuild > logs/983/…log 2>&1; echo RC=$?`, ~6 min, read the RC line).
 - **The bench is free of the limit:** `logs/983/fake-api.mjs <port> <script.mjs> <log>` — a local stand-in of the Messages API; the real `claude -p` runs against it with `ANTHROPIC_BASE_URL`, `ANTHROPIC_API_KEY=sk-ant-fake`, a scratch
   `CLAUDE_CONFIG_DIR` holding `.claude.json` `{"hasCompletedOnboarding":true}`. Examples beside it: `p5.sh` (hooks, refusals, leftovers), `bench-pty.mjs` (the runner on a terminal). A script must count tool results in `messages` — the last message
