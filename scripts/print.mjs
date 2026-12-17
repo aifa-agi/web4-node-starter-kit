@@ -76,6 +76,12 @@ function paperOnly() {
       title.style.setProperty('flex', '1'); title.style.setProperty('min-width', '0'); title.style.setProperty('margin', '0', 'important')
       cover.style.setProperty('flex', '0 0 160px')
       for (let n = row.parentElement; n && n !== document.body; n = n.parentElement) n.style.setProperty('max-width', 'none', 'important')
+    } else if (cover && !cover.contains(title)) {
+      // ✗ 2026-12-17 on kub97 v0.3.310: in a head of its own row the cover shrank to 160 px but its column kept the screen's width — a
+      // wide gap before the title; the column that holds the cover in that row shrinks with it
+      let col = cover
+      while (col.parentElement && !col.parentElement.contains(title)) col = col.parentElement
+      for (const [k, v] of [['flex', '0 0 160px'], ['width', '160px'], ['max-width', '160px'], ['min-width', '0']]) col.style.setProperty(k, v, 'important')
     }
     for (const e of head.querySelectorAll('*')) e.style.setProperty('max-width', 'none', 'important')
   }
@@ -119,7 +125,13 @@ try {
       if (p === 'fixed') e.style.setProperty('display', 'none', 'important')
       else if (p === 'sticky') e.style.setProperty('position', 'static', 'important')
     }
-    for (const e of document.querySelectorAll('[data-print="hide"], [data-quick-nav], [data-awaiting-start]')) e.style.setProperty('display', 'none', 'important')
+    for (const e of document.querySelectorAll('[data-print="hide"], [data-quick-nav], [data-awaiting-start]')) {
+      e.style.setProperty('display', 'none', 'important')
+      // ✗ 2026-12-17 on kub97: «… · 1 мин чтения ·» — the dot before a press that left the sheet leaves with it
+      const dot = e.previousSibling?.nodeType === 3 && !e.previousSibling.textContent.trim() ? e.previousSibling.previousSibling : e.previousSibling
+      if (dot?.nodeType === 3 && /^\s*[·•|]\s*$/.test(dot.textContent)) dot.textContent = ''
+      else if (dot?.nodeType === 1 && /^\s*[·•|]\s*$/.test(dot.textContent) && !dot.querySelector('*:not(span)')) dot.style.setProperty('display', 'none', 'important')
+    }
     // the site's header and footer are not the page (Roma, 2026-12-17, Telegram 2055: «PDF не должен содержать шапки подвала»): the
     // template marks them `data-site-chrome`; a site header or footer outside the page's own main or article goes too
     for (const e of document.querySelectorAll('[data-site-chrome], header, footer, [role="banner"], [role="contentinfo"]')) {
