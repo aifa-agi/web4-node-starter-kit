@@ -28,11 +28,12 @@
 // ожидания пустого порта. `--all` его пропускает — и элементы, которые эта же установка уже сняла (`--since=<время>`).
 
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, appendFileSync, mkdirSync } from 'node:fs'
-import { dirname, join, relative, extname } from 'node:path'
+import { existsSync, readFileSync, writeFileSync, appendFileSync, mkdirSync } from 'node:fs'
+import { join, extname } from 'node:path'
 import paths from '../lib/web4-items/paths.cjs'
 import power from '../lib/web4-items/element-power.cjs'
 import copyRoutes from '../lib/web4-items/static-copy-routes.cjs'
+import { collectPages } from '../lib/web4-items/page-snapshot.mjs'
 
 const ROOT = join(paths.ITEMS_DIR, '..')
 const id = process.argv[2]
@@ -236,103 +237,10 @@ if (fromPort === null && power.isOff(entry)) {
 }
 
 phase('pages')
-// ── 1. Страницы: корень, главная и каждая страница публичной ветки на каждом языке сайта ─────────────────────────────────────
-const envLocal = (() => { try { return readFileSync(join(dir, '.env.local'), 'utf8') } catch { return '' } })()
-const langs = (envLocal.match(/^NEXT_PUBLIC_SUPPORTED_LANGUAGES=(.*)$/m)?.[1] ?? 'en').split(',').map((s) => s.trim()).filter(Boolean)
-const pagesDir = join(dir, 'app', '[lang]', '(publicLayer)', '_pages')
-const slugs = []
-;(function walk(d, prefix) {
-  if (!existsSync(d)) return
-  for (const e of readdirSync(d, { withFileTypes: true })) {
-    if (!e.isDirectory()) continue
-    const p = join(d, e.name)
-    if (existsSync(join(p, 'meta.json'))) slugs.push(prefix + e.name)
-    walk(p, prefix + e.name + '/')
-  }
-})(pagesDir, '')
-const origin = `http://127.0.0.1:${fromPort ?? stamp.port}`
-if (fromPort !== null) say(`снимок с прогрева: страницы — ${origin}, сборка ${stamp.dist} (${stamp.version}), адреса — порта элемента ${stamp.port}`)
-// 2026-10-01: копия запускается сразу после «Принять»/«Развернуть», а элемент в этот момент ещё перезапускается. ✗ Замерено: 14:45:27
-// копия упала «no-pages» через 7 с после старта элемента, и aifa.dev сутки отдавал прежнюю копию. Ждём ответа ПО ФАКТУ, до 90 с.
-// По `/`, а не `/api/health`: у auth и data этой двери нет (385, замер), а `/` есть у всех (200 или перенаправление).
-for (const until = Date.now() + 90_000; Date.now() < until;) {
-  const h = await fetch(origin + '/', { redirect: 'manual', signal: AbortSignal.timeout(5_000) }).catch(() => null)
-  if (h && h.status < 500) break
-  await new Promise((r) => setTimeout(r, 2_000))
-}
-// Страницы из карты сайта самого элемента (385): у root их 18, у auth/data карты нет — тогда остаются `/` и `/<язык>`. Хост в
-// `<loc>` отбрасывается: карта бывает собрана со старым адресом (замер: roman пишет throughsongs.com).
-const fromSitemap = await (async () => {
-  const r = await fetch(origin + '/sitemap.xml', { signal: AbortSignal.timeout(30_000) }).catch(() => null)
-  if (!r?.ok) return []
-  return [...(await r.text()).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => { try { return new URL(m[1]).pathname.replace(/\/+$/, '') || '/' } catch { return null } }).filter(Boolean)
-})()
-// Манифест сборки — точный список того, что Next собрал статикой (у auth: `/en`, `/ru`, `/login`…). Берутся только страницы с языком
-// первым сегментом: это публичный слой. `/login`, `/register` — формы, без дома они не работают; честнее «хозяин не в сети».
-const fromManifest = Object.keys(readJson(join(dir, stamp.dist, 'prerender-manifest.json'))?.routes ?? {}).filter((p) => /^\/[a-z]{2}(-[A-Za-z]{2,4})?(\/|$)/.test(p))
-const pagePaths = [...new Set(['/', ...langs.flatMap((l) => [`/${l}`, ...slugs.map((s) => `/${l}/${s}`)]), ...fromSitemap, ...fromManifest])]
-
-const files = new Map() // путь в копии → Buffer
-const redirects = {} // путь → куда; Worker отдаёт их, только когда дом молчит (дом сам решает язык по заголовкам)
-// Языковые двойники страницы — из её же `<link rel="alternate" hreflang>`: у auth в окружении нет списка языков, а `/ru` есть (385).
-const alternates = (html) => [...html.matchAll(/<link[^>]*hreflang="[^"]+"[^>]*>/g)].map((m) => m[0].match(/href="([^"]+)"/)?.[1])
-  .map((u) => { try { return new URL(u, 'http://x').pathname.replace(/\/+$/, '') || '/' } catch { return null } }).filter(Boolean)
-// Свои картинки страницы: `<img src>` и `og:image` — относительные или на одном из адресов этого элемента.
-const imagePaths = new Set()
-const pageImages = (html) => [...html.matchAll(/<img[^>]*\ssrc="([^"]+)"|<meta[^>]*property="og:image"[^>]*content="([^"]+)"/g)].map((m) => (m[1] ?? m[2]).replace(/&amp;/g, '&'))
-  .map((u) => { try { const x = new URL(u, 'http://x'); return (x.host === 'x' || hosts.includes(x.host)) && !x.search ? decodeURIComponent(x.pathname) : null } catch { return null } }).filter(Boolean)
-for (let i = 0; i < pagePaths.length && pagePaths.length < 2000; i++) {
-  const p = pagePaths[i]
-  const r = await fetch(origin + p, { redirect: 'manual', signal: AbortSignal.timeout(60_000) }).catch(() => null)
-  const loc = r?.headers.get('location')
-  if (r && r.status >= 300 && r.status < 400 && loc && (loc.startsWith('/') || loc.startsWith(origin))) { redirects[p] = loc.startsWith('/') ? loc : loc.slice(origin.length); continue }
-  if (!r || r.status !== 200 || !(r.headers.get('content-type') ?? '').includes('text/html')) { say(`пропущена ${p}: ${r ? r.status : 'нет ответа'}`); continue }
-  // Только статика: страница, которую сервер собирает на каждый запрос (private / no-store), из копии отдала бы чужое состояние.
-  if (/private|no-store/i.test(r.headers.get('cache-control') ?? '')) { say(`пропущена ${p}: динамическая`); continue }
-  const buf = Buffer.from(await r.arrayBuffer())
-  files.set(p === '/' ? '/index.html' : `${p}.html`, buf)
-  const html = buf.toString('utf8')
-  for (const a of alternates(html)) if (!pagePaths.includes(a)) pagePaths.push(a)
-  for (const u of pageImages(html)) imagePaths.add(u)
-}
-if (files.size === 0) fail('no-pages', `сервер ${origin} не отдал ни одной страницы`)
-// Картинки, которые рисует сервер (обложка `/<язык>/<страница>/snippet.png`, og:image), — не файлы `public/` и не `_next/static`:
-// без этого шага дом молчит — и у постов вместо картинки значок «нет изображения» (владелец 2026-10-17, «Да, в ядре»). Берутся только
-// свои пути без `?`: адрес с запросом файлом копии стать не может.
-for (const p of imagePaths) {
-  if (files.has(p) || p.startsWith('/_next/static/') || existsSync(join(dir, 'public', p))) continue
-  const r = await fetch(origin + p, { signal: AbortSignal.timeout(60_000) }).catch(() => null)
-  if (!r || r.status !== 200 || !(r.headers.get('content-type') ?? '').startsWith('image/')) { say(`картинка пропущена ${p}: ${r ? r.status : 'нет ответа'}`); continue }
-  files.set(p, Buffer.from(await r.arrayBuffer()))
-}
-for (const f of ['/robots.txt', '/sitemap.xml', '/manifest.webmanifest', '/llms.txt']) {
-  const r = await fetch(origin + f).catch(() => null)
-  if (r?.status === 200) files.set(f, Buffer.from(await r.arrayBuffer()))
-}
-
-phase('files')
-// ── 2. Файлы сборки и public ─────────────────────────────────────────────────────────────────────────────────────────────────
-function addTree(base, prefix) {
-  if (!existsSync(base)) return
-  ;(function walk(d) {
-    for (const e of readdirSync(d, { withFileTypes: true })) {
-      const p = join(d, e.name)
-      if (e.isDirectory()) walk(p)
-      else if (statSync(p).size <= 25 * 1024 * 1024) files.set(prefix + '/' + relative(base, p).split('\\').join('/'), readFileSync(p))
-    }
-  })(base)
-}
-// 969-1 (Roma 1252, 2026-12-15: a phone's own copy of a page from before the deploy came naked — its CSS and JS were not in the new
-// copy): the files the RUNNING server serves — its standalone static, where the installer put the retired build's files under the new
-// build's (`resolveStart`) — so a page a phone or a tab still holds keeps its look through the copy too. No standalone copy yet — the
-// build's own folder, as before.
-const servedStatic = (() => {
-  const server = Array.isArray(stamp.start?.args) ? stamp.start.args.find((a) => /server\.js$/.test(String(a))) : null
-  const p = server && stamp.dist ? join(dirname(join(stamp.start.cwd || dir, server)), stamp.dist, 'static') : null
-  return p && existsSync(p) ? p : join(dir, stamp.dist, 'static')
-})()
-addTree(servedStatic, '/_next/static')
-addTree(join(dir, 'public'), '')
+// ── 1–2. Страницы, картинки, файлы сборки и public — общий сборщик снимка (982: тот же снимок кладётся и на сервер, `server-pages.mjs`) ──
+if (fromPort !== null) say(`снимок с прогрева: страницы — http://127.0.0.1:${fromPort}, сборка ${stamp.dist} (${stamp.version}), адреса — порта элемента ${stamp.port}`)
+const { files, redirects, langs, defaultLang } = await collectPages({ dir, stamp, port: fromPort ?? stamp.port, hosts, say, onFiles: () => phase('files') })
+if (files.size === 0) fail('no-pages', `сервер http://127.0.0.1:${fromPort ?? stamp.port} не отдал ни одной страницы`)
 
 // ── 3. Страница «не в сети» ─────────────────────────────────────────────────────────────────────────────────────────────────
 // 390 (владелец 2026-10-04, D3: «ты какой-то причине вводишь ответ сразу на двух языках … используя существующие стандарт
@@ -342,7 +250,6 @@ const OFFLINE_WORDS = {
   en: { title: 'The site owner is offline right now', text: `Public pages of ${host} stay open; this part needs the owner's computer and will work again when it is back online.`, home: 'Home page' },
   ru: { title: 'Хозяин сайта сейчас не в сети', text: `Публичные страницы ${host} открыты; этой части нужен компьютер хозяина, и она заработает, когда он снова будет в сети.`, home: 'Главная' },
 }
-const defaultLang = (envLocal.match(/^NEXT_PUBLIC_DEFAULT_LOCALE=(.*)$/m)?.[1] ?? langs[0] ?? 'en').trim()
 for (const lang of langs) {
   const w = OFFLINE_WORDS[lang] ?? OFFLINE_WORDS.en
   files.set(`/__offline-${lang}.html`, Buffer.from(`<!doctype html><html lang="${OFFLINE_WORDS[lang] ? lang : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

@@ -75,6 +75,8 @@ for (const id of ids) {
       line.push('page copy: removal started')
     }
   } catch { line.push('page copy: none') }
+  // 982: the same pages on a server's own disk (nginx)
+  try { require('../lib/hosting/server-pages.cjs').remove(ROOT, id, { words: true }) } catch { /* the next start of the node sweeps it */ }
   // 3. The element's data on the node (keys, sessions, links, bot) and 4. its process logs.
   const data = moveToTrash(join(ROOT, 'data', 'services', id), `${id}-data`)
   line.push(`data: ${data ?? 'BUSY'}`)

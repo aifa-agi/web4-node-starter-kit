@@ -13,6 +13,9 @@ const require = createRequire(import.meta.url)
 // Корень узла — от места скрипта: главный агент зовёт команду из своей папки data/main-agent.
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const power = require('../lib/web4-items/element-power.cjs')
+const serverPages = require('../lib/hosting/server-pages.cjs')
+// 982: «switched off» instead of «updating» where a visitor needs the living element — only on a server, never a reason to fail
+const pageWords = (off) => { if (serverPages.onServer(ROOT)) try { serverPages.markOff(ROOT, id, off) } catch (e) { say(`  the «switched off» page: ${e.message}`) } }
 const IS_WIN = process.platform === 'win32'
 const say = (m) => console.log(m)
 
@@ -49,7 +52,14 @@ if (action === 'status') {
 }
 
 if (action === 'off') {
+  // 982: on a server the element's pages stay open from nginx's disk — the freshest copy is taken while it still answers. The load rule
+  // is short of memory and its element wakes on a call: it keeps the copy of the last build.
+  if (!byRule && !power.isOff(entry) && serverPages.onServer(ROOT)) {
+    const r = spawnSync(process.execPath, [join(ROOT, 'scripts', 'server-pages.mjs'), id], { cwd: ROOT, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
+    say(`  its pages for visitors: ${(r.stdout || r.stderr || 'no answer in two minutes').trim().split('\n').pop()}`)
+  }
   try { power.setOff(id, rest.join(' '), ROOT, { byRule, mb: ruleMb }) } catch (e) { say(`===POWER_FAILED=== ${e.message}`); process.exit(1) }
+  if (!byRule) pageWords(true)
   for (const n of [...names, `fractera-svc-${id}-watch`]) pm2(['delete', n]) // the legacy personal watcher too, if an older node still has it
   pm2(['save'])
   // 563-3, moved by 594-2: the study browser lives in the core (scripts/study-browser.mjs, data/study/browser/state.json) and remembers
@@ -70,6 +80,7 @@ if (action === 'off') {
 
 // on
 power.setOn(id, ROOT, { byRule })
+pageWords(false)
 const r = pm2(['start', join(ROOT, 'ecosystem.config.cjs'), '--only', names.join(',')])
 if (r.status !== 0) { say(`===POWER_FAILED=== pm2 start: ${(r.stderr || r.stdout || '').trim().split('\n').pop()}`); process.exit(1) }
 watch.ensureElementsWatch(ROOT)

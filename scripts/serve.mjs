@@ -49,6 +49,15 @@ function reapplyServerEdge() {
     const w = createRequire(import.meta.url)('../lib/hosting/node-window.cjs').writeNodeWindow(root)
     if (!w.ok) console.log(`818-8: the node's window for walled elements not written — ${w.reason}`)
   } catch (e) { console.log(`818-8: the node's window for walled elements not written — ${e instanceof Error ? e.message : e}`) }
+  // 982: the pages nginx shows for a silent element — who is off, the copies of gone and closed elements away, the rights the walls closed
+  try {
+    const load = createRequire(import.meta.url)
+    const items = load('../lib/web4-items/paths.cjs')
+    const services = load('../lib/web4-items/element-power.cjs').readRegistry(root).services ?? []
+    load('../lib/hosting/server-pages.cjs').sync(root, services, (entry) => {
+      try { return Boolean(JSON.parse(readFileSync(path.join(items.entryDir(entry), 'config', 'site-access.json'), 'utf8')).site) } catch { return false }
+    })
+  } catch (e) { console.log(`982: the pages for silent elements not opened — ${e instanceof Error ? e.message : e}`) }
   const last = (r) => String(r.stderr || r.stdout || r.error?.message || '').trim().split('\n').pop()
   const w = spawnSync(process.execPath, [path.join(root, 'scripts', 'server.mjs'), 'nginx', '--write', '--root', root], { cwd: root, encoding: 'utf8', timeout: 60_000 })
   if (w.status !== 0) { console.log(`741-1: nginx not regenerated — ${last(w)}`); return }

@@ -35,6 +35,9 @@ LOGNAME, SHELL, NODE_OPTIONS.
 - The node's folder 0711, the core's files without «other» rights, `.env*` 0600. An element user reads only `element-readable.txt`:
   `lib/agent-kit/hook-relay.cjs` and the node window `data/node-window/logs/{domain.json,runtime.json}` (818-8, written by the core at
   every start — `lib/hosting/node-window.cjs`; a walled element's `NODE_DOMAIN_FILE` points there, so its `coreUrlOf()` works).
+- `data/pages/**` (982) — the copies of public pages nginx shows while an element is silent: the node writes them 0755/0644, nginx's worker
+  (an «other») reads them. `walls` closes them at a launch; `serve.mjs` → `server-pages.cjs sync` opens them at every start, after the walls.
+  The bytes come from the element's answers on loopback, never from its folder: a link planted in `public/` would publish the node's keys.
 - A file an element user writes with its own mode (Claude writes its credentials 0600) masks the ACL: the core may see that it EXISTS
   (the folder's x), not read it. Read such state by existence (`lib/agent-kit/claude-account.cjs` ownSignedIn) or as the element (`run`).
 

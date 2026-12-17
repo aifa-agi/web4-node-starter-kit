@@ -13,6 +13,9 @@ A hint, not a law: models of late 2026 work worse under rigid step-by-step instr
 
 An element that is off stays in the node — in the menu, the Passport and Projects — but its process does not run, it takes no memory, its
 site does not answer on this computer. Its code, data and settings stay. Turned off by a person, it stays off until a person turns it on.
+**What a visitor sees at its address** (step 982): its public pages as they were at the last build or at the moment of turning off — on a
+dedicated server from nginx's disk (`data/pages/<id>`, the main page with 200), at home behind the node's domain from Cloudflare's copy. Sign-in, forms
+and API do not work: on a server they say «Сайт временно выключен» (503). A closed site shows nothing. `power … off` prints what was kept.
 **Asleep** is off by the node's load rule (`off.byRule`): it wakes by itself on a call and before its calendar entry, and comes back when
 more than 1 GB is free.
 

@@ -16,6 +16,7 @@ import elementAdmin from "@/lib/web4-items/element-admin-role.cjs"
 import { stripElementAdminRole } from "@/lib/auth/element-admin"
 import invites from "@/lib/node/invites.cjs"
 import spaces from "@/lib/web4-items/element-spaces.cjs"
+import serverPages from "@/lib/hosting/server-pages.cjs"
 
 // УДАЛЕНИЕ РОЖДЁННОГО WEB4 ЭЛЕМЕНТА НАСОВСЕМ (узел, шаг 325-5). Решение владельца 2026-09-27: «Удалить насовсем».
 //
@@ -225,6 +226,8 @@ export async function deleteElement(id: string): Promise<{ ok: boolean; steps: S
       startStaticCopy(ROOT, id, ["--remove", `--state=${keep}`])
     }
   } catch { /* копии не было или файл битый — снимать нечего */ }
+  // 982: the server's own copy of its pages and its «switched off» words go too
+  try { serverPages.remove(ROOT, id, { words: true }) } catch { /* the next start of the node sweeps it (`sync`) */ }
   rmSync(join(ROOT, "data", "services", id), { recursive: true, force: true })
   steps.push({ step: "data", ok: !existsSync(join(ROOT, "data", "services", id)) })
   // Журналы рождения и журналы процесса элемента (pm2 закрыл их на этапе 1).

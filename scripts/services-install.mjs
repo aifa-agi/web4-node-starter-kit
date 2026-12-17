@@ -55,6 +55,7 @@ import { NODE_KEYS, isCustomEntry, nodeKeyValue } from '../lib/web4-items/elemen
 const elementAdmin = createRequire(import.meta.url)('../lib/web4-items/element-admin-role.cjs')
 
 const require = createRequire(import.meta.url)
+const serverPages = require('../lib/hosting/server-pages.cjs')
 const { isFree, PORT_BLOCK_START, PORT_BLOCK_END, blockPorts, isBlockPort } = require('../lib/server-port.cjs')
 const { authEnvOverrides, publicAuth } = require('../lib/domain/public-auth.cjs')
 const nodeWindow = require('../lib/hosting/node-window.cjs')
@@ -675,6 +676,11 @@ async function warmUp(start, healthPath) {
 // снимает сам установщик с прогретой сборки, пока она жива, — и у включённого, и у выключенного; адреса нет — копировать нечего.
 // Отказ копии установку не роняет: строка в журнале, причина — в `data/services/<id>/static-copy.json`.
 function snapshotCopy(id, port) {
+  // 982: на своём сервере тот же снимок кладётся на диск — его отдаёт nginx, когда элемент молчит (выключен, сборка ядра)
+  if (serverPages.onServer(ROOT)) {
+    const p = spawnSync(process.execPath, [join(ROOT, 'scripts', 'server-pages.mjs'), id, '--port', String(port)], { cwd: ROOT, encoding: 'utf8', windowsHide: true, timeout: 10 * 60_000, maxBuffer: 16 * 1024 * 1024 })
+    say(`  снимок страниц для nginx: ${(p.stdout || p.stderr || p.error?.message || `код ${p.status}`).trim().split('\n').pop()}`)
+  }
   const { nodeHasDomain } = require('../lib/web4-items/static-copy-start.cjs')
   if (!nodeHasDomain(ROOT) && !existsSync(join(ROOT, 'data', 'services', id, 'domain.json'))) return
   const r = spawnSync(process.execPath, [join(ROOT, 'scripts', 'static-copy.mjs'), id, '--port', String(port)], {
@@ -694,6 +700,8 @@ function snapshotCopy(id, port) {
 // него есть): иначе прогрев шёл бы впустую на каждой установке.
 function copyLagsWhileOff(id, version) {
   if (!require('../lib/web4-items/element-power.cjs').isOffById(id, ROOT)) return false
+  // 982: на сервере — и у того, чьего снимка ещё нет: выключенный до этого обновления иначе остался бы без страниц
+  if (serverPages.onServer(ROOT)) return serverPages.state(ROOT, id)?.version !== version
   try {
     const c = JSON.parse(readFileSync(join(ROOT, 'data', 'services', id, 'static-copy.json'), 'utf8'))
     return c.ok === true && c.version !== version
@@ -1268,8 +1276,8 @@ for (const entry of registry.services) {
     if (!warm && props.runtime?.distDirEnv && copyLagsWhileOff(entry.id, version)) {
       warm = await warmUp(start, props.health?.path)
       say(warm.port
-        ? `  выключен, а копия в Cloudflare другой версии — установленная сборка ${warm.note.replace(/^прогрет/, 'прогрета')}, только ради копии`
-        : `  выключен, а копия в Cloudflare другой версии — ${warm.note}`)
+        ? `  выключен, а снимок его страниц другой версии — установленная сборка ${warm.note.replace(/^прогрет/, 'прогрета')}, только ради копии`
+        : `  выключен, а снимок его страниц другой версии — ${warm.note}`)
     }
     if (warm?.port && props.runtime?.distDirEnv) snapshotCopy(entry.id, warm.port)
   } finally {
