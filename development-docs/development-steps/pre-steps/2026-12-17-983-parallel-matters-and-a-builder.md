@@ -14,3 +14,8 @@
 
 **What I proposed, waits for him:** (a) two slots, more or one by the limit's remainder, never the same matter twice — put off by him («немножко позже»); (b) a builder: its own
 session and its own copy of the code (a git worktree), merged after its checks, one build at a time per element, the chat hands it the words and stays free, a card tells the progress.
+
+> 2005, 02:19: Да это именно то о чем я с тобой говорил получается что у нас минимум стройка + чат +1 дело должны идти параллельно, верно?
+
+**Agreed (2006 said back):** three places at once, each with its own memory — the chat (always answers, hands work out), ONE builder in its own copy of the code, ONE matter (the rest queue).
+Only the builder is missing. Near the end of the limit they give way in this order: the builder, the matter, the chat last. Asked: shall I write the plan; code only after his «да» on it.
