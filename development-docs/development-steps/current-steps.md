@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-17 10:20 UTC: 983-4…8 in code and committed, the bench green, the card's look decided — 983-9 is next)
+## Letter to my next session (2026-12-17 15:50 UTC: the core built 10:36; kub97's findings fixed (v0.3.308–310); «Проактивность» born; NEXT: kub97 takes v0.3.310 by his press → live shots → the scene of §5)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment. Work at MAXIMUM thinking (Opus, max).
 **His words today:** 2014 «А что остается для этой задачи?» → 2017 «Продолжай, я переключу подписку» → 2021 (after /login) «Продолжай работу». The new account: the week 8 % at 09:35 (reset 23 Dec 22:00).
@@ -26,9 +26,9 @@ word «разверни» (my pick, which he approved; a button later, with its 
 - **Waiting:** kub97 takes v0.3.310 by HIS press on its Mini App card «Готова версия v0.3.310» → `template -- taken custom kub97 v0.3.310` → deploy → live shots (computer, phone, PDF) to him.
 - **In code, not released:** the workshop — one nudge in the element's own bot (`noticeCore(…, { ownBot: false })`), the notice window's «В проект» button (bench `scratchpad/nb`, shot sent 2114);
   the core (`app/api/node/notice` ownBot) — rides in the NEXT core build, before 1.3.44 (his 2109/2110). Core prebuild 16 RC=0, all core work committed and on workbench.
-- **«Проактивность» — a new NATIVE element (Roma 2122, 2126), part of the project, NOT started.** Card 019e6861 (it still says «Хронотоп»; his 2126 renamed it). On his yes:
-  `npm run create -- --native --app project --name "Проактивность" --role "Places the matters of every element's projects in time and place — travel time, the person's channels, conflicts, the Marey thread — and lets the person watch and correct the plan." --area "spatio-temporal planning of a person's matters" --grows "a travel matrix of places; conflict detection before it happens; placement by a solver; the Marey thread view; the hand correction of a plan" --describe "<ru, 1–3 sentences>" --vector-file data/main-agent/proactivity-brief/vector-proactivity.md --quiz-file data/main-agent/proactivity-brief/quiz-proactivity.json --brief-file data/main-agent/proactivity-brief/task-proactivity.md`
-  then hand its agent the materials of `data/main-agent/proactivity-brief/` (3 .md, 3 .jpg — his, outside git) into its intake by `npm run task` with his words; the glossary (project → matter → event → activity) into BOTH glossaries (template `development-docs/glossary.md` → a template release; core `development-docs/GLOSSARY.md`).
+- **«Проактивность» BORN 15:48: `s1f03`, native, part of the project, https://s1f03.throughsongs.com answers 200; quiz draft (3 versions), vector, task in its intake; NOT started (it waits for him).**
+  His materials (3 .md + 3 .jpg, outside git) wait in `data/main-agent/proactivity-brief/` — give them with its first task, only on his word («начинаем»). Glossary rows written in the core `GLOSSARY.md` and the template's
+  `development-docs/glossary.md` (workshop committed; rides the next template release). Births: `--quiz-file` stages need `ready`; a weak area match (root 0.42) needs `--different` + `--boundary`.
 - **Then:** the scene of §5 on kub97 (he writes a small build to @roma_2_840a_bot; I watch three claude and the card's two messages) — he asked to return to it (2107/2108).
 
 **NOW — 983, the builder beside the chat.** The plan `new-steps/983/` (983-main + 983-1…9), the talk `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`. His shape (§1 of 983-main) is unchanged.
