@@ -2,6 +2,7 @@ import "server-only"
 import { spawn, spawnSync } from "node:child_process"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
+import nodeWrites from "@/lib/web4-items/node-writes.cjs"
 
 // ЧТО В ЭЛЕМЕНТЕ ЕЩЁ НЕ РАЗВЁРНУТО — ПО ФАКТАМ GIT (узел, шаг 337-2). ✗ 2026-09-29: агент roman переписал лендинг и не
 // закоммитил, а «Развёртывания» ядра писали «актуален» — ожидание мерилось только временем файлов настроек.
@@ -21,31 +22,11 @@ export type ElementCodeState = {
   pending: boolean
 }
 
-/** Файлы, которые пишет сам узел (377: тот же список читает выгрузка в GitHub — они не правки и не коммитятся). */
-// 837-1 (✗ measured on the server 2026-11-22, its agent's report): root «ждут изменения · правок кода: 1» — the node's own
-// `.claude/settings.local.json` (`scripts/element-isolate.mjs`), outside git by design, was counted as an edit.
-export const NODE_WRITES = [/^DESIGN-CONFIG\//, /^APP-CONFIG\//, /^PLATFORM-CONFIG\//, /(^|\/)tsconfig\.json$/, /(^|\/)next-env\.d\.ts$/, /^\.install-stamp\.json$/, /^\.claude\/settings\.local\.json$/]
-
-/** 837-1: fields of the element's passport the NODE writes as working-process data, without a commit and without a build (the Telegram
- *  bots page, the Web4 switch, the calendar switch, payments, messenger settings — `writePassportField`, `element-web4.cjs`). A passport
- *  whose only difference from its last commit is in these fields waits for no deployment. ✗ measured on the server 2026-11-22: the
- *  Telegram bots page wrote `telegramBots` into Marketplace's passport, and the deployments board asked to rebuild the element. */
-export const NODE_PASSPORT_FIELDS = new Set(["telegramBots", "visibility", "automation", "payments", "messengerSettings"])
-export const PASSPORT_PATHS = new Set(["OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json", "OWN-SERVICE-PROPS.json"])
-
-/** Does the passport differ from its last commit ONLY in the node's own fields? `committed`/`now` — the two texts. */
-export function onlyNodePassportFields(committed: string | null, now: string | null): boolean {
-  if (committed === null || now === null) return false
-  let a: Record<string, unknown>
-  let b: Record<string, unknown>
-  try { a = JSON.parse(committed) as Record<string, unknown>; b = JSON.parse(now) as Record<string, unknown> } catch { return false }
-  const keys = new Set([...Object.keys(a), ...Object.keys(b)])
-  for (const k of keys) {
-    if (NODE_PASSPORT_FIELDS.has(k)) continue
-    if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) return false
-  }
-  return true
-}
+/** Файлы, которые пишет сам узел, и поля паспорта, которые пишет он же, — один список ядра, `node-writes.cjs` (377, 837-1, 983-2). */
+export const NODE_WRITES: RegExp[] = nodeWrites.NODE_WRITES
+export const NODE_PASSPORT_FIELDS: Set<string> = nodeWrites.NODE_PASSPORT_FIELDS
+export const PASSPORT_PATHS: Set<string> = nodeWrites.PASSPORT_PATHS
+export const onlyNodePassportFields: (committed: string | null, now: string | null) => boolean = nodeWrites.onlyNodePassportFields
 
 function readText(file: string): string | null {
   try { return readFileSync(file, "utf8") } catch { return null }

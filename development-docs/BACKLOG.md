@@ -117,3 +117,10 @@ the field says «работаю · лимит до 21:30, отвечу сам ·
   in numbered parts by itself — works without a build; the door refuses a longer text aloud instead of cutting it (with the next core build);
   a sample with a negative: 8,001 letters never arrive as 8,000. The second half of the same defect (15:55): the queue of a busy element holds
   ONE task — a second `npm run task` sent before the first was pasted replaces it, and both answered TASK_OK. The queue must keep the order.
+
+## 🔶 A headless run will start bare one day — no hooks, no CLAUDE.md, no skills (found 2026-12-17, step 983's check)
+
+Claude Code's own page (code.claude.com/docs/en/headless, read 2026-12-17) says `--bare` «will become the default for `-p` in a future release».
+A matter's and a build's run are `claude -p`: on that day they would lose the boundary hook, the instruction and the skills with no error at all.
+What to do: when a release note names it, `runArgs` (`lib/agent-kit/matter-run.cjs`) says the opposite flag, and the run's `init` line is checked
+for its hooks. Until then nothing: 2.1.351 starts whole.

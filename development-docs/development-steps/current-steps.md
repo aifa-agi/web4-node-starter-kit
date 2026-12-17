@@ -10,25 +10,32 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-17 02:50 UTC, written at ~74 % of the window, at his word: reset, check the plan, build)
+## Letter to my next session (2026-12-17 03:05 UTC, written at 60 % of the window: the plan is checked, 983-1 is done, 983-2 is half designed)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment. Work at MAXIMUM thinking (Opus, max): this step changes how every agent of the node starts.
 
-**NOW — 983, the builder beside the chat.** His go: 2007, 02:24 «Зафиксируй план сбрасывай контекст ещё раз проверь детальный план и запускаю разработку». The plan: `new-steps/983/983-main.md` + `983-1…9.md`;
-the talk with his words: `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`. Nothing is coded yet.
-- **FIRST ACTION:** the plan's §9 checklist with fresh eyes — open the files it names, look for a shorter way and for what he did not ask. A correction goes into the plan at once. Then 983-1, no new question to him, unless the check changes HIS
-  shape (§1) — then tell him first. One Telegram line when the check is done and the building starts.
+**NOW — 983, the builder beside the chat.** His go: 2007, 02:24 «Зафиксируй план сбрасывай контекст ещё раз проверь детальный план и запускаю разработку». The plan: `new-steps/983/983-main.md` + `983-1…9.md`; the talk with his
+words: `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`. The plan was checked with fresh eyes (§9, probes P1–P8 green); his shape (§1) did not change.
+- **Done:** 983-1 — `c52c8821e` (a unit of its own for a matter and a build, the task as a file on stdin, a real terminal, no background commands in a run; the bridge copied to 13 groups). Its server half is unproven.
+- **NEXT ACTION — 983-2, its file says exactly what to build and why** (the dangers found by reading the template: a server in the copy would start a second CLOCK and write to the person; `.env.local` must be turned to the copy; the main folder's
+  working data must be settled). Already in: `lib/web4-items/node-writes.cjs` (the one list of the node's own files, `element-code-state.ts` reads it). To write: `lib/agent-kit/builder-copy.cjs`, `scripts/builder.mjs` (`npm run builder --
+  copy|status|drop <id>`), `scripts/builder-copy.test.mjs` on scratch repositories with negatives, then a bench of it in the template's workshop (its prebuild and `next build` green in the copy).
+- Then 983-3 (the merge), 983-4 (lanes), 6, 8, the code of 5 and the template's part (`ELEMENT_COPY` in `instrumentation.ts`, `lib/matters/builder.mjs`, `npm run builder -- merge`, `projects -- build`). One commit per substep, the core's prebuild in the background
+  before each (`npm run prebuild > logs/983/…log 2>&1; echo RC=$?`, ~6 min, read the RC line).
+- **The bench is free of the limit:** `logs/983/fake-api.mjs <port> <script.mjs> <log>` — a local stand-in of the Messages API; the real `claude -p` runs against it with `ANTHROPIC_BASE_URL`, `ANTHROPIC_API_KEY=sk-ant-fake`, a scratch
+  `CLAUDE_CONFIG_DIR` holding `.claude.json` `{"hasCompletedOnboarding":true}`. Examples beside it: `p5.sh` (hooks, refusals, leftovers), `bench-pty.mjs` (the runner on a terminal). A script must count tool results in `messages` — the last message
+  may be a node's note, not the result (✗ an endless loop). CLAUDE.md is not read under `/private/tmp` — put such a probe under the core's `logs/`.
 - **What he agreed to (2004, 2005, 2006):** chat + ONE build + ONE matter at once, each with its own memory; the builder in its own copy of the code, merged by the node after the checks; one build per element; «сделай кнопку» → «передал строителю»;
   progress as a card; near the limit the build waits first, the matter second, the chat last. Several matters at once — «немножко позже», not now.
-- **The law's sentence for both instructions is HIS to approve** (983-5): they are sealed. Ask by a card when 983-5 comes, not earlier.
-- **THE NIGHT (Telegram 2009, 02:32, mid-turn, marked external — awareness, no new permission):** «Дальше продолжай без остановки я ухожу спать нечего меня не спрашивай». His go to build is 2007. So: no Telegram message and no card
-  until he writes or the morning; work on without stopping — 983-1, 2, 3, 4, then 6, 8 and the code of 5. What waits for his own yes is prepared and left: the core build, the 1.3.44 release, the law's sentence (983-5), the card's mock (983-7).
-  `npm run wake` makes an element's bot ask him — at night only `npm run task`. In the morning ONE message: what is done and proven, what waits, one card.
+- **THE NIGHT (2009, 02:32):** «Дальше продолжай без остановки я ухожу спать нечего меня не спрашивай». No Telegram message and no card until he writes or the morning (~08:00 on his clock); `npm run wake` makes an element's bot ask him — at
+  night only `npm run task`. What waits for his own yes is prepared and left: the core build, the 1.3.44 release, the law's sentence (983-5), the card's mock (983-7), a Linux image for colima (this Mac has colima and lima, no image: with one,
+  983-1 is proven with a real systemd, no server needed — name its size and source when asking).
+- **In the morning ONE message:** what is done and proven, what waits, one card — the next card after his answer.
 - **Each core build needs his separate yes.** Code and benches first, ONE build at 983-9.
 
-**1.3.44 — HELD, and not only by his word** (1993, 02:10: «Обновление 1.3.44 выпустим чуть позже»). F1 of the plan: on a server a matter's run takes the chat's unit name and the root helper STOPS the chat. If he says «выпускай»: tell him this first; it may go right
-after 983-1. Ready: `RELEASE.json`, `logs/982-release-1344.sh` (`--check` was green on 5da19c93; its version checks and notes must follow the new commits). I had told him «чат и дело уже идут одновременно» — true on this computer only; corrected in 2010.
-Before a server press — the walled-bot gate (memory). After the release — tell tinhp «update now» (its 9 matters wait).
+**1.3.44 — HELD by his word** (1993, 02:10: «Обновление 1.3.44 выпустим чуть позже»). What made it unsafe (F1: on a server a matter's run stopped the chat) is fixed in code since `c52c8821e` — in no build and no release yet. If he says
+«выпускай»: the release must hold that commit (after a core build here with his yes). Ready: `RELEASE.json`, `logs/982-release-1344.sh` (`--check` was green on 5da19c93; its version checks and notes must follow the new commits). I had told him
+«чат и дело уже идут одновременно» — true on this computer only; corrected in 2010. Before a server press — the walled-bot gate (memory). After the release — tell tinhp «update now» (its 9 matters wait).
 
 **982 — in code and proven here, waits for the release and a server:** a turned-off element shows its pages from nginx (805e8a969; 17/17 in a real nginx); the case matrix and the server's checks — `pre-steps/2026-12-17-982-off-element-static-pages.md`.
 The elements' return after a core build — fixed (afe0dbd25). The folder that grew during that build lies beside the core: `../web4-node-starter-kit-WEB4-ITEMS-made-during-build-1797472748685` (not opened; delete only on his word).
@@ -39,7 +46,7 @@ The elements' return after a core build — fixed (afe0dbd25). The folder that g
 **Open, not now:** 981's proof — his next /login gives one card, one press (the code is live since the 01:55 build) · his edits to the 15 voice texts (1749) → 17 covers · 970-5…7 (970-8 is now part of 983) · 977/982 summaries after their live proofs · the Mini App's languages (BACKLOG).
 **The week's limit:** 86 % used at 02:29, reset 21 Dec 21:00 — told him in 2010; a running out is said, never hidden.
 
-**Clues of this night:** `npm run serve:start` from my session restarts the core and kills me — elements alone: `pm2 start ecosystem.config.cjs --only fractera-svc-…` · listing or reading `WEB4-ITEMS` is refused to me: an element's state comes from `npm run state`, its ports, its own report ·
+**Clues of this night:** the node refuses a foreground Bash of ≥ ~70 s (background it) and Claude Code refuses `rm` on `$VAR/*` (fresh folders instead) · a `cd` in a command moves the session's folder: start every command with the absolute one · `npm run serve:start` from my session restarts the core and kills me — elements alone: `pm2 start ecosystem.config.cjs --only fractera-svc-…` · listing or reading `WEB4-ITEMS` is refused to me: an element's state comes from `npm run state`, its ports, its own report ·
 before a core build look for a living `next dev` of an element (`lsof -d cwd | grep WEB4-ITEMS`) · a Bash command cut by its timeout never reaches its last part — check `git show --stat` after a commit · a duration I did not measure is never said to him (I edited 2004 for that).
 
 **16 Dec 13:44 (1806, «ты второй телефончик … выдумал? Ай-ай-ай безобразие»):** my screen-2 mock drew an INVENTED Personal HQ (dark, tabs
