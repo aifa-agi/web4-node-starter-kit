@@ -19,7 +19,7 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 `../web4-node-starter-kit-WEB4-ITEMS-made-during-build-1797472748685` (not opened; delete only on his word). FIXED in `lib/deploy/quiet-build.cjs` + `update-cut.cjs`, test
 `quiet-build-items` in the prebuild — no core build needed, it goes with the release. kub97 was told to stop the server. Clues: `npm run serve:start` from my session restarts
 the core and kills me — start elements alone (`pm2 start ecosystem.config.cjs --only fractera-svc-…`); listing WEB4-ITEMS is denied to me. Told him: 1988.
-The dev server is stopped (kub97 1c73196, its agent closed). The fix is **a02e01d49** (prebuild RC=0).
+The dev server is stopped (kub97 1c73196, its agent closed). The fix is **afe0dbd25** (prebuild RC=0; a02e01d49 held only its note).
 **Next: the release 1.3.44** — `RELEASE.json` written, the script `logs/982-release-1344.sh` (`--check` first; its code guard lets pass quiet-build.cjs, update-cut.cjs and
 package.json: not compiled, proven by their test). HIS card «Выполнить» runs it — commit NOTHING to the core while the card waits or runs. It pushes Fractera first, then the fork → the servers' window only after ===RELEASE_DONE===; before his press the walled-bot gate (memory)
 → on a server the case matrix of `pre-steps/2026-12-17-982-off-element-static-pages.md` (cache.fractera.ai 503 → 200; a test subdomain on → off → on) → tell tinhp «update now».
