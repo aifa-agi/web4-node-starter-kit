@@ -1,11 +1,11 @@
 {
   "id": "artifact-design",
   "entry": "client/artifact-design.client.tsx",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "parts": [
     {
       "id": "tool-artifact-markdown",
-      "version": "1.2.0"
+      "version": "1.2.1"
     }
   ],
   "scope": "any",

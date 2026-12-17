@@ -63,8 +63,9 @@ function paperOnly() {
     for (let n = title; n && n !== head.parentElement; n = n.parentElement) {
       for (let x = n.previousElementSibling; x; x = x.previousElementSibling) if (!(cover && x.contains(cover))) x.style.setProperty('display', 'none', 'important')
     }
-    for (const e of document.querySelectorAll('nav[aria-label*="readcrumb" i], [data-slot="breadcrumb"], [data-slot="badge"]')) {
-      if (!e.closest('article') || head.contains(e)) e.style.setProperty('display', 'none', 'important')
+    // ✗ 2026-12-17 on kub97: a head that holds its picture beside the title kept the crumbs — they leave the sheet wherever they stand
+    for (const e of document.querySelectorAll('nav[aria-label*="readcrumb" i], [data-slot="breadcrumb"], [data-slot="badge"], [data-block="page-header-top"]')) {
+      e.style.setProperty('display', 'none', 'important')
     }
     // a head that already holds its picture beside the title (the template's `page-header-lead`) keeps its own row
     if (cover && !cover.contains(title) && !title.parentElement.contains(cover)) {

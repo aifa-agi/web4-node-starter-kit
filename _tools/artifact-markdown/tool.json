@@ -1,7 +1,7 @@
 {
   "id": "artifact-markdown",
   "entry": "client/artifact-markdown.client.tsx",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "parts": [],
   "scope": "any",
   "artifact": true,
