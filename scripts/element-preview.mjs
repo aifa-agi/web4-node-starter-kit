@@ -177,7 +177,9 @@ if (action === 'stage') {
   const start = { cmd: 'node', args: [relative(dir, join(server, 'server.js')).split('\\').join('/')], cwd: dir }
   const port = await freePort()
   if (!port) { save({ state: 'failed', target, commit, note: 'нет свободного порта для предпросмотра' }); process.exit(1) }
-  const previewEnv = { PORT: String(port), HOSTNAME: '127.0.0.1', NODE_ENV: 'production' }
+  // 983-2: a preview is a second server of the same element, a look before «Accept» — never a second clock (a reminder twice) nor CONFIG's one
+  // listener taken from the live server: the template's `instrumentation.ts` honours ELEMENT_COPY; an older template ignores it
+  const previewEnv = { PORT: String(port), HOSTNAME: '127.0.0.1', NODE_ENV: 'production', ELEMENT_COPY: '1' }
   const unit = wall.unitOf(ROOT, dir, 'preview', process.execPath, start.args, previewEnv)
   let proc
   if (unit) {

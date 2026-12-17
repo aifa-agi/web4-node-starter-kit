@@ -78,6 +78,34 @@ t('a limit holds only while its reset is ahead', () => {
   assert.equal(st.stateOf(root, 'build').state, 'limit')
   assert.equal(st.stateOf(root, 'build', { now: Date.now() + 6 * 3600_000 }).state, 'ok')
 })
+// ✗ 2026-12-17 (Roma, Telegram 2025): the Pult kept the old account's limit for 40 minutes after his /login to a new one
+t('a state speaks of the account it was noted on: the line naming another ends it, the same account keeps it', () => {
+  const root = node()
+  const lim = join(root, 'data', 'node', 'limits')
+  const line = (login, account) => { mkdirSync(lim, { recursive: true }); writeFileSync(join(lim, `${login}.json`), JSON.stringify({ at: new Date().toISOString(), login, account, fiveHour: { used: 0, resetsAt: null }, sevenDay: { used: 0, resetsAt: null } })) }
+  line('node', 'old@example.com')
+  st.note(root, 'node', 'limit', { from: 'start' })
+  const rec = readFileSync(join(root, 'data', 'node', 'claude-state', 'node.json'), 'utf8')
+  assert.match(JSON.parse(rec).account, /^[0-9a-f]{16}$/); assert.ok(!rec.includes('@'), 'no e-mail in the record')
+  line('node', ' Old@Example.com')
+  assert.equal(st.stateOf(root, 'build').state, 'limit', 'the same account measured again keeps its wall')
+  line('node', 'new@example.com')
+  assert.equal(st.stateOf(root, 'build').state, 'ok', 'another account: the old wall is not its own')
+  line('node', 'old@example.com')
+  assert.equal(st.stateOf(root, 'build').state, 'limit', 'back on the old account — its wall again, until its reset or a good turn')
+  // an element's own login and another state follow the same rule
+  own(root, 'shop2'); line('own-shop2', 'a@example.com')
+  st.note(root, 'own-shop2', 'inactive', { from: 'turn', error: 'authentication_failed' })
+  assert.equal(st.stateOf(root, 'shop2').state, 'inactive')
+  line('own-shop2', 'b@example.com')
+  assert.equal(st.stateOf(root, 'shop2').state, 'ok')
+  // no measure, or a record written before this rule — the old rules alone
+  rmSync(lim, { recursive: true, force: true })
+  assert.equal(st.stateOf(root, 'build').state, 'limit', 'no line — nothing proves another account')
+  writeFileSync(join(root, 'data', 'node', 'claude-state', 'node.json'), JSON.stringify({ state: 'limit', error: 'rate_limit', from: 'start', at: new Date().toISOString(), until: null }))
+  line('node', 'new@example.com')
+  assert.equal(st.stateOf(root, 'build').state, 'limit', 'a record without an account keeps the five-hour fallback')
+})
 t('a foreign login or state is refused, nothing written outside the folder', () => {
   const root = node()
   assert.equal(st.note(root, '../../x', 'inactive'), null)
