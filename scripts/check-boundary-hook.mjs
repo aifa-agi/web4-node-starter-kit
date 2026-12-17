@@ -9,8 +9,8 @@
 //   --consult         704: решение ядра — настоящий хук против поддельного ядра (разрешил, отказал, не успел, ядро молчит, чужой ключ,
 //                     PermissionRequest, вопрос человеку, путь внутри папки).
 import { execFile } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -98,8 +98,31 @@ const SAMPLES = [
   ['704-1: cd ~/… — домой', 'ask', bash('cd ~/Documents && ls')],
 ]
 
+// 983-5: an element WITH a builder — a real folder (the hook looks for `lib/matters/builder.mjs`); the same samples without it pass as today
+const BDIR = fwd(mkdtempSync(join(tmpdir(), 'builder-el-')))
+mkdirSync(join(BDIR, 'lib', 'matters'), { recursive: true }); writeFileSync(join(BDIR, 'lib', 'matters', 'builder.mjs'), '')
+process.on('exit', () => rmSync(BDIR, { recursive: true, force: true }))
+const BARGS = { dir: BDIR, data: fwd(join(ROOT, 'data', 'services', 'el')), root: fwd(ROOT) }
+const at = (dir, input) => ({ ...input, cwd: input.cwd === DIR ? dir : input.cwd, tool_input: Object.fromEntries(Object.entries(input.tool_input).map(([k, v]) => [k, typeof v === 'string' ? v.replaceAll(DIR, dir) : v])) })
+const B = (label, want, input, cwd = BDIR) => [`983-5 builder: ${label}`, want, { ...at(BDIR, input), cwd }, BARGS]
+SAMPLES.push(
+  B('the talk edits a page of the main folder', 'deny', edit('app/page.mjs', 'x')),
+  B('the talk writes a new module', 'deny', write('lib/call-button.mjs', 'export {}')),
+  B('a heredoc writes code into the main folder', 'deny', bash("cat > lib/x.mjs <<'EOF'\nexport const a = 1\nEOF")),
+  B('git stash in the main folder', 'deny', bash('git stash')),
+  B('git -C into the main folder from the copy', 'deny', bash(`git -C ${BDIR} reset --hard`), `${BDIR}/.builder`),
+  B('the builder writes into its copy', 'allow', { cwd: `${BDIR}/.builder`, tool_name: 'Write', tool_input: { file_path: `${BDIR}/.builder/app/page.mjs`, content: 'x' } }, `${BDIR}/.builder`),
+  B('the builder commits in its copy', 'allow', bash('git add app/page.mjs && git commit -qm "a page"'), `${BDIR}/.builder`),
+  B('the builder writes into the main folder', 'deny', { cwd: `${BDIR}/.builder`, tool_name: 'Edit', tool_input: { file_path: `${BDIR}/app/page.mjs`, old_string: 'x', new_string: 'y' } }, `${BDIR}/.builder`),
+  B('the talk keeps its record', 'allow', write('development-docs/current-step.md', 'the step')),
+  B('the talk edits its own skill', 'allow', edit('.claude/skills/build-skills/skills/x/SKILL.md', 'x')),
+  B('the talk writes the passport and a Mini App item', 'allow', bash("cat > OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json <<'EOF'\n{}\nEOF\ncat > 'app/[lang]/(protectedLayer)/tg/_projects/life/home/items.json' <<'EOF'\n[]\nEOF")),
+  B('the talk commits its records and reads the code', 'allow', bash('git add development-docs && git commit -qm "records" && git log --oneline -3 && cat app/page.mjs')),
+  ['983-5, negative: an element WITHOUT a builder edits its page as today', 'allow', edit('app/page.mjs', 'x')],
+)
+
 async function samples() {
-  const got = await pool(SAMPLES, 8, ([, , input]) => decide(HOOK, ARGS, input))
+  const got = await pool(SAMPLES, 8, ([, , input, args]) => decide(HOOK, args ?? ARGS, input))
   let misses = 0
   SAMPLES.forEach(([label, want], i) => {
     const ok = got[i].decision === want

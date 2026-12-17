@@ -40,8 +40,8 @@ t('the page inlines the very same function (one source)', () => {
 
 // The reading: a journal folder in a scratch home, as Claude Code writes it.
 const home = mkdtempSync(join(tmpdir(), 'ctx-'))
-const folder = '/work/node'
-const dir = join(home, 'projects', folder.replace(/[:\\/]/g, '-'))
+const folder = '/work/john.smith/my_node'
+const dir = join(home, 'projects', folder.replace(/[^a-zA-Z0-9]/g, '-'))
 mkdirSync(dir, { recursive: true })
 const line = (o) => JSON.stringify(o)
 writeFileSync(join(dir, 'aaaa1111.jsonl'), [

@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const req = createRequire(import.meta.url)
@@ -36,6 +36,7 @@ function lane(name, over = {}, world = { root: join(tmp, `n${++n}`), clock: NOW 
     c.stdin = { end: (text) => { run.stdin = text } }
     c.kill = (sig) => { run.kills.push(sig) }
     run.say = (o) => c.stdout.emit('data', `${JSON.stringify(o)}\n`)
+    run.err = (text) => c.stderr.emit('data', text)
     run.init = () => run.say({ type: 'system', subtype: 'init' })
     run.done = () => { run.init(); run.say({ type: 'result', subtype: 'success', is_error: false, result: 'ok' }); run.end(0) }
     run.end = (code = 0) => c.emit('close', code)
@@ -66,6 +67,15 @@ await t('a build and a matter of one element run at the same moment; a second bu
   b.runs[0].done(); await settle()
   assert.equal(b.runs.length, 2)
   assert.equal(b.r.status('dqtfc').running.title, 'build k9form')
+})
+
+await t('983-4: a running build says the port of its copy\'s server (the eyes door looks there); a matter has none; the door asks for it', async () => {
+  const b = lane('build', { prepare: async () => ({ ok: true, copy: '/main/.builder', port: 25123, note: '' }) }); b.r.submit('dqtfc', order('k9page', U1)); await settle()
+  assert.equal(b.r.status('dqtfc').running.port, 25123)
+  const x = lane('matter'); x.r.submit('dqtfc', words('k9trip', U2, 'x')); await settle()
+  assert.equal('port' in x.r.status('dqtfc').running, false)
+  const door = readFileSync(join(ROOT, 'app', 'api', 'node', 'eyes', 'route.ts'), 'utf8')
+  assert.match(door, /copy \? \(Number\.isInteger\(build\?\.port\) \? `http:\/\/127\.0\.0\.1:\$\{build\?\.port\}` : null\) : serviceUrl\(from\)/)
 })
 
 await t('a build\'s conversation is its own: made from the file\'s uuid, the same every time, another for another pass; Opus on maximum whatever was asked', () => {
@@ -267,16 +277,26 @@ await t('behind the wall a build stands in its copy, in a unit of its own; its r
   assert.throws(() => go({ unit: 'build', inside: '../other' }))
 })
 
+await t('Claude Code is known by every name it runs under; nothing else is', async () => {
+  const { agentLike } = await import(pathToFileURL(join(ROOT, 'lib', 'agent-kit', 'builder-act.mjs')).href)
+  const yes = [{ what: 'claude' }, { what: '2.1.351', exe: '/Users/a/.local/share/claude/versions/2.1.351' }, { what: 'node', exe: '/usr/bin/node', argv: 'node /usr/lib/node_modules/@anthropic-ai/claude-code/cli.js' }, { what: 'MainThread', argv: '/home/fe-x/.local/bin/claude -p' }]
+  const no = [{ what: 'node', exe: '/usr/bin/node', argv: 'node /private/tmp/claude-501/s/1/node/.builder/node_modules/.bin/next' }, { what: 'next-server (v16.2.0)' }, { what: 'npm', argv: 'npm run builder' }, { what: 'claude-helper' }]
+  assert.deepEqual([yes.map(agentLike), no.map(agentLike)], [yes.map(() => true), no.map(() => false)])
+})
+
 await t('the end of a build leaves no process in its copy; the end of a CHECK takes only the check\'s own — the builder and what it runs live on', async () => {
   if (process.platform === 'win32') return
   const b = req(join(ROOT, 'lib', 'agent-kit', 'builder.cjs'))
   const dir = join(tmp, 'el'), copy = join(dir, '.builder')
   mkdirSync(copy, { recursive: true })
   symlinkSync(process.execPath, join(tmp, 'claude'))
+  // the native installer's program, as the kernel of macOS names it (✗ 2026-12-17: «2.1.351», never «claude»)
+  mkdirSync(join(tmp, 'home', 'claude', 'versions'), { recursive: true }); symlinkSync(process.execPath, join(tmp, 'home', 'claude', 'versions', '2.1.999'))
   const idle = 'setInterval(() => {}, 1000)'
   const out = []
   const start = (bin, code) => { const c = spawn(bin, ['-e', code], { cwd: copy, stdio: 'ignore' }); c.on('exit', () => out.push(c.pid)); return c }
   const agent = start(join(tmp, 'claude'), `require('node:child_process').spawn(${JSON.stringify(process.execPath)}, ['-e', ${JSON.stringify(idle)}], { stdio: 'ignore' }); ${idle}`)
+  const native = start(join(tmp, 'home', 'claude', 'versions', '2.1.999'), idle)
   const check = start(process.execPath, idle)
   const beside = spawn(process.execPath, ['-e', idle], { cwd: dir, stdio: 'ignore' })
   try {
@@ -284,23 +304,133 @@ await t('the end of a build leaves no process in its copy; the end of a CHECK ta
     const one = await b.act(ROOT, dir, 'sweep', { check: true })
     assert.deepEqual([one.ok, one.stopped.length, one.left], [true, 1, []])
     await settle()
-    assert.deepEqual(out, [check.pid], 'only the check\'s process went')
+    assert.deepEqual(out, [check.pid], 'only the check\'s process went: the agent under any name of Claude Code stays')
     const all = await b.act(ROOT, dir, 'sweep')
     assert.deepEqual([all.stopped.length >= 2, all.left, all.stopped.includes('claude')], [true, [], true])
     await settle()
     assert.ok(out.includes(agent.pid))
     assert.equal(beside.exitCode, null, 'negative: a process of the main folder is nobody\'s leftover')
   } finally { // red must end, not hang: a live child would hold this program and the whole prebuild open
-    for (const c of [agent, check, beside]) { c.kill('SIGKILL'); c.unref() }
+    for (const c of [agent, native, check, beside]) { c.kill('SIGKILL'); c.unref() }
     await b.act(ROOT, dir, 'sweep')
   }
+})
+
+await t('983-8: a job that waited is said to start again; a fresh start says nothing — the card of a new build is the order\'s own', async () => {
+  const started = []
+  const b = lane('build', { onStart: (el, job, was) => started.push([job.chat, was.why]), limits: () => limitsOf(90, 10) })
+  const w = b.r.submit('dqtfc', order('k9page', U1)); await settle()
+  assert.deepEqual([w.waits?.why, b.waits.map((x) => x.why), started], ['fiveHour', ['fiveHour'], []])
+  const c = lane('build', { onStart: (el, job, was) => started.push([job.chat, was.why]) }, b.world); c.r.poke('dqtfc'); await settle()
+  assert.deepEqual([c.runs.length, started], [1, [['k9page', 'fiveHour']]])
+  const d = lane('build', { onStart: () => started.push('fresh') }); d.r.submit('dqtfc', order('k9form', U2)); await settle()
+  assert.equal(started.includes('fresh'), false, 'negative: nobody waited')
+})
+
+await t('983-6: the person\'s words reach the build that runs — between its steps, once, in order; another build\'s never; what nobody took becomes its next run', async () => {
+  const w = req(join(ROOT, 'lib', 'agent-kit', 'build-words.cjs')), root = join(tmp, 'words'), S1 = m.buildSession(U1), S2 = m.buildSession(U2)
+  assert.deepEqual([w.say(root, 'dqtfc', S1, 'нет, красную'), w.say(root, 'dqtfc', S1, 'и рамку'), w.say(root, 'dqtfc', S2, 'чужое')], [true, true, true])
+  assert.deepEqual([w.say(root, '../x', S1, 'a'), w.say(root, 'dqtfc', 'nope', 'a'), w.say(root, 'dqtfc', S1, '  ')], [false, false, false], 'negative: a bad element, conversation or nothing said')
+  const post = w.answer(root, 'dqtfc', 'post', { session_id: S1 })
+  assert.match(post.hookSpecificOutput.additionalContext, /^⟦node · the person said while you build⟧ «нет, красную\n\nи рамку»/)
+  assert.equal(w.answer(root, 'dqtfc', 'post', { session_id: S1 }), null, 'taken once')
+  w.say(root, 'dqtfc', S1, 'нет, синюю')
+  const held = w.answer(root, 'dqtfc', 'stop', { session_id: S1 })
+  assert.deepEqual([Object.keys(held).sort(), held.reason.startsWith('⟦node · the person said while you build⟧ «нет, синюю»')], [['decision', 'reason'], true], 'the end is held with words that came')
+  assert.equal(w.answer(root, 'dqtfc', 'stop', { session_id: m.buildSession(U3) }), null, 'negative: another build hears nothing')
+  assert.equal(w.take(root, 'dqtfc', S2), 'чужое')
+  // the hook as Claude Code starts it: stdin in, its answer out, nothing when there is nothing
+  const hook = (event, input) => new Promise((done) => { const c = spawn(process.execPath, [join(ROOT, 'lib', 'agent-kit', 'build-words.cjs'), 'bench983words', event], { env: { ...process.env } }); let o = ''; c.stdout.on('data', (d) => { o += d }); c.on('close', (code) => done({ code, o })); c.stdin.end(JSON.stringify(input)) })
+  const real = req(join(ROOT, 'lib', 'agent-kit', 'build-words.cjs')).say(ROOT, 'bench983words', S1, 'слово с полки ядра')
+  const h1 = await hook('post', { session_id: S1, hook_event_name: 'PostToolUse' }); const h2 = await hook('post', { session_id: S1 }); const h3 = await hook('nonsense', { session_id: S1 })
+  rmSync(join(ROOT, 'data', 'services', 'bench983words'), { recursive: true, force: true })
+  assert.deepEqual([real, h1.code, JSON.parse(h1.o || '{}').hookSpecificOutput?.additionalContext?.includes('«слово с полки ядра»'), h2.o, h3.o], [true, 0, true, '', ''], 'once; an unknown event says nothing')
+
+  // the runner: words for the run that works are heard, not queued; another build\'s words wait; what is left at the end runs first
+  const said = [], left = []
+  const b = lane('build', { hear: (el, job, text) => (said.push([job.chat, text]), true), unheard: () => left.shift() ?? null })
+  b.r.submit('dqtfc', order('k9page', U1)); await settle()
+  assert.deepEqual(b.r.submit('dqtfc', words('k9page', U1, 'нет, красную')), { ok: true, heard: true })
+  assert.deepEqual(b.r.submit('dqtfc', words('k9form', U2, 'форма')), { ok: true, queued: 1 }, 'negative: another build\'s words are its own run')
+  assert.deepEqual([said, b.state().queue.map((j) => j.chat)], [[['k9page', 'нет, красную']], ['k9form']])
+  left.push('и рамку'); b.runs[0].done(); await settle()
+  assert.deepEqual([b.runs.length, /и рамку/.test(b.runs[1].stdin), b.state().queue.map((j) => j.chat)], [2, true, ['k9form']], 'the last words go on first, in the same conversation')
+  assert.equal(b.runs[1].args.includes('--resume'), true)
+  const c = lane('build', { hear: () => true, unheard: () => 'never asked' }); c.r.submit('dqtfc', order('k9page', U1)); await settle()
+  c.r.stop('dqtfc'); c.runs[0].end(143); await settle()
+  assert.equal(c.runs.length, 1, 'negative: a stopped build keeps its words for its next start, nothing starts by itself')
+  const d = lane('build', { hear: () => true }); d.r.submit('dqtfc', order('k9page', U1))
+  assert.deepEqual(d.r.submit('dqtfc', words('k9page', U1, 'пока место готовится')), { ok: true, queued: 1 }, 'negative: while its place is made the words wait in the queue')
+
+  // the relay and the bridge: a walled builder hears through the core, the build alone has the hooks
+  const relay = req(join(ROOT, 'lib', 'agent-kit', 'hook-relay-run.cjs'))
+  assert.deepEqual(relay.planOf('/n', 'build-words', 'el', 'stop'), { script: '/n/lib/agent-kit/build-words.cjs', args: ['el', 'stop'] })
+  assert.equal(relay.planOf('/n', 'build-words', 'el', 'rm'), null, 'negative: no other event')
+  const relayed = relay.relayHooks({ Stop: [{ hooks: [{ type: 'command', command: '/usr/bin/node', args: ['/n/lib/agent-kit/build-words.cjs', 'el', 'stop'], timeout: 10 }] }] }, { node: '/usr/bin/node', relay: '/n/lib/agent-kit/hook-relay.cjs' })
+  assert.deepEqual(relayed.hooks.Stop[0].hooks[0], { type: 'command', timeout: 10, command: '/usr/bin/node', args: ['/n/lib/agent-kit/hook-relay.cjs', 'build-words', 'stop'] })
+  const bridge = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
+  assert.match(bridge, /const runHooks = build \? \{ PostToolUse: \[\{ matcher: '\*', hooks: \[hear\('post'\)\] \}\], Stop: \[\{ hooks: \[hear\('stop'\)\] \}\] \} : null/)
+})
+
+await t('the conversation is remembered from its first word: a core that dies in the middle goes on in it, told of the cut — and one that had not begun starts anew', async () => {
+  const b = lane('build'); b.r.submit('dqtfc', order('k9page', U1)); await settle()
+  assert.deepEqual(b.state().ran, {}, 'nothing was said yet'); b.runs[0].init(); assert.deepEqual(b.state().ran, { k9page: m.buildSession(U1) })
+  // the core is gone: another process of the same node, the same state on the disk
+  const c = lane('build', {}, b.world); c.r.restart('dqtfc'); await settle()
+  assert.deepEqual([c.runs[0].args.includes('--resume'), /run-cut/.test(c.runs[0].stdin), /build k9page/.test(c.runs[0].stdin)], [true, true, true])
+  const d = lane('build'); d.r.submit('dqtfc', order('k9form', U2)); await settle()
+  const e = lane('build', {}, d.world); e.r.restart('dqtfc'); await settle()
+  assert.deepEqual([e.runs[0].args.includes('--session-id'), /run-cut/.test(e.runs[0].stdin)], [true, false], 'negative: it had not said a word')
+})
+
+await t('the run a dead core left is ended before the same conversation goes on — only while its command line holds that conversation', async () => {
+  if (process.platform === 'win32') return
+  const idle = 'setInterval(() => {}, 1000)'
+  const mine = spawn(process.execPath, ['-e', idle, '--', `--resume=${m.buildSession(U1)}`], { stdio: 'ignore' })
+  const stranger = spawn(process.execPath, ['-e', idle, '--', '--resume=99999999-9999-4999-8999-999999999999'], { stdio: 'ignore' })
+  try {
+    await new Promise((r) => setTimeout(r, 300))
+    const b = lane('build', { stale: m.endStale }); b.r.submit('dqtfc', order('k9page', U1)); await settle(); b.runs[0].init()
+    const st = b.state(); st.running.pid = mine.pid; writeFileSync(join(b.world.root, 'data', 'services', 'dqtfc', 'builds.json'), JSON.stringify(st))
+    const c = lane('build', { stale: m.endStale }, b.world); c.r.restart('dqtfc'); await settle()
+    await new Promise((r) => setTimeout(r, 200))
+    assert.deepEqual([mine.exitCode !== null || mine.signalCode !== null, c.runs.length], [true, 1], 'the old run is gone, the new one goes on')
+    assert.equal(m.endStale(stranger.pid, m.buildSession(U1)), false, 'negative: a process that is not that conversation lives')
+    assert.equal(stranger.exitCode, null)
+    assert.equal(m.endStale(0, m.buildSession(U1)), false)
+  } finally { for (const x of [mine, stranger]) { x.kill('SIGKILL'); x.unref() } }
+})
+
+await t('a wrong guess about the conversation is settled by the program\'s own refusal, once: «already in use» — it goes on, «No conversation found» — it begins', async () => {
+  const b = lane('build'); b.r.submit('dqtfc', order('k9page', U1)); await settle()
+  const say = (run, text) => run.err(text)
+  say(b.runs[0], 'Error: Session ID 6f593234-5506-5962-a9a8-b2cb19634dfd is already in use.\n'); b.runs[0].end(1); await settle()
+  assert.deepEqual([b.runs.length, b.runs[1].args.includes('--resume'), b.ended.length, b.acts], [2, true, 0, ['take k9page']], 'the same slot, the same place')
+  b.runs[1].done(); await settle(); assert.deepEqual([b.ended[0].code, b.ended[0].resume, b.r.status('dqtfc').running], [0, true, null])
+  const c = lane('build', { transcript: () => true }); c.r.submit('dqtfc', order('k9form', U2)); await settle()
+  say(c.runs[0], 'No conversation found with session ID: x\n'); c.runs[0].end(1); await settle(); assert.equal(c.runs[1].args.includes('--session-id'), true)
+  say(c.runs[1], 'Error: Session ID x is already in use.\n'); c.runs[1].end(1); await settle(); assert.deepEqual([c.runs.length, c.ended[0].code], [2, 1], 'negative: once — never round and round')
+  const d = lane('build'); d.r.submit('dqtfc', order('k9page', U3)); await settle(); say(d.runs[0], 'not logged in\n'); d.runs[0].end(1); await settle(); assert.deepEqual([d.runs.length, d.ended.length], [1, 1], 'negative: another refusal is an end')
+})
+
+await t('the folder of a conversation as Claude Code names it: a dot, an underscore, a space, letters that are not Latin, a name past 200 signs', () => {
+  const f = req(join(ROOT, 'lib', 'agent-kit', 'claude-folder.cjs')), home = join(tmp, 'claude-home')
+  assert.equal(f.nameOf('/srv/node_1/WEB4-ITEMS/user/el/.builder'), '-srv-node-1-WEB4-ITEMS-user-el--builder')
+  assert.equal(f.nameOf('C:\\Users\\Иван П\\node'), 'C--Users--------node')
+  const long = `/${'long'.repeat(60)}/el`, dir = join(home, 'projects', `${f.nameOf(long)}-annwf6`); mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, `${U1}.jsonl`), '')
+  const { conversationFile } = req(join(ROOT, 'lib', 'agent-kit', 'resume.cjs'))
+  assert.equal(conversationFile(long, U1, home), join(dir, `${U1}.jsonl`)); assert.equal(conversationFile(long, U2, home), null); assert.equal(conversationFile('/srv/x', U1, home), null)
 })
 
 await t('the bridge: a build stands in its copy with its own laws, place, sweep and checks; an element without the builder is refused in words; a landing pushes commits only', () => {
   const bridge = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
   const part = bridge.slice(bridge.indexOf('function runLaunch('), bridge.indexOf('// ── ПРОХОДЫ: ОЧЕРЕДЬ'))
-  for (const line of [/const cwd = build \? ctx\?\.copy : dir/, /laneRunner\('build', \{ prepare: buildPlace, after: buildSwept \}\)/, /builder\(\)\.knows\(serviceDir\(element\)\) \? buildRunner\(\)\.submit/, /'--no-commit'/, /onEnd: runFreed/, /FRACTERA_RUN_ROLE: build \? 'build' : 'matter'/]) assert.match(part, line)
+  for (const line of [/const cwd = build \? ctx\?\.copy : dir/, /laneRunner\('build', \{\n  prepare: buildPlace, after: buildSwept,/, /builder\(\)\.knows\(serviceDir\(element\)\) \? buildRunner\(\)\.submit/, /'--no-commit'/, /onEnd: runFreed/, /FRACTERA_RUN_ROLE: build \? 'build' : 'matter'/]) assert.match(part, line)
   assert.match(bridge, /FRACTERA_RUN_ROLE: 'chat'/)
+  // 983-8: the person hears a wait, a start again and a start that never was — by the element's own command
+  assert.match(part, /onWait: \(element, job, w\) => tellBuild\(element, \{ chat: job\.chat, what: 'waits', why: w\.why, until: w\.until \}\)/)
+  assert.match(part, /if \(ended\.failed\) tellBuild\(element, \{ chat: ended\.chat, what: 'failed'/)
+  assert.match(part, /onEnd: \(element, ended\) => \{ runFreed\(\);/, 'whoever waits for memory still tries when a build ends')
   const b = req(join(ROOT, 'lib', 'agent-kit', 'builder.cjs'))
   const note = b.noteOf('/el', { copy: '/el/.builder', branch: 'build/k9page', conflict: ['a.ts'], left: ['x.png'] }, 25619)
   assert.match(note, /\/el\/\.builder \(branch build\/k9page\)\. THE MAIN FOLDER: \/el — [^]*npm --prefix \/el run[^]*Your port: 25619\.\n[^]*a\.ts — resolve[^]*\n[^]*x\.png\.$/)

@@ -42,7 +42,6 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renam
 import { randomBytes } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -67,6 +66,7 @@ const firstSession = require('../lib/web4-items/first-session.cjs')
 // 552-4: поручение главного агента элементу — строительный процесс; слово уже стоит (например, ответ ядра сессии рабочего процесса)
 // — остаётся своё. Мост ядра по слову будит сессию процесса (`lib/agent-kit/modes.cjs`).
 const modes = require('../lib/agent-kit/modes.cjs')
+const claudeFolder = require('../lib/agent-kit/claude-folder.cjs')
 const { lagrixSearch } = await import('../lib/web4-items/lagrix-simulated.mjs')
 
 const readJson = (p, fallback = null) => { try { return JSON.parse(readFileSync(p, 'utf8')) } catch { return fallback } }
@@ -705,7 +705,7 @@ if (cmd === 'telegram') {
 // 689: у элемента на подписке своего человека журналы Claude Code — в его папке (`data/services/<id>/claude/projects/`), не в `~/.claude`.
 const journalDir = (folder, id = null) => {
   const own = id ? join(ROOT, 'data', 'services', id, 'claude') : null
-  return join(own && existsSync(own) ? own : join(homedir(), '.claude'), 'projects', folder.replace(/[:\\/]/g, '-'))
+  return claudeFolder.journalDir(folder, own && existsSync(own) ? own : null)
 }
 if (cmd === 'session') {
   const [what, ...withFlags] = rest

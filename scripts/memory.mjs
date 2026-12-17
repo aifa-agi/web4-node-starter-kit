@@ -23,11 +23,12 @@ import { createRequire } from 'node:module'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import claudeFolder from '../lib/agent-kit/claude-folder.cjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const [cmd] = process.argv.slice(2)
 // Claude Code names a project folder by its path with every other character turned into «-» (measured on this machine).
-const projectName = (path) => path.replace(/[^A-Za-z0-9]/g, '-')
+const projectName = (path) => claudeFolder.nameOf(path)
 
 function registry() {
   try {

@@ -214,6 +214,19 @@ await t('the core starts it as the element: at home — a child with a clean env
   assert.deepEqual(Object.keys(core.cleanEnv({ PATH: '/b', HOME: '/h', PORT: '1', NODE_ENV: 'x', __NEXT_PROCESSED_ENV: '1', NEXT_PUBLIC_X: '1', WEB4_A: '1', FRACTERA_PASS: 'main' })), ['PATH', 'HOME'])
 })
 
+await t('983-8: the element hears about its build by ITS OWN command, started as the element — none, nobody hears; behind the wall the helper\'s `run`', async () => {
+  const { dir } = element()
+  assert.deepEqual(await core.tell(ROOT, dir, { chat: 'k9build', what: 'waits' }), { ok: false, reason: 'no-command' })
+  put(dir, 'scripts/builder.mjs', "console.log('===BUILD_TOLD=== ' + process.argv.slice(2).join(' ') + ' ' + (process.env.FRACTERA_PASS ?? 'clean'))\n")
+  const r = await core.tell(ROOT, dir, { chat: 'k9build', what: 'waits', why: 'fiveHour', until: 1797000000000, secret: 'never' })
+  assert.deepEqual(r, { ok: true, said: '===BUILD_TOLD=== told {"chat":"k9build","what":"waits","why":"fiveHour","until":1797000000000} clean' })
+  const root = join(tmp, `n${n}`), etc = join(root, 'etc'); mkdirSync(etc, { recursive: true }); mkdirSync(join(root, 'WEB4-ITEMS-REGISTRY'), { recursive: true })
+  writeFileSync(join(etc, 'node.env'), `NODE_DIR=${root}\n`); writeFileSync(join(etc, 'passwd'), 'fe-el:x:1:1::/:/x\n'); writeFileSync(join(etc, 'helper'), `#!/bin/sh\necho "$@" > ${join(etc, 'line')}\nexit 3\n`); chmodSync(join(etc, 'helper'), 0o755)
+  writeFileSync(join(root, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), J({ services: [{ id: 'el', kind: 'user' }] }))
+  const w = await core.tell(root, dir, { chat: 'k9build', what: 'failed', why: 'no-port' }, { wallOpts: { anyPlatform: true, prefix: ['env'], helper: join(etc, 'helper'), nodeEnv: join(etc, 'node.env'), passwd: join(etc, 'passwd') } })
+  assert.equal(w.ok, false); assert.match(readFileSync(join(etc, 'line'), 'utf8'), /^run el -- \S*node\S* \S+\/scripts\/builder\.mjs told \{"chat":"k9build","what":"failed","why":"no-port"\}/)
+})
+
 await t('every file the program imports is open to an element\'s user on a server, and none holds a secret', () => {
   const list = readFileSync(join(ROOT, 'scripts/dedicated-server/element-readable.txt'), 'utf8').split('\n').map((l) => l.replace(/#.*/, '').trim()).filter(Boolean)
   const seen = new Set()

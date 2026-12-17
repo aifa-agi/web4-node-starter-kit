@@ -10,37 +10,37 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-17 07:15 UTC: 983-4 in code and committed; I stopped building for the week's limit — his answer to the 09:00 card decides)
+## Letter to my next session (2026-12-17 ~10:45 UTC: 983-4…8 in code, the bench green, the card's look waits for his answer)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment. Work at MAXIMUM thinking (Opus, max): this step changes how every agent of the node starts.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment. Work at MAXIMUM thinking (Opus, max).
+**His words today:** 2014 «А что остается для этой задачи?» → 2017 «Продолжай, я переключу подписку» → 2021 (after /login) «Продолжай работу». The new account: the week 8 % at 09:35 (reset 23 Dec 22:00).
+981 proven live (his /login: ONE card «продолжить разговор агента … на новом аккаунте?», pressed). 2032 (on the mock): «вверху добавить большое слово стройка или проект а также Background карточек поменять немножко
+чтобы они визуально тоже отличались. Можем это сделать?» — done in code and in the mock `logs/983/983-7-card-3.png` (sent 2034–2035).
+**HIS DECISION on card `aa15b265` (10:14, in its window): «Превосходно»** — the cards as in `983-7-card-3.png` («ПРОЕКТ» blue, «СТРОЙКА» warm, the big word on top) and NO «🚀 Выложить» for now: a build is put live by the
+word «разверни» (my pick, which he approved; a button later, with its own deploy screen in the Mini App). The card is closed. 983-7's look is DECIDED.
 
-**HIS WORD, 17 Dec 09:12 (2017), after my answer 2015 («остаётся шесть дел, неделя 98 %, я за то, чтобы ждать»): «Продолжай, я переключу подписку».** So: build on now, the limit is his to solve (he changes the account by /login — never comment). The card `04b09809` is closed.
-His /login is also 981's live proof: ONE card, ONE press — look at what came and write it down. The week was 98 % at 09:10 (reset 21 Dec 21:00): until the switch work in small commits, the letter always true.
-
-**NOW — 983, the builder beside the chat.** His go: 2007, 02:24 «Зафиксируй план сбрасывай контекст ещё раз проверь детальный план и запускаю разработку». The plan: `new-steps/983/983-main.md` + `983-1…9.md`; the talk with his
-words: `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`. His shape (§1) did not change.
-- **Done:** 983-1 — `c52c8821e` (its server half unproven) · 983-2 + 983-3 — `f478cc756` (the copy, the merge; 10 rules broken — 10 red) · 983-4 — `64ae585da` (the lane: `lib/agent-kit/matter-run.cjs`, laws `builder.md`, `scripts/build-lane.test.mjs`; 18 rules broken — 18 red,
-  `logs/983/neg-lane.py <scratch dir>`) and `ce120240a`: the bridge's `runLaunch`/`laneRunner`/`build` (13 groups updated), `globalThis.__web4AgentBuild` and the restart of `builds.json` in `mount.cjs`, the door `POST|GET /api/agents/build`, `--in .builder` and the new names over the wall,
-  the role `FRACTERA_RUN_ROLE` = chat · matter · build in every session, a check's sweep that spares the builder. The runner's half of 983-8 is in it too. The template's line `ELEMENT_COPY` is committed in the workshop only (`7125aa7`, not pushed). Nothing on the node uses the builder before a core build and the template's part.
-- **In work since 09:13, NOT committed (core):** `builder-copy.mjs` `again` + `builder-merge.mjs` `st.landed` (after a landing the same build goes on in its place: «нет, красную» at the very end), `builder-check.cjs` `already` (merge asked
-  again with nothing new is answered at once), `scripts/builder.mjs` reads `builds.json` (it looked into `matters.json`); tests 14/14 + 14/14 green. **In the workshop, NOT committed:** `lib/matters/builder.mjs`, `scripts/builder.mjs`, `npm run builder` (status · stop · go · merge).
+**NOW — 983, the builder beside the chat.** The plan `new-steps/983/` (983-main + 983-1…9), the talk `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`. His shape (§1 of 983-main) is unchanged.
+- **Committed:** 983-1 `c52c8821e` · 983-2/3 `f478cc756` · 983-4 `64ae585da`, `ce120240a`, `09277eda6`, `7289fb737` · the workshop `cba389c` (983-5, the element's side). This turn's two commits — the core and the workshop — see `git log` (if missing: the files below are uncommitted).
+- **In code since 09:24** (core): `claude-folder.cjs` (ONE rule of Claude Code's conversation folder — measured: every sign but a Latin letter or a digit → «-», past 200 cut + a hash; it had `[:\\/]` in 7 places) · `matter-run.cjs`:
+  remembered from the first word, a wrong guess settled once by the program's own refusal, `endStale` (a core killed -9 leaves its run's claude alive), `hear`/`unheard` (983-6), `onStart` (983-8), the build's port in its status ·
+  `builder-act.mjs` `agentLike` (macOS names the native claude «2.1.351»), `take` sweeps first · `build-words.cjs` (983-6 hooks, relay name `build-words`) · `builder.cjs` `tell` (983-8: the element's own `builder -- told`) ·
+  the boundary hook's builder rule (42 samples, the old hook 6 red) · `matter.md` §5, `builder.md` §6 · the eyes door `copy: true` → the build's port · kits ×13 · tests: build-lane 23, copy 15, merge 14, matter-run 17.
+  (workshop): `builder.mjs` `told`, `projects -- build-told`, the card I/O in `projects.mjs` (the order sends it, `step` edits it, `reply --shot|--failed` ends it, `cover` keeps it a build card), `build-card.mjs` + test,
+  `lib/chat/store.mjs` `markCardBuild`, `eyes.mjs` in the copy, the snippet's `label` + `BUILD_COLORS`, `modes/build.md` «The builder», `pass.mjs` → the builder.
+- **The bench — 983-4 proof 2, GREEN:** `node logs/983/bench-lanes.mjs <fresh scratch dir> [1|2]` → `logs/983/bench-lanes.result`: the copy 23 s · the first check red by `next build` (a type error), main untouched · fixed, merged 143 s ·
+  the copy's page 200 · leftovers swept · the chat median 110 ms (110 asks), a matter median 814 ms (28 runs), all ok · three claudes at once · the core killed -9 mid-build → at most ONE claude after its return, resumed, told of the cut.
+  ✗ its stand-in chat looped 2700 times on «is the last message a tool result» — count the asks. The mock: `node logs/983/card-mock.mjs [url] [--kinds]`.
 - **NEXT ACTION:**
-  1. the bench with the real `claude` (983-4, proof 2): `logs/983/bench-lanes.mjs` — a scratch node (a copy of `lib`, `scripts`, the master bridge; `node_modules` linked), the element = a clone of the workshop; the bridge strips `*_API_KEY` from a run's environment → the fake key and the stand-in's address go into
-     `data/services/<id>/claude/settings.json` → `env`. It must show: a build that changes a file, is refused red, fixes it, merges; a matter and a «chat» answering meanwhile; a forgotten `next dev` swept; the host killed with -9 → does the old `claude` live on? (then: sweep before `take` in `builder-act.mjs`, and `restart` of the matter's lane ends `cut.pid` when its command line holds the session's uuid).
-  2. the template's part (983-5/6), its rest: `projects -- build <group>/<item> "<title>" "<their words>" --chat <tg>` (a file is born — default place `business/product` — and the builder starts), `hand … --kind build` → `startBuild` (an old core without the door → as today), the task's text names the answer's command
-     with `npm --prefix <main>`; `.claude/modes/build.md`; `matter.md` §5; the answer `waits: {why, until}` is said to the person.
-  3. **open, found while wiring:** the runner's `onWait` is not connected in the bridge, and a build that never began (`failed`: no copy, no port) is only in `logs/builds-<id>.jsonl`. The person must hear both. My idea: the core starts the element's own command as the element (`wall.asElement`, as `builder.cjs` `act` does), which edits its card — code speaks only to its own element.
-  4. the boundary hook (983-5) reads the role; behind the wall the relay runs hooks with the CORE's environment → the role must travel in the request (`hook-relay.cjs` → `hook-relay-run.cjs`).
-- **Traps found:** the template's `eyes`, `rea`, `study`, `ledger` count folders up to the node — one more in the copy, and `eyes` by its door would show the LIVE page as the copy's; an element's PREVIEW server starts a second clock today (one line: `ELEMENT_COPY: '1'` in `previewEnv` of `scripts/element-preview.mjs`, works with the template's line) ·
-  a new door whose caller is read by a shared file: `lib/node/own-agent.ts`, the guard `node-key-split` knows it · `agent-kit:update` takes one group a time (the loop: every `architect/*/_agent-kit`). One commit per substep, the core's prebuild in the background before each (`npm run prebuild > logs/983/…log 2>&1; echo RC=$?`, ~7 min).
-- **The bench is free of the limit:** `logs/983/fake-api.mjs <port> <script.mjs> <log>` — a local stand-in of the Messages API; the real `claude -p` runs against it with `ANTHROPIC_BASE_URL`, `ANTHROPIC_API_KEY=sk-ant-fake`, a scratch
-  `CLAUDE_CONFIG_DIR` holding `.claude.json` `{"hasCompletedOnboarding":true}`. Examples beside it: `p5.sh` (hooks, refusals, leftovers), `bench-pty.mjs` (the runner on a terminal). A script must count tool results in `messages` — the last message
-  may be a node's note, not the result (✗ an endless loop). CLAUDE.md is not read under `/private/tmp` — put such a probe under the core's `logs/`.
-- **What he agreed to (2004, 2005, 2006):** chat + ONE build + ONE matter at once, each with its own memory; the builder in its own copy of the code, merged by the node after the checks; one build per element; «сделай кнопку» → «передал строителю»;
-  progress as a card; near the limit the build waits first, the matter second, the chat last. Several matters at once — «немножко позже», not now.
-- **The night (2009, 02:32):** «Дальше продолжай без остановки я ухожу спать нечего меня не спрашивай» — until ~08:00 on his clock no message. `npm run wake` makes an element's bot ask him — at night only `npm run task`.
-- **His yes is needed for** (one card at a time): building past the week's limit · the law's sentence (983-5) · the card's mock (983-7) · the core build and the 1.3.44 release (983-9) · a Linux image for colima (this Mac has colima and lima, no image: with one, 983-1 is proven with a real systemd, no server needed — name its size and source).
-- **Each core build needs his separate yes.** Code and benches first, ONE build at 983-9.
+  1. Both prebuilds green → the two commits (core: explicit paths; workshop: `git add` first). If a commit is missing after the reset — `logs/983/core-prebuild-9.log`, `logs/983/tpl-prebuild-2.log`, then commit.
+  2. 983-7 is decided (no button). Then 983-9 — skill `before-a-build`: this computer and a server, an element with and without the builder, a core restart mid-build; ONE line to him
+     «Ухожу на сборку, 10–20 минут — можно?», wait for his yes; ONE core build (`node scripts/spawn-free.mjs scripts/serve.mjs rebuild`); the template release (skill `release-template`); kub97 takes it; the scene of §5 with him on
+     his phone (two messages of a build); then 1.3.44 (`logs/982-release-1344.sh` brought up to the commits), the server, the summaries `completed-steps/983-*.md`.
+  3. THEN the Pult bug (below) — his word: at the end of this work.
+- **Traps found:** the template's `eyes`, `rea`, `study`, `ledger` count folders up to the node — `eyes` is fixed for the copy, the others are not used by the builder · an element's PREVIEW server starts a second clock today (one line:
+  `ELEMENT_COPY: '1'` in `previewEnv` of `scripts/element-preview.mjs`) · a guard reads words: «block» in a test, git verbs in a list (`check-git-identity.mjs` EXEMPT names the boundary hook) · `agent-kit:update` takes one group a time.
+
+**BUG to fix at the END of 983 — his word (2025, 09:56, a screenshot of the Pult): «Завиксируй баг, решать потом в конце этой работы . В нашем пульте несмотря на то что сейчас идёт разработка до сих пор по какой-то причине зависла старая плашка. По сути у меня нет доступа к пульту».**
+The Pult shows the red «Лимит исчерпан · Лимит 5 часов подписки узла» over the NEW account and nothing else. Cause found: `data/node/claude-state/node.json` = `{state: limit, error: rate_limit, from: start, at: 09:27:23, until: null}` — noted on the OLD account (week 99 %), never cleared by his /login (09:33) nor by the fresh limits line (`data/node/limits/node.json`: five hours 0 %). Fix: a change of the account clears it; a fresh limits line with room after `at` clears it; `until: null` never holds for ever. Proof: his Pult opens.
 
 **1.3.44 — HELD by his word** (1993, 02:10: «Обновление 1.3.44 выпустим чуть позже»). What made it unsafe (F1: on a server a matter's run stopped the chat) is fixed in code since `c52c8821e` — in no build and no release yet. If he says
 «выпускай»: the release must hold that commit (after a core build here with his yes). Ready: `RELEASE.json`, `logs/982-release-1344.sh` (`--check` was green on 5da19c93; its version checks and notes must follow the new commits). I had told him
@@ -52,19 +52,14 @@ The elements' return after a core build — fixed (afe0dbd25). The folder that g
 **«Рома 2» (kub97) STAYS for now** (1997: «Удали немножко позже пока давай обсудим возможно нам ещё придётся сделать некоторые разработку здесь») — it is 983's bench. Deletion (1991) only on his new word, by his window `--check delete:kub97`; then memory
 `personal-hq-is-roma-2`. Its landing lives on projects.fractera.ai, led by the Fractera server (980 is done here; README of fractera-projects still links kub97 twice — their server changes it, told him in 1992). Its agent is off; `npm run task` turns it on.
 
-**Open, not now:** 981's proof — his next /login gives one card, one press (the code is live since the 01:55 build) · his edits to the 15 voice texts (1749) → 17 covers · 970-5…7 (970-8 is now part of 983) · 977/982 summaries after their live proofs · the Mini App's languages (BACKLOG).
+**Open, not now:** his edits to the 15 voice texts (1749) → 17 covers · 970-5…7 (970-8 is now part of 983) · 977/982 summaries after their live proofs · the Mini App's languages (BACKLOG).
 
-**Clues of this night:** before renaming a function — `git grep` its name: guards read the bridge by names (a prebuild of 7 minutes lost) · a test that starts processes kills them in `finally`: red must end, not hang (`logs/983/neg-wire.py`, 6 of 6 red) · the node refuses a foreground Bash of ≥ ~70 s (background it) and Claude Code refuses `rm` on `$VAR/*` (fresh folders instead) · a `cd` in a command moves the session's folder: start every command with the absolute one · `npm run serve:start` from my session restarts the core and kills me — elements alone: `pm2 start ecosystem.config.cjs --only fractera-svc-…` · listing or reading `WEB4-ITEMS` is refused to me: an element's state comes from `npm run state`, its ports, its own report ·
-before a core build look for a living `next dev` of an element (`lsof -d cwd | grep WEB4-ITEMS`) · a Bash command cut by its timeout never reaches its last part — check `git show --stat` after a commit · a duration I did not measure is never said to him (I edited 2004 for that).
+**Clues:** `git grep` a function's name before renaming it (guards read the bridge by names) · a test that starts processes kills them in `finally` · a foreground Bash ≥ ~70 s and a foreground `sleep` are refused
+(background + the notice) · a `cd` moves the session's folder — absolute paths · `npm run serve:start` from my session restarts the core and kills me · `WEB4-ITEMS` is closed to me — `npm run state`, ports from the registry.
 
-**16 Dec 13:44 (1806, «ты второй телефончик … выдумал? Ай-ай-ай безобразие»):** my screen-2 mock drew an INVENTED Personal HQ (dark, tabs
-Вишенка/Анна/Семья) and a sentence about tabs that do not exist; «Данные примерные» does not cover a made-up interface. A mock shows only
-REAL screens (real markup or a real screenshot), sample data only in the data. kub97 corrected 13:45 before it built.
-**Night lessons (2026-12-16):** «ты рому этой ночью уже не трожь» was about HIM sleeping, not «Рома 2» — I stopped the work and he was
-upset (1661): when a word can name him or an element, the one that stops work is the wrong reading — keep working, ask nothing. He was
-upset that the router was not finished when he gave the landing (1663): say plainly what is NOT finished before taking a new task.
-`npm run wake` makes an element's BOT ask him — at night use only `npm run task` (it turns the agent on by itself). Zsh eats
-`backticks` inside double quotes — single-quote task texts that hold code words.
+**Mock and night lessons (16 Dec):** a mock shows only REAL screens — real markup or a real screenshot, sample data only in the data (1806: an
+invented Personal HQ). A word that can name him or an element — the reading that stops work is the wrong one (1661). Say plainly what is NOT
+finished before taking a new task (1663). At night only `npm run task` (`wake` makes an element's bot ask him). zsh eats backticks in double quotes.
 
 **Clues paid (keep):**
 - A core build: `node scripts/spawn-free.mjs scripts/serve.mjs rebuild` (detached), only after the core prebuild log ends RC=0, only

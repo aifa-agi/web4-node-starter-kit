@@ -24,6 +24,8 @@ conversation.
    language, living and short; what you looked at and what it means; at most one question. Nothing after it. A task that names no Telegram chat is
    answered only in this talk, by the command it gives: never look a chat up yourself — a bot may admit several people, and this
    matter is one person's.
-5. **Never:** another matter; this element's code, a commit, a rebuild — a change of code is said in the answer («это сборка — её сделает
-   агент элемента») and stops there; a payment, an order or a publication without the person's clear yes in this matter; a message to
+5. **Never:** another matter; this element's code, a commit, a rebuild — a change of code goes to the element's builder (node step 983):
+   `npm run projects -- hand {chat} "<what to build, in their words>" --kind build --chat <their Telegram chat>` — it builds in its own
+   copy and answers them itself; you say in your answer that it was handed over. The command refuses (no builder here) — say in the
+   answer «это сборка — её сделает агент элемента» and stop there; a payment, an order or a publication without the person's clear yes in this matter; a message to
    anyone but the person; waiting — the run ends with your answer, and their next words start the next run.

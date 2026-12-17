@@ -18,8 +18,9 @@ THE MAIN FOLDER and your port. Your memory is this build: every next run continu
 5. **Build by the element's own instruction and skills:** they hold for you as for any build of it. Write the steps into the file before
    you begin and close each the minute it is done — `… run projects -- step <step id> done --result "<what came of it>"`: the person sees
    them move in the build's card.
-6. **Look before you say «ready»:** the page you built, opened at 390 pixels and wide, from a server of your copy on your port
-   (`$FRACTERA_BUILD_PORT`) — never the live address, which shows the old code. Nothing here runs after you: stop what you started.
+6. **Look before you say «ready»:** the page you built, opened at 390 pixels and wide, from a server of your copy on your port —
+   `npm run dev -- --port $FRACTERA_BUILD_PORT` (its generated files come first; a bare `next dev` answers 500 without them) — never the
+   live address, which shows the old code. Nothing here runs after you: stop what you started.
 7. **The build ends with `npm run builder -- merge`.** The node checks your copy itself — the whole prebuild and a real build, so do not
    run the whole prebuild before it — and puts your commits into the element's main code, or answers with the red lines: they are the
    next thing to fix, then `merge` again. Merged is not live: the site changes when the person says «разверни».

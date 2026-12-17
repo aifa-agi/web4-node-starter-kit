@@ -232,7 +232,7 @@ function markUltracode(args) {
  * reaches both. `args` — what came before (a Telegram channel's own flags). A matter's run (`matter`) gets no diary, no progress
  * lines, no pulse and no status line: its talk is its matter's chat, its end is its run's record (`lib/agent-kit/matter-run.cjs`).
  */
-function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = false, ultra = false, chosen = null, effort, bin, args = [], matter = false }) {
+function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = false, ultra = false, chosen = null, effort, bin, args = [], matter = false, runHooks = null }) {
   // 548-7: свои данные службы (`data/services/<id>`) — рабочая папка агента всегда, с ботом и без: изоляция элемента
   // (`scripts/element-isolate.mjs`) закрывает чтение вне рабочих папок, а здесь живут его заказы, журналы и вложения.
   // 🛑 `--add-dir` забирает ВСЕ следующие аргументы как папки: в конце списка он съел бы первое поручение агенту (✗ замерено
@@ -260,6 +260,8 @@ function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = fa
   const windowGuard = typeof modes.windowGuardHooks === 'function' ? modes.windowGuardHooks(element) : null
   if (windowGuard) for (const [event, list] of Object.entries(windowGuard)) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
   for (const [event, list] of Object.entries(extra)) if (list.length) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
+  // 983-6: the hooks of a headless run's own kind (a build: the person's words between its steps)
+  for (const [event, list] of Object.entries(runHooks ?? {})) if (list.length) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
   // 686-2: строка состояния каждой сессии пишет остаток лимита подписки (`lib/agent-kit/limits.cjs`).
   const line = !matter && typeof modes.limitsLine === 'function' ? modes.limitsLine(element) : null
   // 700-4 (владелец 2026-11-08: «стратегия при переполнении контекста … создавать компакт … самая отвратительная функция»): сжатие
@@ -574,7 +576,11 @@ function runLaunch(element, job, { task = '', ctx = null } = {}) {
   if (!bin) return { ok: false, reason: 'no-claude' }
   const ownEffort = typeof modes.launchEffort === 'function' ? modes.launchEffort(cwd) : null
   const effort = EFFORTS.includes(job.effort) ? job.effort : (ownEffort ?? DEFAULT_EFFORT)
-  const assembled = agentArgs({ service: element, element, mode: 'build', cwd, pass: build ? job.pass : 'main', viaChannel: false, chosen: job.model, effort, bin, args: [], matter: true })
+  // 983-6: a build hears the person's words between its steps — after a tool call, or holding its end (`lib/agent-kit/build-words.cjs`)
+  const words = path.join(process.cwd(), 'lib', 'agent-kit', 'build-words.cjs')
+  const hear = (event) => ({ type: 'command', command: process.execPath, args: [words, element, event], timeout: 10 })
+  const runHooks = build ? { PostToolUse: [{ matcher: '*', hooks: [hear('post')] }], Stop: [{ hooks: [hear('stop')] }] } : null
+  const assembled = agentArgs({ service: element, element, mode: 'build', cwd, pass: build ? job.pass : 'main', viaChannel: false, chosen: job.model, effort, bin, args: [], matter: true, runHooks })
   // 971-1: the run knows its own model and effort — the answer it keeps carries them (`lib/agent-kit/run-model.cjs`)
   env = { ...runModel().withRunModel(env, assembled.model, assembled.effortArg), ...(build ? matterRun().BUILD_ENV : matterRun().RUN_ENV), FRACTERA_RUN_ROLE: build ? 'build' : 'matter',
     ...(build ? { FRACTERA_BUILD_PORT: String(ctx.port), FRACTERA_PASS: job.pass } : {}) }
@@ -651,7 +657,18 @@ function deployOf(element) {
   return p && p.state !== 'ready' ? 'a preview' : null
 }
 let builds = null, checks = null
-const buildRunner = () => (builds ??= laneRunner('build', { prepare: buildPlace, after: buildSwept }))
+/** 983-8: what the person must hear while no builder of theirs runs — said by the element's own command (`builder().tell`), never by the core. */
+const tellBuild = (element, input) => void builder().tell(process.cwd(), serviceDir(element), input).then((r) => { if (!r.ok && r.reason !== 'no-command') console.log(`[builds] ${element}: its card was not told «${input.what}» — ${r.reason}${r.detail ? `: ${r.detail}` : ''}`) })
+const buildWords = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'build-words.cjs'))
+const buildRunner = () => (builds ??= laneRunner('build', {
+  prepare: buildPlace, after: buildSwept,
+  // 983-6: the person's words reach the build that runs between its steps; what it never took becomes its next run
+  hear: (element, job, text) => buildWords().say(process.cwd(), element, job.session, text),
+  unheard: (element, job) => buildWords().take(process.cwd(), element, job.session),
+  onWait: (element, job, w) => tellBuild(element, { chat: job.chat, what: 'waits', why: w.why, until: w.until }),
+  onStart: (element, job) => tellBuild(element, { chat: job.chat, what: 'started' }),
+  onEnd: (element, ended) => { runFreed(); if (ended.failed) tellBuild(element, { chat: ended.chat, what: 'failed', why: ended.failed.reason }) },
+}))
 const buildChecks = () => (checks ??= require(path.join(process.cwd(), 'lib', 'agent-kit', 'builder-check.cjs')).createChecker({
   root: process.cwd(), dirOf: serviceDir, deploying: deployOf,
   // its commits go to the element's repository when it has one; its unsaved work stays
@@ -992,7 +1009,7 @@ const hhmm = (ms) => { const d = new Date(ms); return `${String(d.getHours()).pa
  * the wall the 0700 journal of fe-<id> could not be listed and a live task was called «not started». Unreadable — «unknown», never «not».
  */
 function journalSince(s, element, at) {
-  const dir = path.join(ownClaudeDir(element) || path.join(os.homedir(), '.claude'), 'projects', String(s.cwd).replace(/[:\\/]/g, '-'))
+  const dir = resume.journalDir(s.cwd, ownClaudeDir(element))
   try {
     const journal = require(path.join(process.cwd(), 'lib', 'agent-kit', 'journal-since.cjs'))
     const run = telegram.asWalled(element, 'node', ['-e', journal.inlineCode(), dir, String(at)])
@@ -1183,7 +1200,7 @@ const SESSION_MODELS = ['opus', 'sonnet', 'haiku']
  */
 function hasConversation(cwd, configDir = null) {
   try {
-    const dir = path.join(configDir || path.join(os.homedir(), '.claude'), 'projects', String(cwd).replace(/[:\\/]/g, '-'))
+    const dir = resume.journalDir(cwd, configDir)
     return readdirSync(dir).some((f) => f.endsWith('.jsonl'))
   } catch { return false }
 }

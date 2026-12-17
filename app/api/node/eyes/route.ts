@@ -49,8 +49,11 @@ export async function POST(req: NextRequest) {
   if (!path) return NextResponse.json({ ok: false, reason: "path must be a path of your own server, like /en or /ru/tg — never another address" }, { status: 400, headers: HEADERS })
   const clean = eyesDoor.cleanArgs(body.args) as { ok: true; args: string[] } | { ok: false; bad: string }
   if (!clean.ok) return NextResponse.json({ ok: false, reason: `option not allowed: ${clean.bad}` }, { status: 400, headers: HEADERS })
-  const base = serviceUrl(from)
-  if (!base) return NextResponse.json({ ok: false, reason: "your server has no port on this node" }, { status: 409, headers: HEADERS })
+  // 983-4: the builder looks at its copy's own server — the port of the build of `from` that runs now, never another one
+  const copy = (body as { copy?: unknown }).copy === true
+  const build = copy ? (globalThis as { __web4AgentBuild?: { status: (el: string) => { running?: { port?: number } | null } } }).__web4AgentBuild?.status(from)?.running : null
+  const base = copy ? (Number.isInteger(build?.port) ? `http://127.0.0.1:${build?.port}` : null) : serviceUrl(from)
+  if (!base) return NextResponse.json({ ok: false, reason: copy ? "no build of yours runs now — its copy has no server to look at" : "your server has no port on this node" }, { status: 409, headers: HEADERS })
   const dir = join(ROOT, "data", "node", "eyes")
   mkdirSync(dir, { recursive: true })
   const out = join(dir, `${from}-${Date.now()}.png`)

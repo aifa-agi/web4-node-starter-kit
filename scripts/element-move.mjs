@@ -16,6 +16,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, renameSync, writeFileSync, appendFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { homedir } from 'node:os'
+import claudeFolder from '../lib/agent-kit/claude-folder.cjs'
 import paths from '../lib/web4-items/paths.cjs'
 import elementProps from '../lib/web4-items/element-props.cjs'
 import deployLock from '../lib/deploy/deploy-lock.cjs'
@@ -140,19 +141,21 @@ if (pub?.zone && id !== 'root' && prevName && nextName && prevName !== nextName)
 }
 
 // История разговоров агента элемента: Claude Code хранит её по рабочей папке.
-const enc = (p) => p.replace(/[:\\/]/g, '-')
+// 983-4: и разговоры строителя — у них своя папка, копия кода внутри элемента (`.builder`).
+const histories = [['', 'история агента'], ['/.builder', 'история строителя']].map(([sub, what]) => ({ from: claudeFolder.nameOf(source + sub), to: claudeFolder.nameOf(target + sub), what }))
 const projects = join(homedir(), '.claude', 'projects')
-const hOld = join(projects, enc(source))
-const hNew = join(projects, enc(target))
-if (existsSync(hOld) && !existsSync(hNew)) {
-  try { renameSync(hOld, hNew); say('история агента перенесена') } catch (e) { say(`история агента не перенесена: ${e?.code ?? e}`) }
+for (const { from, to, what } of histories) {
+  if (!existsSync(join(projects, from)) || existsSync(join(projects, to))) continue
+  try { renameSync(join(projects, from), join(projects, to)); say(`${what} перенесена`) } catch (e) { say(`${what} не перенесена: ${e?.code ?? e}`) }
 }
 
 // 832: a walled element's agent keeps its history in its own home (0700, fe-<id>) — moved as that user by the helper's `run`.
 if (elementWall.wallOn(ROOT) && elementWall.userExists(id)) {
   const home = `/var/lib/fractera-el/${id}/.claude/projects`
-  const h = spawnSync('/usr/bin/sudo', ['-n', elementWall.HELPER, 'run', id, '--', 'mv', '-n', '-T', `${home}/${enc(source)}`, `${home}/${enc(target)}`], { encoding: 'utf8' })
-  if (h.status === 0) say('история агента элемента перенесена (его дом)')
+  for (const { from, to, what } of histories) {
+    const h = spawnSync('/usr/bin/sudo', ['-n', elementWall.HELPER, 'run', id, '--', 'mv', '-n', '-T', `${home}/${from}`, `${home}/${to}`], { encoding: 'utf8' })
+    if (h.status === 0) say(`${what} элемента перенесена (его дом)`)
+  }
 }
 for (const n of names) run(['delete', n])
 // 567: выключенный элемент после переноса не поднимается — его нет в ecosystem.

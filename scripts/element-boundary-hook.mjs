@@ -30,7 +30,7 @@
 // что нужно самому Claude Code в `~/.claude` (кроме чужих журналов `~/.claude/projects`). Всё остальное под домом человека — чужое.
 // Запуск: `node element-boundary-hook.mjs --dir <папка элемента> --data <его данные> --root <корень узла>`; вход — JSON хука в stdin.
 
-import { readFileSync, writeSync } from 'node:fs'
+import { existsSync, readFileSync, writeSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, isAbsolute, resolve } from 'node:path'
 
@@ -234,6 +234,50 @@ if (tool === 'Bash') {
     found.push(...fileTextPaths(t, file, cwd))
   }
 }
+// 983-5 (Roma, 2026-12-17, Telegram 2004–2006: «сделай кнопку» → «передал строителю», the talk goes on): an element with a builder
+// (`lib/matters/builder.mjs`) changes its code ONLY in the builder's copy `<element>/.builder`, merged by the node after its checks. A write of
+// code into the main folder — by the talk, a matter or the builder itself — is refused at once, with the command to use; nobody asks the core:
+// it is the law, not a question. The working data stays everybody's: records, data, the agent's own laws, the passport, the settings, the Mini
+// App's items. A git verb that moves the main folder's code is refused too (its stash is the copy's as well — F11).
+// 🛑 Not caught, and said aloud: code written by a program the command starts (`sed -i`, `cp`, a script) — the laws forbid it.
+if (event === 'PreToolUse' && DIR && existsSync(`${arg('--dir')}/lib/matters/builder.mjs`)) {
+  const COPY_DIR = `${DIR}/.builder`
+  const WORK = [/^development-docs(\/|$)/, /^data(\/|$)/, /^logs(\/|$)/, /^tmp(\/|$)/, /^study(\/|$)/, /^\.claude(\/|$)/, /^\.env\.local$/,
+    /^own-service-props(\/|\.json$|$)/, /^(app|platform|design)-config(\/|$)/, /\/tg\/_projects\/(.+\/)?items\.json$/]
+  const inMain = (p) => under(p, DIR) && !under(p, COPY_DIR)
+  const isCode = (p) => inMain(p) && !WORK.some((re) => re.test(p.slice(DIR.length + 1)))
+  const MOVES = new Set(['merge', 'rebase', 'reset', 'checkout', 'switch', 'stash', 'cherry-pick', 'revert', 'am', 'apply', 'pull', 'restore'])
+  const gitMove = ({ text, cwd: at }) => {
+    const w = String(text).trim().match(WORDS) ?? []
+    let k = 0
+    while (k < w.length && /^[A-Za-z_]\w*=/.test(w[k])) k++
+    if (String(w[k] ?? '').replace(/^.*[\\/]/, '') !== 'git') return null
+    let dir = at
+    for (k++; k < w.length && w[k].startsWith('-'); k++) {
+      if (w[k] === '-C') dir = resolve(dir, unquote(w[++k] ?? ''))
+      else if (['-c', '--git-dir', '--work-tree'].includes(w[k])) k++
+    }
+    return MOVES.has(w[k]) && inMain(norm(dir)) ? `git ${w[k]}` : null
+  }
+  const writes = []
+  let moved = null
+  if (['Write', 'Edit', 'MultiEdit', 'NotebookEdit'].includes(tool) && (ti.file_path ?? ti.notebook_path)) writes.push(norm(resolve(cwd, ti.file_path ?? ti.notebook_path)))
+  if (tool === 'Bash') {
+    const parts = shellParts(ti.command, cwd)
+    for (const f of parts.files) writes.push(norm(resolve(f.cwd, f.file)))
+    for (const h of parts.head) moved ??= gitMove(h)
+  }
+  const code = writes.find(isCode)
+  if (code || moved) {
+    const builder = process.env.FRACTERA_RUN_ROLE === 'build' || under(norm(cwd), COPY_DIR)
+    const why = builder
+      ? `You are the builder: write only in your copy (${arg('--dir')}/.builder) — the node puts it into the main code after its checks: npm run builder -- merge.`
+      : 'This element has a builder (node step 983): its code changes only in the builder\'s copy, merged by the node after the checks — the talk and the matters hand a change out: npm run projects -- build <group>/<item> "<title>" "<their words>" --chat <chat_id>, or for a matter that stands: npm run projects -- hand <id> "<their words>" --kind build --chat <chat_id>. «Как стройка?» — npm run builder -- status.'
+    writeSync(1, JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: `${code ? `The main code (${code})` : `${moved} in the main folder`}: refused. ${why}` } }))
+    process.exit(0)
+  }
+}
+
 const hits = [...new Set(found)].filter(outside)
 const hit = hits[0]
 if (event === 'PreToolUse' && !hit) process.exit(0)
