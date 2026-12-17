@@ -1,6 +1,6 @@
 # 983 — a builder beside the chat: the talk, ONE build and ONE matter run at the same time, each with its own memory
 
-Status: PLANNED 2026-12-17 02:45 UTC; his go is given in advance (2007) on one condition — the fresh session CHECKS THIS PLAN FIRST (the checklist in §9), then starts.
+Status: CHECKED 2026-12-17 03:00 UTC by the fresh session (§9, its findings are in the text below) and STARTED — his go of 2007 asked for exactly this check; his agreed shape (§1) did not change.
 The talk and every word of his: `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`.
 
 ## 1. His words, and what I understood
@@ -47,10 +47,16 @@ Measured (the template's workshop, this Mac): `node_modules` 927 MB, 58 690 file
 - **F6 — a preview is loopback only** (`/api/node/preview-url`): from a phone nothing can be looked at before a deploy. So a finished build SHOWS a screenshot in its card.
 - **F7 — the runner drops a queued job** that cannot start (memory): it is only logged. And a run refused by the Claude limit is dropped in silence (BACKLOG, 972-6, cancelled by him for matters 2026-12-15).
 - **F8 — the bridge lives in the core's process:** every live proof of it needs a core build — his separate yes each time. So code and benches first, ONE build, then the live proofs.
+- **F9 — a background command holds the run open (found by the check, measured + code.claude.com/docs/en/headless «Background tasks at exit»).** A command a `claude -p` run started with `run_in_background` keeps the process alive
+  after its answer — 10 minutes by default, up to 2 hours — and then costs one more turn. The slot would be held by a forgotten `next dev`; a matter's run has the same hole today. → `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` for both lanes.
+- **F10 — `--bare` «will become the default for `-p` in a future release»** (the same page): then a run would start with no hooks, no CLAUDE.md, no skills. Nothing to do today; `BACKLOG.md`.
+- **F11 — the stash is one for all worktrees of a repository:** a `git stash` of the chat could pop the builder's work. Nobody stashes; unfinished work is a commit on its own branch.
+- **F12 — the prebuild checks no types and prerenders nothing:** a commit can pass it and fail at «разверни». So the node's check before a merge is the prebuild AND `next build` in the copy.
 
 ## 4. Decisions (mine, one line each; he may overrule any)
 
-- D1 The copy is a git worktree `<element>/.builder` on the branch `builder`, hidden by `.git/info/exclude` (no template change needed), made at the first build and kept: the next one only catches up with main.
+- D1 The copy is a git worktree `<element>/.builder`, hidden by `.git/info/exclude` (no template change needed; without that line its styles LEAK into the site's CSS — measured), made at the first build and kept: the next one only
+  catches up with main. Every build has a branch of its own, `build/<file id>`: a stopped one is left as a commit there and never mixes with the next.
 - D2 Only the NODE writes main: its merge door, after the copy's whole prebuild is green. The builder cannot, the chat and the matters may not.
 - D3 A build is a matter's file in Projects (its talk, steps, card) — no second store. A clear order is born as a file at once, with no start window: an order is the press (972's window stays for proposals).
 - D4 A clear order goes to the builder at once, said back in one line; a vague or a big one — the three confirming lines first, as today.
@@ -60,6 +66,8 @@ Measured (the template's workshop, this Mac): `node_modules` 927 MB, 58 690 file
   by itself at the reset — one timer to a known minute, no polling.
 - D8 An element whose template does not know the builder (no `lib/matters/builder.mjs`) works exactly as today.
 - D9 The test bench is «Рома 2» (kub97): he kept it for this (1997). The template's workshop — for everything that needs no live element.
+- D10 A build's conversation has an id DERIVED from its file's own session id: one file can have its executor (main folder) and its builder (the copy) without one `--resume` touching the other, and no second id is kept anywhere.
+- D11 The bench of every run is the real `claude` against a local stand-in of the Messages API (`logs/983/fake-api.mjs`): real hooks, real processes, no model, no limit spent. A real model only for the router's wording (983-5).
 
 ## 5. What can be SHOWN at the end (the scene he described)
 
@@ -93,12 +101,12 @@ the real one returns) · the element's code is never read or edited by me (kub97
 Several matters at once (he put it off) · native elements and the core's own main agent (me: I still build and talk in one session) · the design studio's test pages (its own flow stays) · a live view of the builder's terminal ·
 a «Выложить» button if he does not choose it in the mock · moving old builds' history.
 
-## 9. The fresh session's check before the first line of code
+## 9. The check before the first line of code — done 2026-12-17 03:00 UTC
 
-- [ ] every path of §2 opens and says what is written here; F1 read again in `walled-session.cjs` (unitTag) and `fractera-element.sh` (`agent`)
-- [ ] every point of §1 has a substep that delivers it, and no substep builds what he did not ask
-- [ ] each substep has its two proofs, one with a negative control, named before the code
-- [ ] the order: does anything need a later one? is there a shorter way to the scene of §5?
-- [ ] the probes of 983-2 are run BEFORE its code; a red P1–P3 changes his agreed shape (the copy) → he is told first
-- [ ] the law in both instructions («a matter's work …») gains the builder only by his word: the sentence is in 983-5, shown to him
-- [ ] the week's limit at the start (86 % used on 2026-12-17 02:29, reset 2026-12-21 21:00): say it to him once, go on
+- [x] every path of §2 opens and says what is written; F1 read again: `walled-session.cjs:88` gives every non-`work` run the tag `agent`, `bridge.cjs` `matterLaunch` passes `build`, the helper's `agent` verb stops that unit first
+- [x] every point of §1 has its substep (1 → 983-4/5, 2 → 983-2/3, 3 → 983-4, 4 → 983-5/7, 5 → 983-8). Beyond his words: 983-6 — kept, because its one small hook (P5 is green) is also the road of the window's and the limit's lines
+- [x] each substep names its two proofs; 983-1 gained a nearer one: this Mac has colima and lima installed, a Linux with systemd would prove the helper without a server — its image (hundreds of MB) is a download → his word, asked in the morning
+- [x] the order holds; no shorter way to §5 keeps his shape (one writer without a copy breaks F3)
+- [x] the probes of 983-2 ran before its code: P1–P8 green, numbers in 983-2 — the copy stays
+- [ ] the law in both instructions gains the builder only by his word: the sentence is in 983-5, a card in the morning
+- [ ] the week's limit (87 % at 02:35, reset 21 Dec 21:00): told him in 2010; said again only when it runs out
