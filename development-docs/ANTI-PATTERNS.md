@@ -7,6 +7,7 @@ warned earlier. The section stays short: a lesson that a guard or the code now h
 
 ## All systems
 
+- **A dev server left running writes into a folder the node moved** (982, 2026-12-17): the lid stops only pm2 processes; an element's `next dev` made a new `WEB4-ITEMS` during the core build and the real one stayed aside — no element started. `itemsBack` now returns the real one always; before a core build look for `next dev` of elements (`lsof -d cwd`). And `npm run serve:start` from an agent's session restarts the core and kills that agent — start the elements alone.
 - **The core rebuild closes the lid.** `npm run serve:rebuild` stops every node process except the tunnels (the sites answer from their
   Cloudflare copies), moves `WEB4-ITEMS` aside during `next build` (a big neighbour inside the build root costs gigabytes) and keeps the old
   `.next` outside the project to return it if the build fails. Run `npm run prebuild` alone first — a guard failing at minute ten costs ten
