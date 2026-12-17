@@ -19,3 +19,7 @@ session and its own copy of the code (a git worktree), merged after its checks, 
 
 **Agreed (2006 said back):** three places at once, each with its own memory — the chat (always answers, hands work out), ONE builder in its own copy of the code, ONE matter (the rest queue).
 Only the builder is missing. Near the end of the limit they give way in this order: the builder, the matter, the chat last. Asked: shall I write the plan; code only after his «да» on it.
+
+> 2007, 02:24: Зафиксируй план сбрасывай контекст ещё раз проверь детальный план и запускаю разработку
+
+The plan is fixed: `new-steps/983/` (main + nine substeps). Found while writing it: the matter's run on a server stops the chat (F1 there).

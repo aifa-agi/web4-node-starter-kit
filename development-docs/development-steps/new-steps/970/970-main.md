@@ -54,7 +54,7 @@ born from a matter («не умею» → a tool) is Opus max, always (1628). By
 | 970-5 | the stamps ✅ ✏️ ⬆️ ↩️ into the ledger by the face's turn | template + core ledger | a week of real stamps |
 | 970-6 | the Pult page «Расход моделей»: kind of work · model · runs · price · % «не то» · % raised, by week | core Pult (mock to him first) | eyes 390 px, his look |
 | 970-7 | «разбор маршрутизатора»: the week's table → one Opus pass → ≤3 edits with numbers → his card | core command + skill | one dry run on the first week |
-| 970-8 | a build task from a matter starts its element on Opus max; a low week asks, never cuts | core `task` + router | a test each |
+| 970-8 | **now part of 983 (the builder)** — a build task from a matter starts its element on Opus max; a low week asks, never cuts | core `task` + router | a test each |
 
 ## 4a. Progress
 

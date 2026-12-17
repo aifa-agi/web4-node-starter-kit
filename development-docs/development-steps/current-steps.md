@@ -10,100 +10,34 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-16 18:10 UTC)
+## Letter to my next session (2026-12-17 02:50 UTC, written at ~74 % of the window, at his word: reset, check the plan, build)
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment.
+**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment. Work at MAXIMUM thinking (Opus, max): this step changes how every agent of the node starts.
 
-**NOW (02:10 UTC, 17 Dec) — the core build for 982 is DONE (0aad323ca), the node is alive.** ✗ After it NO element started (01:55–02:00): kub97's forgotten `next dev`
-(pid 35096, since 16 Dec 02:56, port 24795) made a new WEB4-ITEMS while the real one was aside, and `itemsBack` answered false in silence. Put back by hand; what grew lies in
-`../web4-node-starter-kit-WEB4-ITEMS-made-during-build-1797472748685` (not opened; delete only on his word). FIXED in `lib/deploy/quiet-build.cjs` + `update-cut.cjs`, test
-`quiet-build-items` in the prebuild — no core build needed, it goes with the release. kub97 was told to stop the server. Clues: `npm run serve:start` from my session restarts
-the core and kills me — start elements alone (`pm2 start ecosystem.config.cjs --only fractera-svc-…`); listing WEB4-ITEMS is denied to me. Told him: 1988.
-The dev server is stopped (kub97 1c73196, its agent closed). The fix is **afe0dbd25** (prebuild RC=0; a02e01d49 held only its note).
-**02:11: the release is POSTPONED by him** (1993: «Обновление 1.3.44 выпустим чуть позже»), its card 392644a7 dropped; on his word put it again: `npm run ask-person -- "…" --run
-"bash logs/982-release-1344.sh"` (`--check` was green on 5da19c93). **«Рома 2» (kub97) is to be deleted** (1991: «Рома 2 можешь удалять он больше не нужен так как разработка занимается
-реальный сервер Fractera»): NOT YET — 1997 «Удали немножко позже пока давай обсудим возможно нам ещё придётся сделать некоторые разработку здесь»: the window d581a1f9 is taken back, put it again only on his word; the page lives on projects.fractera.ai; README of fractera-projects still has 2 links to kub97 (their
-server changes them, told him). After the deletion: memory `personal-hq-is-roma-2` — ask where his project matters go. **1993, answered 1995** (do matters have their own agent, model,
-context): own executor and transcript yes, own model yes, no leak between matters; not a developer (code is the element's one agent), one run at a time per element, not on servers before 1.3.44.
-**Next: the release 1.3.44** — `RELEASE.json` written, the script `logs/982-release-1344.sh` (`--check` first; its code guard lets pass quiet-build.cjs, update-cut.cjs and
-package.json: not compiled, proven by their test). HIS card «Выполнить» runs it — commit NOTHING to the core while the card waits or runs. It pushes Fractera first, then the fork → the servers' window only after ===RELEASE_DONE===; before his press the walled-bot gate (memory)
-→ on a server the case matrix of `pre-steps/2026-12-17-982-off-element-static-pages.md` (cache.fractera.ai 503 → 200; a test subdomain on → off → on) → tell tinhp «update now».
-**The talk goes on: `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`** (2004 asked him whether the builder is what he means).
-981's last proof lives after this build too: his next /login gives one card, one press. Told him: 1984 (what works, what waits).
+**NOW — 983, the builder beside the chat.** His go: 2007, 02:24 «Зафиксируй план сбрасывай контекст ещё раз проверь детальный план и запускаю разработку». The plan: `new-steps/983/983-main.md` + `983-1…9.md`;
+the talk with his words: `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`. Nothing is coded yet.
+- **FIRST ACTION:** the plan's §9 checklist with fresh eyes — open the files it names, look for a shorter way and for what he did not ask. A correction goes into the plan at once. Then 983-1, no new question to him, unless the check changes HIS
+  shape (§1) — then tell him first. One Telegram line when the check is done and the building starts.
+- **What he agreed to (2004, 2005, 2006):** chat + ONE build + ONE matter at once, each with its own memory; the builder in its own copy of the code, merged by the node after the checks; one build per element; «сделай кнопку» → «передал строителю»;
+  progress as a card; near the limit the build waits first, the matter second, the chat last. Several matters at once — «немножко позже», not now.
+- **The law's sentence for both instructions is HIS to approve** (983-5): they are sealed. Ask by a card when 983-5 comes, not earlier.
+- **Each core build needs his separate yes.** Code and benches first, ONE build at 983-9.
 
-**980, done — the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en): ALL his corrections are LIVE and proven; ONE thing stands — the push to
-Fractera/fractera-projects (his words 18:00, «ты закончил»: «https://github.com/Fractera/fractera-projects.git Залей сюда репозитории. Мы его отдаем в Fractera тебе спасибо ты закончил»).**
-His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentation-page.md` §19–23.
-- **Live (kub97 6d4f201, builtAt 18:00:25 = the deploy of 011c5a8 + 7949525 + a8001de + 6d4f201):** the search head (titles, descriptions, JSON-LD, outline, /llms*.txt English only,
-  my full description = the tail of /llms-full.txt byte for byte, /ru/llms* → 308), his 1901/1904/1905 (buttons one to one, GitHub button, Barcelona, QR codes decoded = the two
-  store URLs), the core's phone-film 1.10.0 (208477277: five round pause buttons, step 4 flat, no sheets, no common chat) and the hero fix 6d4f201 (near swarm cards off the
-  text column, the swarm fades at the hero's lower edge, no prefetch of «Войти и начать»). Proofs: `logs/980-step6/live-after*.log`, `overlap-before.log` (the old build: sharp
-  cards on h1 and buttons at 1280–1920) against `overlap-after.log`; scripts `live-110.mjs head|hero|qr|buttons`, `hero-overlap.mjs`, `hero-press.mjs`, `hero-probe.mjs`.
-  Not checked: Safari (no WebKit here — he looks on his iPhone/MacBook), widths 1100–1240.
-- **21:10 UTC — where the handover stands.** The key typed at 18:10 was DROPPED by the panel window (FIXED e0426f1d0, lives after the 1.3.44 build). DONE and proven:
-  kub97 **004f50d** deployed — /ru|/en/snippet.png = the first screen with the voice card + two matter cards, the same from the element and through Cloudflare
-  (ru 923112, en 925384 bytes), public/repo/snippet.png, README.md (title «a self-hosted alternative to Claude Duet», comparison, FAQ of three), LICENSE MIT; About,
-  homepage, topics of fractera-projects and fractera-design (gh). The audit (kub97): no keys/.env/db in files or 601 commits (by patterns); his verbatim messages
-  removed from documents, still in history; both author e-mails are already public in the public template (251 + 334 commits). Told him 21:10 (1947/1948): the push
-  keeps the history unless he says «one clean commit» before he types the key.
-  **22:10 UTC:** kub97 **64ac820** live (og:image ?v=171b94a5 en / 4d090e50 ru, 200, the new picture; told him 22:10 with /en?v=980 and the @WebpageBot way).
-  Core fixes waiting for the 1.3.44 build: e0426f1d0 (the window dropped a GitHub key) and **c35b93bb8** (the GitHub door would commit the node's `telegramBots` of a
-  passport into the repository). The running core still has the old door: kub97's passport holds an uncommitted `telegramBots` — BEFORE the push, kub97 runs
-  `git update-index --skip-worktree OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json` (GET /api/architect/items/kub97/github → dirty 0), push, then `--no-skip-worktree`.
-  **00:43 17 Dec — PUSHED:** github.com/Fractera/fractera-projects public, 18 commits (64ac820), README with the picture, no keys/bot name/personal e-mails, no Actions
-  runs; reported (1963/1964). The element's own key ends 24 Dec. Its Telegram-task commits now push there by the node's rule; until the 1.3.44 build the door may carry the
-  passport's `telegramBots` (skip-worktree it before such a push). Telegram 1962 (mid-turn, marked external): the README's top like fractera-design (centred, the star
-  gif public/video/git-star.gif) — asked him to confirm by a card; on his press: a task to kub97, push, look.
-- **00:50 17 Dec, Telegram 1966 (user turn):** «посмотри сам сайт дизайна … подвал … вопросы ответы … шапки у него нет кнопки войти … адаптировать сайт проекта под похожий дизайн. Помню про то что
-  нужно поставить куки файл». kub97 is «part of the project» (site settings from the shared CONFIG — never changed for one element), so it does it in its own code:
-  `logs/980-step7/task-design-shell.txt` (header without «Войти» and the element menus, three FAQ cards before the beach, legal links to fractera.ai, the cookie banner);
-  shots of both sites in `logs/980-step7/`. **NEXT on its report:** deploy → look at 1440/390 ru/en → push to the repository again (passport: skip-worktree) → report.
-  Card 570909ea answered «Го» 00:59: README top like fractera-design (centred badges, picture, bold links; public/video/git-star.gif from that repo) — ONE task with the
-  push after the shell deploy; `ask-person done 570909ea` only after it is seen on GitHub.
-  **01:08 17 Dec:** README top like design + star gif pushed (**fafabff**, with e38792d), seen on GitHub, card 570909ea done, reported. The site and the repository
-  match. **NOTHING is running or waiting on 980** unless he writes; kub97's Telegram-task commits push to the public repository by the node's rule.
-- **01:25 17 Dec, Telegram 1977 (a question, answered 1978):** what a turned-off element answers on a server — 503 with the page «Сайт обновляется» (`lib/hosting/nginx.mjs`
-  error_page 502 504 =503; seen live on cache.fractera.ai); no page copy there (the Cloudflare Worker copy needs the node's tunnel); asleep by the load rule — the gatekeeper
-  wakes it. Offered, NOT ordered: a snapshot of the public pages at turning off + an honest «временно выключен» instead of «через несколько минут». 1979: he wants it as static
-  files from nginx, like the Cloudflare copy — plan `pre-steps/2026-12-17-982-off-element-static-pages.md`, his «Да» 01:26 (card 704de0e2).
-  **982 in code, committed 805e8a969** (prebuild RC=0, tsc RC=0): `lib/web4-items/page-snapshot.mjs` (one collector; the Cloudflare dry run is identical), `lib/hosting/server-pages.cjs`, `scripts/server-pages.mjs`,
-  nginx `pagesOf`, installer, power, serve, deletion; `npm run test:server-pages` 9 green. kub97's copy: 2 s, 21 MB. 01:46: RUN in a real nginx 1.24.0
-  (his «Да», sources built in the scratchpad and deleted): 17/17, on → off → on, negatives included. Next: the core build and the release only after his separate «yes» → the live proof on a server (a test subdomain on → off → on).
-- **After the push, no card:** /ru is noindex by the node's language setting (INDEXED_LANGUAGES = en + the default + NEXT_PUBLIC_INDEXED_LANGUAGES from APP-CONFIG languages.indexed);
-  opening it = that setting + a rebuild of kub97 only, ru/llms* stay 308. His choice, not urgent.
-- **✗ today:** I looked only in Chrome (Safari tore step 4); I asked «Делаю?» on his direct orders — his corrections are done, not asked; the node's hook refuses a foreground command ≥ 70 s.
-- **The checks, kept:** `logs/980-step5/{live-check,seam-look,live-scenes}.mjs`, `live-pictures.sh`; kub97's draft on port 3999.
-- **What it must look like:** stills `logs/980-step1/still/`, `logs/980-step3/still/`, `logs/980-step4/still/`; films `logs/980-step1/{routing,fork}.mp4`,
-  `logs/980-step3/plan.mp4`, `logs/980-step4/anatomy.mp4`; mocks `logs/980-step5/{map-chat,duet,last-who,last-start,last-made}-{1440,390}-ru.png`.
-- **A defect to fix (BACKLOG, the last entry):** the node cuts a task at 8000 letters in silence; until then send parts of ≤ 6000 bytes by hand.
-- **Put aside at his word:** «Качество» and «Скрипты» for another page (1876). Said to him honestly: ticks on an artifact's page are not in the product
-  (1868), Cloudflare's address is temporary (1879). Frames a second cannot be measured here (headless Chrome: 15 fps to one square).
-- **His way, proven five times today:** his words verbatim into the pre-step → captioned screens of the REAL scene → the film with my text beside it → next. He sends the
-  next screen while the last one is being drawn; a correction of his is done within minutes.
-- **The benches** (the scenes over the live page, nothing of kub97 changes): `logs/980-step1/bench.mjs routing|fork`, `logs/980-step3/bench.mjs`, `logs/980-step4/bench.mjs`,
-  `logs/980-step5/{bench,duet-mock,last-mock}.mjs`; `--stills`, `--video`, `--width 390 --clip`, `--lang en`, `--captions`, `--bundle`; `logs/980-step1/run-check.mjs <kind>` — a
-  scene running in a phone's viewport. After kub97's build the live page changes under them: the block ids fp203–fp212 may move.
-- **A change of the tool:** edit → raise the version → `build:tools-map`, `build:parts-map` LAST, their output read → `npm run check:words` (the word «block» is the core's) → the whole
-  prebuild → read RC=0 → only then the commit, in its own command (✗ three red runs today).
-- **A task's truth:** after a /login the running core says «работа началась» falsely and loses pasted tasks — look at the terminal until 981 is built.
-- **981 (Roma 1795, 1797: «подумай как это решить чтобы больше этих ошибок не было и в следующем обновлении ушло решение»)** — plan
-  `new-steps/981/981-main.md`; DONE in code (eff1cf9f5, cb6e19784), lives after the 1.3.44 core build (ask him first). Last proof: his next
-  /login gives one card, one press.
-- Open from earlier: his edits to the 15 voice texts (1749) → 17 covers → the voice variants in hero.json/hero.en.json.
-- His rules today: a short answer in one message, no message storm; a message with files stays, others vanish; texts — his idea, my words
-  (humanizer); a mock shows only REAL screens; «ready» only after I saw it live; ask before any core build. 1867: «Попробуй остаться в рамках моих
-  определений вместо того чтобы их оспаривать … лучше подумай что именно я имею в виду».
+**1.3.44 — HELD, and not only by his word** (1993, 02:10: «Обновление 1.3.44 выпустим чуть позже»). F1 of the plan: on a server a matter's run takes the chat's unit name and the root helper STOPS the chat. If he says «выпускай»: tell him this first; it may go right
+after 983-1. Ready: `RELEASE.json`, `logs/982-release-1344.sh` (`--check` was green on 5da19c93; its version checks and notes must follow the new commits). I had told him «чат и дело уже идут одновременно» — true on this computer only; corrected in 2009.
+Before a server press — the walled-bot gate (memory). After the release — tell tinhp «update now» (its 9 matters wait).
 
-**Waiting after the page (do not start before he says):**
-- **Fractera 1.3.44** — the core build here + the release: 284 commits 962–980 (the matter executor `lib/agent-kit/matter-run.cjs`
-  is NOT on origin/main = 1.3.43). Card b51b4af5 was DROPPED at his 1683 — ask again after the page. Before his server press: the
-  walled-bot gate (memory). Then tell tinhp «update now».
-- **tinhp** (his personal HQ element on a server, 9 Fractera matters paused) — answered by a file (1680): wait for 1.3.44.
-- **970 the router:** 970-2/3/4 released in custom **v0.3.306** (pinned 173aa8844), taken by kub97 (5ee828c), LIVE: `projects hand
-  … --kind hint` → Haiku, the ledger line with kind/by/tokens. Found: `claude -p --resume` reports the WHOLE conversation's cost and
-  modelUsage → fix 950c0833 (`ownOf`, `result.own`) waits for the core build. Not done: 970-5 stamps, 970-6 Pult page (a mock first),
-  970-7 the weekly review, 970-8 a build on Opus max / a low week asks. His Telegram phrase in «Рома 2»'s bot = the router's last plane.
-- **Backlog:** the Mini App's languages (his 1685) — recorded in `development-docs/BACKLOG.md`, not now.
+**982 — in code and proven here, waits for the release and a server:** a turned-off element shows its pages from nginx (805e8a969; 17/17 in a real nginx); the case matrix and the server's checks — `pre-steps/2026-12-17-982-off-element-static-pages.md`.
+The elements' return after a core build — fixed (afe0dbd25). The folder that grew during that build lies beside the core: `../web4-node-starter-kit-WEB4-ITEMS-made-during-build-1797472748685` (not opened; delete only on his word).
+
+**«Рома 2» (kub97) STAYS for now** (1997: «Удали немножко позже пока давай обсудим возможно нам ещё придётся сделать некоторые разработку здесь») — it is 983's bench. Deletion (1991) only on his new word, by his window `--check delete:kub97`; then memory
+`personal-hq-is-roma-2`. Its landing lives on projects.fractera.ai, led by the Fractera server (980 is done here; README of fractera-projects still links kub97 twice — their server changes it, told him in 1992). Its agent is off; `npm run task` turns it on.
+
+**Open, not now:** 981's proof — his next /login gives one card, one press (the code is live since the 01:55 build) · his edits to the 15 voice texts (1749) → 17 covers · 970-5…7 (970-8 is now part of 983) · 977/982 summaries after their live proofs · the Mini App's languages (BACKLOG).
+**The week's limit:** 86 % used at 02:29, reset 21 Dec 21:00 — told him in 2009; a running out is said, never hidden.
+
+**Clues of this night:** `npm run serve:start` from my session restarts the core and kills me — elements alone: `pm2 start ecosystem.config.cjs --only fractera-svc-…` · listing or reading `WEB4-ITEMS` is refused to me: an element's state comes from `npm run state`, its ports, its own report ·
+before a core build look for a living `next dev` of an element (`lsof -d cwd | grep WEB4-ITEMS`) · a Bash command cut by its timeout never reaches its last part — check `git show --stat` after a commit · a duration I did not measure is never said to him (I edited 2004 for that).
 
 **16 Dec 13:44 (1806, «ты второй телефончик … выдумал? Ай-ай-ай безобразие»):** my screen-2 mock drew an INVENTED Personal HQ (dark, tabs
 Вишенка/Анна/Семья) and a sentence about tabs that do not exist; «Данные примерные» does not cover a made-up interface. A mock shows only
