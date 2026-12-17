@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-17 ~10:45 UTC: 983-4…8 in code, the bench green, the card's look waits for his answer)
+## Letter to my next session (2026-12-17 10:20 UTC: 983-4…8 in code and committed, the bench green, the card's look decided — 983-9 is next)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment. Work at MAXIMUM thinking (Opus, max).
 **His words today:** 2014 «А что остается для этой задачи?» → 2017 «Продолжай, я переключу подписку» → 2021 (after /login) «Продолжай работу». The new account: the week 8 % at 09:35 (reset 23 Dec 22:00).
@@ -20,7 +20,9 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 word «разверни» (my pick, which he approved; a button later, with its own deploy screen in the Mini App). The card is closed. 983-7's look is DECIDED.
 
 **NOW — 983, the builder beside the chat.** The plan `new-steps/983/` (983-main + 983-1…9), the talk `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`. His shape (§1 of 983-main) is unchanged.
-- **Committed:** 983-1 `c52c8821e` · 983-2/3 `f478cc756` · 983-4 `64ae585da`, `ce120240a`, `09277eda6`, `7289fb737` · the workshop `cba389c` (983-5, the element's side). This turn's two commits — the core and the workshop — see `git log` (if missing: the files below are uncommitted).
+- **Committed:** 983-1 `c52c8821e` · 983-2/3 `f478cc756` · 983-4 `64ae585da`, `ce120240a`, `09277eda6`, `7289fb737` · **983-4…8 `0952851c8`** (the core's prebuild RC=0) · the workshop `cba389c` (983-5), **`bcea6fc`** (983-7/8: the card,
+  the snippet's word and warm colours, `told`, the copy's eyes; its whole prebuild RC=0). Nothing pushed: main moves only with a release (memory origin-is-fork-not-fractera); the workshop pushes with the release.
+  **NOT committed:** one line in `scripts/element-preview.mjs` — `ELEMENT_COPY: '1'` in `previewEnv` (a preview must not run a second clock nor take CONFIG's one listener); it rides in the next core commit after a prebuild.
 - **In code since 09:24** (core): `claude-folder.cjs` (ONE rule of Claude Code's conversation folder — measured: every sign but a Latin letter or a digit → «-», past 200 cut + a hash; it had `[:\\/]` in 7 places) · `matter-run.cjs`:
   remembered from the first word, a wrong guess settled once by the program's own refusal, `endStale` (a core killed -9 leaves its run's claude alive), `hear`/`unheard` (983-6), `onStart` (983-8), the build's port in its status ·
   `builder-act.mjs` `agentLike` (macOS names the native claude «2.1.351»), `take` sweeps first · `build-words.cjs` (983-6 hooks, relay name `build-words`) · `builder.cjs` `tell` (983-8: the element's own `builder -- told`) ·
@@ -31,7 +33,7 @@ word «разверни» (my pick, which he approved; a button later, with its 
   the copy's page 200 · leftovers swept · the chat median 110 ms (110 asks), a matter median 814 ms (28 runs), all ok · three claudes at once · the core killed -9 mid-build → at most ONE claude after its return, resumed, told of the cut.
   ✗ its stand-in chat looped 2700 times on «is the last message a tool result» — count the asks. The mock: `node logs/983/card-mock.mjs [url] [--kinds]`.
 - **NEXT ACTION:**
-  1. Both prebuilds green → the two commits (core: explicit paths; workshop: `git add` first). If a commit is missing after the reset — `logs/983/core-prebuild-9.log`, `logs/983/tpl-prebuild-2.log`, then commit.
+  1. The core's prebuild in the background (`npm run prebuild > logs/983/core-prebuild-10.log 2>&1; echo RC=$?`) with the preview line → commit it.
   2. 983-7 is decided (no button). Then 983-9 — skill `before-a-build`: this computer and a server, an element with and without the builder, a core restart mid-build; ONE line to him
      «Ухожу на сборку, 10–20 минут — можно?», wait for his yes; ONE core build (`node scripts/spawn-free.mjs scripts/serve.mjs rebuild`); the template release (skill `release-template`); kub97 takes it; the scene of §5 with him on
      his phone (two messages of a build); then 1.3.44 (`logs/982-release-1344.sh` brought up to the commits), the server, the summaries `completed-steps/983-*.md`.
