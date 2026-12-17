@@ -28,6 +28,7 @@ context): own executor and transcript yes, own model yes, no leak between matter
 **Next: the release 1.3.44** — `RELEASE.json` written, the script `logs/982-release-1344.sh` (`--check` first; its code guard lets pass quiet-build.cjs, update-cut.cjs and
 package.json: not compiled, proven by their test). HIS card «Выполнить» runs it — commit NOTHING to the core while the card waits or runs. It pushes Fractera first, then the fork → the servers' window only after ===RELEASE_DONE===; before his press the walled-bot gate (memory)
 → on a server the case matrix of `pre-steps/2026-12-17-982-off-element-static-pages.md` (cache.fractera.ai 503 → 200; a test subdomain on → off → on) → tell tinhp «update now».
+**The talk goes on: `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`** (2004 asked him whether the builder is what he means).
 981's last proof lives after this build too: his next /login gives one card, one press. Told him: 1984 (what works, what waits).
 
 **980, done — the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en): ALL his corrections are LIVE and proven; ONE thing stands — the push to
