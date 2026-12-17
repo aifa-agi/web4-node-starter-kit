@@ -44,7 +44,7 @@ function journal(root: string, rec: Record<string, unknown>) {
 }
 
 /** Отправить уведомление в главный чат. `who` — имя агента на языке человека (дверь берёт его из дерева ядра). */
-export async function sendNotice(root: string, n: { kind: NoticeKind; from: string; who: string; text: string }): Promise<{ ok: boolean; sent: number; detail: string }> {
+export async function sendNotice(root: string, n: { kind: NoticeKind; from: string; who: string; text: string; ownBot?: boolean }): Promise<{ ok: boolean; sent: number; detail: string }> {
   const text = n.text.trim()
   if (!text) return { ok: false, sent: 0, detail: "no text" }
   // 893-2 (Roma 2864): the words stay for the Pult's «Уведомления» until «Понятно» — kept before sending, a failed send included
@@ -85,7 +85,8 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
   }
   // 893-9 (Roma 2880, 2882): an element with its own bot hears its own event there too — the push comes from ITS bot, «Открыть» leads
   // into its own Mini App's window; the main chat and the Pult keep the duplicate, and «Понятно» in either closes it in both (one store)
-  const own = n.from !== "build" ? await toOwnBot(root, n.from, html, kept?.id ?? null, lang) : 0
+  // Telegram 2109: an element that already spoke in its own bot asks for no copy there (`ownBot: false`)
+  const own = n.from !== "build" && n.ownBot !== false ? await toOwnBot(root, n.from, html, kept?.id ?? null, lang) : 0
   // 947-2 (Roma 452): the repeats this signal replaced leave the chat once it is there
   if (sent && kept?.replaced?.length) await (noticeRetract as { retract: (r: string, items: unknown[]) => Promise<unknown> }).retract(root, kept.replaced).catch(() => null)
   journal(root, { from: n.from, kind: n.kind, ok: sent > 0, sent, ...(own ? { own } : {}), ...(why ? { detail: why.slice(0, 200) } : {}) })
