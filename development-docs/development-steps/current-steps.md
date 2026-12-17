@@ -22,7 +22,7 @@ the core and kills me — start elements alone (`pm2 start ecosystem.config.cjs 
 The dev server is stopped (kub97 1c73196, its agent closed). The fix is **afe0dbd25** (prebuild RC=0; a02e01d49 held only its note).
 **02:11: the release is POSTPONED by him** (1993: «Обновление 1.3.44 выпустим чуть позже»), its card 392644a7 dropped; on his word put it again: `npm run ask-person -- "…" --run
 "bash logs/982-release-1344.sh"` (`--check` was green on 5da19c93). **«Рома 2» (kub97) is to be deleted** (1991: «Рома 2 можешь удалять он больше не нужен так как разработка занимается
-реальный сервер Fractera»): his window d581a1f9 is shown, only his press deletes; the page lives on projects.fractera.ai; README of fractera-projects still has 2 links to kub97 (their
+реальный сервер Fractera»): NOT YET — 1997 «Удали немножко позже пока давай обсудим возможно нам ещё придётся сделать некоторые разработку здесь»: the window d581a1f9 is taken back, put it again only on his word; the page lives on projects.fractera.ai; README of fractera-projects still has 2 links to kub97 (their
 server changes them, told him). After the deletion: memory `personal-hq-is-roma-2` — ask where his project matters go. **1993, answered 1995** (do matters have their own agent, model,
 context): own executor and transcript yes, own model yes, no leak between matters; not a developer (code is the element's one agent), one run at a time per element, not on servers before 1.3.44.
 **Next: the release 1.3.44** — `RELEASE.json` written, the script `logs/982-release-1344.sh` (`--check` first; its code guard lets pass quiet-build.cjs, update-cut.cjs and
