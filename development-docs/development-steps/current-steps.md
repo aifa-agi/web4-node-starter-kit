@@ -19,6 +19,15 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **HIS DECISION on card `aa15b265` (10:14, in its window): «Превосходно»** — the cards as in `983-7-card-3.png` («ПРОЕКТ» blue, «СТРОЙКА» warm, the big word on top) and NO «🚀 Выложить» for now: a build is put live by the
 word «разверни» (my pick, which he approved; a button later, with its own deploy screen in the Mini App). The card is closed. 983-7's look is DECIDED.
 
+**17 Dec afternoon (after the core build of 10:36, `620653360`) — the scene was paused by his findings on kub97, all fixed:**
+- the matter screen light only (custom v0.3.308, guard `check-tg-light`) · the PDF for a printer: white paper, cover small beside the title, no site chrome/crumbs/badge (core `scripts/print.mjs`, live, no build; PDF_LOOK 2) ·
+  the artifact's fixed head (mock approved, card c9d7d1b5): cover beside the title, «Дело создано: <minute>», «Шагов: N», section numbers on every page, contents in 3 columns past five (v0.3.309, v0.3.310 — the row as an unlayered rule: `md:flex-row` lost to a later `.flex-col`) ·
+  tools artifact-markdown 1.2.1 / artifact-design 1.0.4 · his two theses kept in the deep memory (spatio-temporal planning, Telegram 2074, 2080).
+- **Waiting:** kub97 takes v0.3.310 by HIS press on its Mini App card «Готова версия v0.3.310» → `template -- taken custom kub97 v0.3.310` → deploy → live shots (computer, phone, PDF) to him.
+- **In code, not released:** the workshop — one nudge in the element's own bot (`noticeCore(…, { ownBot: false })`), the notice window's «В проект» button (bench `scratchpad/nb`, shot sent 2114);
+  the core (`app/api/node/notice` ownBot) — rides in the NEXT core build, before 1.3.44 (his 2109/2110). Core prebuild 16 RC=0, all core work committed and on workbench.
+- **Then:** the scene of §5 on kub97 (he writes a small build to @roma_2_840a_bot; I watch three claude and the card's two messages) — he asked to return to it (2107/2108).
+
 **NOW — 983, the builder beside the chat.** The plan `new-steps/983/` (983-main + 983-1…9), the talk `pre-steps/2026-12-17-983-parallel-matters-and-a-builder.md`. His shape (§1 of 983-main) is unchanged.
 - **Committed:** 983-1 `c52c8821e` · 983-2/3 `f478cc756` · 983-4 `64ae585da`, `ce120240a`, `09277eda6`, `7289fb737` · **983-4…8 `0952851c8`** (the core's prebuild RC=0) · the workshop `cba389c` (983-5), **`bcea6fc`** (983-7/8: the card,
   the snippet's word and warm colours, `told`, the copy's eyes; its whole prebuild RC=0). Nothing pushed: main moves only with a release (memory origin-is-fork-not-fractera); the workshop pushes with the release.
