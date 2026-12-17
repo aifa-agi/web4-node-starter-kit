@@ -33,7 +33,7 @@ His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentat
   Core fixes waiting for the 1.3.44 build: e0426f1d0 (the window dropped a GitHub key) and **c35b93bb8** (the GitHub door would commit the node's `telegramBots` of a
   passport into the repository). The running core still has the old door: kub97's passport holds an uncommitted `telegramBots` — BEFORE the push, kub97 runs
   `git update-index --skip-worktree OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json` (GET /api/architect/items/kub97/github → dirty 0), push, then `--no-skip-worktree`.
-  **NEXT, on person-done of card c4a4e8f4** (Telegram form, a fine-grained token for fractera-projects):
+  **NEXT, on person-done of card cb1e0a86** (Telegram form, a fine-grained token for fractera-projects):
   `POST /api/architect/items/kub97/github {"repo":"Fractera/fractera-projects","token":""}` → `node scripts/element-github-push.mjs kub97` (background) → look at the
   repository page (README, picture) → ONE Telegram message.
 - **After the push, no card:** /ru is noindex by the node's language setting (INDEXED_LANGUAGES = en + the default + NEXT_PUBLIC_INDEXED_LANGUAGES from APP-CONFIG languages.indexed);
