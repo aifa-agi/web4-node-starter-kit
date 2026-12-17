@@ -35,7 +35,7 @@ word «разверни» (my pick, which he approved; a button later, with its 
   the copy's page 200 · leftovers swept · the chat median 110 ms (110 asks), a matter median 814 ms (28 runs), all ok · three claudes at once · the core killed -9 mid-build → at most ONE claude after its return, resumed, told of the cut.
   ✗ its stand-in chat looped 2700 times on «is the last message a tool result» — count the asks. The mock: `node logs/983/card-mock.mjs [url] [--kinds]`.
 - **NEXT ACTION:**
-  1. Dry release green → ONE card with «Выполнить» (`--run "bash logs/983-release-template-and-core-build.sh"`): «Ухожу на сборку, 10–20 минут — можно?» — his press is his yes; never edit the script after the card (its sha256 is fixed).
+  1. DONE 10:36: his press ran card 0d057ec8 (`logs/run-0d057ec8.log` RC=0): custom v0.3.307 on GitHub, pinned `620653360`, workbench = HEAD, the core built (builtAt 10:34, commit 620653360). `offer custom kub97` sent 10:38 — its report wakes me.
   2. After the build (I come back by myself): `npm run serve:status`, the Pult's live proof (983-9 matrix), `npm run template -- offer custom kub97` (dry first) → its report → `taken` → deploy kub97 → the scene of §5 with him on
      his phone (two messages of a build); the law's sentence of 983-5 — its own card after the scene; then 1.3.44 (`logs/982-release-1344.sh` brought up to the commits), the server, the summaries `completed-steps/983-*.md`.
 - **Traps found:** the template's `eyes`, `rea`, `study`, `ledger` count folders up to the node — `eyes` is fixed for the copy, the others are not used by the builder · an element's PREVIEW server starts a second clock today (one line:
