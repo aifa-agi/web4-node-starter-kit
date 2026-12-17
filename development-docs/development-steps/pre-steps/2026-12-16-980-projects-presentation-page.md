@@ -436,3 +436,8 @@ alternative); an FAQ of three questions. The example «читай меня дл�
 
 **25. Pushed (2026-12-17 00:42 UTC).** fractera-projects holds the element's 18 commits (head 64ac820). The first key was dropped by the panel window (fixed e0426f1d0);
 the GitHub door would have committed the passport's `telegramBots` (fixed c35b93bb8); for this push kub97 hid the passport with skip-worktree after its history check.
+
+**26. The frame like design.fractera.ai (Telegram, 2026-12-17, verbatim):**
+
+> 1962, 00:44 (mid-turn, marked external — asked by card 570909ea): Посмотри пожалуйста как Repository Design оформлен есть небольшое отличие верхней части в дизайне представлены более красиво и там есть анимация для мотивации пользователя поставить звёздочку репозиторий
+> 1966, 00:46: Также посмотри сам сайт дизайна у него есть подвал у него есть вопросы ответы на вкладке шапки у него нет кнопки войти в личный кабинет. Это правильно пожалуйста адаптировать сайт проекта под похожий дизайн. Помню про то что нужно поставить куки файл

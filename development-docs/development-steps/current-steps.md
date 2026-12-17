@@ -37,6 +37,11 @@ His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentat
   runs; reported (1963/1964). The element's own key ends 24 Dec. Its Telegram-task commits now push there by the node's rule; until the 1.3.44 build the door may carry the
   passport's `telegramBots` (skip-worktree it before such a push). Telegram 1962 (mid-turn, marked external): the README's top like fractera-design (centred, the star
   gif public/video/git-star.gif) — asked him to confirm by a card; on his press: a task to kub97, push, look.
+- **00:50 17 Dec, Telegram 1966 (user turn):** «посмотри сам сайт дизайна … подвал … вопросы ответы … шапки у него нет кнопки войти … адаптировать сайт проекта под похожий дизайн. Помню про то что
+  нужно поставить куки файл». kub97 is «part of the project» (site settings from the shared CONFIG — never changed for one element), so it does it in its own code:
+  `logs/980-step7/task-design-shell.txt` (header without «Войти» and the element menus, three FAQ cards before the beach, legal links to fractera.ai, the cookie banner);
+  shots of both sites in `logs/980-step7/`. **NEXT on its report:** deploy → look at 1440/390 ru/en → push to the repository again (passport: skip-worktree) → report.
+  Card 570909ea (README top like design + star gif) still open — on «Готово» add it to the same push.
 - **After the push, no card:** /ru is noindex by the node's language setting (INDEXED_LANGUAGES = en + the default + NEXT_PUBLIC_INDEXED_LANGUAGES from APP-CONFIG languages.indexed);
   opening it = that setting + a rebuild of kub97 only, ru/llms* stay 308. His choice, not urgent.
 - **✗ today:** I looked only in Chrome (Safari tore step 4); I asked «Делаю?» on his direct orders — his corrections are done, not asked; the node's hook refuses a foreground command ≥ 70 s.
