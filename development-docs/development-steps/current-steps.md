@@ -14,7 +14,14 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). He changes the Claude account by /login — never comment.
 
-**NOW — 980, the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en): ALL his corrections are LIVE and proven; ONE thing stands — the push to
+**NOW (01:50 UTC, 17 Dec) — THE CORE BUILD for 982, on his «Да» (card 8a23f4f6, 01:47).** Order: `logs/982/build-wall.log` RC=0 → `node scripts/spawn-free.mjs
+scripts/serve.mjs rebuild` (detached). **When I come back:** `npm run serve:status`, a page of the core and of kub97 looked at, the key window (e0426f1d0) alive → tell him in
+one line → the release **1.3.44** (346+ commits since 1.3.43: 962–982): notes and its script like `logs/*-release.sh` of the last Fractera release, `--check`, then HIS card
+«Выполнить» — never released without it → Fractera first, then the fork → the servers' window only after ===RELEASE_DONE===; before his press the walled-bot gate (memory)
+→ on a server the case matrix of `pre-steps/2026-12-17-982-off-element-static-pages.md` (cache.fractera.ai 503 → 200; a test subdomain on → off → on) → tell tinhp «update now».
+981's last proof lives after this build too: his next /login gives one card, one press. Told him: 1984 (what works, what waits).
+
+**980, done — the landing of «Рома 2» (kub97, https://kub97.throughsongs.com/ru and /en): ALL his corrections are LIVE and proven; ONE thing stands — the push to
 Fractera/fractera-projects (his words 18:00, «ты закончил»: «https://github.com/Fractera/fractera-projects.git Залей сюда репозитории. Мы его отдаем в Fractera тебе спасибо ты закончил»).**
 His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentation-page.md` §19–23.
 - **Live (kub97 6d4f201, builtAt 18:00:25 = the deploy of 011c5a8 + 7949525 + a8001de + 6d4f201):** the search head (titles, descriptions, JSON-LD, outline, /llms*.txt English only,
