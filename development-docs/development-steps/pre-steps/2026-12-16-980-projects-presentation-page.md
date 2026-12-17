@@ -433,3 +433,6 @@ close to the end of the paragraph at 1440 without covering a letter.
 Read as: the OG picture of /ru and /en becomes a screenshot of the first screen with the voice card and two matter cards on the phone, the same picture in the README; the
 README and the repository's name compare with Claude Duet and call it a self-hosted alternative for automating matters with Claude Code («Self в Hosted навыках» = self-hosted
 alternative); an FAQ of three questions. The example «читай меня для дизайна» = Fractera/fractera-design's README; «оба репозитории» = fractera-design and fractera-projects.
+
+**25. Pushed (2026-12-17 00:42 UTC).** fractera-projects holds the element's 18 commits (head 64ac820). The first key was dropped by the panel window (fixed e0426f1d0);
+the GitHub door would have committed the passport's `telegramBots` (fixed c35b93bb8); for this push kub97 hid the passport with skip-worktree after its history check.
