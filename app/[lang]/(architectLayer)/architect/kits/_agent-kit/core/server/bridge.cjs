@@ -547,7 +547,7 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
 // Telegram channel: the face reads the bot. The queue, the slot and the record live in `lib/agent-kit/matter-run.cjs`.
 const matterRun = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'matter-run.cjs'))
 const runModel = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'run-model.cjs'))
-function matterLaunch(element, job) {
+function matterLaunch(element, job, { task = '' } = {}) {
   if (element === MAIN_AGENT) return { ok: false, reason: 'the main agent has no matters' }
   const cwd = serviceDir(element)
   if (!cwd) return { ok: false, reason: 'no-agent-dir' }
@@ -569,17 +569,19 @@ function matterLaunch(element, job) {
   const effort = EFFORTS.includes(job.effort) ? job.effort : (ownEffort ?? DEFAULT_EFFORT)
   const assembled = agentArgs({ service: element, element, mode: 'build', cwd, pass: 'main', viaChannel: false, chosen: job.model, effort, bin, args: [], matter: true })
   // 971-1: the run knows its own model and effort — the answer it keeps carries them (`lib/agent-kit/run-model.cjs`)
-  env = runModel().withRunModel(env, assembled.model, assembled.effortArg)
+  env = { ...runModel().withRunModel(env, assembled.model, assembled.effortArg), ...matterRun().RUN_ENV }
   // the matter's laws join the element's own prompt before the wall copies it into the element's folder
   let args
   try { args = matterRun().withLaws(assembled.args, job, path.join(process.cwd(), 'data', 'node', 'agent-prompts')) } catch (err) { return { ok: false, reason: `laws: ${err instanceof Error ? err.message : String(err)}` } }
   if (!walled) return { ok: true, bin, args, env, cwd }
-  // 811-5b: behind the wall the run is the element itself (fe-<id>) through the root helper — unproven on a server until one runs it
+  // 811-5b: behind the wall the run is the element itself (fe-<id>) through the root helper, in a unit of its OWN (983-1: under the chat's
+  // name it would have stopped the chat) and on a terminal like the chat; its task is a file on claude's stdin
+  if (!pty) return { ok: false, reason: 'pty-unavailable' }
   const key = require(path.join(process.cwd(), 'lib', 'element-key.cjs')).elementKeyOf(walled.id, process.env.DATA_SECRET ?? '')
   if (!key) return { ok: false, reason: 'no-key' }
   try {
-    const run = walledSession().walledLaunch({ root: process.cwd(), id: walled.id, key, args, env, port: Number(process.env.PORT) || 24680, node: process.execPath, mode: 'build' })
-    return { ok: true, bin: run.cmd, args: run.args, env: run.env, cwd }
+    const run = walledSession().walledLaunch({ root: process.cwd(), id: walled.id, key, args, env, port: Number(process.env.PORT) || 24680, node: process.execPath, mode: 'build', unit: 'matter', task })
+    return { ok: true, bin: run.cmd, args: run.args, env: run.env, cwd, terminal: true, stop: run.stop }
   } catch (err) { return { ok: false, reason: `walled: ${err instanceof Error ? err.message : String(err)}` } }
 }
 
@@ -590,7 +592,7 @@ function matterRunner() {
   matters = matterRun().createRunner({
     root: process.cwd(),
     launch: matterLaunch,
-    spawn: (cmd, args, opts) => require('node:child_process').spawn(cmd, args, opts),
+    spawn: (cmd, args, { terminal, ...opts }) => (terminal ? matterRun().terminalChild(pty, cmd, args, opts) : require('node:child_process').spawn(cmd, args, opts)),
     transcript: (element, job) => Boolean(resume.conversationFile(serviceDir(element), job.session, ownClaudeDir(element))),
     // 971-4: a cover's model by the weekly remainder of the account this element runs on — its own login or the node's (`limits.cjs`)
     limits: (element) => {

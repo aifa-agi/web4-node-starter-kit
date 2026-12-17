@@ -280,5 +280,61 @@ await t('970-1: the ledger writes `own` from the chat\'s previous record, skippi
   assert.deepEqual([kept[1].resume, kept[1].result.costUsd, kept[1].result.own], [true, 0.62, { costUsd: 0.12 }], 'the resumed run: 0.62 − 0.5, never the cover\'s nor another chat\'s')
 })
 
+// ── 983-1: behind the wall of a server ─────────────────────────────────────────────────────────────────────────────────────────
+/** A fake node-pty: one stream, `\r\n` at every line's end, its exit after the last data. */
+function fakePty() {
+  const runs = []
+  const spawn = (bin, args, opts) => {
+    const on = {}
+    const run = { bin, args, opts, killed: null, print: (s) => on.data(s), exit: (exitCode) => on.exit({ exitCode }) }
+    runs.push(run)
+    return { pid: 7000 + runs.length, onData: (f) => { on.data = f }, onExit: (f) => { on.exit = f }, kill: (sig) => { run.killed = sig } }
+  }
+  return { runs, spawn }
+}
+const RESULT = { type: 'result', subtype: 'success', is_error: false, num_turns: 4, total_cost_usd: 0.12, duration_ms: 51000, result: 'Спросил «уголки» — \u001b[31mкрасные\u001b[0m, 25 мм.' }
+
+await t('983-1 a run behind the wall speaks through a terminal: \\r\\n, a painted line and a chunk cut in half give the SAME record as pipes', () => {
+  const pipes = runner()
+  pipes.r.submit('dqtfc', call('k9matter', U1, 'clock', 'проверь'))
+  pipes.runs[0].say({ type: 'system', subtype: 'init', session_id: U1 }); pipes.runs[0].say(RESULT); pipes.runs[0].end(0)
+
+  const pty = fakePty()
+  const tasks = []
+  const wall = runner({
+    launch: (el, job, { task }) => { tasks.push(task); return { ok: true, bin: 'sudo', cwd: '/x', env: { TERM: 'dumb' }, args: ['helper', '--', 'claude'], terminal: true } },
+    spawn: (cmd, args, { terminal, ...opts }) => { assert.equal(terminal, true); return m.terminalChild(pty, cmd, args, opts) },
+  })
+  assert.equal(wall.r.submit('dqtfc', call('k9matter', U1, 'clock', 'проверь')).started, true)
+  assert.equal(pty.runs[0].opts.name, 'dumb')
+  assert.ok(tasks[0].startsWith('⟦node · matter-run · clock') && tasks[0].endsWith('\nпроверь'), 'the task goes to the launch — nothing writes it on a stdin that is not there')
+  const said = `\u001b[48;5;17m\u001b]0;claude\u0007${JSON.stringify({ type: 'system', subtype: 'init', session_id: U1 })}\u001b[K\r\n${JSON.stringify(RESULT)}\r\n\u001b[0m`
+  pty.runs[0].print(said.slice(0, 90)); pty.runs[0].print(said.slice(90)); pty.runs[0].exit(0)
+  const bare = ({ startedAt, endedAt, ...x }) => x
+  assert.deepEqual(bare(wall.ended[0]), bare(pipes.ended[0]))
+  assert.match(wall.ended[0].result.last, /^Спросил «уголки»/)
+  assert.deepEqual(wall.r.status('dqtfc').running, null)
+})
+
+await t('983-1 negative: the old reading loses a painted line; a run that failed behind the wall keeps its last words as the cause', () => {
+  assert.throws(() => JSON.parse(`\u001b[48;5;17m${JSON.stringify(RESULT)}\r`), 'JSON.parse alone refuses it')
+  const pty = fakePty()
+  const wall = runner({ launch: () => ({ ok: true, bin: 'sudo', cwd: '/x', env: {}, args: [], terminal: true }), spawn: (cmd, args, { terminal, ...opts }) => m.terminalChild(pty, cmd, args, opts) })
+  wall.r.submit('dqtfc', call('k9matter', U1, 'words'))
+  pty.runs[0].print('\u001b[31mNot logged in · Please run /login\u001b[0m\r\n'); pty.runs[0].exit(1)
+  assert.deepEqual([wall.ended[0].code, wall.ended[0].result, wall.ended[0].stderr], [1, null, 'Not logged in · Please run /login'])
+  assert.equal('noise' in wall.ended[0], false)
+})
+
+await t('983-1 the bridge gives a matter\'s run its own unit, its task and no background commands (the wall keeps that switch)', () => {
+  const bridge = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
+  const launch = bridge.slice(bridge.indexOf('function matterLaunch('), bridge.indexOf('let matters = null'))
+  assert.match(launch, /unit: 'matter', task \}/)
+  assert.match(launch, /\.\.\.matterRun\(\)\.RUN_ENV/)
+  assert.deepEqual(m.RUN_ENV, { CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: '1' })
+  const { KEEP_ENV } = createRequire(import.meta.url)(join(ROOT, 'lib', 'agent-kit', 'walled-session.cjs'))
+  for (const name of Object.keys(m.RUN_ENV)) assert.ok(KEEP_ENV.includes(name), `${name} does not cross the wall`)
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(`${passed} passed${process.exitCode ? ', FAILED' : ''}`)

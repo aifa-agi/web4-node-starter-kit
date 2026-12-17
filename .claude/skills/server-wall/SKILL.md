@@ -19,6 +19,7 @@ warning of `create-element` (the owner, 2026-11-27).
 | the core, native elements | the node's user (`fractera`) | pm2 |
 | every custom element, root included | `fe-<id>` (no login, no sudo, group `fractera-el`, home `/var/lib/fractera-el/<id>`) | the helper `/usr/local/sbin/fractera-element` (`unit-start`, the element shim under pm2) |
 | an element's agent (`claude`) | `fe-<id>` | helper `agent <id> --unit agent -- <claude …>`: `systemd-run --pty`, `ProtectProc=invisible`, UMask 0007 (`lib/agent-kit/walled-session.cjs` walledLaunch) |
+| an element's headless run — a matter, a build (983) | `fe-<id>` | the same helper verb in a unit of ITS OWN: `--unit matter`, `--unit build`; its task is a file opened on claude's stdin by `bash -c` (walledLaunch `unit`, `task`) |
 | an element's login shell | `fe-<id>` | helper `agent <id> --unit shell [CLAUDE_CONFIG_DIR=…] -- /bin/bash -l` (walledShell) |
 | a short command as the element | `fe-<id>` | helper `run <id> [KEY=VALUE …] -- <program>`: its folder, `env -i`, umask 007, waits |
 
@@ -73,6 +74,11 @@ LOGNAME, SHELL, NODE_OPTIONS.
 
 ## 5. Traps already paid for (newest first; add every new one here with its date and fix)
 
+- 2026-12-17 983-1 (caught in code before 1.3.44 shipped, not paid): a matter's headless run went through the helper's `agent` verb with the
+  chat's unit name, and that verb's first act is `systemctl stop <unit>` — on a server every matter would have STOPPED the chat, and a wake
+  of the chat the matter; the Mac, with no units, showed nothing. The same run gave its task on a pipe the verb does not read (`--pty`).
+  Fix: a unit per kind of run, the task a file on stdin, a real terminal for the stream. Rule: a new kind of run names its own unit, and
+  a person's words never stand in a command given to sudo — sudo writes its command lines into the system's journal.
 - 2026-11-28 870 (paid: fractera.ai's update, the owner waiting): the core build died on «reading dir data/services/lidt5/keys —
   Permission denied» — the store's private key folder (0700, fe-lidt5), which is right and stays closed. Turbopack evaluates `path`,
   `fs`, `fs/promises` and `child_process` calls and walks every element's data; the Mac, where all is readable, builds green.

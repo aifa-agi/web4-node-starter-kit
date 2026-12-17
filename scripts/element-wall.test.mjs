@@ -514,6 +514,35 @@ console.log('811-5b the walled launch — files copied, the skills server relaye
     assert.equal(tail[tail.indexOf('--append-system-prompt') + 1], `rule: node ${n}/lib/agent-kit/hook-relay.cjs github-push — then`)
     assert.equal(tail[tail.length - 1], 'first task')
   })
+  // 983-1 (found in code before any server ran it, 2026-12-17): a matter's run carried the chat's unit name, and the helper's first act is
+  // `systemctl stop <unit>` — the matter's start would have stopped the chat. The helper itself, dry, says which unit it stops.
+  const dryOf = (launch) => { const r = helperRun(launch.args.slice(2)); assert.equal(r.status, 0, r.out); return r.out }
+  const run = (unit, task = 'проверь, купил ли он "уголки" за $5') => walledLaunch({ root: n, id: 'shop', key: 'k', args: ['--model', 'opus'], env: {}, port: 24680, node: '/usr/bin/node', mode: 'build', unit, task, opts: { prefix: ['sudo', '-n'] } })
+  const unitIn = (launch) => /--unit=(\S+)/.exec(dryOf(launch))[1]
+  t('983-1: the chat, a matter and a build are three units — a start of one never stops another', () => {
+    // what the helper stops before a start is the unit it starts, by one variable — so the started name says the stopped one
+    assert.match(readFileSync(helper, 'utf8'), /if \[ "\$verb" = agent \]; then\n\s+unit="fractera-el-\$id-\$tag"\n\s+act systemctl stop "\$unit"/)
+    const chat = walledLaunch({ root: n, id: 'shop', key: 'k', args: [], env: {}, port: 24680, mode: 'build', opts: { prefix: ['sudo', '-n'] } })
+    assert.equal(unitIn(chat), 'fractera-el-shop-agent')
+    assert.equal(unitIn(run('matter')), 'fractera-el-shop-matter')
+    assert.equal(unitIn(run('build')), 'fractera-el-shop-build')
+  })
+  t('983-1 negative: the same run without its own unit — as before this step — takes the chat\'s name; a name outside the pattern throws', () => {
+    assert.equal(unitIn(run(null)), 'fractera-el-shop-agent')
+    assert.throws(() => run('../agent'), /unit's name/)
+  })
+  t('983-1: the task is a file on the program\'s stdin — whole, with the run\'s arguments after it; never in the command line', () => {
+    const long = `${'Слова человека «как есть», "$HOME" и `эхо`. '.repeat(900)}конец`
+    const L2 = run('matter', long)
+    assert.doesNotMatch(JSON.stringify(L2.args), /Слова человека/, 'sudo writes its command line into the system\'s journal')
+    assert.equal(L2.env.TERM, 'dumb')
+    const fake = join(n, 'claude-fake'); writeFileSync(fake, '#!/bin/bash\nprintf "%s|" "$@"; echo; cat\n', { mode: 0o755 })
+    const tailAt = L2.args.indexOf('--') + 1
+    const program = L2.args.slice(tailAt).map((a) => (a === '/usr/local/lib/fractera/bin/claude' ? fake : a))
+    const r = spawnSync(program[0], [...program.slice(1), '-p', '--output-format', 'stream-json'], { encoding: 'utf8' })
+    assert.equal(r.status, 0, r.stderr)
+    assert.equal(r.stdout, `--model|opus|-p|--output-format|stream-json|\n${long}`)
+  })
   t('a work session is the unit «work»; the login shell is the unit «shell» with its own Claude folder only', () => {
     assert.equal(walledLaunch({ root: n, id: 'shop', key: 'k', args: [], env: {}, port: 1, mode: 'work', opts: { prefix: ['sudo'] } }).unitTag, 'work')
     const sh = walledShell({ root: n, id: 'shop', home: '/h/claude', opts: { prefix: ['sudo'] } })
