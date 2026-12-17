@@ -2,15 +2,17 @@
 // 2004–2006); a build's place is made before it starts and swept before the slot is free; what the limit or the memory holds back waits and
 // nothing is lost. Fake children, a fake clock and a fake timer; no model, no network.
 import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
 import { EventEmitter } from 'node:events'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const m = createRequire(import.meta.url)(join(ROOT, 'lib', 'agent-kit', 'matter-run.cjs'))
+const req = createRequire(import.meta.url)
+const m = req(join(ROOT, 'lib', 'agent-kit', 'matter-run.cjs'))
 let passed = 0
 const t = async (name, fn) => { try { await fn(); passed++; console.log(`  ✓ ${name}`) } catch (e) { process.exitCode = 1; console.log(`  ✗ ${name}\n    ${e.message}`) } }
 const U1 = '11111111-1111-4111-8111-111111111111', U2 = '22222222-2222-4222-8222-222222222222', U3 = '33333333-3333-4333-8333-333333333333'
@@ -248,6 +250,57 @@ await t('the builder\'s laws: one build, its copy, the person\'s things from the
   for (const law of [/brief k9page/, /npm --prefix <the main folder> run/, /npm run builder -- merge/, /never `git add` them/, /\$FRACTERA_BUILD_PORT/, /Never:\*\* another build; a deploy/]) assert.match(text, law)
   assert.ok(!text.includes('{chat}') && !text.includes('секретное') && !text.includes('executor of ONE matter of'))
   assert.deepEqual(m.BUILD_ENV, { CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: '1', BASH_DEFAULT_TIMEOUT_MS: '600000', BASH_MAX_TIMEOUT_MS: '1800000' })
+})
+
+await t('behind the wall a build stands in its copy, in a unit of its own; its role, port and longer commands cross; a folder outside the element is refused', () => {
+  const root = join(tmp, 'wall')
+  mkdirSync(root, { recursive: true }); symlinkSync(join(ROOT, 'lib'), join(root, 'lib'))
+  const w = req(join(ROOT, 'lib', 'agent-kit', 'walled-session.cjs'))
+  const env = { ...m.BUILD_ENV, FRACTERA_RUN_ROLE: 'build', FRACTERA_BUILD_PORT: '25619', FRACTERA_PASS: 'main', DATA_SECRET: 'never' }
+  const go = (more) => w.walledLaunch({ root, id: 'dqtfc', key: 'k', args: ['--model', 'opus'], env, port: 24680, task: 'сделай кнопку', opts: { prefix: ['sudo', '-n'], helper: '/h' }, ...more })
+  const a = go({ unit: 'build', inside: '.builder' }).args
+  assert.deepEqual(a.slice(0, 8), ['-n', '/h', 'agent', 'dqtfc', '--unit', 'build', '--in', '.builder'])
+  for (const kv of ['FRACTERA_RUN_ROLE=build', 'FRACTERA_BUILD_PORT=25619', 'BASH_DEFAULT_TIMEOUT_MS=600000', 'BASH_MAX_TIMEOUT_MS=1800000', 'CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1']) assert.ok(a.includes(kv), kv)
+  assert.ok(!a.some((x) => /never|кнопку/.test(x)), 'negative: no secret of the node, no word of the person in a sudo command line')
+  assert.equal(readFileSync(join(root, 'data', 'services', 'dqtfc', 'session', 'task-build.txt'), 'utf8'), 'сделай кнопку')
+  assert.equal(go({ unit: 'matter' }).args.includes('--in'), false, 'a matter stands in the element\'s folder')
+  assert.throws(() => go({ unit: 'build', inside: '../other' }))
+})
+
+await t('the end of a build leaves no process in its copy; the end of a CHECK takes only the check\'s own — the builder and what it runs live on', async () => {
+  if (process.platform === 'win32') return
+  const b = req(join(ROOT, 'lib', 'agent-kit', 'builder.cjs'))
+  const dir = join(tmp, 'el'), copy = join(dir, '.builder')
+  mkdirSync(copy, { recursive: true })
+  symlinkSync(process.execPath, join(tmp, 'claude'))
+  const idle = 'setInterval(() => {}, 1000)'
+  const out = []
+  const start = (bin, code) => { const c = spawn(bin, ['-e', code], { cwd: copy, stdio: 'ignore' }); c.on('exit', () => out.push(c.pid)); return c }
+  const agent = start(join(tmp, 'claude'), `require('node:child_process').spawn(${JSON.stringify(process.execPath)}, ['-e', ${JSON.stringify(idle)}], { stdio: 'ignore' }); ${idle}`)
+  const check = start(process.execPath, idle)
+  const beside = spawn(process.execPath, ['-e', idle], { cwd: dir, stdio: 'ignore' })
+  await new Promise((r) => setTimeout(r, 700))
+  const one = await b.act(ROOT, dir, 'sweep', { check: true })
+  assert.deepEqual([one.ok, one.stopped.length, one.left], [true, 1, []])
+  await settle()
+  assert.deepEqual(out, [check.pid], 'only the check\'s process went')
+  const all = await b.act(ROOT, dir, 'sweep')
+  assert.deepEqual([all.stopped.length >= 2, all.left, all.stopped.includes('claude')], [true, [], true])
+  await settle()
+  assert.ok(out.includes(agent.pid))
+  assert.equal(beside.exitCode, null, 'negative: a process of the main folder is nobody\'s leftover')
+  beside.kill('SIGKILL')
+})
+
+await t('the bridge: a build stands in its copy with its own laws, place, sweep and checks; an element without the builder is refused in words; a landing pushes commits only', () => {
+  const bridge = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
+  const part = bridge.slice(bridge.indexOf('function runLaunch('), bridge.indexOf('// ── ПРОХОДЫ: ОЧЕРЕДЬ'))
+  for (const line of [/const cwd = build \? ctx\?\.copy : dir/, /laneRunner\('build', \{ prepare: buildPlace, after: buildSwept \}\)/, /builder\(\)\.knows\(serviceDir\(element\)\) \? buildRunner\(\)\.submit/, /'--no-commit'/, /onEnd: runFreed/, /FRACTERA_RUN_ROLE: build \? 'build' : 'matter'/]) assert.match(part, line)
+  assert.match(bridge, /FRACTERA_RUN_ROLE: 'chat'/)
+  const b = req(join(ROOT, 'lib', 'agent-kit', 'builder.cjs'))
+  const note = b.noteOf('/el', { copy: '/el/.builder', branch: 'build/k9page', conflict: ['a.ts'], left: ['x.png'] }, 25619)
+  assert.match(note, /\/el\/\.builder \(branch build\/k9page\)\. THE MAIN FOLDER: \/el — [^]*npm --prefix \/el run[^]*Your port: 25619\.\n[^]*a\.ts — resolve[^]*\n[^]*x\.png\.$/)
+  assert.equal(b.knows(join(tmp, 'el')), false)
 })
 
 rmSync(tmp, { recursive: true, force: true })

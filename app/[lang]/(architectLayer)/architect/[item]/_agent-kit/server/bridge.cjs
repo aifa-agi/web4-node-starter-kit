@@ -414,7 +414,8 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
   args = assembled.args
   const { model, effortArg } = assembled
   // 971-1: the session knows its own model and effort — every answer it keeps carries them (`lib/agent-kit/run-model.cjs`)
-  env = runModel().withRunModel(env, model, effortArg)
+  // 983-4: who this session is — beside it the element may have an executor and a builder (`runLaunch`)
+  env = { ...runModel().withRunModel(env, model, effortArg), FRACTERA_RUN_ROLE: 'chat' }
   // 620: смена модели командой сессии — тот же разговор на другой модели. 708: продолжение — записанный разговор этой службы
   // (`--resume <номер>`); записи нет (сессия старше 708) — прежний `--continue`. Новая сессия (не рабочая) получает свой номер.
   const known = continueLast && mode !== 'work' ? resume.resumable(process.cwd(), element, cwd, ownHome) : null
@@ -507,6 +508,7 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
     watchAccount(born)
   })
   child.onExit(() => {
+    runFreed() // 983-8: a run that waits for memory tries now
     // 818 (✗ 2026-11-20 23:34, the owner, Telegram 352: «пульт говорит что ты спишь … почему пульт врёт?»): a model switch or a clear stops
     // this session and starts the next one of the same service 1.5 s later; this process often exits after that. Its «running: false ·
     // medium» and «asleep» belong to it alone — never written over the session that already replaced it.
@@ -547,15 +549,20 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
 // Telegram channel: the face reads the bot. The queue, the slot and the record live in `lib/agent-kit/matter-run.cjs`.
 const matterRun = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'matter-run.cjs'))
 const runModel = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'run-model.cjs'))
-function matterLaunch(element, job, { task = '' } = {}) {
+const builder = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'builder.cjs'))
+// 983-4 (Roma, 2026-12-17, Telegram 2005: «минимум стройка + чат + 1 дело должны идти параллельно»): the same launch starts a BUILD — in the
+// element's copy of its code (`ctx`, made by `buildPlace`), with the builder's laws, its own unit, its port and its pass.
+function runLaunch(element, job, { task = '', ctx = null } = {}) {
   if (element === MAIN_AGENT) return { ok: false, reason: 'the main agent has no matters' }
-  const cwd = serviceDir(element)
-  if (!cwd) return { ok: false, reason: 'no-agent-dir' }
-  if (!modes.hasGroups(cwd)) return { ok: false, reason: 'not-a-template-element' }
+  const dir = serviceDir(element)
+  if (!dir) return { ok: false, reason: 'no-agent-dir' }
+  const build = job.lane === 'build'
+  const cwd = build ? ctx?.copy : dir
+  if (!cwd || !modes.hasGroups(cwd)) return { ok: false, reason: 'not-a-template-element' }
   const freeMb = availableMb()
   if (freeMb < perSessionMb()) return { ok: false, reason: 'memory', freeMb }
   let env = shellEnv(shellPath())
-  const walled = walledSession().walledAt(process.cwd(), cwd)
+  const walled = walledSession().walledAt(process.cwd(), dir)
   let ownHome = ownClaudeDir(element)
   if ((walled || ownAppOf(element)) && !ownHome && ownAccountRule().ensureOwnHome(process.cwd(), element).ok) ownHome = ownClaudeDir(element)
   if ((walled || ownAppOf(element)) && !ownHome) return { ok: false, reason: 'no-account' }
@@ -567,10 +574,11 @@ function matterLaunch(element, job, { task = '' } = {}) {
   if (!bin) return { ok: false, reason: 'no-claude' }
   const ownEffort = typeof modes.launchEffort === 'function' ? modes.launchEffort(cwd) : null
   const effort = EFFORTS.includes(job.effort) ? job.effort : (ownEffort ?? DEFAULT_EFFORT)
-  const assembled = agentArgs({ service: element, element, mode: 'build', cwd, pass: 'main', viaChannel: false, chosen: job.model, effort, bin, args: [], matter: true })
+  const assembled = agentArgs({ service: element, element, mode: 'build', cwd, pass: build ? job.pass : 'main', viaChannel: false, chosen: job.model, effort, bin, args: [], matter: true })
   // 971-1: the run knows its own model and effort — the answer it keeps carries them (`lib/agent-kit/run-model.cjs`)
-  env = { ...runModel().withRunModel(env, assembled.model, assembled.effortArg), ...matterRun().RUN_ENV }
-  // the matter's laws join the element's own prompt before the wall copies it into the element's folder
+  env = { ...runModel().withRunModel(env, assembled.model, assembled.effortArg), ...(build ? matterRun().BUILD_ENV : matterRun().RUN_ENV), FRACTERA_RUN_ROLE: build ? 'build' : 'matter',
+    ...(build ? { FRACTERA_BUILD_PORT: String(ctx.port), FRACTERA_PASS: job.pass } : {}) }
+  // the lane's laws join the element's own prompt before the wall copies it into the element's folder
   let args
   try { args = matterRun().withLaws(assembled.args, job, path.join(process.cwd(), 'data', 'node', 'agent-prompts')) } catch (err) { return { ok: false, reason: `laws: ${err instanceof Error ? err.message : String(err)}` } }
   if (!walled) return { ok: true, bin, args, env, cwd }
@@ -580,31 +588,83 @@ function matterLaunch(element, job, { task = '' } = {}) {
   const key = require(path.join(process.cwd(), 'lib', 'element-key.cjs')).elementKeyOf(walled.id, process.env.DATA_SECRET ?? '')
   if (!key) return { ok: false, reason: 'no-key' }
   try {
-    const run = walledSession().walledLaunch({ root: process.cwd(), id: walled.id, key, args, env, port: Number(process.env.PORT) || 24680, node: process.execPath, mode: 'build', unit: 'matter', task })
+    const run = walledSession().walledLaunch({ root: process.cwd(), id: walled.id, key, args, env, port: Number(process.env.PORT) || 24680, node: process.execPath, mode: 'build', unit: build ? 'build' : 'matter', inside: build ? builder().COPY : null, task })
     return { ok: true, bin: run.cmd, args: run.args, env: run.env, cwd, terminal: true, stop: run.stop }
   } catch (err) { return { ok: false, reason: `walled: ${err instanceof Error ? err.message : String(err)}` } }
 }
 
-let matters = null
-/** The node's runner of matters — one per process; a matter's transcript is looked for in the element's own Claude home. */
-function matterRunner() {
-  if (matters) return matters
-  matters = matterRun().createRunner({
+// 983-8: every runner of this process that may hold a run back for want of memory — any run's or chat's end lets them try. The kits' copies of
+// this file share one process and one memory: the list is the process's own.
+const runsWaiting = globalThis.__web4RunsWaiting ??= new Set()
+function runFreed() { setImmediate(() => { for (const freed of runsWaiting) try { freed() } catch (err) { console.error(`[agents] a waiting run: ${err instanceof Error ? err.message : err}`) } }) }
+/** A lane of the node's runs — one runner per process; a run's transcript is looked for in the element's own Claude home, by its folder. */
+function laneRunner(lane, hands = {}) {
+  const runner = matterRun().createRunner({
     root: process.cwd(),
-    launch: matterLaunch,
+    lane,
+    launch: runLaunch,
+    onEnd: runFreed,
     spawn: (cmd, args, { terminal, ...opts }) => (terminal ? matterRun().terminalChild(pty, cmd, args, opts) : require('node:child_process').spawn(cmd, args, opts)),
-    transcript: (element, job) => Boolean(resume.conversationFile(serviceDir(element), job.session, ownClaudeDir(element))),
+    transcript: (element, job) => Boolean(resume.conversationFile(lane === 'build' ? builder().copyOf(serviceDir(element) ?? '') : serviceDir(element), job.session, ownClaudeDir(element))),
     // 971-4: a cover's model by the weekly remainder of the account this element runs on — its own login or the node's (`limits.cjs`)
     limits: (element) => {
       try { return JSON.parse(readFileSync(path.join(process.cwd(), 'data', 'node', 'limits', `${ownClaudeDir(element) ? `own-${element}` : 'node'}.json`), 'utf8')) } catch { return null }
     },
+    ...hands,
   })
-  return matters
+  runsWaiting.add(runner.freed)
+  return runner
 }
+let matters = null
+const matterRunner = () => (matters ??= laneRunner('matter'))
 const matter = {
   submit: (element, body) => matterRunner().submit(element, body),
   status: (element) => matterRunner().status(element),
   restart: (element) => matterRunner().restart(element),
+}
+
+// ── THE BUILDER BESIDE THE CHAT (983) ─────────────────────────────────────────────────────────────────────────────────────────────────
+// One build per element, in a copy of its code inside its own folder (`builder-copy.mjs`); the node checks the copy and merges it
+// (`builder-check.cjs`) — nobody else writes the main folder's code. Its end, whatever it was, leaves no process in the copy.
+/** A free port for the server a build looks at its page with: the far end of the elements' ports, past the previews' first choices. */
+async function buildPort() {
+  const { blockPorts, isFree } = require(path.join(process.cwd(), 'lib', 'server-port.cjs'))
+  for (const port of blockPorts().reverse().slice(60)) if (await isFree(port)) return port
+  return null
+}
+async function buildPlace(element, job) {
+  const dir = serviceDir(element)
+  const port = await buildPort()
+  if (!port) return { ok: false, reason: 'no-port' }
+  const r = await builder().act(process.cwd(), dir, 'take', { build: job.chat, port })
+  return r.ok ? { ok: true, copy: r.copy, port, note: builder().noteOf(dir, r, port) } : r
+}
+async function buildSwept(element) {
+  const r = await builder().act(process.cwd(), serviceDir(element), 'sweep')
+  return { ...(r.stopped?.length ? { leftovers: r.stopped } : {}), ...(r.ok ? {} : { sweep: r.reason }) }
+}
+/** What a landing waits for: a deploy that reads the main folder, a preview being built or switched. One that waits for the person's word
+ *  is built already — it reads nothing. */
+function deployOf(element) {
+  if (require(path.join(process.cwd(), 'lib', 'deploy', 'deploy-lock.cjs')).isRunning()) return 'a deploy'
+  const p = require(path.join(process.cwd(), 'lib', 'deploy', 'preview-lock.cjs')).pendingPreview(process.cwd(), element)
+  return p && p.state !== 'ready' ? 'a preview' : null
+}
+let builds = null, checks = null
+const buildRunner = () => (builds ??= laneRunner('build', { prepare: buildPlace, after: buildSwept }))
+const buildChecks = () => (checks ??= require(path.join(process.cwd(), 'lib', 'agent-kit', 'builder-check.cjs')).createChecker({
+  root: process.cwd(), dirOf: serviceDir, deploying: deployOf,
+  // its commits go to the element's repository when it has one; its unsaved work stays
+  landed: (element) => require('node:child_process').execFile(process.execPath, [path.join(process.cwd(), 'scripts', 'element-github-push.mjs'), element, '--no-commit'], { env: builder().cleanEnv(), timeout: 180_000 },
+    (err, out, said) => console.log(`[builds] ${element}: ${String(out || said || err?.message || '').trim().split('\n').at(-1)}`)),
+}))
+const build = {
+  submit: (element, body) => (builder().knows(serviceDir(element)) ? buildRunner().submit(element, body) : { ok: false, reason: 'no-builder' }),
+  status: (element) => ({ ...buildRunner().status(element), check: buildChecks().status(element) }),
+  stop: async (element, chat = null) => { const r = buildRunner().stop(element, chat); if (r.stopped) await buildChecks().stop(element); return r },
+  /** The node's check and landing of the build that runs now — nobody names another one. */
+  merge: (element) => { const run = buildRunner().status(element).running; return run?.phase === 'running' ? buildChecks().merge(element, run.chat) : { ok: false, reason: 'no-build-runs' } },
+  restart: (element) => buildRunner().restart(element),
 }
 
 // ── ПРОХОДЫ: ОЧЕРЕДЬ ВМЕСТО УБИЙСТВА ЖИВОЙ СЕССИИ (590-5) ─────────────────────────────────────────────────────────────────────────
@@ -1949,4 +2009,4 @@ async function claudeLogin(service, { do: what, code } = {}) {
   return { ok: false, reason: 'bad-action' }
 }
 
-module.exports = { onConnection, spawnAgent, wake, matter, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, finishRule, shellPath, shellEnv, ptyLoadError: () => ptyLoadError, hasPty: () => pty !== null }
+module.exports = { onConnection, spawnAgent, wake, matter, build, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, finishRule, shellPath, shellEnv, ptyLoadError: () => ptyLoadError, hasPty: () => pty !== null }

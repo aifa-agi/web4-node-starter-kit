@@ -15,8 +15,8 @@ assert.deepEqual(withRunModel({ PATH: '/bin' }, 'sonnet', null), { PATH: '/bin',
 assert.equal(inherited.FRACTERA_RUN_MODEL, 'opus', 'the given environment is not changed')
 // a server: only the names of KEEP_ENV cross the wall into the element's own run
 for (const k of NAMES) assert.ok(KEEP_ENV.includes(k), `${k} crosses the wall`)
-// both launches of the bridge's master put them in: the face (spawnAgent) and a matter's run (matterLaunch)
+// both launches of the bridge's master put them in: the face (spawnAgent) and a matter's run (runLaunch)
 const bridge = readFileSync(new URL('../app/[lang]/(architectLayer)/architect/kits/_agent-kit/core/server/bridge.cjs', import.meta.url), 'utf8')
 const body = (name) => bridge.slice(bridge.indexOf(`function ${name}(`), bridge.indexOf('\n}\n', bridge.indexOf(`function ${name}(`)))
-for (const fn of ['spawnAgent', 'matterLaunch']) assert.match(body(fn), /runModel\(\)\.withRunModel\(env,/, `${fn} gives its session the model and effort`)
+for (const fn of ['spawnAgent', 'runLaunch']) assert.match(body(fn), /runModel\(\)\.withRunModel\(env,/, `${fn} gives its session the model and effort`)
 console.log('===RUN_MODEL_OK=== a session gets its own model and effort, the inherited ones never leak, both cross the wall, both launches set them')

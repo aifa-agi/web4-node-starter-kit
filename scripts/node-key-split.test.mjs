@@ -201,12 +201,16 @@ t('NEGATIVE CONTROL: the guard finds a door of the old kind and a door that lost
   assert.equal(guard('app/api/x/route.ts', 'function nodeKeyOk(given: string | null): boolean {').length, 1)
   assert.equal(guard('app/api/agents/done/route.ts', 'callerOf(req.headers)').length, 1)
 })
+const sharedReader = readFileSync(join(ROOT, 'lib', 'node', 'own-agent.ts'), 'utf8')
+const namesCaller = (src) => src.includes('callerOf(') || (src.includes('ownElementOf(req') && sharedReader.includes('callerOf(req.headers)') && sharedReader.includes('actsFor(caller, element)'))
 t('every door of the gate\'s list names its caller (the gate judges no key)', () => {
+  assert.equal(namesCaller('export async function POST(req) { return go(req) }'), false, 'negative: a door that asks nobody')
   const lost = []
   for (const p of ELEMENT_DOORS) {
     const files = routes(join(ROOT, 'app', p)).filter((f) => f === join('app', p, 'route.ts') || !ELEMENT_DOORS.some((q) => q !== p && q.startsWith(p + '/') && f.startsWith(join('app', q))))
     if (!files.length) lost.push(`${p}: no door`)
-    for (const f of files) if (!readFileSync(join(ROOT, f), 'utf8').includes('callerOf(')) lost.push(`${f}: opened by the gate, names no caller`)
+    // 983-4: two doors share one reader of the caller (`lib/node/own-agent.ts`) — it must name the caller itself
+    for (const f of files) if (!namesCaller(readFileSync(join(ROOT, f), 'utf8'))) lost.push(`${f}: opened by the gate, names no caller`)
   }
   assert.deepEqual(lost, [])
 })

@@ -1,6 +1,6 @@
 // @api an element starts the executor of its own matter
 import { NextRequest, NextResponse } from "next/server"
-import { actsFor, callerElement, callerOf, isNode, refusal } from "@/lib/node/caller"
+import { ownElementOf } from "@/lib/node/own-agent"
 
 // THE MATTER'S EXECUTOR (968-C1; Roma 1121, the law of CLAUDE.md §3: «a matter's work runs in that matter's own session»). POST
 // `{ service?, chat, session, text, why: clock|words|step, title?, model?, effort? }` with the element's own key (`X-Node-Key`) — the
@@ -17,21 +17,12 @@ type Matter = {
 }
 const runner = () => (globalThis as { __web4AgentMatter?: Matter }).__web4AgentMatter
 
-/** Whose executor: an element's key — itself; the node's key — the element it names. */
-function elementOf(req: NextRequest, named: unknown): { element: string } | { status: number; reason: string } {
-  const caller = callerOf(req.headers)
-  const element = isNode(caller) ? (typeof named === "string" ? named.trim() : "") : callerElement(caller) ?? ""
-  if (!caller || !actsFor(caller, element) || (named !== undefined && named !== element)) return refusal(caller, "only its own matters")
-  if (!/^[a-z][a-z0-9-]{0,39}$/.test(element)) return { status: 400, reason: "service must be an element id" }
-  return { element }
-}
-
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>
   try { body = (await req.json()) as Record<string, unknown> } catch {
     return NextResponse.json({ ok: false, reason: "invalid JSON" }, { status: 400, headers: HEADERS })
   }
-  const who = elementOf(req, body.service)
+  const who = ownElementOf(req, body.service, "only its own matters")
   if (!("element" in who)) return NextResponse.json({ ok: false, reason: who.reason }, { status: who.status, headers: HEADERS })
   const m = runner()
   if (!m) return NextResponse.json({ ok: false, reason: "agent kits are not mounted in this process" }, { status: 503, headers: HEADERS })
@@ -41,7 +32,7 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   const named = req.nextUrl.searchParams.get("service") ?? undefined
-  const who = elementOf(req, named)
+  const who = ownElementOf(req, named, "only its own matters")
   if (!("element" in who)) return NextResponse.json({ ok: false, reason: who.reason }, { status: who.status, headers: HEADERS })
   const m = runner()
   if (!m) return NextResponse.json({ ok: false, reason: "agent kits are not mounted in this process" }, { status: 503, headers: HEADERS })

@@ -40,7 +40,8 @@ try {
   const r = await fetch(`${core}/api/architect/items/${id}/github/push`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ commit: true }),
+    // 983-3: `--no-commit` — after a build's landing only commits go out; unsaved work of the main folder stays there
+    body: JSON.stringify({ commit: !process.argv.includes('--no-commit') }),
     signal: AbortSignal.timeout(180_000),
   })
   const d = await r.json().catch(() => null)

@@ -328,9 +328,9 @@ await t('983-1 negative: the old reading loses a painted line; a run that failed
 
 await t('983-1 the bridge gives a matter\'s run its own unit, its task and no background commands (the wall keeps that switch)', () => {
   const bridge = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
-  const launch = bridge.slice(bridge.indexOf('function matterLaunch('), bridge.indexOf('let matters = null'))
-  assert.match(launch, /unit: 'matter', task \}/)
-  assert.match(launch, /\.\.\.matterRun\(\)\.RUN_ENV/)
+  const launch = bridge.slice(bridge.indexOf('function runLaunch('), bridge.indexOf('function laneRunner('))
+  assert.match(launch, /unit: build \? 'build' : 'matter', inside: build \? builder\(\)\.COPY : null, task \}/)
+  assert.match(launch, /build \? matterRun\(\)\.BUILD_ENV : matterRun\(\)\.RUN_ENV/)
   assert.deepEqual(m.RUN_ENV, { CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: '1' })
   const { KEEP_ENV } = createRequire(import.meta.url)(join(ROOT, 'lib', 'agent-kit', 'walled-session.cjs'))
   for (const name of Object.keys(m.RUN_ENV)) assert.ok(KEEP_ENV.includes(name), `${name} does not cross the wall`)
