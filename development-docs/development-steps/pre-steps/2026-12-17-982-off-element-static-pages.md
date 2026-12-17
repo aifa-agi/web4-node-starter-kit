@@ -19,3 +19,17 @@ the warm new build (`--port`, 576-1), a closed site gives none (488-1). It stops
 
 **A gain for free:** during a core build the sites stay readable too. **Limits:** the snapshot is of the last deploy or the turning off; forms and sign-in do not work; needs
 a core release and a server update; an element already off gets its snapshot at its next install or after one turning on.
+
+## Done in code (805e8a969, his «Да» 01:26) and the case matrix before the build
+
+| Cell | Proof |
+|---|---|
+| this computer | `data/pages` is never made (phase test); the Cloudflare dry run of kub97 is identical before and after |
+| nginx: on → off → on, a core build, no copy, RSC, POST, a picture, a way out of the copy | 17/17 in a real nginx 1.24.0 (`NGINX_BIN`, 2026-12-17 01:46) |
+| the wall: a planted link, the rights after `walls` | tests; **after the update:** nginx's worker really reads `data/pages` on the server |
+| cuid, renamed, own domain | the folder is by id, the nginx row by host — one code path; **after the update:** one subdomain looked at |
+| closed site, deleted element | tests; nothing of them stays |
+| an element off before the update (cache on fractera.ai) | the installer warms it for its copy; **after the update:** cache.fractera.ai answers 200 instead of 503 |
+
+After the update, on a test subdomain: on → `npm run power -- <id> off` (prints PAGES_OK) → the main page 200 with `x-fractera-copy: pages`, sign-in 503 «Сайт временно
+выключен» → on → the living page.
