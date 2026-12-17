@@ -19,7 +19,7 @@ const entry = (json(paths.REGISTRY_FILE)?.services ?? []).find((s) => s.id === i
 if (!/^(copy|status|drop)$/.test(verb ?? '') || !entry) fail('npm run builder -- copy|status|drop <element id> [--build <id>] [--port <n>]')
 const dir = paths.entryDir(entry)
 if (!existsSync(join(dir, '.git'))) fail(`${id} has no folder with git here`)
-const running = json(join(ROOT, 'data', 'services', id, 'matters.json'))?.build?.running
+const running = json(join(ROOT, 'data', 'services', id, 'builds.json'))?.running
 if (verb !== 'status' && running) fail(`a build of ${id} is running («${running.title || running.chat}») — it holds the copy`)
 
 const port = Number(flag('port'))

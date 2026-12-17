@@ -61,6 +61,22 @@ await t('the good path: the builder\'s commit is the main folder\'s HEAD, its li
   assert.equal(m.take({ dir, build: 'k9next' }).fresh, true); assert.equal(get(copy, 'page.ts'), 'page\n')
 })
 
+await t('after the landing the same build goes on in its place («no, red»): its branch again, its unsaved files stay its own, a second landing; another build does not take its place', () => {
+  const { dir, copy } = built()
+  const one = g.land({ dir, build: 'k9build', tip: g.ready({ dir, build: 'k9build' }).tip })
+  refuses(() => g.ready({ dir, build: 'k9other' }), 'not-this-build'); assert.equal(sh(copy, 'branch', '--show-current').trim(), '', 'negative: a stranger\'s name gives no branch')
+  const idle = g.ready({ dir, build: 'k9build' }); assert.deepEqual([idle.files, idle.tip, idle.head], [0, one.commit, one.commit], 'nothing new — no file to check')
+  g.land({ dir, build: 'k9build', tip: idle.tip })
+  // the same run: a live colour of the person, then the builder's own font and a file
+  put(dir, D, J({ accent: 'blue', font: 'Inter' })); put(copy, D, J({ accent: 'green', font: 'Onest' })); put(copy, 'page.ts', 'red page\n'); sh(copy, 'add', 'page.ts'); sh(copy, 'commit', '-qm', 'red')
+  const r = g.ready({ dir, build: 'k9build' }); assert.equal(r.files, 2)
+  const l = g.land({ dir, build: 'k9build', tip: r.tip }); assert.equal(l.ok, true); assert.equal(get(dir, 'page.ts'), 'red page\n')
+  assert.deepEqual(JSON.parse(get(dir, D)), { accent: 'blue', font: 'Onest' }, 'the person\'s live colour and the builder\'s font'); assert.equal(JSON.parse(sh(dir, 'show', `HEAD:${D}`)).font, 'Onest')
+  // the next run of the same build: what it had not committed is still its own
+  put(copy, 'half.ts', 'half\n')
+  const t2 = m.take({ dir, build: 'k9build' }); assert.deepEqual([t2.fresh, get(copy, 'half.ts'), sh(copy, 'status', '--porcelain').trim()], [false, 'half\n', '?? half.ts']); assert.equal(sh(dir, 'branch', '--list', 'build/*').trim().replace(/^\+ /, ''), 'build/k9build')
+})
+
 await t('the build changed the look, the passport and a file the node keeps unsaved: its own keys land in git, everything live stays, the live file is never reset', () => {
   const { dir, copy } = built()
   put(copy, D, J({ accent: 'blue', font: 'Inter' })); put(copy, P, J({ id: 'el', development: 'a page' })); put(copy, 'tsconfig.json', '{"paths":1}\n'); sh(copy, 'commit', '-qam', 'more')
@@ -131,6 +147,14 @@ await t('the node\'s check: the whole prebuild, then `next build` without a seco
   const first = k.c.merge('el', 'k9build'); assert.equal(first.state, 'running'); assert.equal(k.c.merge('el', 'k9build').state, 'running'); assert.equal(k.c.merge('el', 'k9other').reason, 'another-merge'); assert.equal(k.c.busy('el'), true)
   const a = await k.done(); assert.equal(a.ok, true, JSON.stringify(a)); assert.deepEqual(k.calls(), [`${copy} run prebuild`, `${copy} run build --ignore-scripts`]); assert.equal(a.commit, sh(dir, 'rev-parse', 'HEAD').trim()); assert.deepEqual(k.landed, [['el', a.commit]])
   assert.equal(k.c.merge('nobody', 'k9build').reason, 'no-agent-dir')
+})
+
+await t('merge asked again after the landing (its command was cut by a time limit): «already», no check runs a second time, nothing is pushed twice', async () => {
+  const { dir, copy } = built(); const k = checker(dir)
+  k.c.merge('el', 'k9build'); const a = await k.done(); assert.equal(a.ok, true)
+  k.c.merge('el', 'k9build'); const b = await k.done(); assert.deepEqual([b.ok, b.already, b.commit], [true, true, a.commit]); assert.equal(k.calls().length, 2); assert.equal(k.landed.length, 1)
+  put(copy, 'page.ts', 'more\n'); sh(copy, 'add', 'page.ts'); sh(copy, 'commit', '-qm', 'more')
+  k.c.merge('el', 'k9build'); const c = await k.done(); assert.deepEqual([c.ok, c.already ?? null, k.calls().length, k.landed.length], [true, null, 4, 2], 'negative: new work is checked whole')
 })
 
 await t('red — the main folder is untouched and the builder gets the guard\'s own lines, not the log; a red prebuild starts no build', async () => {
