@@ -901,11 +901,11 @@
         "en": "Design artifact",
         "ru": "Артефакт дизайна"
       },
-      "version": "1.0.2",
+      "version": "1.0.3",
       "parts": [
         {
           "id": "tool-artifact-markdown",
-          "version": "1.1.0"
+          "version": "1.2.0"
         }
       ],
       "scope": "any",
@@ -953,7 +953,7 @@
         "en": "Markdown artifact",
         "ru": "Артефакт Markdown"
       },
-      "version": "1.1.0",
+      "version": "1.2.0",
       "parts": [],
       "scope": "any",
       "what": {
@@ -992,7 +992,7 @@
         "components/ui/typography",
         "lib/utils"
       ],
-      "bodyHash": "f19fb9628fa83779"
+      "bodyHash": "2c00028c75255092"
     },
     {
       "id": "tool-block-task",
