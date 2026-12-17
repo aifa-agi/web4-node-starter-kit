@@ -33,9 +33,9 @@ His words verbatim and my readings: `pre-steps/2026-12-16-980-projects-presentat
   Core fixes waiting for the 1.3.44 build: e0426f1d0 (the window dropped a GitHub key) and **c35b93bb8** (the GitHub door would commit the node's `telegramBots` of a
   passport into the repository). The running core still has the old door: kub97's passport holds an uncommitted `telegramBots` — BEFORE the push, kub97 runs
   `git update-index --skip-worktree OWN-SERVICE-PROPS/OWN-SERVICE-PROPS.json` (GET /api/architect/items/kub97/github → dirty 0), push, then `--no-skip-worktree`.
-  **NEXT, on person-done of card cb1e0a86** (Telegram form, a fine-grained token for fractera-projects):
-  `POST /api/architect/items/kub97/github {"repo":"Fractera/fractera-projects","token":""}` → `node scripts/element-github-push.mjs kub97` (background) → look at the
-  repository page (README, picture) → ONE Telegram message.
+  **00:41 17 Dec:** card cb1e0a86 done in the Telegram form (element's own key, GitHub: Fractera, ends 24 Dec), the repository connected (dry run ok); kub97 has
+  `logs/980-step6/task-push.txt` (history check for telegramBots → skip-worktree the passport → push → unskip). **NEXT on its report:** look at
+  github.com/Fractera/fractera-projects (files, README, picture, history head), then ONE Telegram message with the link.
 - **After the push, no card:** /ru is noindex by the node's language setting (INDEXED_LANGUAGES = en + the default + NEXT_PUBLIC_INDEXED_LANGUAGES from APP-CONFIG languages.indexed);
   opening it = that setting + a rebuild of kub97 only, ru/llms* stay 308. His choice, not urgent.
 - **✗ today:** I looked only in Chrome (Safari tore step 4); I asked «Делаю?» on his direct orders — his corrections are done, not asked; the node's hook refuses a foreground command ≥ 70 s.
