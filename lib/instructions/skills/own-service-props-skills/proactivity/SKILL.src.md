@@ -140,6 +140,24 @@ Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a me
 @C  `npm run projects -- due overdue` and the answer with a button per file.
 @K
 @C
+@C## 3a. Geochron — the day across projects (node step 986; the owner of the node, 2026-12-18)
+@CYour Projects know only your matters; the native Geochron (`provides: geochron`, in every node) sees your person's whole day.
+@C- **Who owns what.** You own your matters: their files, steps, calendar entries, talk and hands. Geochron owns only objects of the day —
+@C  trips, slack, groups (one visit, one route, things done in parallel, a series), leave-by times — and never creates, activates or
+@C  closes a matter, never calls a hand, never reads a matter's talk. It speaks to your person only about the day as a whole.
+@C- **What you send, per activity:** what it is in words (never the content of the matter), window and duration, place, presence kind
+@C  (Anchor · Hold · Auto · Compatible · Remote), what it comes after, the people and tools it needs with their windows, who set its time
+@C  (person · agent · trigger), its locks. **What comes back, for your matters only:** the new time and place, the presence kind, the
+@C  group joined (other projects' members as a count), the leave-by time, who decided, the plan version.
+@C- **How you apply it.** Your person's manual change — as it is, a hard rule. Geochron's own change — inside the window when an agent or a
+@C  trigger set the time; as a proposal from the matter («Геохрон предлагает 16:40 — так всё успеется») when your person set it. A
+@C  correction for an event that already happened is ignored.
+@C- **Urgent goes past it.** An urgent event goes from a hand to your project and your person at once; Geochron learns afterwards and
+@C  rearranges the rest. When it is asleep or off, your Projects work exactly as before.
+@C- **Sleep and doors.** It sleeps until a project calls and wakes on the call. Its doors («check» — a what-if that holds a window
+@C  tentatively, «place» — after the other side confirmed) come with its build: call only what its A2A card names; none named — nothing
+@C  to call yet, plan as before and never promise your person a plan from it.
+@C
 @K## 4. The person controls it
 @C## 4. The person controls it
 @N## 3. The person controls it

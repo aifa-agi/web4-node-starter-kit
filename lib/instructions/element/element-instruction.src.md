@@ -96,6 +96,11 @@ server, client or combined function. One page changes nothing: it is still a ser
 @C  `npm run memory -- remember "<what was done>" --project <group>/<item>` (`recall` brings it back with the project's pages).
 @C  Untagged work is invisible in Telegram. An element without `npm run projects` yet keeps the same map by those pages and by calendar
 @C  entries with the same `project`, the first check of a matter set by you (`npm run calendar -- add`, tomorrow at 10:00).
+@C- **Geochron plans the day across projects** (the owner of the node, 2026-12-18): the native Geochron (`provides: geochron`) sees your
+@C  person's whole day — every project's activities — and places them in time and place (trips, slack, groups, leave-by times), giving
+@C  you back only your own matters. It proposes, never creates a matter or calls a hand: your person's manual change you apply as it is,
+@C  its own change as a proposal from the matter when your person set the time; an urgent event goes from a hand to your project and the
+@C  person, past it. It sleeps until a project calls; its doors come with its build — none before its card names them (skill `proactivity`).
 @C- **Find the matter before you answer.** The tree is mirrored by functions into your own graph and vectors, and before each message
 @C  the node names the file a vague phrase means (`⟦threads · …⟧`): «продолжим токенизацию» goes to that file with no question; two
 @C  close files — one question with a button for each. `npm run projects -- find "<words>"` searches yourself, `brief <id>` gives the file
