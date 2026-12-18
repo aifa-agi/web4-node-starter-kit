@@ -124,3 +124,13 @@ Claude Code's own page (code.claude.com/docs/en/headless, read 2026-12-17) says 
 A matter's and a build's run are `claude -p`: on that day they would lose the boundary hook, the instruction and the skills with no error at all.
 What to do: when a release note names it, `runArgs` (`lib/agent-kit/matter-run.cjs`) says the opposite flag, and the run's `init` line is checked
 for its hooks. Until then nothing: 2.1.351 starts whole.
+
+## 🔶 Two silent stalls of an element's build, both found on Geochron's landing (2026-12-18)
+1. **A pass switch that never opens.** 17:47 s1f03 ran `npm run pass -- texts`: its main session closed and the texts pass never started
+   (`npm run where`: ✂️ closed mid-turn) — 30 minutes of nothing until the main agent looked; Roma waited. The switch must start the new
+   pass or say aloud that it did not (a `⟦node · not-started⟧` for the pass like the one for a task).
+2. **The boundary guard reads a relative path from the wrong place.** A script written into the element's data space
+   (`data/services/s1f03/geochron-landing/en/*.mjs`) joins `"../covers"`, `"../ma2"`, `"../maps-en"`, `"../snippets-en"` to ITS OWN folder;
+   the guard resolved them against the session's cwd (`WEB4-ITEMS/user/s1f03`) → «outside the element's folder: WEB4-ITEMS/user/covers»
+   — five false permission prompts in eight minutes (20:06–20:14), each a pause of the build. The guard should resolve `path.join(here, …)`
+   strings against the script's folder, or skip strings it cannot resolve for sure.
