@@ -35,6 +35,7 @@ core build STARTED detached** (`spawn-free … serve.mjs rebuild`). AFTER IT: `n
 строителя работает, передавай раунд 3 через projects build --chat 9296863226» and read that its `builder -- status` answers (not no-agent-kit) and
 its order runs; then deploy + live proof of round 3 as planned. (Auto mode refused to keep his Telegram «разрешения даю заранее» (2400) as a
 standing rule — a durable yes must come through the node's window: before he sleeps, ask ONE card «ночью можно на сборку без тебя?».)
+**03:55 after the build:** the door works by effect (kub97 03:51: «Строитель отвечает по-настоящему, и заказ раунда 3 у него уже в работе»). Screen three mock DONE: `mock/timeline.mjs` → `timeline.ru.html/json` (+ copies in kub97's folder), shots `mock/tl-*.png`, film `mock/timeline-film.mp4`, sent to Roma (2405–2408); SPEC «Round 4» appended. NEXT: kub97's round-3 report → deploy + live proof → then task Round 4 (quote 2399).
 **NEXT DESIGN — screen three (his 2399, 03:33, verbatim gist):** the screen I once put FIRST (kub97's old hero «У каждого дела своё время»: the
 time ruler with days, nights and moons, the white now line with its time pill, one track per matter: label + a pill with step dots, the active
 one bright; `mock/kub-time-1440.png`, `his-2217-timeline.jpg`) becomes the THIRD screen: «ничего из атрибутов первого экрана таких как бэйдж и
