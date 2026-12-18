@@ -178,12 +178,15 @@ await test('a turn names the conversation that really runs; a work session\'s tu
 })
 
 // ✗ 2026-12-10 16:09 (Roma 343): mount.cjs asked the kit for answerQuestion, entry.cjs never gave it — every press «Узел ещё не готов»
+// ✗ 2026-12-18 03:17 (kub97, round 3 of 985): the same hole for `build` (983-4 wired it in the bridge, never in the entry) — every element with
+// a builder refused its own code and its builder answered `no-agent-kit`; this test read only `typeof kit.X` and missed `kit?.build`: it
+// now reads EVERY member mount.cjs takes from a kit, plain or optional.
 await test('everything mount.cjs calls on a kit is exported by the kit\'s entry', () => {
   const mount = readFileSync(join(ROOT, 'lib', 'agent-kit', 'mount.cjs'), 'utf8')
   const entry = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'entry.cjs'), 'utf8')
   const out = entry.slice(entry.indexOf('module.exports')).match(/\w+/g)
-  const used = [...new Set([...mount.matchAll(/typeof (?:kit|main)\.(\w+)/g)].map((m) => m[1]))]
-  assert.ok(used.includes('answerQuestion') && used.length > 5)
+  const used = [...new Set([...mount.matchAll(/\b(?:kit|main)\??\.(\w+)/g)].map((m) => m[1]))]
+  assert.ok(used.includes('answerQuestion') && used.includes('build') && used.length > 5)
   assert.deepEqual(used.filter((n) => !out.includes(n)), [])
 })
 
