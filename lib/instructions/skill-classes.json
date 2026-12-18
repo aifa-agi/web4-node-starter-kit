@@ -110,6 +110,11 @@
    "element": "fractera-vs-anthropic",
    "note": "«почему не ChatGPT» спросят и у бота элемента; в инструкции элемента — один абзац"
   },
+  "geochron": {
+   "class": "shared",
+   "element": "proactivity",
+   "note": "986: the core's side of the projects and Geochron (who owns what, sleep and wake, what is built); the element's side is its skill proactivity (986 C6)"
+  },
   "handle-need": {
    "class": "node",
    "note": "лестница потребностей",

@@ -130,7 +130,8 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   `elementType` (`npm run card`). Neither is a rank: no element is required by the core's code, copied from by the core, or given a
   place by its id — an address, an order in a menu, a power state, a variant of the instruction.
 - Native elements come with the core at the first start and serve the core and the other elements: sign-in, database, object store,
-  vector store, embeddings (the node's vectors), LightRAG graph, Redis cache, deep memory, CONFIG, Stripe.
+  vector store, embeddings (the node's vectors), LightRAG graph, Redis cache, deep memory, CONFIG, Stripe, Geochron (the planner of the
+  person's day).
 - **A native born or bought on a node stands behind the wall with its own key** (the owner, 2026-12-05, card b863b53c «go»): registry
   `kind: user`, its own `ELEMENT_KEY`, no `DATA_SECRET`, no element admin role — trust goes by origin; only Fractera's preinstalled natives
   live in the node's body (`kind: core`).
@@ -154,14 +155,20 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   own space in every store — its tables, files, vectors, graph and memory — with its own key (`X-Element-Key`); the node's data key
   (`X-Data-Secret`) — the core and the native elements. The LightRAG graph runs one operation per call and never calls a language model;
   vectors are counted by the native element `embeddings` (MiniLM-L12, 384 numbers, on this computer, no key).
-- Native elements are on by default, except Stripe (until its keys) and the Redis cache (not every app needs it). Every store except
-  Redis has an area where backup can be ordered from its agent.
+- Native elements are on by default, except Stripe (until its keys), the Redis cache (not every app needs it) and Geochron, which sleeps
+  until a person works with projects or planning and wakes on a call. Every store except Redis has an area where backup can be ordered
+  from its agent.
 - The deep memory orchestrates all stores: it keeps images, video, sound, PDF, HTML, TXT, Markdown together with a comment — location,
   money, description, links to people — and builds dependencies between them. It answers both the person and you (`npm run remember`,
   `npm run remind`, skill `use-deep-memory`).
 - The deep memory is turned off by its passport: it is turned on for a task (`npm run power`) or by itself when more than 1 GB is free; it
   thinks with an OpenAI model when the node has a key with money on its account, otherwise with Claude by the subscription, and never
   while `embeddings` is down; it does not read links and video yet.
+- **Geochron and the projects** (the owner, 2026-12-18): a person's matters live in the projects of custom elements, each knowing only
+  its own; Geochron, a native of every node, sees the whole day — it places their activities in time and place (trips, slack, groups,
+  leave-by times) and gives each project back only its own. It proposes and never creates a matter, activates an event or calls a hand;
+  the person corrects by hand and the project applies it; an urgent event goes from a hand to its project and the person, past Geochron.
+  It sleeps until a person works with projects or planning and wakes on a call; its doors come with its build (skill `geochron`).
 - **Before you design how anything is kept or found** — storage, search, a mirror, a memory, in the core or for an element — which
   store of the node already does it (skill `use-deep-memory`, «Which store»; the owner, 2026-12-04: «…чуть-чуть не построил
   зеркало»): a second copy of a store's job is a defect.
@@ -549,7 +556,7 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   `ask-element`; a capability an element lacks — `handle-need` (a bare yes or no with no question in this session — `npm run needs`
   first); an element waits for a permission — `element-permission`; an element on or off — `element-power`; how a product or SDK works — `study-for-element`; a
   skill the person heard of — `adopt-suggested-skill`; a clock and reminders — `core-schedule`; a core build and who comes back — `core-build-return`; page sections, colours, fonts, menus of an element — `design-and-settings-of-elements`;
-  an administration panel, a dashboard or a settings tab of the core — `interface-design` (vendored; the core's primitives and tokens win); routing a need — `route-to-element`; a new element — `create-element`; people near the architect, a family or a team — `integrator`; channels, voices and trends — `content-factory`; agents for the person themselves — `own-agents`; a research of an outside product — `research`; why Fractera and not a platform — `fractera-vs-anthropic`; a node launched on a VPS and its domain there — `dedicated-server`; the wall between elements on a server, what crosses it and its traps — `server-wall` (kept up on every new wall defect); weighing a build, a release or a server update before it starts — `before-a-build`; a person stuck in someone else's interface — `help-in-browser`
+  an administration panel, a dashboard or a settings tab of the core — `interface-design` (vendored; the core's primitives and tokens win); routing a need — `route-to-element`; a new element — `create-element`; planning a person's day, the projects and Geochron — `geochron`; people near the architect, a family or a team — `integrator`; channels, voices and trends — `content-factory`; agents for the person themselves — `own-agents`; a research of an outside product — `research`; why Fractera and not a platform — `fractera-vs-anthropic`; a node launched on a VPS and its domain there — `dedicated-server`; the wall between elements on a server, what crosses it and its traps — `server-wall` (kept up on every new wall defect); weighing a build, a release or a server update before it starts — `before-a-build`; a person stuck in someone else's interface — `help-in-browser`
   (their Chrome on this computer); a task with the person's hands and yours together (a password, a sign-in, a final «publish») —
   `act-with-the-person`; a request against a provider's rules, a warning or a ban — `provider-rules`; a session confirmed as ultracode — `ultracode-session`; a template release and its rollout to the elements — `release-template` (the elements' sealed
   instruction comes from `npm run instruction:element`).

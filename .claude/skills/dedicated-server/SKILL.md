@@ -1,6 +1,6 @@
 ---
 name: dedicated-server
-description: "Build process for the person, work process for you. A Fractera node is LAUNCHED on an Ubuntu VPS of the person's own — a fresh node from their fork that lives there around the clock, by its IP and then on its domain with a certificate for every name; the person's computer changes nothing and can launch one server after another. Load it when the person wants something to work while the computer is off, asks about a VPS, a dedicated server, «запустить сервер», «переехать на сервер», a server's IP and password, the page «Активация выделенного сервера», the records to write at a registrar for the server, certificates, sign-in on a server's domain, or when `npm run server` prints a marked line you must explain."
+description: "Build process for the person, work process for you. A Fractera node is LAUNCHED on the person's own Ubuntu VPS — a fresh node from their fork, by its IP, then on its domain with certificates; one server after another. Load it when the person wants something to work while the computer is off, asks about a VPS, a dedicated server, «запустить сервер», «переехать на сервер», a server's IP and password, the page «Активация выделенного сервера», a registrar's records, certificates, sign-in on a server's domain, or when `npm run server` prints a marked line you must explain."
 ---
 
 # A node launched on a dedicated server (steps 737, 738)
