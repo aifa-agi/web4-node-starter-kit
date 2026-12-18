@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session (2026-12-18 15:45 UTC: the landing LIVE round after round; Geochron works Round 6 + G; Round 7 approved and specced; Round 8 «Откуда берутся артефакты» — MY MOCK FRAMES NEXT (his 2595 waits); 987-0 «Сегодня» — card 89d154e8 waits his press; the CONFIG indicator — his 2nd ask, mine to switch)
+## Letter to my next session (2026-12-18 20:58 UTC: THE LANDING IS DONE — Geochron /ru and /en live with R7, L, M, R8 and the English version, the final message sent 20:57 (Telegram 2666–2671); Roma OFFLINE since 19:28 (his phone died) — the next wake is his word; open: his look → push `publish`, the iPhone glass-corner check, card 89d154e8, the 986 final run)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma, the owner). MAXIMUM thinking. Voice typos: «Морея» = Marey, «уинкенса» = Wickens, «геохром» = Геохрон, «кран» = экран, «свадьбы» = свайпа, «Dab» = Дела. **THE LAW OF THIS TALK (2255):** in a design talk I start nothing unless his words name the act; a numbered say-back, then his «Да». **🔴 After every reset (his 2375):** re-read Claire first — `data/services/s1f03/reports/claire-report-ru.md`, `claire-friday-ru.md`, `claire-mrt-ru.md`, `claire-routes.json`, the 25 events in `data/main-agent/proactivity-brief/mock/engine.mjs`, `phone-scenes-ru.md`.
 
