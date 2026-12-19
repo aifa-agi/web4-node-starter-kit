@@ -6,6 +6,7 @@ import noticeRetract from "@/lib/node/notice-retract.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import tgMenu from "@/lib/node/tg-menu.cjs"
 import follow from "@/lib/agent-kit/reminder-follow.cjs"
+import noticeDone from "@/lib/node/notice-done.cjs"
 
 // УВЕДОМЛЕНИЕ В ГЛАВНЫЙ ЧАТ — ДОГОВОРЁННЫЙ API ВСЕХ ЭЛЕМЕНТОВ (узел, шаг 636-8).
 // 🎯 Владелец 2026-11-03: «события крон должны приходить не затрагивая искусственный интеллект независимо от происходящих процессов оно
@@ -117,7 +118,11 @@ async function toOwnBot(root: string, from: string, html: string, id: string | n
     const t = (tgMenu as { elementTarget: (r: string, id: string) => { url: string } | null; isNative: (id: string, r: string) => boolean })
     if (id && !t.isNative(from, root)) { const target = t.elementTarget(root, from); if (target) url = `${target.url}?open=notice:${id}` }
   } catch { /* no Mini App — the message alone */ }
-  const markup = url ? { reply_markup: { inline_keyboard: [[{ text: lang === "ru" ? "📲 Открыть" : "📲 Open", web_app: { url } }]] } } : {}
+  // 989-6 (Roma's storyboard: one button «✅ Выполнено»): a reminder's button is the core's one-tap page of this element, signed by its bot
+  const ownLang = card ? f.langOf(root, from) : lang
+  const doneUrl = card && id ? (noticeDone as { doneUrl: (r: string, el: string, id: string, l: string) => string | null }).doneUrl(root, from, id, ownLang) : null
+  const markup = doneUrl ? { reply_markup: { inline_keyboard: [[{ text: ownLang === "en" ? "✅ Done" : "✅ Выполнено", web_app: { url: doneUrl } }]] } }
+    : url ? { reply_markup: { inline_keyboard: [[{ text: lang === "ru" ? "📲 Открыть" : "📲 Open", web_app: { url } }]] } } : {}
   let n = 0
   for (const chat of b.chats) {
     try {

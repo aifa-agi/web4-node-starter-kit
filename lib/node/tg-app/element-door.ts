@@ -18,6 +18,7 @@ import { transcribeVoice } from "@/lib/node/person-ask-files"
 import asks from "@/lib/node/person-asks.cjs"
 import cardCancel from "@/lib/node/card-cancel.cjs"
 import nodeLine from "@/lib/agent-kit/node-line.cjs"
+import noticeDone from "@/lib/node/notice-done.cjs"
 
 type Lang = "en" | "ru"
 type Out = { ok: true; status?: never; [k: string]: unknown } | { ok: false; reason: string; status: number }
@@ -30,6 +31,8 @@ export const elementIdOk = (id: string | null): id is string => typeof id === "s
  *  898-5: `view=claude` — the sign-in to Claude alone, for ANY element with a bot (its alarm line's button, its own `/tg`'s link). */
 export function elementHtml(id: string, lang: Lang, view: string | null = null): string | null {
   if (view === "claude") return asksTg.bot(process.cwd(), id) ? elementPage.signinHtml(lang, id) : null
+  // 989-6: «✅ Выполнено» of a reminder in the element's own chat — one tap, the page marks it and closes itself
+  if (view === "done") return asksTg.bot(process.cwd(), id) ? elementPage.doneHtml(lang, id) : null
   return elementAppOf(id, lang) ? elementPage.html(lang, id) : null
 }
 
@@ -43,6 +46,13 @@ export async function elementAction(root: string, id: string, lang: Lang, body: 
   }
   // 898-5: the sign-in to Claude — any element with a bot, custom too (the page `view=claude`); a native's Mini App calls it the same way
   if (body?.action === "claude-login") return claudeLoginAction(root, id, body.do, body.code, { from: "element" })
+  // 989-6 (Roma 2942, 2947): «✅ Выполнено» on a reminder in ANY element's own chat — the page `view=done`, its link signed by this bot
+  if (body?.action === "notice-done") {
+    const done = noticeDone as { done: (r: string, el: string, id: string, s: unknown, o: { token: string; lang: string }) => Promise<{ ok: boolean; late?: number; at?: string; reason?: string; status?: number }> }
+    const r = await done.done(root, id, typeof body.id === "string" ? body.id : "", (body as { sig?: unknown }).sig, { token: bot.token, lang })
+    console.log(`[node/tg-app] ${id} reminder ${String(body.id ?? "")} done → ${r.ok ? `ok, ${r.late} min late` : r.reason}`)
+    return r.ok ? { ok: true, late: r.late ?? 0, at: r.at ?? "" } : { ok: false, reason: r.reason ?? "refused", status: r.status ?? 400 }
+  }
   const app = elementAppOf(id, lang)
   if (!app) return { ok: false, reason: "not-native", status: 404 }
   // 927-3: the keys it declares ride the state; «Ввести» (`key`) — its own key card and a one-time address of the core's form
