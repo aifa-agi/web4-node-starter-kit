@@ -148,3 +148,18 @@ outside world is a native element; its paid provider is paid by its caller with 
 mailbox by OAuth, so a letter comes from their address, or a sending service); the secretary's send buttons wired to it; its passport
 `network` field; the core registry entry `kind: core` and `services:install`.
 What it costs: a native template release, a new repository, a core build and a server update — one step of its own, planned with Roma.
+
+## 🔶 «🔊 Озвучить» under every answer of the secretary — a native element «Озвучивание» (Roma, Telegram 3004, 2026-12-19 21:19; later, after 989)
+
+His words: «во время вождения Клэр могла нажать кнопку озвучивание и последнее сообщение которое пришло ему от секретаря было бы
+зачитано с помощью запроса к Eleven Labs элемент который мы создадим и который возможно тоже приедет нативно будет уметь выбирать голоса и
+возвращать их в такие чаты … если есть у нас у пользователей или нет для озвучивания то нужно нарисовать кнопку и при помощи искусственного
+интеллекта организовать создание сначала апи а потом взаимодействие элементов поэтому апи … по возможности сразу же рисовать всегда во всех
+ответах от секретаря кнопку проговорить или озвучить? Или это лучше потом сделать». My answer (3005): later — the button only when an
+element can speak; recorded here so I remind him when 989 closes. Earlier words of his on ElevenLabs: `new-steps/951/951-roma-words.md` (gadgets).
+What works: nothing — no element on this node voices text (`npm run find`, 19 Dec).
+What is missing: a native element «Озвучивание» (heavy shared tool → native, law §3; ElevenLabs paid by its caller with its own key, the
+window «on behalf of»), its door (text + voice → audio), the voices to choose; the button drawn by the core's code on every element
+reply (like 989-1's voice line, no model) only while that element answers — a `web_app` or `url` button, never a callback (the Telegram
+plugin drops foreign presses, 989 facts); then ONE line in the element instruction. Without the element: no button, never a button to nowhere.
+What it costs: a native element (new repository, its release), a core build, a template release; one step of its own, planned with Roma.
