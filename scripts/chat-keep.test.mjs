@@ -89,6 +89,33 @@ await t('T-A4a the person\'s photo and words, the question and the summary — n
   assert.ok(cs.every((c) => arg(c, '--chat') === 'abcdefghijkl01'), 'the turn wrote one file: its chat')
 })
 
+await t('989-3 who spoke: a reply opening with its voice keeps it as --sender and loses the line; none → the session\'s default; the person never', () => {
+  const f = LOG('v1'); reset()
+  // the reply hook saw a working session last (989-2's file): its voices are Личный Штаб and Секретарь
+  mkdirSync(join(NODE, 'data', 'node', 'progress'), { recursive: true })
+  writeFileSync(join(NODE, 'data', 'node', 'progress', 'voice-shop.json'), JSON.stringify({ kind: 'hq', line: '🗂 Личный Штаб', mode: 'work', at: Date.now() }))
+  tg(f, 600, 'Во сколько забрать детей?')
+  reply(f, 201, '*🗂 Секретарь*\nВ 15:30 у ворот школы. Напомнить?')
+  reply(f, 202, 'Записал в дело.')
+  run(f)
+  const cs = calls()
+  assert.equal(cs.length, 3)
+  assert.equal(cs[0].args.includes('--sender'), false, 'the person\'s words carry no sender')
+  assert.equal(arg(cs[1], '--sender'), 'secretary')
+  assert.equal(arg(cs[1], '--text'), 'В 15:30 у ворот школы. Напомнить?', 'the voice line leaves the stored words')
+  assert.equal(arg(cs[2], '--sender'), 'hq', 'no voice line → the working session\'s default')
+  // NEGATIVE control: a build session may not speak as the Secretary — the sender is the Builder, and the foreign line goes as the reply
+  // hook replaces it in Telegram (989-1 withVoice): the store keeps what the person read
+  writeFileSync(join(NODE, 'data', 'node', 'progress', 'voice-shop.json'), JSON.stringify({ kind: 'builder', mode: 'build', at: Date.now() }))
+  const g = LOG('v2'); reset()
+  tg(g, 610, 'как дела?')
+  reply(g, 211, '🗂 Секретарь\nпривет')
+  run(g)
+  assert.equal(arg(calls()[1], '--sender'), 'builder')
+  assert.equal(arg(calls()[1], '--text'), 'привет')
+  rmSync(join(NODE, 'data', 'node', 'progress', 'voice-shop.json'), { force: true })
+})
+
 await t('T-A4a negative control: a writer without the rule keeps «Ищу…» too — the test above would catch it', () => {
   const f = LOG('a2'); reset()
   tg(f, 510, 'привет'); reply(f, 111, 'Ищу…'); reply(f, 112, 'Готово.')
