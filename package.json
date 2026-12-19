@@ -91,6 +91,7 @@
     "test:admitted-channel": "node scripts/admitted-channel.test.mjs",
     "test:journal-since": "node scripts/journal-since.test.mjs",
     "test:turn-keep": "node scripts/turn-keep.test.mjs",
+    "test:voices": "node --test lib/agent-kit/voice.test.mjs lib/agent-kit/draft-voice.test.mjs",
     "test:chat-keep": "node scripts/chat-keep.test.mjs",
     "test:notice-chat": "node scripts/notice-chat.test.mjs",
     "check:skill-classes": "node scripts/check-skill-classes.mjs",

@@ -177,12 +177,17 @@ function waitGuardHook() {
  * 615-2: ход работы в Telegram (`lib/agent-kit/progress.cjs`) — фоновые хуки (`async`): каждое действие — строка черновика в чате бота,
  * ответ `reply` закрывает черновик. Агента не задерживают.
  */
-function progressHooks(element) {
+function progressHooks(element, mode = 'build') {
   const file = path.join(process.cwd(), 'lib', 'agent-kit', 'progress.cjs')
   if (!existsSync(file)) return null
-  const run = { type: 'command', command: process.execPath, args: [file.replace(/\\/g, '/'), process.cwd().replace(/\\/g, '/'), element], async: true, timeout: 30 }
+  // 989-2 (Roma 2966: «✨ Секретарь смотрит на день…» — «это надо сделать»): the session's kind rides as the third argument — the draft's
+  // voice; a working process (`work`) gets the draft alone: no UserPromptSubmit, its replies are never cleaned by 639.
+  const kind = ['build', 'work', 'messenger'].includes(mode) ? mode : 'build'
+  const run = { type: 'command', command: process.execPath, args: [file.replace(/\\/g, '/'), process.cwd().replace(/\\/g, '/'), element, kind], async: true, timeout: 30 }
+  const pre = { PreToolUse: [{ matcher: '*', hooks: [run] }], PostToolUse: [{ matcher: 'mcp__plugin_telegram_telegram__reply', hooks: [run] }], Stop: [{ hooks: [run] }] }
+  if (kind === 'work') return pre
   // 639: UserPromptSubmit и Stop — границы хода: в ходе остаётся последний ответ в Telegram, ранние исчезают через 30 с (`progress.cjs`).
-  return { PreToolUse: [{ matcher: '*', hooks: [run] }], PostToolUse: [{ matcher: 'mcp__plugin_telegram_telegram__reply', hooks: [run] }], UserPromptSubmit: [{ hooks: [run] }], Stop: [{ hooks: [run] }] }
+  return { ...pre, UserPromptSubmit: [{ hooks: [run] }] }
 }
 
 // ── 666: УСИЛИЯ СЕССИИ И ULTRACODE ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -244,10 +249,10 @@ function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = fa
   const memHooks = !matter && typeof modes.memoryHooks === 'function' ? modes.memoryHooks(element, mode) : null
   // 615-1 (✗ 2026-10-30 13:22: `find .` из корня ядра — 2 минуты молчания в Telegram): главному агенту — сторож медленного поиска.
   const guard = element === MAIN_AGENT ? guardHook() : null
-  // 615-2: ход работы в Telegram (владелец: «буквально потри слова на каждое событие с временем»). 615-3: всем сессиям, кроме рабочего
-  // процесса, — куда писать (свой бот, чат главного агента для элемента, которого он ведёт, или никуда), хук решает при событии: запись
-  // «включил главный агент» появляется уже после рождения сессии.
-  const progress = mode !== 'work' && !matter ? progressHooks(element) : null
+  // 615-2: ход работы в Telegram (владелец: «буквально потри слова на каждое событие с временем»). 615-3: куда писать (свой бот, чат
+  // главного агента для элемента, которого он ведёт, или никуда), хук решает при событии: запись «включил главный агент» появляется уже
+  // после рождения сессии. 989-2: и рабочему процессу — один черновик с голосом, без чистки 639; прогону дела — нет (его разговор — чат дела).
+  const progress = !matter ? progressHooks(element, mode) : null
   // 946-1 (✗ fractera.ai 2026-12-10: ten minutes deaf in one foreground wait): every session with a Telegram channel, the main agent and
   // every element (behind a wall the relay carries it, name `guard-wait`)
   const waitGuard = viaChannel ? waitGuardHook() : null
