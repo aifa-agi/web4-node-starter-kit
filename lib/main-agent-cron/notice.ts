@@ -49,7 +49,8 @@ function journal(root: string, rec: Record<string, unknown>) {
 /** 989-9: one matter of a reminder — its file, calendar entry, step, title and path in the element's Mini App (checked at the door). */
 export type OwnFile = { thread: string; entry: string; step: string | null; title: string; href: string }
 /** 989-9: «deliver my own-chat copy for me» — the element's own words (no links) and its matters. */
-export type Own = { text: string; files: OwnFile[] }
+// 989-14: `ask` — the secretary's question about these matters: it waits like a reminder, with no «Срок прошёл»
+export type Own = { text: string; files: OwnFile[]; ask?: boolean }
 
 type OwnKit = {
   stripClock: (text: string) => string
@@ -64,7 +65,7 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
   if (!text) return { ok: false, sent: 0, detail: "no text" }
   // 893-2 (Roma 2864): the words stay for the Pult's «Уведомления» until «Понятно» — kept before sending, a failed send included
   let kept: { id: string; replaced?: unknown[] } | null = null
-  try { kept = notices.add(root, { kind: n.kind, from: n.from, who: n.who, text, files: n.own?.files ?? null }) as { id: string; replaced?: unknown[] } | null } catch { /* the carousel is not a condition of sending */ }
+  try { kept = notices.add(root, { kind: n.kind, from: n.from, who: n.who, text, files: n.own?.files ?? null, ask: n.own?.ask === true }) as { id: string; replaced?: unknown[] } | null } catch { /* the carousel is not a condition of sending */ }
   let token = ""
   let chats: string[] = []
   try { token = (readFileSync(join(tgDir(root), ".env"), "utf8").match(/^TELEGRAM_BOT_TOKEN=(.+)$/m)?.[1] ?? "").trim() } catch { /* бот не подключён */ }
@@ -104,7 +105,7 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
   // 989-9: an element that asks the core to deliver its own copy (`own`) gets it — the core is the ONE sender in its chat (G1, G3)
   const kit = noticeOwn as OwnKit
   const ownText = n.own?.text ? kit.stripClock(n.own.text) || text : text
-  const own = n.from !== "build" && (n.own || n.ownBot !== false) ? await toOwnBot(root, n.from, html, kept?.id ?? null, lang, n.kind, ownText, n.own?.files ?? []) : 0
+  const own = n.from !== "build" && (n.own || n.ownBot !== false) ? await toOwnBot(root, n.from, html, kept?.id ?? null, lang, n.kind, ownText, n.own?.files ?? [], n.own?.ask === true) : 0
   // 947-2 (Roma 452): the repeats this signal replaced leave the chat once it is there
   if (sent && kept?.replaced?.length) await (noticeRetract as { retract: (r: string, items: unknown[]) => Promise<unknown> }).retract(root, kept.replaced).catch(() => null)
   journal(root, { from: n.from, kind: n.kind, ok: sent > 0, sent, ...(own ? { own } : {}), ...(why ? { detail: why.slice(0, 200) } : {}) })
@@ -122,14 +123,15 @@ type Follow = {
  *  989-5 (Roma 2942, 2947): a reminder there is his storyboard's card — the bold «⏰ HH:MM · <first line>», its words, the live
  *  «❗️ Срок прошёл …» — and its body is kept, so the progress hook brings it down the talk (`lib/agent-kit/reminder-follow.cjs`).
  *  989-9: a reminder of matters — a row per file, «✅ Выполнено» (signed with the file's index) and «💬 <title>» into that file. */
-async function toOwnBot(root: string, from: string, html: string, id: string | null, lang: string, kind: NoticeKind, text: string, files: OwnFile[]): Promise<number> {
+async function toOwnBot(root: string, from: string, html: string, id: string | null, lang: string, kind: NoticeKind, text: string, files: OwnFile[], ask = false): Promise<number> {
   const b = (asksTg as { bot: (r: string, s: string) => { token: string; chats: string[] } | null }).bot(root, from)
   if (!b) return 0
   const f = follow as Follow
   const at = Date.now()
   const hhmm = kind === "reminder" ? f.hhmmAt(root, from, at) : ""
   const card = kind === "reminder" ? f.cardHtml(text, hhmm) : null
-  const shown = card ? `${card}\n\n${f.overdueHtml(at, hhmm, f.langOf(root, from))}` : html
+  // 989-14: a question of the secretary (`ask`) has no minute that passed — the card alone
+  const shown = card ? (ask ? card : `${card}\n\n${f.overdueHtml(at, hhmm, f.langOf(root, from))}`) : html
   let url: string | null = null
   let origin: string | null = null
   const kit = noticeOwn as OwnKit
