@@ -18,19 +18,38 @@ Telegram facts (primary sources, read 19 Dec): a bot shows no sender name over i
 of the text; `date_time` entity format `r` is rendered as a link and updated live by the client (Bot API 9.5); bold works, text colour
 does not exist; `deleteMessage` works for the bot's own messages younger than 48 h; `disable_notification` sends silently.
 
+**Approved:** Roma, Telegram 2968, 2026-12-19 17:23 UTC: «Да,в работу».
+
+**Facts found while unfolding (19 Dec, 17:3x), they shape the substeps:**
+- Claude Code 2.1.353 supports `updatedInput` in a PreToolUse hook («Modified tool input (PreToolUse only)», its own help text) — the
+  voice line can be added by code to the `reply` of the Telegram channel, the model is not asked.
+- **The official Telegram plugin 0.0.7 swallows every button press except its own `perm:allow|deny|more`** (server.ts:738: any other
+  `callback_data` → `answerCallbackQuery()` and return), and while an element's session runs ONLY the plugin reads its bot (the node's
+  `idleTick` yields, telegram.cjs:620). So «Выполнено» can never be a callback button: it is a **web_app button** (private chats only) —
+  one tap opens a tiny page of the element's Mini App that marks the reminder done and closes itself. Send, edit and delete calls from
+  the node are not exclusive: the node moves and edits the cards while the plugin reads.
+- The thinking draft (615-2, `progress.cjs`, `sendMessageDraft`) is given today only to build sessions (`mode !== 'work' && !matter`,
+  bridge.cjs): the secretary — the HQ's working process — has none. 989-2 adds the draft alone to work and matter sessions, without the
+  turn cleaning of 639.
+- The hooks of every element session are assembled by the master bridge `app/[lang]/(architectLayer)/architect/kits/_agent-kit/core/server/bridge.cjs`
+  (copied into the sections by `agent-kit:update`) from the functions of `lib/agent-kit/modes.cjs`.
+
 ## Substeps (each: code → its proof → one commit → a line in current-steps.md)
 
-| # | What | Proof |
+| # | Substep (its file) | One observable result |
 |---|---|---|
-| 1 | **One dictionary of voices** (core, shipped to every element by the agent kit): 🗂 Личный Штаб · 🗂 Секретарь (the HQ's agent, chosen by the task: time, the day and people → Секретарь, everything else → Личный Штаб) · 🛠 Строитель (the element's build process) · 📁 <matter> (a matter's own session) · ⏰ Напоминание (a clock, no model) · ⚙️ Узел (the node's service lines). Russian and English. | unit test of the dictionary |
-| 2 | **Every message of an element's bot starts with its voice** as a bold first line. A hook on the Telegram reply tool adds it by the session's kind (build / working / matter) when the agent did not write it; the HQ agent picks Секретарь or Личный Штаб itself by the task (one line of its skill). | a test of the hook: present / missing / wrong voice |
-| 3 | **The chat store keeps the sender**: `metadata.sender` of every UIMessage, written through `lib/chat/store.mjs` (the only door); the Mini App chat shows the same label. | store test + the Mini App screenshot |
-| 4 | **The thinking line speaks with the voice**: «✨ Секретарь смотрит на день…», «✨ Строитель собирает…» — the existing progress line gets the sender's name and the sparkle; it vanishes when the answer comes, as today. | screenshot in «Рома 2»'s bot |
-| 5 | **A reminder of an element comes into that element's own chat** when its person talks there (the notice door targets the element's bot); an element without a bot keeps the main chat. The header is the voice line ⏰. | live reminder in «Рома 2»'s bot |
-| 6 | **The open reminder follows the talk**: one record per reminder; after every second agent reply in that chat the old copy is deleted and a new one is sent at the bottom, silently, with the bold «❗️ Срок прошёл <date r>»; the store keeps ONE message whose Telegram copy changes; the button carries the reminder's id. Order: the reminder is last, an agent's own card goes right above it (my pick, his word pending). | the bench below |
-| 7 | **«Выполнено» without a model**: the clock entry is marked done in the element's calendar, the card is edited to «✅ Выполнено в HH:MM · на N минут позже», the button goes, the agent gets one line about it (the secretary's replan waits for Geochron's «check» door, secretary TZ §12). | the bench below |
-| 8 | **Release**: the agent kit to every element, the custom template release, the core build (only after his explicit yes), then the servers. | builtAt, tags, an element's bot on a server |
-| 9 | **The landing tells the truth**: the secretary block draws the voice as the message's bold first line, not a group-style name; the film re-rendered; SPEC §2.9 updated for Geochron. | the stills |
+| 1 | `989-1.md` — voices: the dictionary + a PreToolUse hook on the channel's `reply` | every message of an element's bot starts with its bold voice line («🛠 Строитель», «🗂 Секретарь»…) |
+| 2 | `989-2.md` — the thinking draft with the voice, also for work and matter sessions | «✨ Секретарь смотрит на день…» appears while the HQ agent works and vanishes with its answer |
+| 3 | `989-3.md` — the chat store keeps the sender (template) | the store's message carries `metadata.sender`; the Mini App chat shows the same label |
+| 4 | `989-4.md` — an element's reminder comes into its own chat | kub97's reminder arrives in kub97's bot with «⏰ Напоминание», not in the main chat |
+| 5 | `989-5.md` — the open reminder follows the talk | after every second agent reply the old copy is gone and one new copy sits at the bottom, silent, with the live «❗️ Срок прошёл …» |
+| 6 | `989-6.md` — «Выполнено» by a web_app button, no model | one tap: the card becomes «✅ Выполнено в HH:MM · на N минут позже», the clock entry is done, no model turn |
+| 7 | `989-7.md` — release | the core build (after his yes), the agent kit in every section, the custom template release, the servers |
+| 8 | `989-8.md` — the landing tells the truth | the secretary block draws the voice as a bold first line and the real «Выполнено»; the film re-rendered |
+
+Order: 1 → 2 → 4 → 5 → 6 (the core and the agent kit, one core build at the end of 6 — memory «ask before a core build») · 3 and the
+Mini App page of 6 ride ONE custom template release (7) · 8 last. Address: the core's main (`lib/agent-kit/`, the master kit,
+`lib/main-agent-cron/notice.ts`); the custom template's workshop clone (`data/workshop/…`) for 3 and 6.
 
 ## The bench (two planes, with a negative control)
 
