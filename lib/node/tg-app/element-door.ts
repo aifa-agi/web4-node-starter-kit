@@ -48,12 +48,13 @@ export async function elementAction(root: string, id: string, lang: Lang, body: 
   if (body?.action === "claude-login") return claudeLoginAction(root, id, body.do, body.code, { from: "element" })
   // 989-6 (Roma 2942, 2947): «✅ Выполнено» on a reminder in ANY element's own chat — the page `view=done`, its link signed by this bot
   if (body?.action === "notice-done") {
-    const done = noticeDone as { done: (r: string, el: string, id: string, s: unknown, o: { token: string; lang: string; f: number | null }) => Promise<{ ok: boolean; late?: number; at?: string; reason?: string; status?: number }> }
+    const done = noticeDone as { done: (r: string, el: string, id: string, s: unknown, o: { token: string; lang: string; f: number | null }) => Promise<{ ok: boolean; late?: number; at?: string; why?: string; reason?: string; status?: number }> }
     // 989-9: a reminder of several matters — the row's file index `f`, signed in its link
     const fRaw = String((body as { f?: unknown }).f ?? "")
     const r = await done.done(root, id, typeof body.id === "string" ? body.id : "", (body as { sig?: unknown }).sig, { token: bot.token, lang, f: /^[0-7]$/.test(fRaw) ? Number(fRaw) : null })
-    console.log(`[node/tg-app] ${id} reminder ${String(body.id ?? "")} done → ${r.ok ? `ok, ${r.late} min late` : r.reason}`)
-    return r.ok ? { ok: true, late: r.late ?? 0, at: r.at ?? "" } : { ok: false, reason: r.reason ?? "refused", status: r.status ?? 400 }
+    console.log(`[node/tg-app] ${id} reminder ${String(body.id ?? "")} done → ${r.ok ? (r.why ? `settled already: ${r.why}` : `ok, ${r.late} min late`) : r.reason}`)
+    // 989-12: `why` — the matter had it already (done, closed, gone …): the page says that, never a plain «Готово»
+    return r.ok ? { ok: true, late: r.late ?? 0, at: r.at ?? "", why: r.why ?? null } : { ok: false, reason: r.reason ?? "refused", status: r.status ?? 400 }
   }
   const app = elementAppOf(id, lang)
   if (!app) return { ok: false, reason: "not-native", status: 404 }
