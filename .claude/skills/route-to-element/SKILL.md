@@ -17,6 +17,8 @@ changes without its agent knowing.
 
 ## How
 
+0. A matter of the person — anything of their projects or life with an outcome or a term — is not routed by field: it goes to
+   «Личный Штаб» with `npm run hq` (CLAUDE.md §4, node step 974; skill `proactivity` §3). The steps below are for the node's jobs.
 1. `npm run find -- <the job in plain English words>` — the registry's candidates, at most five, each with its role and how to reach
    its agent (`npm run contacts -- <id>` — one element again). Never list the whole node: it grows.
 2. Pick the element whose role covers the job — each candidate says why it matched (670-4): **does it now — skill X** (route the job

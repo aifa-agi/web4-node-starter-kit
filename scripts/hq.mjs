@@ -54,7 +54,7 @@ async function main() {
   }
   const r = await hq.resolve(root)
   if (!cmd) {
-    if (r.ok) { say('HQ', JSON.stringify({ id: r.id, name: r.name, bot: r.bot, link: r.link, by: r.by })); return }
+    if (r.ok) { say('HQ', JSON.stringify({ id: r.id, name: r.name, bot: r.bot, link: r.link, by: r.by, map: r.map })); return }
     const [m, t] = why(r); say(m, t); return
   }
   if (cmd === 'find') {

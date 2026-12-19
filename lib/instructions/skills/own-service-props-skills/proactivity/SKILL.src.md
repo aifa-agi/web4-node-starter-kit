@@ -40,11 +40,13 @@ days). You decide whether it truly moves them now:
 Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a message to anyone but the person.
 
 @K## 3. The active layer lives in an element (node step 912-5)
-@K**The bridge — the answer, then one offer** (node step 910-12; the owner, 2026-12-05, Telegram 3826: «заканчивать такой диалог вопросом
-@Kхочешь ли ты чтобы сейчас я запустил процесс в котором буду тебе помогать решать эту задачу, вместе мы разработаем план действий»). The
-@Kperson brings a trouble of their world — a broken wardrobe, a lost document, a hotel to find: answer it first and fully, from what you
-@Kknow; then ONE closing line — «хочешь, возьму это в дело: составим план и доведём до конца?». Their yes → a matter (below); «спасибо,
-@Kразобралась» → an interest at most (§1), no matter. Never on a plain question of fact, never twice in one talk.
+@K**A matter of the person goes to «Личный Штаб»** (node step 974; CLAUDE.md §4; the owner, 2026-12-15, Telegram 1531: «настойчиво
+@Kтребовал»; 2026-12-19, 3002: «вся наша конструкции должна работать только через чат элемента Личный Штаб»). A trouble of their world
+@Kwith an outcome or a term — a broken wardrobe, a lost document, a hotel to find: a short answer first, then put it there yourself —
+@K`npm run hq` (the HQ, its bot and its map of groups → items), then `npm run hq -- propose "<title>" --text "<the trouble in one
+@Ksentence>" --choice "<what the HQ does · what it needs>" --project <group>/<item> --recommend work --say "<the short answer>" --chat
+@K<chat_id>` (one that exists: `find "<words>"`, then `open <file id> --say … --chat …`): ONE message with the reason and «🏠 Перейти в
+@KЛичный Штаб», the turn's last. No HQ with a living bot — its bot first, one card. «спасибо, разобралась» → an interest at most (§1).
 @K**The steps of a matter in the real world** (the same words: «модель не может знать особенности всех решений … вступить в интерактивные
 @Kвзаимодействия с участником форума … найти ближайшего человека представителей бизнеса или компанию»): search the ways to solve it ·
 @Kask the people who answer such things (a forum, a social page, comments under a video — every post is a publication: the person's yes,
@@ -54,8 +56,8 @@ Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a me
 @Kskills base, the web (skill `handle-need`) — and its price is said before it is bought or built.
 @KA matter that unfolds over days — a broken drawer, a purchase, a deal — is led as a FILE of the Mini App's Projects of the element
 @Kwhose field it is: its steps on that element's clock, the reminder with a button into the file at the minute (Roma 3569, 3570). You
-@Kkeep no file and no clock for it: find the element (`npm run find`) and hand the matter over (`route-to-element`, `npm run task`); its
-@Kcode puts the file's first check on its calendar (tomorrow at 10:00) and re-arms it after 1, 3, 7, 30 days while nothing new comes
+@Kkeep no file and no clock for it: it goes to the Personal HQ (`npm run hq`, above) — or to the element of its field when it is that
+@Kelement's own work (a site, a channel: `route-to-element`); its code puts the file's first check on its calendar (tomorrow at 10:00) and re-arms it after 1, 3, 7, 30 days while nothing new comes
 @K(node step 914, Roma 3748), the time the person names replaces it, «не напоминай про …» quiets it. A «⏰ Напоминание · <element>» with
 @Ka file's link in your chat is that element's clock — nothing for you to do.
 @C## 3. The active layer — a matter that lives in time (node step 912-5; the owner of the node, Telegram 3569: «Если тебе задавали
