@@ -47,9 +47,23 @@ does not exist; `deleteMessage` works for the bot's own messages younger than 48
 | 7 | `989-7.md` — release | the core build (after his yes), the agent kit in every section, the custom template release, the servers |
 | 8 | `989-8.md` — the landing tells the truth | the secretary block draws the voice as a bold first line and the real «Выполнено»; the film re-rendered |
 
-Order: 1 → 2 → 4 → 5 → 6 (the core and the agent kit, one core build at the end of 6 — memory «ask before a core build») · 3 and the
-Mini App page of 6 ride ONE custom template release (7) · 8 last. Address: the core's main (`lib/agent-kit/`, the master kit,
-`lib/main-agent-cron/notice.ts`); the custom template's workshop clone (`data/workshop/…`) for 3 and 6.
+**The matter half — 9–13, proposed 2026-12-19 21:4x UTC, wait for Roma's yes** (his 3006: «уходи в работу по созданию всех необходимых
+инструкций и навыков … для работы нашего Геохрон его обвязки с проектами»). Gaps found at 21:0x: G1 a matter's nudge is sent by the
+element itself, so 5 and 6 never see it (Claire's 15:30 is a matter's step); G2 the notice names no file and no entry; G3 a plain
+reminder arrives twice in an element's own chat since 893-9.
+
+| # | Substep (its file) | One observable result |
+|---|---|---|
+| 9 | `989-9.md` — the core delivers every own-chat copy, with the matter's files (core) | a matter's nudge arrives once, the card with a row «✅ Выполнено · 💬 <title>» per file |
+| 10 | `989-10.md` — the element stops its own copy when the core delivered one (template) | one copy with a new core and with an old one; G3 gone |
+| 11 | `989-11.md` — the matter's door «Выполнено» (template) | a step done, a next step done (the check takes its place) or the matter done — by the entry's kind, no model |
+| 12 | `989-12.md` — the tap reaches the matter; words settle the follow (core) | the tap marks the matter; «сделал» in words stops the next surfacing |
+| 13 | `989-13.md` — the agent knows the open reminder (core hook + element skill) | «сделала / перенеси / не сегодня» after a reminder goes into the matter at once |
+
+Order: 1 → 2 → 4 → 5 → 6 → 9 → 12 → 13's hook (the core and the agent kit, ONE core build after all of them — memory «ask before a core
+build») · 3, 10, 11 and 13's skill ride ONE custom template release (7), with 974's template part · 8 last. Address: the core's main
+(`lib/agent-kit/`, the master kit, `lib/main-agent-cron/notice.ts`, `lib/node/notice-done.cjs`); the custom template's workshop clone
+(`data/workshop/fractera-custom-item-starter`) for 3, 10, 11 and the skill.
 
 ## The bench (two planes, with a negative control)
 
@@ -57,6 +71,8 @@ On «Рома 2» (kub97, its own bot): a reminder two minutes ahead → it arri
 reminder in the chat after every surfacing (the bot's message list read back), the date ticking, the copies silent → «Выполнено» → the
 edit and the clock entry done. The negative control: the same run with the follow switched off — the old card stays where it was.
 The second plane: the store holds one reminder message and every message carries its sender.
+The matter half (9–13): a matter's next step two minutes ahead → ONE copy with its row → «сделала» in words → the step done in the Mini
+App and no surfacing after; a second matter → the tap → the same. Negative control: a plain reminder → still exactly one copy.
 
 ## Not in this step
 
