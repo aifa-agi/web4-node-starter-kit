@@ -5,6 +5,7 @@ import notices from "@/lib/node/notices.cjs"
 import noticeRetract from "@/lib/node/notice-retract.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import tgMenu from "@/lib/node/tg-menu.cjs"
+import follow from "@/lib/agent-kit/reminder-follow.cjs"
 
 // УВЕДОМЛЕНИЕ В ГЛАВНЫЙ ЧАТ — ДОГОВОРЁННЫЙ API ВСЕХ ЭЛЕМЕНТОВ (узел, шаг 636-8).
 // 🎯 Владелец 2026-11-03: «события крон должны приходить не затрагивая искусственный интеллект независимо от происходящих процессов оно
@@ -86,17 +87,31 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
   // 893-9 (Roma 2880, 2882): an element with its own bot hears its own event there too — the push comes from ITS bot, «Открыть» leads
   // into its own Mini App's window; the main chat and the Pult keep the duplicate, and «Понятно» in either closes it in both (one store)
   // Telegram 2109: an element that already spoke in its own bot asks for no copy there (`ownBot: false`)
-  const own = n.from !== "build" && n.ownBot !== false ? await toOwnBot(root, n.from, html, kept?.id ?? null, lang) : 0
+  const own = n.from !== "build" && n.ownBot !== false ? await toOwnBot(root, n.from, html, kept?.id ?? null, lang, n.kind, text) : 0
   // 947-2 (Roma 452): the repeats this signal replaced leave the chat once it is there
   if (sent && kept?.replaced?.length) await (noticeRetract as { retract: (r: string, items: unknown[]) => Promise<unknown> }).retract(root, kept.replaced).catch(() => null)
   journal(root, { from: n.from, kind: n.kind, ok: sent > 0, sent, ...(own ? { own } : {}), ...(why ? { detail: why.slice(0, 200) } : {}) })
   return sent ? { ok: true, sent, detail: `sent to ${sent} chat(s)${own ? ` and ${own} of the element's own bot` : ""}` } : { ok: false, sent, detail: `Telegram did not take it: ${why}` }
 }
 
-/** The element's own bot, if it has one: the same words, its «Открыть» into its own `/tg` window (a custom element with a Mini App). */
-async function toOwnBot(root: string, from: string, html: string, id: string | null, lang: string): Promise<number> {
+type Follow = {
+  cardHtml: (text: string, hhmm: string) => string
+  overdueHtml: (atMs: number, hhmm: string, lang: string) => string
+  hhmmAt: (root: string, element: string, atMs: number) => string
+  langOf: (root: string, element: string) => string
+}
+
+/** The element's own bot, if it has one: the same words, its «Открыть» into its own `/tg` window (a custom element with a Mini App).
+ *  989-5 (Roma 2942, 2947): a reminder there is his storyboard's card — the bold «⏰ HH:MM · <first line>», its words, the live
+ *  «❗️ Срок прошёл …» — and its body is kept, so the progress hook brings it down the talk (`lib/agent-kit/reminder-follow.cjs`). */
+async function toOwnBot(root: string, from: string, html: string, id: string | null, lang: string, kind: NoticeKind, text: string): Promise<number> {
   const b = (asksTg as { bot: (r: string, s: string) => { token: string; chats: string[] } | null }).bot(root, from)
   if (!b) return 0
+  const f = follow as Follow
+  const at = Date.now()
+  const hhmm = kind === "reminder" ? f.hhmmAt(root, from, at) : ""
+  const card = kind === "reminder" ? f.cardHtml(text, hhmm) : null
+  const shown = card ? `${card}\n\n${f.overdueHtml(at, hhmm, f.langOf(root, from))}` : html
   let url: string | null = null
   try {
     const t = (tgMenu as { elementTarget: (r: string, id: string) => { url: string } | null; isNative: (id: string, r: string) => boolean })
@@ -109,12 +124,13 @@ async function toOwnBot(root: string, from: string, html: string, id: string | n
       // 639: остаётся — the element's own copy of a scheduled message is never deleted either (636-8)
       const r = await fetch(`https://api.telegram.org/bot${b.token}/sendMessage`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", link_preview_options: { is_disabled: true }, ...markup }),
+        body: JSON.stringify({ chat_id: chat, text: shown, parse_mode: "HTML", link_preview_options: { is_disabled: true }, ...markup }),
         signal: AbortSignal.timeout(10_000),
       })
       const j = (await r.json().catch(() => null)) as { ok?: boolean; result?: { message_id?: number } } | null
       if (j?.ok) n += 1
-      if (j?.ok && id && typeof j.result?.message_id === "number") notices.setMsg(root, id, from, chat, j.result.message_id)
+      const kept = card ? { text: card, parse_mode: "HTML", link_preview_options: { is_disabled: true }, ...markup } : null
+      if (j?.ok && id && typeof j.result?.message_id === "number") notices.setMsg(root, id, from, chat, j.result.message_id, kept)
     } catch { /* the main chat already has it */ }
   }
   return n
