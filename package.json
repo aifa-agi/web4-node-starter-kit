@@ -92,6 +92,7 @@
     "test:journal-since": "node scripts/journal-since.test.mjs",
     "test:turn-keep": "node scripts/turn-keep.test.mjs",
     "test:voices": "node --test lib/agent-kit/voice.test.mjs lib/agent-kit/draft-voice.test.mjs",
+    "hq": "node scripts/hq.mjs",
     "test:reminders": "node --test lib/agent-kit/reminder-follow.test.mjs lib/node/notice-done.test.mjs lib/node/notice-own.test.mjs lib/node/reminder-door.test.mjs",
     "test:chat-keep": "node scripts/chat-keep.test.mjs",
     "test:notice-chat": "node scripts/notice-chat.test.mjs",
