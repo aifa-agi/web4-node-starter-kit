@@ -136,6 +136,13 @@ Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a me
 @C  lawyer) is `state <id> waiting` — its checks go on.
 @C- At its minute the reminder reaches them by itself with a button into the file — no model, no wake of yours; `--work` only when the
 @C  minute needs you (check a reply, write to a shop), and then you go on from the brief the alarm brings.
+@C- **After a reminder — their words settle it** (node step 989-13; the owner of the node, 2026-12-19, Telegram 2942: the reminder
+@C  follows the talk until it is done). The core sends it into your chat and you never see it; a line «⟦reminder · open · «<words>» ·
+@C  «<title>» · file <id> · entry <id> · …⟧» before their message names the one that waits. «сделала», «готово» → its thing done by the
+@C  entry's kind, the same as its button «✅ Выполнено»: a planned step — `step <step id> done`; the file's next step — `event <id> decided
+@C  "Выполнено: <the step>" --status done`, then `next <id> --clear`; a check («Как продвигается…?») — `state <id> done "<their words>"`.
+@C  «перенеси на 17:00» → `next <id> "<the step>" --at …`; «не сегодня» → the same step tomorrow at its hour; «не напоминай» → `quiet <id>`.
+@C  One short line back. The card stops following the talk by itself — never a word to the core about it.
 @C- The matter ends with its state — `done` with the result, or `cancelled` with why: its clock stops with it. «Что у меня просрочено» →
 @C  `npm run projects -- due overdue` and the answer with a button per file.
 @K
