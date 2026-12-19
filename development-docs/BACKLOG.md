@@ -134,3 +134,17 @@ for its hooks. Until then nothing: 2.1.351 starts whole.
    the guard resolved them against the session's cwd (`WEB4-ITEMS/user/s1f03`) → «outside the element's folder: WEB4-ITEMS/user/covers»
    — five false permission prompts in eight minutes (20:06–20:14), each a pause of the build. The guard should resolve `path.join(here, …)`
    strings against the script's folder, or skip strings it cannot resolve for sure.
+
+## 🔶 Email in every server's starter set — a native element «Почта» (Roma, Telegram 2958, 2026-12-19; near future, not today)
+
+His words: «Это тянет за собой обязательную интеграцию с почтой … чтобы у нас интеграция с почтой шла в стартовом наборе нашего сервера
+… Поставь это как задачу, к которой мы должны прийти в ближайшем будущем, но не сегодня».
+Why it is owed: the secretary (the Personal HQ's agent, TZ `data/services/s1f03/geochron-landing/secretary.ru.md`) prepares messages to
+people outside the chat — Amara, the recruiter, Ava's coach — and a Telegram bot cannot write to a person first («Bots can't start
+conversations with users», core.telegram.org/bots). So those messages need email.
+What works: nothing yet; the landing's secretary block only shows the three send buttons.
+What is missing: a native element «Почта» preinstalled on every node and server like sign-in and data (our law §3: a channel to the
+outside world is a native element; its paid provider is paid by its caller with its own key); the choice of the way out (the person's own
+mailbox by OAuth, so a letter comes from their address, or a sending service); the secretary's send buttons wired to it; its passport
+`network` field; the core registry entry `kind: core` and `services:install`.
+What it costs: a native template release, a new repository, a core build and a server update — one step of its own, planned with Roma.
