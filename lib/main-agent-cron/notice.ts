@@ -7,6 +7,7 @@ import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import tgMenu from "@/lib/node/tg-menu.cjs"
 import follow from "@/lib/agent-kit/reminder-follow.cjs"
 import noticeDone from "@/lib/node/notice-done.cjs"
+import noticeOwn from "@/lib/node/notice-own.cjs"
 
 // УВЕДОМЛЕНИЕ В ГЛАВНЫЙ ЧАТ — ДОГОВОРЁННЫЙ API ВСЕХ ЭЛЕМЕНТОВ (узел, шаг 636-8).
 // 🎯 Владелец 2026-11-03: «события крон должны приходить не затрагивая искусственный интеллект независимо от происходящих процессов оно
@@ -45,13 +46,25 @@ function journal(root: string, rec: Record<string, unknown>) {
   } catch { /* журнал — не условие отправки */ }
 }
 
-/** Отправить уведомление в главный чат. `who` — имя агента на языке человека (дверь берёт его из дерева ядра). */
-export async function sendNotice(root: string, n: { kind: NoticeKind; from: string; who: string; text: string; ownBot?: boolean }): Promise<{ ok: boolean; sent: number; detail: string }> {
+/** 989-9: one matter of a reminder — its file, calendar entry, step, title and path in the element's Mini App (checked at the door). */
+export type OwnFile = { thread: string; entry: string; step: string | null; title: string; href: string }
+/** 989-9: «deliver my own-chat copy for me» — the element's own words (no links) and its matters. */
+export type Own = { text: string; files: OwnFile[] }
+
+type OwnKit = {
+  stripClock: (text: string) => string
+  originOf: (url: string) => string | null
+  rowsOf: (files: OwnFile[], o: { doneFor: (i: number) => string | null; origin: string | null; lang?: string }) => unknown[][] | null
+}
+
+/** Отправить уведомление в главный чат. `who` — имя агента на языке человека (дверь берёт его из дерева ядра). 989-9: `own` — the element
+ *  asks the core to deliver its own-chat copy (it wins over `ownBot: false`); the answer counts those copies in `own`. */
+export async function sendNotice(root: string, n: { kind: NoticeKind; from: string; who: string; text: string; ownBot?: boolean; own?: Own | null }): Promise<{ ok: boolean; sent: number; own?: number; detail: string }> {
   const text = n.text.trim()
   if (!text) return { ok: false, sent: 0, detail: "no text" }
   // 893-2 (Roma 2864): the words stay for the Pult's «Уведомления» until «Понятно» — kept before sending, a failed send included
   let kept: { id: string; replaced?: unknown[] } | null = null
-  try { kept = notices.add(root, { kind: n.kind, from: n.from, who: n.who, text }) as { id: string; replaced?: unknown[] } | null } catch { /* the carousel is not a condition of sending */ }
+  try { kept = notices.add(root, { kind: n.kind, from: n.from, who: n.who, text, files: n.own?.files ?? null }) as { id: string; replaced?: unknown[] } | null } catch { /* the carousel is not a condition of sending */ }
   let token = ""
   let chats: string[] = []
   try { token = (readFileSync(join(tgDir(root), ".env"), "utf8").match(/^TELEGRAM_BOT_TOKEN=(.+)$/m)?.[1] ?? "").trim() } catch { /* бот не подключён */ }
@@ -88,11 +101,14 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
   // 893-9 (Roma 2880, 2882): an element with its own bot hears its own event there too — the push comes from ITS bot, «Открыть» leads
   // into its own Mini App's window; the main chat and the Pult keep the duplicate, and «Понятно» in either closes it in both (one store)
   // Telegram 2109: an element that already spoke in its own bot asks for no copy there (`ownBot: false`)
-  const own = n.from !== "build" && n.ownBot !== false ? await toOwnBot(root, n.from, html, kept?.id ?? null, lang, n.kind, text) : 0
+  // 989-9: an element that asks the core to deliver its own copy (`own`) gets it — the core is the ONE sender in its chat (G1, G3)
+  const kit = noticeOwn as OwnKit
+  const ownText = n.own?.text ? kit.stripClock(n.own.text) || text : text
+  const own = n.from !== "build" && (n.own || n.ownBot !== false) ? await toOwnBot(root, n.from, html, kept?.id ?? null, lang, n.kind, ownText, n.own?.files ?? []) : 0
   // 947-2 (Roma 452): the repeats this signal replaced leave the chat once it is there
   if (sent && kept?.replaced?.length) await (noticeRetract as { retract: (r: string, items: unknown[]) => Promise<unknown> }).retract(root, kept.replaced).catch(() => null)
   journal(root, { from: n.from, kind: n.kind, ok: sent > 0, sent, ...(own ? { own } : {}), ...(why ? { detail: why.slice(0, 200) } : {}) })
-  return sent ? { ok: true, sent, detail: `sent to ${sent} chat(s)${own ? ` and ${own} of the element's own bot` : ""}` } : { ok: false, sent, detail: `Telegram did not take it: ${why}` }
+  return sent ? { ok: true, sent, own, detail: `sent to ${sent} chat(s)${own ? ` and ${own} of the element's own bot` : ""}` } : { ok: false, sent, own, detail: `Telegram did not take it: ${why}` }
 }
 
 type Follow = {
@@ -104,8 +120,9 @@ type Follow = {
 
 /** The element's own bot, if it has one: the same words, its «Открыть» into its own `/tg` window (a custom element with a Mini App).
  *  989-5 (Roma 2942, 2947): a reminder there is his storyboard's card — the bold «⏰ HH:MM · <first line>», its words, the live
- *  «❗️ Срок прошёл …» — and its body is kept, so the progress hook brings it down the talk (`lib/agent-kit/reminder-follow.cjs`). */
-async function toOwnBot(root: string, from: string, html: string, id: string | null, lang: string, kind: NoticeKind, text: string): Promise<number> {
+ *  «❗️ Срок прошёл …» — and its body is kept, so the progress hook brings it down the talk (`lib/agent-kit/reminder-follow.cjs`).
+ *  989-9: a reminder of matters — a row per file, «✅ Выполнено» (signed with the file's index) and «💬 <title>» into that file. */
+async function toOwnBot(root: string, from: string, html: string, id: string | null, lang: string, kind: NoticeKind, text: string, files: OwnFile[]): Promise<number> {
   const b = (asksTg as { bot: (r: string, s: string) => { token: string; chats: string[] } | null }).bot(root, from)
   if (!b) return 0
   const f = follow as Follow
@@ -114,14 +131,20 @@ async function toOwnBot(root: string, from: string, html: string, id: string | n
   const card = kind === "reminder" ? f.cardHtml(text, hhmm) : null
   const shown = card ? `${card}\n\n${f.overdueHtml(at, hhmm, f.langOf(root, from))}` : html
   let url: string | null = null
+  let origin: string | null = null
+  const kit = noticeOwn as OwnKit
   try {
     const t = (tgMenu as { elementTarget: (r: string, id: string) => { url: string } | null; isNative: (id: string, r: string) => boolean })
-    if (id && !t.isNative(from, root)) { const target = t.elementTarget(root, from); if (target) url = `${target.url}?open=notice:${id}` }
+    if (id && !t.isNative(from, root)) { const target = t.elementTarget(root, from); if (target) { url = `${target.url}?open=notice:${id}`; origin = kit.originOf(target.url) } }
   } catch { /* no Mini App — the message alone */ }
   // 989-6 (Roma's storyboard: one button «✅ Выполнено»): a reminder's button is the core's one-tap page of this element, signed by its bot
   const ownLang = card ? f.langOf(root, from) : lang
-  const doneUrl = card && id ? (noticeDone as { doneUrl: (r: string, el: string, id: string, l: string) => string | null }).doneUrl(root, from, id, ownLang) : null
-  const markup = doneUrl ? { reply_markup: { inline_keyboard: [[{ text: ownLang === "en" ? "✅ Done" : "✅ Выполнено", web_app: { url: doneUrl } }]] } }
+  const signer = noticeDone as { doneUrl: (r: string, el: string, id: string, l: string, f?: number | null) => string | null }
+  // 989-9: a reminder of matters — a row per file; without files, the one button of 989-6
+  const rows = card && id && files.length ? kit.rowsOf(files, { doneFor: (i) => signer.doneUrl(root, from, id, ownLang, i), origin, lang: ownLang }) : null
+  const doneUrl = card && id && !rows ? signer.doneUrl(root, from, id, ownLang) : null
+  const markup = rows ? { reply_markup: { inline_keyboard: rows } }
+    : doneUrl ? { reply_markup: { inline_keyboard: [[{ text: ownLang === "en" ? "✅ Done" : "✅ Выполнено", web_app: { url: doneUrl } }]] } }
     : url ? { reply_markup: { inline_keyboard: [[{ text: lang === "ru" ? "📲 Открыть" : "📲 Open", web_app: { url } }]] } } : {}
   let n = 0
   for (const chat of b.chats) {

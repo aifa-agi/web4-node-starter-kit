@@ -59,6 +59,7 @@ reminder arrives twice in an element's own chat since 893-9.
 | 11 | `989-11.md` — the matter's door «Выполнено» (template) | a step done, a next step done (the check takes its place) or the matter done — by the entry's kind, no model |
 | 12 | `989-12.md` — the tap reaches the matter; words settle the follow (core) | the tap marks the matter; «сделал» in words stops the next surfacing |
 | 13 | `989-13.md` — the agent knows the open reminder (core hook + element skill) | «сделала / перенеси / не сегодня» after a reminder goes into the matter at once |
+| 14 | `989-14.md` — the secretary's morning review in place of the code's checks (template, Haiku; Roma 3013–3018) | at 10:00 at most one secretary message instead of a pile of «Как продвигается…?» |
 
 Order: 1 → 2 → 4 → 5 → 6 → 9 → 12 → 13's hook (the core and the agent kit, ONE core build after all of them — memory «ask before a core
 build») · 3, 10, 11 and 13's skill ride ONE custom template release (7), with 974's template part · 8 last. Address: the core's main

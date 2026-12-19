@@ -4,13 +4,16 @@ import { actsFor, callerOf, refusal } from "@/lib/node/caller"
 
 import { listServices } from "@/lib/microservices/registry"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
-import { noticeLang, sendNotice } from "@/lib/main-agent-cron/notice"
+import { noticeLang, sendNotice, type Own } from "@/lib/main-agent-cron/notice"
 import { NOTICE_KINDS, type NoticeKind } from "@/lib/main-agent-cron/notice.i18n"
+import noticeOwn from "@/lib/node/notice-own.cjs"
 
 // УВЕДОМЛЕНИЕ ЭЛЕМЕНТА В ГЛАВНЫЙ ЧАТ (узел, шаг 636-8; владелец 2026-11-03 — «Дверь ядра «уведомление» (Рекомендую)»). POST
 // `{ from, kind?, text }` с ключом узла: часы элемента в свою минуту — без модели; ядро шлёт ботом главного агента «⏰ Напоминание ·
 // <имя агента>» и слова цитатой (`lib/main-agent-cron/notice.ts`). `from` — id элемента реестра (или `build`): шапка называет его.
 // Договорённый API всех элементов — закон «Only agents talk to agents» (инструкция ядра, раздел 6).
+// 989-9: `own: { text?, files? }` — «deliver my own-chat copy for me»: the core is the ONE sender in the element's chat (it wins over
+// `ownBot: false`), the matters ride the notice (`lib/node/notice-own.cjs` checks them); the answer counts those copies in `own`.
 export const dynamic = "force-dynamic"
 
 const HEADERS = { "Cache-Control": "no-store" }
@@ -20,7 +23,7 @@ export async function POST(req: NextRequest) {
   if (!caller) {
     return NextResponse.json({ ok: false, reason: refusal(null).reason }, { status: 401, headers: HEADERS })
   }
-  let body: { from?: unknown; kind?: unknown; text?: unknown; ownBot?: unknown }
+  let body: { from?: unknown; kind?: unknown; text?: unknown; ownBot?: unknown; own?: unknown }
   try { body = await req.json() } catch {
     return NextResponse.json({ ok: false, reason: "invalid JSON" }, { status: 400, headers: HEADERS })
   }
@@ -38,10 +41,12 @@ export async function POST(req: NextRequest) {
   if (!NOTICE_KINDS.includes(kind)) return NextResponse.json({ ok: false, reason: `kind is one of: ${NOTICE_KINDS.join(", ")}` }, { status: 400, headers: HEADERS })
   const text = typeof body.text === "string" ? body.text.trim() : ""
   if (!text || text.length > 1500) return NextResponse.json({ ok: false, reason: "text is 1–1500 characters" }, { status: 400, headers: HEADERS })
+  const own = (noticeOwn as { ownOf: (raw: unknown) => { ok: true; own: Own | null } | { ok: false; reason: string } }).ownOf(body.own)
+  if (!own.ok) return NextResponse.json({ ok: false, reason: own.reason }, { status: 400, headers: HEADERS })
   const root = process.cwd()
   // Roma, 2026-12-17 (Telegram 2109, two reminders of one matter in one second): `ownBot: false` — the element already said it in its own
   // bot (a matter's nudge with its button); the core keeps the main chat and the Pult and sends no second copy there
-  const out = await sendNotice(root, { kind, from, who: elementName(from, noticeLang(root)), text, ownBot: body.ownBot !== false })
+  const out = await sendNotice(root, { kind, from, who: elementName(from, noticeLang(root)), text, ownBot: body.ownBot !== false, own: own.own })
   console.log(`[node/notice] ${from} ${kind} → ${out.ok ? out.detail : `failed: ${out.detail}`}`)
   return NextResponse.json(out, { status: out.ok ? 200 : 502, headers: HEADERS })
 }
