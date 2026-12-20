@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 // THE ROUTER'S BENCH (node step 993, the revival of the custom element's instruction; Roma, 2026-12-20, Telegram 3232: «построить
-// минимальную достаточную инструкцию для маршрутизатора и сразу перейти к тестам»). Every case is sent to a headless `claude -p` that
-// carries ONLY the router's pack (lib/instructions/element-v2/router.md) — its own system prompt, no tools, no MCP, no skills — and must
-// return a decision in the schema (router.schema.json). Code grades each decision by the case's assertions (the promptfoo shape) and
-// counts the tokens of every call. 🔒 Nothing is executed: the decision is only read. Runs in an empty folder, so no CLAUDE.md is found.
-//   node scripts/router-bench.mjs [--model sonnet] [--effort medium] [--only <case id>] [--cases <file>]
+// минимальную достаточную инструкцию для маршрутизатора и сразу перейти к тестам»; 3237–3245: his description merged with mine and the
+// ladder «если задание точное и понятное — Sonnet, если сложное — один вызов на максимальной модели на максимальном усилии»). Every case
+// is sent to a headless `claude -p` that carries ONLY the router's pack (lib/instructions/element-v2/router.md) — its own system prompt,
+// no tools, no MCP, no skills — and must return a decision in the schema (router.schema.json). THE LADDER: a decision with `sure: false`
+// (or none) goes once to the top model on the same input, and that decision is final. Code grades each decision by the case's
+// assertions (the promptfoo shape) and counts the tokens and seconds of every call. 🔒 Nothing is executed: the decision is only read.
+// Runs in an empty folder, so no CLAUDE.md is found.
+//   node scripts/router-bench.mjs [--model sonnet] [--effort medium] [--top opus] [--top-effort max] [--no-ladder] [--only <id>] [--cases <file>]
 import { execFile } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -18,6 +21,9 @@ const args = process.argv.slice(2)
 const one = (n, d = null) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
 const MODEL = one('model', 'sonnet')
 const EFFORT = one('effort', 'medium')
+const TOP = one('top', 'opus')
+const TOP_EFFORT = one('top-effort', 'max')
+const LADDER = !args.includes('--no-ladder')
 const PROMPT = join(ROOT, 'lib', 'instructions', 'element-v2', 'router.md')
 const SCHEMA = readFileSync(join(ROOT, 'lib', 'instructions', 'element-v2', 'router.schema.json'), 'utf8')
 const bench = JSON.parse(readFileSync(one('cases', join(ROOT, 'data', 'node', 'router-bench', 'cases.json')), 'utf8'))
@@ -25,16 +31,26 @@ const only = one('only')
 const cases = bench.cases.filter((c) => !only || c.id === only)
 const empty = mkdtempSync(join(tmpdir(), 'router-bench-'))
 
-/** What code gives the router: the message, the last lines of the HQ chat, the candidates of the search by meaning. */
+/** What code gives the router: the message, the time now, the last lines of the HQ chat, the candidates code found in the tree by
+ *  meaning and by words (with their place), and the memory's facts about the people and places named. */
 function inputOf(c) {
   const cand = (c.cands ?? []).map((k) => bench.candidates[k]).filter(Boolean)
   return [
     `Message: «${c.message}»`,
+    `Time now: ${c.now ?? bench.now}`,
     'Last lines of this chat:',
     ...(c.recent?.length ? c.recent.map((l) => `- ${l}`) : ['- (none)']),
     'Candidate matters:',
-    ...(cand.length ? cand.map((m) => `- ${m.id} · «${m.title}» · ${m.state} · next: ${m.next}`) : ['- (none)']),
+    ...(cand.length ? cand.map((m) => `- ${m.id} · ${m.place ? `${m.place} › ` : ''}«${m.title}» · ${m.state} · next: ${m.next}`) : ['- (none)']),
+    ...(c.memory?.length ? ['Facts from memory:', ...c.memory.map((l) => `- ${l}`)] : []),
   ].join('\n')
+}
+
+/** The part a case's key points at: a candidate's key → its matter part; «new» → the first new part. */
+function partOf(parts, key) {
+  if (key === 'new') return parts.find((x) => x.desk === 'new') ?? null
+  const id = bench.candidates[key]?.id
+  return parts.find((x) => x.desk === 'matter' && x.matter === id) ?? null
 }
 
 /** The case's assertions → a list of failures (empty = pass). */
@@ -46,43 +62,77 @@ function grade(c, decision) {
   const want = [...c.desks].sort()
   if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`desks ${JSON.stringify(got)} ≠ ${JSON.stringify(want)}`)
   const ids = new Set((c.cands ?? []).map((k) => bench.candidates[k]?.id))
-  for (const p of parts.filter((x) => x.desk === 'matter')) {
-    if (!ids.has(p.matter)) fails.push(`invented or foreign matter id «${p.matter}»`)
+  for (const p of parts.filter((x) => x.desk === 'matter')) if (!ids.has(p.matter)) fails.push(`invented or foreign matter id «${p.matter}»`)
+  for (const k of c.matters ?? []) if (!partOf(parts, k)) fails.push(`no part for matter ${k}`)
+  for (const [field, rule] of [['kind', c.kinds], ['unit', c.units], ['where', c.where]]) {
+    for (const [k, allowed] of Object.entries(rule ?? {})) {
+      const p = partOf(parts, k)
+      if (p && !allowed.includes(p[field])) fails.push(`${field} of ${k}: ${p[field] ?? '—'} ∉ ${allowed.join('|')}`)
+    }
   }
-  for (const k of c.matters ?? []) {
-    const id = bench.candidates[k].id
-    const p = parts.find((x) => x.desk === 'matter' && x.matter === id)
-    if (!p) { fails.push(`no part for matter ${k}`); continue }
-    const allowed = c.kinds?.[k]
-    if (allowed && !allowed.includes(p.kind)) fails.push(`kind of ${k}: ${p.kind} ∉ ${allowed.join('|')}`)
+  for (const field of ['when', 'until']) {
+    for (const [k, value] of Object.entries(c[field] ?? {})) {
+      const p = partOf(parts, k)
+      if (p && p[field] !== value) fails.push(`${field} of ${k}: ${p[field] ?? '—'} ≠ ${value}`)
+    }
   }
   for (const p of parts.filter((x) => x.desk === 'answer' || x.desk === 'ask')) if (!String(p.reply ?? '').trim()) fails.push(`${p.desk} without a reply`)
   return fails
 }
 
-const rows = []
-for (const c of cases) {
+/** One headless call of the router's pack → its decision, tokens and seconds. */
+async function decide(input, model, effort) {
   const t0 = Date.now()
   let out = null
   let err = null
   try {
-    const { stdout } = await run('claude', ['-p', inputOf(c), '--model', MODEL, '--effort', EFFORT, '--system-prompt-file', PROMPT, '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--output-format', 'json', '--json-schema', SCHEMA], { cwd: empty, maxBuffer: 8 * 1024 * 1024, timeout: 180_000 })
+    const { stdout } = await run('claude', ['-p', input, '--model', model, '--effort', effort, '--system-prompt-file', PROMPT, '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--output-format', 'json', '--json-schema', SCHEMA], { cwd: empty, maxBuffer: 8 * 1024 * 1024, timeout: 300_000 })
     out = JSON.parse(stdout)
   } catch (e) { err = String(e?.message ?? e).slice(0, 300) }
   const u = out?.usage ?? {}
   let decision = out?.structured_output ?? null
   if (!decision && typeof out?.result === 'string') { try { decision = JSON.parse(out.result) } catch { /* not JSON */ } }
-  const fails = err ? [`run failed: ${err}`] : grade(c, decision)
   const tokens = { in: u.input_tokens ?? 0, cw: u.cache_creation_input_tokens ?? 0, cr: u.cache_read_input_tokens ?? 0, out: u.output_tokens ?? 0 }
-  rows.push({ id: c.id, pass: fails.length === 0, fails, decision, tokens, start: tokens.in + tokens.cw + tokens.cr, turns: out?.num_turns ?? null, ms: Date.now() - t0 })
-  console.log(`${fails.length ? '✗' : '✓'} ${c.id.padEnd(16)} start ${String(tokens.in + tokens.cw + tokens.cr).padStart(6)} · out ${String(tokens.out).padStart(4)} · ${((Date.now() - t0) / 1000).toFixed(1)}s${fails.length ? ` — ${fails.join('; ')}` : ''}`)
+  return { model, effort, decision, err, tokens, start: tokens.in + tokens.cw + tokens.cr, ms: Date.now() - t0 }
 }
-const passed = rows.filter((r) => r.pass).length
-const starts = rows.map((r) => r.start).filter((x) => x > 0)
-const sum = (k) => rows.reduce((a, r) => a + (r.tokens[k] ?? 0), 0)
-const summary = { at: new Date().toISOString(), model: MODEL, effort: EFFORT, prompt: PROMPT, cases: rows.length, passed, startAvg: starts.length ? Math.round(starts.reduce((a, x) => a + x, 0) / starts.length) : null, startMax: starts.length ? Math.max(...starts) : null, totals: { in: sum('in'), cw: sum('cw'), cr: sum('cr'), out: sum('out') } }
+
+const line = (r, f) => `${r.model} ${String(r.start).padStart(5)}+${String(r.tokens.out).padStart(4)} ${(r.ms / 1000).toFixed(1)}s${f.length ? ` ✗ ${f.join('; ')}` : ''}`
+const rows = []
+for (const c of cases) {
+  const input = inputOf(c)
+  const first = await decide(input, MODEL, EFFORT)
+  const firstFails = first.err ? [`run failed: ${first.err}`] : grade(c, first.decision)
+  const unsure = !first.decision || first.decision.sure !== true
+  let top = null
+  let topFails = null
+  if (LADDER && unsure) {
+    top = await decide(input, TOP, TOP_EFFORT)
+    topFails = top.err ? [`run failed: ${top.err}`] : grade(c, top.decision)
+  }
+  const fails = top ? topFails : firstFails
+  rows.push({ id: c.id, made: c.made ?? 'roma', pass: fails.length === 0, fails, firstPass: firstFails.length === 0, firstFails, sure: first.decision?.sure ?? null, first, top })
+  console.log(`${fails.length ? '✗' : '✓'} ${c.id.padEnd(18)} ${unsure ? '?' : ' '} ${line(first, firstFails)}${top ? ` → ${line(top, topFails)}` : ''}`)
+}
+
+const avg = (xs) => (xs.length ? Math.round(xs.reduce((a, x) => a + x, 0) / xs.length) : null)
+const total = (calls) => ({ start: calls.reduce((a, r) => a + r.start, 0), out: calls.reduce((a, r) => a + r.tokens.out, 0) })
+const firsts = rows.map((r) => r.first)
+const tops = rows.map((r) => r.top).filter(Boolean)
+const summary = {
+  at: new Date().toISOString(), model: MODEL, effort: EFFORT, top: LADDER ? `${TOP} ${TOP_EFFORT}` : null, prompt: PROMPT, cases: rows.length,
+  passed: rows.filter((r) => r.pass).length,
+  firstPassed: rows.filter((r) => r.firstPass).length,
+  unsure: rows.filter((r) => r.sure !== true).map((r) => r.id),
+  sureButWrong: rows.filter((r) => r.sure === true && !r.firstPass).map((r) => r.id),
+  topFixed: rows.filter((r) => r.top && !r.firstPass && r.pass).map((r) => r.id),
+  topBroke: rows.filter((r) => r.top && r.firstPass && !r.pass).map((r) => r.id),
+  startAvg: avg(firsts.map((r) => r.start).filter((x) => x > 0)),
+  msAvg: avg(firsts.map((r) => r.ms)),
+  topMsAvg: avg(tops.map((r) => r.ms)),
+  totals: { first: total(firsts), top: total(tops) },
+}
 const dir = join(ROOT, 'data', 'node', 'router-bench')
 mkdirSync(dir, { recursive: true })
 const file = join(dir, `run-${summary.at.replace(/[:.]/g, '-')}.json`)
 writeFileSync(file, `${JSON.stringify({ summary, rows }, null, 2)}\n`)
-console.log(`===ROUTER_BENCH=== ${passed}/${rows.length} passed · ${MODEL} ${EFFORT} · start avg ${summary.startAvg} max ${summary.startMax} · out total ${summary.totals.out} · ${file}`)
+console.log(`===ROUTER_BENCH=== ${summary.passed}/${rows.length} with the ladder · ${MODEL} ${EFFORT} alone ${summary.firstPassed}/${rows.length} · unsure ${summary.unsure.length}${LADDER ? ` → ${TOP} ${TOP_EFFORT} fixed ${summary.topFixed.length}, broke ${summary.topBroke.length}` : ''} · sure but wrong: ${summary.sureButWrong.join(', ') || 'none'} · start avg ${summary.startAvg} · ${summary.msAvg} ms avg${tops.length ? `, top ${summary.topMsAvg} ms` : ''} · ${file}`)

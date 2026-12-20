@@ -8,15 +8,20 @@
         "type": "object",
         "properties": {
           "desk": { "type": "string", "enum": ["answer", "matter", "new", "build", "review", "ask"] },
-          "text": { "type": "string", "description": "the part, rewritten as a full sentence for matter, new and build; the person's words otherwise" },
+          "text": { "type": "string", "description": "the part, retold as a full sentence for matter, new and build; the person's words otherwise" },
           "matter": { "type": "string", "description": "the candidate's id, only for desk matter" },
+          "unit": { "type": "string", "enum": ["event", "action", "matter"], "description": "only for desk matter" },
           "kind": { "type": "string", "enum": ["talk", "hint", "text", "plan", "research"], "description": "only for desk matter" },
+          "where": { "type": "string", "enum": ["feed", "chat"], "description": "only for desk matter" },
+          "when": { "type": "string", "description": "the start the part names: YYYY-MM-DD HH:MM, or YYYY-MM-DD with no hour" },
+          "until": { "type": "string", "description": "the end the part names, in the same form" },
           "title": { "type": "string", "description": "only for desk new" },
           "reply": { "type": "string", "description": "only for desk answer and ask" }
         },
         "required": ["desk", "text"]
       }
-    }
+    },
+    "sure": { "type": "boolean", "description": "false when you hesitate between two desks or two matters" }
   },
-  "required": ["parts"]
+  "required": ["parts", "sure"]
 }
