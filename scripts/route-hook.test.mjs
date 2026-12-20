@@ -1,0 +1,128 @@
+#!/usr/bin/env node
+// 993-5: THE ROUTER IN THE FACE, without a model, a bot or an element — every outside hand is a fake. What it proves:
+//   · only one plain Telegram message of the person is routed (a photo, a voice, a typed prompt, a batch pass untouched);
+//   · the switch is data: no router.json — the hook does nothing, and modes gives the face no hook;
+//   · answer / ask / matter parts are carried out by code and the prompt is BLOCKED (the reply sent with the HQ's voice, each matter
+//     handed by the element's own command `projects hand`, the exchange kept: diary rows + `chat.mjs save`, one line in router-live);
+//   · anything else passes to the face with the router's reading: a new matter, a build, a router that failed, a hand that refused,
+//     a bot that refused (and a matter already handed is named so the face never hands it twice);
+//   · the router's start is bare (the lock of 3271).
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+const require = createRequire(import.meta.url)
+const hook = require('../lib/agent-kit/route-hook.cjs')
+const routerRun = require('../lib/agent-kit/router-run.cjs')
+const modes = require('../lib/agent-kit/modes.cjs')
+
+let bad = 0
+const ok = (cond, what) => { console.log(`${cond ? '✓' : '✗'} ${what}`); if (!cond) bad++ }
+const msg = (text, extra = '') => `<channel source="plugin:telegram:telegram" chat_id="9296863226" message_id="501" user="roma" user_id="9296863226" ts="2026-12-20T18:40:00.000Z"${extra}>\n${text}\n</channel>`
+
+// parse
+ok(hook.parse(msg('Привет'))?.text === 'Привет', 'a plain message of the person is read')
+ok(hook.parse(msg('(photo)', ' image_path="/x/a.jpg"')) === null, 'a photo passes untouched')
+ok(hook.parse(msg('(voice message)', ' attachment_file_id="abc"')) === null, 'a voice note passes untouched')
+ok(hook.parse('Build process: fix the menu') === null, 'a typed prompt of the node passes untouched')
+ok(hook.parse(`${msg('one')}\n${msg('two')}`) === null, 'two messages at once pass untouched')
+
+// planOf
+const cands = [{ id: 'm1', title: 'Ремонт ящика', place: 'Дом' }]
+ok(hook.planOf({ parts: [{ desk: 'answer', reply: 'Привет!' }] }, cands).act === 'code', 'an answer is code\'s')
+ok(hook.planOf({ parts: [{ desk: 'answer', reply: 'Привет!' }, { desk: 'matter', matter: 'm1', text: 'Уголки куплены.', kind: 'talk' }] }, cands).act === 'code', 'a greeting with a found matter is code\'s')
+ok(hook.planOf({ parts: [{ desk: 'matter', matter: 'zz', text: 'x' }] }, cands).act === 'pass', 'a matter id nobody found passes to the face')
+ok(hook.planOf({ parts: [{ desk: 'new', title: 'Видео для Instagram' }] }, cands).act === 'pass', 'a new matter passes to the face')
+ok(hook.planOf({ parts: [{ desk: 'answer', reply: 'Hi' }, { desk: 'build', text: 'a page' }] }, cands).act === 'pass', 'a greeting with a build passes whole to the face')
+ok(hook.planOf(null, cands).act === 'pass', 'no decision passes to the face')
+ok(/Видео для Instagram/.test(hook.readingOf({ parts: [{ desk: 'new', title: 'Видео для Instagram' }] })), 'the face gets the router\'s reading')
+
+// the lock of 3271
+ok(routerRun.bareOk(routerRun.argsOf('x', 'sonnet', 'medium')), 'the router\'s start is bare')
+ok(!routerRun.bareOk(routerRun.argsOf('x', 'sonnet', 'medium').filter((a) => a !== '--disable-slash-commands')), 'negative control: a start with skills is refused')
+
+// handle — a scratch node and element
+const base = mkdtempSync(join(tmpdir(), 'route-hook-'))
+const root = join(base, 'node')
+const dir = join(base, 'element')
+const episodes = join(base, 'episodes')
+mkdirSync(join(root, 'data', 'services', 'el1'), { recursive: true })
+mkdirSync(join(dir, 'scripts'), { recursive: true })
+writeFileSync(join(dir, 'scripts', 'chat.mjs'), '// a stand-in')
+const flag = (on) => writeFileSync(join(root, 'data', 'services', 'el1', 'router.json'), JSON.stringify({ on }))
+const calls = []
+const spawnOk = (cmd, args) => { calls.push(args); return { status: 0, stdout: '===PROJECTS_OK===\n' } }
+const spawnHandFails = (cmd, args) => { calls.push(args); return args.includes('hand') ? { status: 2, stderr: 'no such file' } : { status: 0, stdout: '' } }
+const sent = []
+const sendOk = async (r, el, chat, text) => { sent.push({ chat, text }); return { ok: true, id: 777 } }
+const sendFails = async () => ({ ok: false, why: 'bot blocked' })
+const decision = (parts) => async () => ({ decision: { parts, sure: true }, first: { model: 'sonnet', start: 3400, tokens: { out: 120 }, ms: 5000 }, top: null, unsure: false })
+const match = async () => ({ verdict: { named: cands } })
+const io = (o) => ({ root, match, spawn: spawnOk, sendImpl: sendOk, episodes, memoryOn: () => true, ...o })
+const event = (text) => ({ prompt: msg(text), cwd: dir, session_id: 's1' })
+
+try {
+  ok(await hook.handle(event('Привет'), 'el1', io({ route: decision([{ desk: 'answer', reply: 'Привет!' }]) })) === null, 'no router.json — the hook does nothing')
+  ok(modes.routeHooks('el1') === null, 'no router.json — the face gets no hook (modes)')
+  flag(false)
+  ok(await hook.handle(event('Привет'), 'el1', io({ route: decision([{ desk: 'answer', reply: 'Привет!' }]) })) === null, '{ on: false } — the hook does nothing')
+  flag(true)
+
+  calls.length = 0; sent.length = 0
+  const a = await hook.handle(event('Привет'), 'el1', io({ route: decision([{ desk: 'answer', reply: 'Привет!' }]) }))
+  ok(a?.decision === 'block' && sent.length === 1 && sent[0].text === 'Привет!', 'an answer: sent by code, the face\'s model blocked')
+  ok(calls.some((c) => c.includes('save') && c.includes('user')) && calls.some((c) => c.includes('save') && c.includes('assistant') && c.includes('hq')), 'the exchange is kept in the element\'s chat store with the HQ as its sender')
+  const diary = readFileSync(join(episodes, `${new Date().toISOString().slice(0, 7)}.jsonl`), 'utf8').trim().split('\n').map((l) => JSON.parse(l))
+  ok(diary.some((r) => r.who === 'person' && r.text === 'Привет' && r.agent === 'el1') && diary.some((r) => r.who === 'agent' && r.text === 'Привет!'), 'the exchange is kept in the diary')
+  const live = readFileSync(join(root, 'data', 'node', 'router-live', 'el1.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l))
+  ok(live.at(-1).act === 'code' && !JSON.stringify(live.at(-1)).includes('Привет'), 'one line in router-live, without the words')
+
+  calls.length = 0; sent.length = 0
+  const b = await hook.handle(event('Купил уголки'), 'el1', io({ route: decision([{ desk: 'matter', matter: 'm1', text: 'Уголки для ящика куплены.', kind: 'talk' }]) }))
+  const handArgs = calls.find((c) => c.includes('hand'))
+  ok(b?.decision === 'block' && handArgs && handArgs.includes('m1') && handArgs.includes('--kind') && handArgs.includes('--chat') && handArgs.includes('9296863226'), 'a matter part: handed by the element\'s own command, blocked')
+  ok(sent.length === 0, 'one handed matter alone: its executor answers, code sends nothing')
+
+  calls.length = 0; sent.length = 0
+  const two = await hook.handle(event('Купил уголки, и кран течёт'), 'el1', io({ match: async () => ({ verdict: { named: [...cands, { id: 'm2', title: 'Кран', place: 'Дом' }] } }), route: decision([{ desk: 'matter', matter: 'm1', text: 'Уголки куплены.', kind: 'talk' }, { desk: 'matter', matter: 'm2', text: 'Кран течёт.', kind: 'talk' }]) }))
+  ok(two?.decision === 'block' && /В сообщении 2 дела/.test(sent[0]?.text ?? ''), 'two matters: both handed and one line names them')
+
+  const c = await hook.handle(event('Сделаем видео для Instagram'), 'el1', io({ route: decision([{ desk: 'new', title: 'Видео для Instagram', text: 'Сделать видео.' }]) }))
+  ok(c?.hookSpecificOutput?.additionalContext?.includes('Видео для Instagram') && !c.decision, 'a new matter passes to the face with the router\'s reading')
+
+  const d = await hook.handle(event('Привет'), 'el1', io({ route: async () => { throw new Error('claude is gone') } }))
+  ok(d === null || !d.decision, 'the router failed — the message passes to the face')
+
+  calls.length = 0
+  const e = await hook.handle(event('Купил уголки'), 'el1', io({ spawn: spawnHandFails, route: decision([{ desk: 'matter', matter: 'm1', text: 'Уголки куплены.', kind: 'talk' }]) }))
+  ok(e && !e.decision, 'the executor refused — the message passes to the face')
+
+  const f = await hook.handle(event('Привет! Купил уголки'), 'el1', io({ sendImpl: sendFails, route: decision([{ desk: 'answer', reply: 'Привет!' }, { desk: 'matter', matter: 'm1', text: 'Уголки куплены.', kind: 'talk' }]) }))
+  ok(f && !f.decision && /already handed to their executors: m1/.test(f.hookSpecificOutput?.additionalContext ?? ''), 'the bot refused after a hand — the face answers and is told not to hand it again')
+
+  const g = await hook.handle({ prompt: msg('(photo)', ' image_path="/x/a.jpg"'), cwd: dir }, 'el1', io({ route: decision([{ desk: 'answer', reply: 'x' }]) }))
+  ok(g === null, 'a photo is never routed, even with the switch on')
+
+  const h = modes.routeHooks('el1')
+  ok(h === null, 'modes reads the switch of the core it runs in, not a scratch node (negative control for the next line)')
+} finally {
+  rmSync(base, { recursive: true, force: true })
+}
+
+// modes in the real core: a scratch element id with its own switch, removed after
+const probeId = `rt${process.pid}`
+const probeDir = join(process.cwd(), 'data', 'services', probeId)
+try {
+  mkdirSync(probeDir, { recursive: true })
+  writeFileSync(join(probeDir, 'router.json'), JSON.stringify({ on: true }))
+  const h = modes.routeHooks(probeId)
+  const cmd = h?.UserPromptSubmit?.[0]?.hooks?.[0]
+  ok(cmd && cmd.args[0].endsWith('lib/agent-kit/route-hook.cjs') && cmd.args[1] === probeId && cmd.timeout >= 150, 'the switch on — the face gets the hook (exec form, its id, a timeout for the ladder)')
+  ok(modes.routeHooks('build') === null, 'the main agent never gets it')
+} finally {
+  if (existsSync(probeDir)) rmSync(probeDir, { recursive: true, force: true })
+}
+
+if (bad) { console.log(`===ROUTE_HOOK_FAIL=== ${bad}`); process.exit(1) }
+console.log('===ROUTE_HOOK_OK=== one plain message routed; answer · ask · matter by code with the face blocked; everything else to the face with the reading')

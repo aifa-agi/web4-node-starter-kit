@@ -11,15 +11,13 @@
 // lib/instructions/element-v2/router.receipt.json (a failed run removes it); a whole pass on a smaller text lowers the ratchet in
 // locks.json by itself. npm run check:packs refuses a pack whose text is not the one its bench passed on every set of its lock.
 //   node scripts/router-bench.mjs [--model sonnet] [--effort medium] [--top opus] [--top-effort max] [--no-ladder] [--only <id>] [--cases <file>]
-import { execFile } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { promisify } from 'node:util'
+import { createRequire } from 'node:module'
 import { bytes, sha, text } from './check-packs.mjs'
+const routerRun = createRequire(import.meta.url)('../lib/agent-kit/router-run.cjs')
 
-const run = promisify(execFile)
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const one = (n, d = null) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
@@ -31,7 +29,6 @@ const LADDER = !args.includes('--no-ladder')
 const PROMPT = join(ROOT, 'lib', 'instructions', 'element-v2', 'router.md')
 const PACKS = join(ROOT, 'lib', 'instructions', 'element-v2')
 const SCHEMA_FILE = join(PACKS, 'router.schema.json')
-const SCHEMA = readFileSync(SCHEMA_FILE, 'utf8')
 const CASES = one('cases', join(ROOT, 'data', 'node', 'router-bench', 'cases.json'))
 const bench = JSON.parse(readFileSync(CASES, 'utf8'))
 // What this run is about to pass: the hashes are taken BEFORE the first call and compared after the last one.
@@ -40,23 +37,12 @@ const SCHEMA_HASH = sha(text(SCHEMA_FILE))
 const CASES_HASH = sha(text(CASES))
 const only = one('only')
 const cases = bench.cases.filter((c) => !only || c.id === only)
-const empty = mkdtempSync(join(tmpdir(), 'router-bench-'))
 
-/** What code gives the router: the message, the time now, the last lines of the HQ chat, the candidates code found in the tree by
- *  meaning and by words (with their place), and the memory's facts about the people and places named. */
+/** What code gives the router — the same text the live hook builds (lib/agent-kit/router-run.cjs `inputText`). */
 function inputOf(c) {
-  const cand = (c.cands ?? []).map((k) => bench.candidates[k]).filter(Boolean)
-  return [
-    `Message: «${c.message}»`,
-    `Time now: ${c.now ?? bench.now}`,
-    'Last lines of this chat:',
-    ...(c.recent?.length ? c.recent.map((l) => `- ${l}`) : ['- (none)']),
-    'Candidate matters:',
-    ...(cand.length ? cand.map((m) => `- ${m.id} · ${m.place ? `${m.place} › ` : ''}«${m.title}» · ${m.state} · next: ${m.next}`) : ['- (none)']),
-    ...(c.memory?.length ? ['Facts from memory:', ...c.memory.map((l) => `- ${l}`)] : []),
-  ].join('\n')
+  const cands = (c.cands ?? []).map((k) => bench.candidates[k]).filter(Boolean)
+  return routerRun.inputText({ message: c.message, now: c.now ?? bench.now, recent: c.recent ?? [], cands, memory: c.memory ?? [] })
 }
-
 /** The part a case's key points at: a candidate's key → its matter part; «new» → the first new part. */
 function partOf(parts, key) {
   if (key === 'new') return parts.find((x) => x.desk === 'new') ?? null
@@ -98,22 +84,8 @@ function grade(c, decision) {
   return fails
 }
 
-/** One headless call of the router's pack → its decision, tokens and seconds. */
-async function decide(input, model, effort) {
-  const t0 = Date.now()
-  let out = null
-  let err = null
-  try {
-    const { stdout } = await run('claude', ['-p', input, '--model', model, '--effort', effort, '--system-prompt-file', PROMPT, '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--output-format', 'json', '--json-schema', SCHEMA], { cwd: empty, maxBuffer: 8 * 1024 * 1024, timeout: 300_000 })
-    out = JSON.parse(stdout)
-  } catch (e) { err = String(e?.message ?? e).slice(0, 300) }
-  const u = out?.usage ?? {}
-  let decision = out?.structured_output ?? null
-  if (!decision && typeof out?.result === 'string') { try { decision = JSON.parse(out.result) } catch { /* not JSON */ } }
-  const tokens = { in: u.input_tokens ?? 0, cw: u.cache_creation_input_tokens ?? 0, cr: u.cache_read_input_tokens ?? 0, out: u.output_tokens ?? 0 }
-  return { model, effort, decision, err, tokens, start: tokens.in + tokens.cw + tokens.cr, ms: Date.now() - t0 }
-}
-
+/** One headless call of the router's pack — the one start of lib/agent-kit/router-run.cjs (bare: no tools, no MCP, no skills). */
+const decide = (input, model, effort) => routerRun.decide(input, { model, effort })
 const line = (r, f) => `${r.model} ${String(r.start).padStart(5)}+${String(r.tokens.out).padStart(4)} ${(r.ms / 1000).toFixed(1)}s${f.length ? ` ✗ ${f.join('; ')}` : ''}`
 const rows = []
 for (const c of cases) {
