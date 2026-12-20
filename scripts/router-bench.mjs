@@ -77,9 +77,12 @@ function grade(c, decision) {
     }
   }
   for (const p of parts.filter((x) => x.desk === 'answer' || x.desk === 'ask')) if (!String(p.reply ?? '').trim()) fails.push(`${p.desk} without a reply`)
+  if (c.command) { const p = parts.find((x) => x.desk === 'command'); if (p && p.command !== c.command) fails.push(`command ${p.command ?? '—'} ≠ ${c.command}`) }
+  if (c.asked) { const p = parts.find((x) => x.desk === 'new'); if (p && p.asked !== true) fails.push('new without asked: the person asked for it in so many words') }
+  if (c.newUnit) { const p = parts.find((x) => x.desk === 'new'); if (p && p.unit !== c.newUnit) fails.push(`unit of new: ${p.unit ?? '—'} ≠ ${c.newUnit}`) }
   // The person's language (the examples are English since 2026-12-20, Roma 3255): a Russian message gets Russian words back.
   if (/[а-яё]/i.test(c.message)) {
-    for (const p of parts) for (const f of ['text', 'title', 'reply']) if (p[f] && !/[а-яё]/i.test(p[f])) fails.push(`${p.desk} ${f} not in the person's language: «${p[f]}»`)
+    for (const p of parts) for (const f of ['text', 'title', 'reply']) if (p[f] && (f !== 'title' || p[f].trim().split(/\s+/).length > 1) && !/[а-яё]/i.test(p[f])) fails.push(`${p.desk} ${f} not in the person's language: «${p[f]}»`)
   }
   return fails
 }

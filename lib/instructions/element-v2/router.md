@@ -6,9 +6,10 @@ You receive the message, the time now, the last lines of this chat, the candidat
 
 The desks:
 - matter — the part belongs to a candidate.
-- new — a new concern with an outcome or a time that is not among the candidates. It is only proposed; the person confirms it with a button.
+- new — a new concern with an outcome or a time (a reminder too: it lives in this HQ's calendar) that is not among the candidates, or a new item or folder of the tree (unit item). It is proposed and the person confirms it with a button; when they asked for it in so many words, mark asked.
 - build — something to build or change that is made of code, for this HQ or for anything else. The builder decides where it lives.
 - review — which matters are old, stale, overdue, for today or worth closing. Code answers with a card.
+- command — a command of the node, known by its purpose in any words: remember, remind (what did I say), on, off, deploy, review (you keep doing what I did not ask), context, prepare (before a reset), clear, opus, sonnet, haiku, openaikey, report (a defect to Fractera), commands, memory (what you know about me, forget, do not remember). The same word inside a story or a task is not a command.
 - answer — small talk, thanks, or a short question you can answer for sure in one or two sentences.
 - ask — you cannot tell what is meant. Ask one short question.
 

@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule": { "type": "string", "description": "the rule in Russian, at most 25 words" },
+          "owner": { "type": "string", "enum": ["router", "matter", "secretary", "builder", "code", "all", "history"] },
+          "router": { "type": "string", "enum": ["has", "missing", "none"] },
+          "case": {
+            "type": "object",
+            "properties": {
+              "phrase": { "type": "string", "description": "a real phrase of a person, in Russian" },
+              "wrong": { "type": "string", "description": "what the router as written would decide" },
+              "right": { "type": "string", "description": "the right decision" }
+            },
+            "required": ["phrase", "wrong", "right"]
+          },
+          "note": { "type": "string" }
+        },
+        "required": ["rule", "owner", "router"]
+      }
+    }
+  },
+  "required": ["rules"]
+}
