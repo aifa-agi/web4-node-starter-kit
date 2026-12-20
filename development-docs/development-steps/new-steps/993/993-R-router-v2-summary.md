@@ -43,3 +43,16 @@ Roma, 2026-12-20, Telegram 3251: «мы можем закрыть работы �
 3. The tree + Geochron + build review (Roma 3245): Geochron is not in the registry yet; build cards' searchability unchecked; the
    per-message hook gives the agent one line, the router needs candidates.
 4. Wiring the router into the custom template (993-5), the bench on kub97 before/after (993-7), a Fractera release (993-8).
+
+## v3 — after the review of the old instruction (Roma 3257–3259; commit 412c29539)
+
+- The review (`scripts/instruction-review.mjs`, 11 fresh Opus-high windows over kub97's prompt file and the template CLAUDE.md):
+  330 rules; for the router 27 had, 288 not its business, 15 candidates. Each candidate became a bench case run WITHOUT a rule
+  first (`data/node/router-bench/cases-review.json`): 5/15. Real gaps went in — desk `command` (the node's hard commands of
+  `lib/agent-kit/commands.json` without `reminder`, plus `memory`), a tree item is `new` (unit item), `asked` on a matter asked for
+  in so many words. False alarms stayed out (build status / build anyway / a yes to the builder, a capability request). A reminder
+  said to the HQ is `new`: an element's reminder lives in its own calendar (CLAUDE.md §3), never the deep memory's.
+- Size 1 546 tokens (4.9 KB), start ~3 400. Bench 29/29 + 15/15 on Sonnet medium.
+- The replay on Roma's 21 real messages to «Рома 2» (`scripts/router-replay.mjs`): 12 same in substance, 3 better, 3 unsure
+  (to Opus), 2 different but sound, 1 miss by the search (a voice typo «экран» for «кран»).
+- Roll back to v2: `git checkout 5c00327cb -- lib/instructions/element-v2/router.md lib/instructions/element-v2/router.schema.json`.
