@@ -55,7 +55,7 @@ export type Own = { text: string; files: OwnFile[]; ask?: boolean }
 type OwnKit = {
   stripClock: (text: string) => string
   originOf: (url: string) => string | null
-  rowsOf: (files: OwnFile[], o: { doneFor: (i: number) => string | null; origin: string | null; lang?: string }) => unknown[][] | null
+  rowsOf: (files: OwnFile[], o: { doneFor: (i: number) => string | null; origin: string | null; lang?: string; ask?: boolean; id?: string | null }) => unknown[][] | null
 }
 
 /** Отправить уведомление в главный чат. `who` — имя агента на языке человека (дверь берёт его из дерева ядра). 989-9: `own` — the element
@@ -119,6 +119,21 @@ type Follow = {
   langOf: (root: string, element: string) => string
 }
 
+/** 990-3: the element asks to look at ONE of its reminders of matters now (a decision made in its Mini App) — the follow's peek and the
+ *  card's edit in its own chat (`reminder-follow.settle`). null — no such open notice of this element, or no bot of its own. */
+export async function settleNotice(root: string, from: string, id: string): Promise<number | null> {
+  const b = (asksTg as { bot: (r: string, s: string) => { token: string; chats: string[] } | null }).bot(root, from)
+  if (!b) return null
+  const f = follow as Follow & { settle: (r: string, el: string, id: string, token: string, o: { tg: (t: string, m: string, body: object) => Promise<unknown>; lang?: string }) => Promise<number | null> }
+  const tg = async (token: string, method: string, body: object) => {
+    try {
+      const r = await fetch(`https://api.telegram.org/bot${token}/${method}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(10_000) })
+      return await r.json()
+    } catch { return { ok: false } }
+  }
+  return f.settle(root, from, id, b.token, { tg, lang: f.langOf(root, from) })
+}
+
 /** The element's own bot, if it has one: the same words, its «Открыть» into its own `/tg` window (a custom element with a Mini App).
  *  989-5 (Roma 2942, 2947): a reminder there is his storyboard's card — the bold «⏰ HH:MM · <first line>», its words, the live
  *  «❗️ Срок прошёл …» — and its body is kept, so the progress hook brings it down the talk (`lib/agent-kit/reminder-follow.cjs`).
@@ -142,8 +157,9 @@ async function toOwnBot(root: string, from: string, html: string, id: string | n
   // 989-6 (Roma's storyboard: one button «✅ Выполнено»): a reminder's button is the core's one-tap page of this element, signed by its bot
   const ownLang = card ? f.langOf(root, from) : lang
   const signer = noticeDone as { doneUrl: (r: string, el: string, id: string, l: string, f?: number | null) => string | null }
-  // 989-9: a reminder of matters — a row per file; without files, the one button of 989-6
-  const rows = card && id && files.length ? kit.rowsOf(files, { doneFor: (i) => signer.doneUrl(root, from, id, ownLang, i), origin, lang: ownLang }) : null
+  // 989-9: a reminder of matters — a row per file; without files, the one button of 989-6. 990-1: the secretary's question — one wide
+  // button per matter into its chat (`?review=<id>`)
+  const rows = card && id && files.length ? kit.rowsOf(files, { doneFor: (i) => signer.doneUrl(root, from, id, ownLang, i), origin, lang: ownLang, ask, id }) : null
   const doneUrl = card && id && !rows ? signer.doneUrl(root, from, id, ownLang) : null
   const markup = rows ? { reply_markup: { inline_keyboard: rows } }
     : doneUrl ? { reply_markup: { inline_keyboard: [[{ text: ownLang === "en" ? "✅ Done" : "✅ Выполнено", web_app: { url: doneUrl } }]] } }
