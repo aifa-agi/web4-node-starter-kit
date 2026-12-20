@@ -45,6 +45,41 @@ t('negative: counting every line (no dedupe) or stopping at a tool\'s answer wou
   assert.equal(u.turnOf([said('nothing answered yet')]), null, 'no call — no line in the ledger')
 })
 
+t('993-1: a Telegram message (isMeta, origin channel) begins its own turn; a hook\'s feedback does not; start = the first call\'s context', () => {
+  const channel = JSON.stringify({ type: 'user', isMeta: true, origin: { kind: 'channel', server: 'plugin:telegram:telegram' }, message: { role: 'user', content: '<channel source="plugin:telegram:telegram">У нас есть устаревшие дела?</channel>' } })
+  const hook = JSON.stringify({ type: 'user', message: { role: 'user', content: 'Stop hook feedback:\n[window-guard]: send it to Telegram' } })
+  const tg = [
+    said('Build process: take the template'),
+    ans('b1', 'claude-sonnet-5-5', usage(2, 300, 196000, 50)),
+    ans('b2', 'claude-sonnet-5-5', usage(2, 200, 196300, 50)),
+    channel,
+    ans('c1', 'claude-sonnet-5-5', usage(2, 306, 196668, 250), 'thinking'),
+    tool('x'),
+    ans('c2', 'claude-sonnet-5-5', usage(2, 982, 196974, 184)),
+    hook,
+    ans('c3', 'claude-sonnet-5-5', usage(2, 211, 198280, 221)),
+  ]
+  const turn = u.turnOf(tg)
+  assert.equal(turn.calls, 3, 'its own three calls — not b1 and b2 of the turn before')
+  assert.equal(turn.models['claude-sonnet-5-5'].cr, 196668 + 196974 + 198280)
+  assert.equal(turn.start, 2 + 306 + 196668, 'the first call of the turn')
+  assert.equal(turn.trigger, 'telegram')
+  const before = tg.filter((l) => l !== hook)
+  assert.equal(u.turnOf(before).calls, 3, 'the hook line changes nothing either way')
+  // NEGATIVE CONTROL: the rule before 993-1 (every isMeta line skipped) merges the two turns — the defect of 13:57
+  const old = tg.map((l) => l === channel ? JSON.stringify({ ...JSON.parse(l), origin: undefined }) : l)
+  assert.equal(u.turnOf(old).calls, 5, 'without the channel mark the Telegram turn swallows the build turn')
+})
+
+t('993-1: the trigger by its marker only — a task, a node line, a background end, the person', () => {
+  const tr = (content) => u.triggerOf({ type: 'user', message: { content } })
+  assert.equal(tr('<pasted_content id="x">Build process: …'), 'task')
+  assert.equal(tr('Working process: …'), 'task')
+  assert.equal(tr('⟦node · context-reset · build · 12:23⟧ …'), 'node')
+  assert.equal(tr('<task-notification>…'), 'background')
+  assert.equal(tr('привет'), 'person')
+})
+
 t('the record: one line per turn into logs/turns-<element>.jsonl, no word of the talk in it; a bad element or a missing transcript writes nothing', () => {
   const root = mkdtempSync(join(tmpdir(), 'turns-'))
   try {

@@ -208,6 +208,7 @@
     "market": "node scripts/main-agent-cli.mjs market",
     "create": "node scripts/main-agent-cli.mjs create",
     "task": "node scripts/main-agent-cli.mjs task",
+    "tokens": "node scripts/tokens.mjs",
     "state": "node scripts/main-agent-cli.mjs state",
     "where": "node scripts/main-agent-cli.mjs where",
     "lend": "node scripts/main-agent-cli.mjs lend",
