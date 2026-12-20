@@ -78,13 +78,17 @@ await t('983-4: a running build says the port of its copy\'s server (the eyes do
   assert.match(door, /copy \? \(Number\.isInteger\(build\?\.port\) \? `http:\/\/127\.0\.0\.1:\$\{build\?\.port\}` : null\) : serviceUrl\(from\)/)
 })
 
-await t('a build\'s conversation is its own: made from the file\'s uuid, the same every time, another for another pass; Opus on maximum whatever was asked', () => {
+await t('a build\'s conversation is its own: made from the file\'s uuid, the same every time, another for another pass; Opus on high unless the person chose', () => {
   const s = m.buildSession(U1)
   assert.match(s, /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
   assert.deepEqual([m.buildSession(U1), m.buildSession(U1.toUpperCase())], [s, s])
   assert.equal(new Set([U1, s, m.buildSession(U1, 'design'), m.buildSession(U2)]).size, 4)
   const { job } = m.jobOf(order('k9page', U1, 'x', { model: 'haiku', effort: 'low', pass: 'design' }), NOW, 'build')
-  assert.deepEqual([job.model, job.effort, job.pass, job.kind, job.session], ['opus', 'max', 'design', 'build', m.buildSession(U1, 'design')])
+  assert.deepEqual([job.model, job.effort, job.pass, job.kind, job.session], ['opus', 'high', 'design', 'build', m.buildSession(U1, 'design')])
+  // 992: the person's own choice wins (max included); a router's or a default ask never moves it off high
+  assert.equal(m.jobOf(order('k9page', U1, 'x', { effort: 'max', by: 'person' }), NOW, 'build').job.effort, 'max')
+  assert.equal(m.jobOf(order('k9page', U1, 'x', { model: 'opus', effort: 'max', by: 'router' }), NOW, 'build').job.effort, 'high', 'negative: not the person\'s choice')
+  assert.equal(m.jobOf(order('k9page', U1, 'x', { effort: 'huge', by: 'person' }), NOW, 'build').job.effort, 'high', 'negative: an unknown effort')
   assert.equal(m.jobOf(order('k9page', U1, 'x', { pass: '../x' }), NOW, 'build').job.pass, 'main', 'negative: an unknown pass is the main one')
   assert.equal(m.jobOf({ ...order('k9page', U1), why: 'clock' }, NOW, 'build').ok, false, 'negative: a clock never starts a build')
   assert.equal(m.jobOf(order('k9page', U1), NOW).ok, false, 'negative: an order is no reason of a matter')
