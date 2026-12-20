@@ -77,6 +77,10 @@ function grade(c, decision) {
     }
   }
   for (const p of parts.filter((x) => x.desk === 'answer' || x.desk === 'ask')) if (!String(p.reply ?? '').trim()) fails.push(`${p.desk} without a reply`)
+  // The person's language (the examples are English since 2026-12-20, Roma 3255): a Russian message gets Russian words back.
+  if (/[а-яё]/i.test(c.message)) {
+    for (const p of parts) for (const f of ['text', 'title', 'reply']) if (p[f] && !/[а-яё]/i.test(p[f])) fails.push(`${p.desk} ${f} not in the person's language: «${p[f]}»`)
+  }
   return fails
 }
 
