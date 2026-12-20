@@ -86,15 +86,28 @@ function vanish(token, chat, messageId, ms = VANISH_MS) {
   const timer = setTimeout(() => { void tg(token, 'deleteMessage', { chat_id: chat, message_id: messageId }) }, ms)
   timer.unref?.()
 }
+// 993-5 (Roma 3333, 2026-12-20, his screen of «Агент Рома 2 работает уже 60 минут…»: «Почему оно приходит без уведомления от кого оно?»):
+// every message the node itself sends opens with its sender, bold, as an agent's reply opens with its voice («Личный Штаб», «Секретарь»):
+// «⚙️ Узел» (by the words' own script — «⚙️ Node» for an English bot). Plain text goes as HTML with every part escaped; MarkdownV2 is left as it is.
+const NODE_VOICE = { ru: '⚙️ Узел', en: '⚙️ Node' }
+function nodeVoiced(params) {
+  const text = String(params?.text ?? '')
+  if (!text || params.parse_mode === 'MarkdownV2') return params
+  const who = /[а-яё]/i.test(text) ? NODE_VOICE.ru : NODE_VOICE.en
+  if (text.startsWith(`<b>${who}</b>`)) return params
+  if (params.parse_mode === 'HTML') return { ...params, text: `<b>${who}</b>\n${text}` }
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  return { ...params, text: `<b>${who}</b>\n${esc(text)}`, parse_mode: 'HTML' }
+}
 /** Отправить служебное сообщение, которое исчезнет само. */
 async function sendVanishing(token, params, ms = VANISH_MS) {
-  const r = await tg(token, 'sendMessage', params) // 639: исчезает — через ms
+  const r = await tg(token, 'sendMessage', nodeVoiced(params)) // 639: исчезает — через ms
   if (r?.ok && r.result?.message_id) vanish(token, params.chat_id, r.result.message_id, ms)
   return r
 }
 /** Отправить итог, вопрос, который ждёт человека, или беду, требующую его действия, — сообщение остаётся. */
 async function sendKept(token, params) {
-  return tg(token, 'sendMessage', params) // 639: остаётся
+  return tg(token, 'sendMessage', nodeVoiced(params)) // 639: остаётся
 }
 
 // Вопрос, который теряет смысл с концом сессии («выключить?», «ждёт ответа в терминале»): ключ сессии → [{ via, chat, messageId, kind }].
@@ -122,6 +135,31 @@ function dropUntilEnds(key, kind) {
 function sessionEnded(key) {
   try { dropUntilEnds(key) } catch { /* вопрос просто останется */ }
   try { clearTrust(key) } catch { /* то же */ }
+}
+// 993-5 5-6 (Roma 3335, 3339: «сообщения системные и уведомления должны жить строго регулируемое время»; «Сделай»): a node line that waits
+// for the person — «выключить?», «ждёт ответа в терминале», «очередь стоит», «канал не встал» — goes the moment the person writes anything in
+// that chat. The same rule lives in `lib/agent-kit/person-back.cjs` for the session's prompt hook (this file cannot require it, 552-6); the
+// test `lib/agent-kit/person-back.test.mjs` holds the two `backSplit` equal. A question with its own button (trust, a permission) stays.
+const BACK_KINDS = ['close', 'waiting', 'held', 'failed']
+function backSplit(map, via, chat) {
+  const out = {}
+  const gone = []
+  for (const [key, list] of Object.entries(map && typeof map === 'object' ? map : {})) {
+    const all = Array.isArray(list) ? list : []
+    const mine = all.filter((x) => x && x.via === via && String(x.chat) === String(chat) && BACK_KINDS.includes(x.kind))
+    gone.push(...mine)
+    const rest = all.filter((x) => !mine.includes(x))
+    if (rest.length) out[key] = rest
+  }
+  return { gone, map: out }
+}
+/** The person wrote in `chat` of the bot `via` (the poller, while the agent is off): its waiting node lines are deleted now. */
+function personBack(via, chat) {
+  const { gone, map } = backSplit(readJson(mootFile(), {}), via, chat)
+  if (!gone.length) return 0
+  writeFileSync(mootFile(), JSON.stringify(map, null, 2) + '\n')
+  for (const x of gone) void tg(storedToken(x.via), 'deleteMessage', { chat_id: x.chat, message_id: x.messageId })
+  return gone.length
 }
 
 async function tg(token, method, params = {}) {
@@ -651,6 +689,8 @@ async function idleTick(service) {
       // Чужим узел не отвечает: список допущенных — единственная граница бота.
       continue
     }
+    // 993-5 5-6: the person is back — the node's lines that waited for them go (class В of Roma's checklist 3338)
+    if (!activated) try { personBack(service, msg.chat.id) } catch { /* a line may stay — never the message's failure */ }
     // 949-2 (✗ 2026-12-11, fractera.ai, a factory bot without «Приложение»): the factory connects a bot before its person ever opened the
     // chat, and Telegram refuses a button for a chat that does not exist yet — the admitted person's message is the first moment it can
     // hold. Once per chat (the module's record), never on the main bot.
@@ -1331,9 +1371,9 @@ async function askToStart(service, { text, from, about, declineUrl, kind = 'call
   const body = askText(service, p.items, t)
   // Старые сообщения вопроса: без кнопок и со строкой «обновлённый вопрос ниже» — кнопки живут только на последнем.
   for (const a of p.asked) {
-    await tg(token, 'editMessageText', { chat_id: a.chat, message_id: a.messageId, text: `${askText(service, p.items.slice(0, -1), t)}
+    await tg(token, 'editMessageText', nodeVoiced({ chat_id: a.chat, message_id: a.messageId, text: `${askText(service, p.items.slice(0, -1), t)}
 
-${t.moved ?? ASK.en.moved}`, disable_web_page_preview: true })
+${t.moved ?? ASK.en.moved}`, disable_web_page_preview: true }))
     vanish(token, a.chat, a.messageId) // 639: вопрос заменён новым ниже
   }
   p.asked = []
@@ -1367,7 +1407,7 @@ function takeQueue(service) {
 async function closeAsk(service, token, p, outcome, keep, t) {
   const text = `${askText(service, p.items, t)}\n\n${outcome}`
   for (const a of p.asked) {
-    await tg(token, 'editMessageText', { chat_id: a.chat, message_id: a.messageId, text, ...(keep ? { reply_markup: buttons(p, t) } : {}) })
+    await tg(token, 'editMessageText', nodeVoiced({ chat_id: a.chat, message_id: a.messageId, text, ...(keep ? { reply_markup: buttons(p, t) } : {}) }))
   }
 }
 
@@ -1490,7 +1530,7 @@ const CLOSE = {
   ru: {
     // 410-3: «разбор» — агент перед выключением предлагает, как улучшить свои навыки (навык self-review элемента).
     done: (a) => `Агент ${a} закончил. Выключить его? Ответьте «выключить» — агент выключится сам.\nОтветьте «разбор», если хотите, чтобы сначала агент предложил, как улучшить свои навыки.\nОтветьте «команды» — пришлю список команд узла.`,
-    timeout: (a) => `Агент ${a} работает уже 60 минут. Выключить его? Ответьте «выключить» — агент выключится сам.\nОтветьте «разбор», если хотите, чтобы сначала агент предложил, как улучшить свои навыки.\nОтветьте «команды» — пришлю список команд узла.`,
+    timeout: (a) => `Агент ${a} включён уже 60 минут. Выключить его? Ответьте «выключить» — агент выключится сам.\nОтветьте «разбор», если хотите, чтобы сначала агент предложил, как улучшить свои навыки.\nОтветьте «команды» — пришлю список команд узла.`,
     // 666, слова владельца: «агент завершил работу, контекст сброшен усилия восстановлено в положении Medium рабочие процессы отключены».
     closed: () => 'Агент завершил работу, контекст сброшен, усилия восстановлены в положении Medium, рабочие процессы отключены.',
   },
@@ -1721,10 +1761,14 @@ async function tellHeld(service, since) {
   const t = await askTable(service)
   const text = (t.channelHeld ?? ASK.en.channelHeld)(personName(service), since)
   let sent = 0
+  // 993-5 5-6: a repeat replaces the previous line; the person's next message or the session's end takes it away
+  dropUntilEnds(service, 'held')
+  const shown = []
   for (const chat of access(service).allowed) {
     const r = await sendKept(token, { chat_id: chat, text, disable_web_page_preview: true }) // 639: беда — остаётся, пока её не сняли
-    if (r?.ok) sent++
+    if (r?.ok) { sent++; if (r.result?.message_id) shown.push([chat, r.result.message_id]) }
   }
+  untilSessionEnds(service, service, 'held', shown)
   console.log(`[telegram] ${service}: очередь стоит — человеку сказано ${sent}`)
   return { sent }
 }
@@ -1736,10 +1780,14 @@ async function tellChannelFailed(service, waited) {
   const text = (t.channelFailed ?? ASK.en.channelFailed)(personName(service), waited)
   let sent = 0
   const chats = access(service).allowed
+  // 993-5 5-6: a repeat replaces the previous line; the person's next message takes it away (the session is already closed)
+  dropUntilEnds(service, 'failed')
+  const shown = []
   for (const chat of chats) {
     const r = await sendKept(token, { chat_id: chat, text, disable_web_page_preview: true }) // 639: беда — ждёт, что человек включит агента снова
-    if (r?.ok) sent++
+    if (r?.ok) { sent++; if (r.result?.message_id) shown.push([chat, r.result.message_id]) }
   }
+  untilSessionEnds(service, service, 'failed', shown)
   console.log(`[telegram] ${service}: канал не встал — «Извините…» отправлено ${sent} из ${chats.length}`)
   return { sent }
 }
@@ -1830,6 +1878,9 @@ async function answerTrustHere(service, token, chatId) {
 }
 
 module.exports = {
+  nodeVoiced,
+  backSplit,
+  personBack,
   // 824: the token from the token alone or BotFather's whole message; the starter any copy of this file sees.
   tokenFrom, starterFn,
   // 839-8: what a walled session's channel needs from the node before it starts

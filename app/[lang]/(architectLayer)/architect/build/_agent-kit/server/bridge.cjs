@@ -590,7 +590,13 @@ function runLaunch(element, job, { task = '', ctx = null } = {}) {
   // 983-6: a build hears the person's words between its steps — after a tool call, or holding its end (`lib/agent-kit/build-words.cjs`)
   const words = path.join(process.cwd(), 'lib', 'agent-kit', 'build-words.cjs')
   const hear = (event) => ({ type: 'command', command: process.execPath, args: [words, element, event], timeout: 10 })
-  const runHooks = build ? { PostToolUse: [{ matcher: '*', hooks: [hear('post')] }], Stop: [{ hooks: [hear('stop')] }] } : null
+  // 993-5 (Roma 3315, 3321): a matter's answer reaches the feed — its card, held by code when the run's task names a Telegram chat
+  // (`lib/agent-kit/matter-answer.cjs`); not behind a server's wall (the relay, Д3)
+  const answerFile = path.join(process.cwd(), 'lib', 'agent-kit', 'matter-answer.cjs')
+  const to = !build && !walled && job.why !== 'cover' && existsSync(answerFile) ? require(answerFile).replyOf(job.text, job.chat) : null
+  const held = (event) => ({ type: 'command', command: process.execPath, args: [answerFile, element, event, to.tg, to.file], timeout: event === 'stop' ? 90 : 10 })
+  const runHooks = build ? { PostToolUse: [{ matcher: '*', hooks: [hear('post')] }], Stop: [{ hooks: [hear('stop')] }] }
+    : to ? { PreToolUse: [{ matcher: 'Bash', hooks: [held('pre')] }], Stop: [{ hooks: [held('stop')] }] } : null
   const assembled = agentArgs({ service: element, element, mode: 'build', cwd, pass: build ? job.pass : 'main', viaChannel: false, chosen: job.model, effort, bin, args: [], matter: true, runHooks })
   // 971-1: the run knows its own model and effort — the answer it keeps carries them (`lib/agent-kit/run-model.cjs`)
   env = { ...runModel().withRunModel(env, assembled.model, assembled.effortArg), ...(build ? matterRun().BUILD_ENV : matterRun().RUN_ENV), FRACTERA_RUN_ROLE: build ? 'build' : 'matter',

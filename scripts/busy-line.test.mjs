@@ -94,5 +94,22 @@ await t('the phrase names the script, never npm\'s flags — negative: the old �
   assert.deepEqual(p.phraseOf('Bash', { command: 'npm run -s -q check:x' }), ['npm', 'check:x'])
   assert.deepEqual(p.phraseOf('Bash', { command: 'npm run --silent person' }), ['person'])
 })
+// ✗ 2026-12-20 22:41 (Roma 3306: «мёртвое сообщение … осталось висеть»): the router's hook blocked the prompt — never written as read, the line
+// went out after 20 s of its thinking and stayed for good. 993-5 hole 4: what the router took is read.
+await t('a message the router took is never «waiting» — the line stays silent, a line already out vanishes; negative: an untaken one still speaks', async () => {
+  const lines = [tool(290), enq(300, 116), { type: 'queue-operation', operation: 'dequeue', timestamp: iso(301) }]
+  const a = setup(lines), ioA = tg()
+  assert.equal(await b.tick({ root: a.root, element: 'build', file: a.file, now: T0 + 340_000, ...ioA }), 'sent', 'negative: untaken — the old behaviour holds')
+  assert.equal(b.markTaken(a.root, 'build', '11', '116'), true)
+  assert.equal(await b.tick({ root: a.root, element: 'build', file: a.file, now: T0 + 350_000, ...ioA }), 'cleared', 'the stuck line vanishes once it is taken')
+  assert.deepEqual(ioA.gone, [['11', 901]])
+  const c = setup(lines), ioC = tg()
+  b.markTaken(c.root, 'build', '11', '116')
+  assert.equal(await b.tick({ root: c.root, element: 'build', file: c.file, now: T0 + 340_000, ...ioC }), 'none')
+  assert.equal(ioC.sent.length, 0)
+  assert.equal(b.markTaken(c.root, 'build', '11', 'x; rm'), false, 'negative: a key that is not a number')
+  for (let i = 0; i < 60; i++) b.markTaken(c.root, 'build', '11', String(1000 + i))
+  assert.equal(b.takenOf(c.root, 'build').length, 50, 'the last 50 only')
+})
 rmSync(tmp, { recursive: true, force: true })
 console.log(`===BUSY_LINE_TEST${process.exitCode ? '_FAILED' : '_OK'}=== ${passed} passed`)
