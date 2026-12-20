@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "desk": { "type": "string", "enum": ["answer", "matter", "new", "build", "review", "ask"] },
+          "text": { "type": "string", "description": "the part, rewritten as a full sentence for matter, new and build; the person's words otherwise" },
+          "matter": { "type": "string", "description": "the candidate's id, only for desk matter" },
+          "kind": { "type": "string", "enum": ["talk", "hint", "text", "plan", "research"], "description": "only for desk matter" },
+          "title": { "type": "string", "description": "only for desk new" },
+          "reply": { "type": "string", "description": "only for desk answer and ask" }
+        },
+        "required": ["desk", "text"]
+      }
+    }
+  },
+  "required": ["parts"]
+}
