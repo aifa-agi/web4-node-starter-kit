@@ -1,0 +1,24 @@
+{
+  "_": "Written only by scripts/router-bench.mjs (993-4): the sha256 of router.md and router.schema.json (UTF-8, LF) its bench ran on, and every set that passed whole on them. A hand edit of the pack, its schema or this file fails npm run check:packs.",
+  "pack": "router.md",
+  "hash": "00a5cab58d251df6cddbf45645baf7eacc313361ffeecd37f0cfdbee3267b0e3",
+  "schema": "8cf68c7f86257ff75731c2b0e011eff77a0dfb5861952b2043caa6659303628f",
+  "sets": {
+    "cases.json": {
+      "at": "2026-12-20T18:36:57.556Z",
+      "cases": 32,
+      "passed": 32,
+      "casesHash": "cb51bc1958754ee8fca1dc097f655a7ce0c0163f005e0cd7ff76b0be6cff1bbe",
+      "model": "sonnet medium",
+      "top": "opus max"
+    },
+    "cases-review.json": {
+      "at": "2026-12-20T18:38:22.036Z",
+      "cases": 15,
+      "passed": 15,
+      "casesHash": "6e22104f4424052801c1d1348486f4bf8cd62fc64f49cf45d1ae3d6c95ea2ae6",
+      "model": "sonnet medium",
+      "top": "opus max"
+    }
+  }
+}

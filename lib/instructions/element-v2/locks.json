@@ -1,0 +1,21 @@
+{
+  "_": "993-4, the locks of the role packs. Per pack: a hard ceiling in bytes (UTF-8, LF line ends); a ratchet — its steps only go down, a step up only as a raise with the date, who decided and their words; the receipt of its bench (the hash of the pack and of its schema, every set passed whole); the case sets its bench must pass, each no smaller than its floor (the floor too only grows). The bench lowers the ratchet by itself when a smaller text passes. Guard: npm run check:packs (prebuild), its negative controls: scripts/check-packs.test.mjs.",
+  "packs": {
+    "router.md": {
+      "ceiling": 5120,
+      "schema": "router.schema.json",
+      "receipt": "router.receipt.json",
+      "sets": {
+        "cases.json": 32,
+        "cases-review.json": 15
+      },
+      "ratchet": [
+        {
+          "at": "2026-12-20",
+          "bytes": 4857,
+          "why": "the start of the locks: the router v3 as benched"
+        }
+      ]
+    }
+  }
+}
