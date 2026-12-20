@@ -267,6 +267,9 @@ function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = fa
   // 989-1: who speaks — the voice line on every reply of a session with a Telegram channel (`modes.voiceHooks`, `lib/agent-kit/voice.cjs`).
   const voice = viaChannel && typeof modes.voiceHooks === 'function' ? modes.voiceHooks(element, mode, matter) : null
   if (voice) for (const [event, list] of Object.entries(voice)) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
+  // 993-5: the router in the face — only the session that reads the bot, never a matter's run (`modes.routeHooks`, data/services/<id>/router.json).
+  const routed = viaChannel && !matter && typeof modes.routeHooks === 'function' ? modes.routeHooks(element) : null
+  if (routed) for (const [event, list] of Object.entries(routed)) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
   for (const [event, list] of Object.entries(extra)) if (list.length) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
   // 983-6: the hooks of a headless run's own kind (a build: the person's words between its steps)
   for (const [event, list] of Object.entries(runHooks ?? {})) if (list.length) hooks = { ...(hooks ?? {}), [event]: [...(hooks?.[event] ?? []), ...list] }
