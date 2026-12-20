@@ -82,11 +82,13 @@ try {
   const b = await hook.handle(event('Купил уголки'), 'el1', io({ route: decision([{ desk: 'matter', matter: 'm1', text: 'Уголки для ящика куплены.', kind: 'talk' }]) }))
   const handArgs = calls.find((c) => c.includes('hand'))
   ok(b?.decision === 'block' && handArgs && handArgs.includes('m1') && handArgs.includes('--kind') && handArgs.includes('--chat') && handArgs.includes('9296863226'), 'a matter part: handed by the element\'s own command, blocked')
-  ok(sent.length === 0, 'one handed matter alone: its executor answers, code sends nothing')
+  const card = calls.find((c) => c.includes('reply'))
+  ok(sent.length === 0 && card && card.includes('--open') && card.includes('m1') && card.some((a) => /Передал в дело «Ремонт ящика»/.test(a)), 'one handed matter: the element\'s card names it at once, with its button (Roma 3302)')
 
   calls.length = 0; sent.length = 0
   const two = await hook.handle(event('Купил уголки, и кран течёт'), 'el1', io({ match: async () => ({ verdict: { named: [...cands, { id: 'm2', title: 'Кран', place: 'Дом' }] } }), route: decision([{ desk: 'matter', matter: 'm1', text: 'Уголки куплены.', kind: 'talk' }, { desk: 'matter', matter: 'm2', text: 'Кран течёт.', kind: 'talk' }]) }))
-  ok(two?.decision === 'block' && /В сообщении 2 дела/.test(sent[0]?.text ?? ''), 'two matters: both handed and one line names them')
+  const card2 = calls.find((c) => c.includes('reply'))
+  ok(two?.decision === 'block' && card2 && card2.filter((a) => a === '--open').length === 2 && card2.some((a) => /Передал в дела/.test(a)), 'two matters: both handed and one card names both')
 
   const c = await hook.handle(event('Сделаем видео для Instagram'), 'el1', io({ route: decision([{ desk: 'new', title: 'Видео для Instagram', text: 'Сделать видео.' }]) }))
   ok(c?.hookSpecificOutput?.additionalContext?.includes('Видео для Instagram') && !c.decision, 'a new matter passes to the face with the router\'s reading')
@@ -98,7 +100,8 @@ try {
   const e = await hook.handle(event('Купил уголки'), 'el1', io({ spawn: spawnHandFails, route: decision([{ desk: 'matter', matter: 'm1', text: 'Уголки куплены.', kind: 'talk' }]) }))
   ok(e && !e.decision, 'the executor refused — the message passes to the face')
 
-  const f = await hook.handle(event('Привет! Купил уголки'), 'el1', io({ sendImpl: sendFails, route: decision([{ desk: 'answer', reply: 'Привет!' }, { desk: 'matter', matter: 'm1', text: 'Уголки куплены.', kind: 'talk' }]) }))
+  const spawnReplyFails = (cmd, args) => { calls.push(args); return args.includes('reply') ? { status: 1, stderr: 'no card' } : { status: 0, stdout: '' } }
+  const f = await hook.handle(event('Привет! Купил уголки'), 'el1', io({ spawn: spawnReplyFails, sendImpl: sendFails, route: decision([{ desk: 'answer', reply: 'Привет!' }, { desk: 'matter', matter: 'm1', text: 'Уголки куплены.', kind: 'talk' }]) }))
   ok(f && !f.decision && /already handed to their executors: m1/.test(f.hookSpecificOutput?.additionalContext ?? ''), 'the bot refused after a hand — the face answers and is told not to hand it again')
 
   const g = await hook.handle({ prompt: msg('(photo)', ' image_path="/x/a.jpg"'), cwd: dir }, 'el1', io({ route: decision([{ desk: 'answer', reply: 'x' }]) }))
