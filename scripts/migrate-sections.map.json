@@ -215,7 +215,7 @@
     "why": "there «blocks» is a CSS rule, a key of the shared CONFIG (`blocks.heroOneWidth` — renamed only together with the core's CONFIG) or a host name — not a page's body"
   },
   "allowed": {
-    "why": "«block» keeps one meaning — the address of a container (the highlight's whole folder speaks of it) — and a few words of other trades",
+    "why": "«block» keeps one meaning — the address of a container (the highlight's whole folder speaks of it) — and a few words of other trades; Claude Code's own hook decision `decision: 'block'` (993-5: the router's hook stops a prompt before the model)",
     "patterns": [
       "seeing a block to giving its agent",
       "data-block",
@@ -309,7 +309,8 @@
       "or block of your own call",
       "адрес блока из подсветки",
       "прокручиваемого блока выпавший",
-      "^// блоком, и он выходит из прокрутки"
+      "^// блоком, и он выходит из прокрутки",
+      "decision\"?\\s*(?::|===?)\\s*['\"]?block\\b"
     ],
     "files": [
       "components/block-highlight/",
