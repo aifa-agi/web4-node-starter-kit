@@ -30,12 +30,13 @@ secretary: video/drawing → `need`, never an outside app; beyond the talk — r
 возможность понимать архитектура … мы сейчас эту задачу ставили верно? А уже следующее после после неё задача будет оживление по три
 чата внутри проекта всех инструментов осуще ствующего в Telegram верно? После этого закроем те проблемы которые пришли выше после этого у
 нас с тобой по плану активация Геохрон + емаил дублирование сообщений. Поехали».
-1. 🔴 **The red flag = 993-14** (the agents know the architecture). Done live: the router desk «face», the secretary's hand/skills line.
-   LEFT: the secretary ≥ 80 on the ten questions — its live state has NO soul (needs the core build) and without it the video question
-   still gets no `need` (s0 «lack» 3/10). Levers: a «situation → skill» map (need-capability, node-elements-detection, secret-form,
-   use-deep-memory, adopt-suggested-skill) in room freed by compressing step 5 (the chat entrance still needs a short place rule until
-   993-10 item 11); then the core build (the soul live) — ask «Ухожу на сборку, 10–20 минут — можно?» first; re-measure with
-   `logs/993-9-place-probe/run.mjs` (RUNS_DIR outside git, SKILLS_FROM the workshop's own-service-props-skills), both soul states.
+1. 🔴 **The red flag = 993-14** — item 3 DONE in the core (2eacc153a, 23:40): the secretary's pack 4225 B is live (a map: «a question
+   about you, your memory, the node or Fractera» → the element's `own-service-props-detection/world.md`; a lacking hand ALWAYS `need`;
+   a key only in its form); probe ~36 → ~72 by hand (ruler `scratchpad/score.mjs`, copy the idea, not the file), place 16/16, 0/16
+   false. Template part in the workshop (02e6490, e0a8c08), `release custom v0.3.320 --dry` GREEN. **WAITING: Roma's press on card
+   e212946d** («Выполнить» → `logs/993-14-release-v320.sh`: release, pin, push core to workbench). Then: `template -- offer custom
+   kub97` → its builder merges → `template -- taken` → `node scripts/deploy-elements.mjs kub97` (background) → serve:status → a live
+   proof (a world question in a matter chat of «Рома 2»). The soul rides the next core build (Geochron's) — no build for it alone.
 2. **Phase 2 = `993-11.md`**: every Telegram feed tool mirrored in the matter chat of Projects (he offered his screenshots — ask for
    them; +3505 media/voice via OpenAI, +3507 the broken-subscription card) → inventory → 390-px mocks from real markup → his «да» → code.
 3. **The problems above:** 993-15 (the place question as its own second message, replaced by a confirmation), 993-12, 993-13, the
