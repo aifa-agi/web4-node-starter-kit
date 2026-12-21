@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-21 22:05 UTC: phase 1 live on «Рома 2» v0.3.319; the ALARM answered, 3516 waits)
+## Letter to my next session — THE CURRENT ONE (2026-12-21 22:20 UTC: phase 1 live; the alarm fixed live (993-14); Roma tests)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma). MAXIMUM thinking. Voice typos: «Герон»/«геохром» = Геохрон, «экран» ↔ «кран».
 **TODAY'S GOAL, Roma 3367:** secretary ✅ (3415 «идеально») → Geochron TOMORROW MORNING (3411) → the final instruction later.
@@ -32,10 +32,12 @@ raises in `…/matters/raises.jsonl`. Deferred to the MORNING core build: items 
 scored 0–10 by its rubric): the face 89/100 (state «Report to you» 21:58 — need, native, a2a card, i2i, ask-person --secret, skills_find);
 the secretary (Haiku, soul+pack, harness `logs/993-9-place-probe/run.mjs q-<id>`) 44/100 (video → «CapCut», natives confabulated, skills
 «нет ответа»); the router 24/100 (`ask-router.mjs`: i2i = «image-to-image», Lagrix «не знаю», skills from GitHub — and it speaks as the HQ).
-Sent 3516: the face is alive; two NEW voices answer without the knowledge. Plan, waits his «да» (no core build): (1) a router desk «к
-агенту» for questions about the node/Fractera/elements/skills/marketplace — never answered by the router; (2) the secretary +1 line ≈ 200 B
-(5%): «beyond the matter's talk — a hand you lack, a neighbour, the marketplace, a key — read your skill first»; (3) the same 10 questions
-again: router → face 10/10, secretary ≥ 80, video → need. Router pack is 5057/5120 B — the desk needs room (trim or a raise with his words).
+Sent 3516; Roma 3520 «возвращаемся к основной работе» → 993-14 (plan `new-steps/993/993-14.md`) DONE live, 451adf058: the
+router's desk «face» (bench 49/49 + 15/15, Sonnet alone whole; +3.6%, ceiling 5376 with his words); the secretary — video/drawing →
+`need`, never an outside app; beyond the talk — its skill read first (+4.6%; probe 44 → ~70 with the soul, ~66 without — harness:
+RUNS_DIR outside git + SKILLS_FROM, `logs/993-9-place-probe/run.mjs`). Told him 3523 (+ invited to re-ask the architecture question).
+MORNING: the secretary ≥ 80 — a «situation → skill» map in the room step 5 frees (993-10 item 9), re-measure. Also planned (3519):
+993-12 (one whole answer about model costs, the router + OpenAI + raises in `npm run tokens`), 993-13 (`projects -- overview`).
 **ALSO WAITS ROMA:** the Mini App LAZY LOADING «да» (3468): kub97 /ru/tg — 25 chunks ≈ 580 KB gzip on EVERY screen; plan: each screen by
 next/dynamic, target ≥ 2× lighter; the template's `.claude/modes/build*.md` lock rides that release (3474 promised).
 **NEXT (in order):** his «да» to 3516 → the revival (router desk, secretary line, re-measure) → his feed test → MORNING: Geochron + the
