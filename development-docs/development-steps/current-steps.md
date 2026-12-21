@@ -42,10 +42,13 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 - Uncommitted since 10:14, NOT mine of today: the core section `architect/geochron` (986) + menu icon, i18n, `_list.generated` — commit
   with the Geochron integration.
 
-**WAITS ROMA:** (0) 3488: «Переносим решения в маршрутизатор — начинаю с места и времени?» — his own idea 3486 (Haiku minimal, actions by
-scripts); design: router schema gets `place`/`when` for matter parts → route-hook passes `--place-ask` to `projects hand` → the template
-keeps it with the job and `projects reply` attaches it after the event (Haiku decides nothing; step 5 leaves the pack) — a template
-release + kub97, no core build; then the other «decide → command» rules of the pack the same way; (1) his retest of «Новое место»;
+**WAITS ROMA:** (0) 3498: «Делаю одной работой: место, время, недовольство — и на обоих входах?» — his ideas 3486 (Haiku minimal, actions
+by scripts) and 3494 (displeased: «тупой», a repeated question → apology + «⬆️ Подумать глубже», his press only; every ⬆️ press recorded
+for the model table — his 16 Dec idea); 3497: the matter chat in Projects (`tg/api/chat` → runMatter, wordsTask) and the start window
+(choice-press) bypass the router → ONE reader of attributes (place · time said? · displeased) at the start of a matter run: the feed
+brings the router's fields with the words, the chat runs the same form without desks IN PARALLEL with the executor; code acts at
+`projects reply` (place row, «когда?», a fixed apology line, the ⬆️ button first). Template release + kub97, no core build; then the
+pack's other «decide → command» rules the same way. Catalog and open store: nothing for frustration; (1) his retest of «Новое место»;
 (2) his «да» to the Mini App LAZY LOADING (3468): measured kub97 /ru/tg — 25 chunks ≈ 580 KB gzip on EVERY screen, one chunk (297 KB raw) holds every
 screen's client code; the 591 KB chunk unidentified; plan: each screen's client code by next/dynamic, before → after, target ≥ 2× lighter
 home; the template's `.claude/modes/build*.md` (52 KB) lock rides the same release (3474 promised).
