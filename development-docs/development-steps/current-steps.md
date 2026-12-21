@@ -10,64 +10,36 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-21 21:40 UTC: 993-10 approved and in work — core live, template v0.3.319 next)
+## Letter to my next session — THE CURRENT ONE (2026-12-21 22:05 UTC: phase 1 live on «Рома 2» v0.3.319; the ALARM answered, 3516 waits)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma). MAXIMUM thinking. Voice typos: «Герон»/«геохром» = Геохрон, «экран» ↔ «кран».
-**TODAY'S GOAL, Roma 3367:** «аккуратно провести рефакторинг секретаря? Потом активировать Гоохрон и дальше окончательно переписать инструкцию?»
-— 1 ✅ (secretary, his test 3415 «идеально»), 2 Geochron — TOMORROW MORNING (3411: «после этого перейдём с тобой к интеграции с утра Геохрон»), 3 later.
+**TODAY'S GOAL, Roma 3367:** secretary ✅ (3415 «идеально») → Geochron TOMORROW MORNING (3411) → the final instruction later.
 **OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб. Feed changes are checked against
 `data/node/router-bench/chat-superstructures-ru.md` and `data/node/secretary-bench/interactive-tools-ru.md`.
 
-**DONE today after the reset (all committed, core pushed to workbench):**
-- 993-7 (38dcd185c): a pressed card leaves the Telegram feed; close = delete (seen live: «telegram: deleted»); press-time delete needs a CORE BUILD.
-- 993-8 (b9eb819a7): the lean secretary gets the element soul (modes.elementSoul) — live only after a CORE BUILD (the bridge caches
-  secretary-launch.cjs); check:packs `texts` locks 9 start texts (bytes + history-line ratchets, a raise needs the decider's words).
-  Roma 3411: «Душе строителей оставь … у личного штаба тоже должна быть душа». His build card 58d1e9ab was CANCELLED 15:27 — ask again only
-  when a build is needed anyway (Geochron's).
-- 993-9 «Новое место» (plan `new-steps/993/993-9.md`): v0.3.317 (f30583702) + fix v0.3.318 (0d1eade1b), kub97 took both (6c8e5b1),
-  deployed 20:42:47, `/ru/tg/place/<id>` answers 200 live and draws. Secretary pack / element instruction / proactivity: «a place is asked,
-  never assumed» (`reply --place-ask "<kind>"`); window in the Mini App set: TgHead, «Поиск по моим местам» (any distance), «Где»,
-  «Ваши места рядом» 2 km → 10 km on scroll, TgDock pinned field + «Сохранить как новое место», confirm screen `&pick=<id>` → usePlace
-  (no duplicate). Map = STUB point (Leroy Merlin Adeje, OSM) until Geochron's door «место» (Roma 3438: maps are PART of Geochron).
-- Skills: release-template got two laws (a Mini App screen only from its set; a changed screen opened on a REAL build before the card:
-  `NEXT_DIST_DIR=.next-probe npx next build`, copy static, `cd .next-probe/standalone && PORT=… node server.js`, curl + eyes; then
-  `git checkout -- tsconfig.json`, rm -rf .next-probe, kill the probe pid). geochron skill: «Where places come from».
-
-- 993-9 LIVE TEST FAILED (3481 «Не вижу … признака присутствия гео», 3484 «не сработало даже когда я потребовал»), fixed live with no
-  build (23c7aca0f): (a) the 20:50 secretary run (Haiku) had the place rule as a conditional inside step 5 and the task's reply command
-  (template `lib/matters/hand.mjs` handTask) shows no flag → `secretary.md` step 5 «Where and when» on the words QUOTED in the task only,
-  ALWAYS `--place-ask "<2–3 words>"`, «когда?» if no time; (b) his demand went to the ROUTER's own «answer» desk (route-hook «handled by
-  code: answer» — the face never sees it) → `router.md`: a question about a matter / a word on how it is led = matter. Bench 33/33 +
-  15/15 (ladder; Sonnet alone 14/15, build-status). Probe harness `logs/993-9-place-probe/` (`node run.mjs <label> new|old 0|1 <task>`).
-- Uncommitted since 10:14, NOT mine of today: the core section `architect/geochron` (986) + menu icon, i18n, `_list.generated` — commit
-  with the Geochron integration.
-
-**993-10 IN WORK — Roma 3499 «Хорошо это мы утвердили» (place · time · displeasure, both entrances); 3501–3502: «давай сразу чеклист …
-можем это сделать второй фазы» → phase 1 = `new-steps/993/993-10.md` (12 items), phase 2 = `993-11.md` (mirrors in the matter chat; +3505
-media/voice via OpenAI, +3507 «в случае обрыва подписки … вызывать Telegram мини приложения»). Checklist sent (3503, 3508).
-- Core af29c0c7e: router schema `place` (matter parts) + `displeased` (required), bench grades both, 38/38 + 15/15; route-hook hands
-  ONE word `--attrs=<json>` (an old template's plainOf drops it — proven). LIVE now on the feed.
-- Workshop 4fc71a2 + 91daec6 (custom template, not released yet): lib/matters/attrs.mjs (hand keeps the note, the secretary's reply takes
-  it: place row, «🕐 Когда это было?», sorry + «⬆️ Подумать глубже» first, no double sorry), raises.mjs + tg/api/chat (raises journal),
-  builder.test stale «max» → «high» (red since 992). NEXT: dry v0.3.319 (running) → his «Выполнить» card (logs/993-10-release-v319.sh,
-  pattern 993-9-release-v318.sh) → `template -- offer custom kub97` → taken → deploy → his test in the feed.
-- Deferred to the MORNING core build with Geochron: items 7 (a named time → next by code), 8 (the brief in the task), 9 (the place
-  judgment leaves the pack — only when 11 is live, the chat entrance still needs it), 11 (the reader at the matter-run door).
-- Roma re-logged at ~21:33 (a subscription broke; the session runs on another Claude account now).
-**🔴 MAXIMUM ALARM, Roma 3513 (21:53) — answer it RIGHT AFTER phase 1 (his order):** «Спросил Личный Штаб … он вообще не понимает ничего о
-том мире в которой он помещен … Раньше … он сразу пытался смотреть какие у нас есть элементы … навыки … маркетплейса … наши элемент мёртв в
-рамках архитектуры Fractera он зомби … мы слишком серьёзно подошли к процессу удаление инструкции для маршрутизатора … Попробуй
-перефразировать то что меня беспокоит, попробуй это проверить что он знает о Fractera у маркетплейсе о наших контрактах … оценку … от
-одного до 100 … как нам оживить вновь агента элемента чтобы его инструкция выросла максимум на 5% а все остальное было бы распределено
-навыках. И в равной степени внутри проекта все это должна работать с той же силой … если проект строит например видео для Instagram …
-действовать в рамках архитектуры». FOUND (router-live): msgs 173/175 (21:44/21:45) went to the ROUTER's own «answer» desk (router.md
-only, 5 KB) — the face never saw them (3514 screenshot: «Техническое устройство глубже этого я отсюда не вижу»). Told him (3515). Plan
-seeds: a desk the router never answers itself — questions about the HQ, the node, Fractera, elements, skills, the marketplace, i2i → the
-face; test the FACE's knowledge 1–100; the lean secretary (no CLAUDE.md, no skills) needs the architecture in ≤5% + skills.
+**Done today (all committed, core pushed to workbench):** 993-7 (38dcd185c, pressed card leaves the feed; press-time delete needs a CORE
+BUILD); 993-8 (b9eb819a7, the secretary's soul — live only after a CORE BUILD; Roma's build card 58d1e9ab cancelled 15:27, ask again
+with Geochron's build); 993-9 «Новое место» (v0.3.318, map = stub point until Geochron's door «место»); 993-9 live test FAILED → fixed
+live 23c7aca0f (secretary step 5 «where and when» on the quoted words only; router: a question about a matter = matter).
+**993-10 phase 1 (Roma 3499 «Хорошо это мы утвердили»; checklist `new-steps/993/993-10.md`, phase 2 = `993-11.md`):** core af29c0c7e
+(router `place` + `displeased`, bench 38/38 + 15/15, route-hook `--attrs=<json>`); custom v0.3.319 released on his press (tag
+80cc538, pin 0ac28960a), kub97 took it by its BUILDER (21dccc9 — the face may no longer change code), taken b81de18a1, deployed
+21:57:06 (serve:status: 21dccc9, health 200). His feed test invited (3516). Notes appear in `data/services/kub97/matters/attrs/`,
+raises in `…/matters/raises.jsonl`. Deferred to the MORNING core build: items 7, 8, 9, 11 (the chat entrance has no router yet).
+**🔴 THE ALARM, Roma 3513 (verbatim in git 8a… — the letter of 21:58):** «Личный Штаб … вообще не понимает ничего о том мире … наш элемент
+мёртв в рамках архитектуры Fractera он зомби … как нам оживить … инструкция выросла максимум на 5% а все остальное … навыках. И … внутри
+проекта … видео для Instagram … действовать в рамках архитектуры». MEASURED (10 questions `logs/993-alarm-knowledge/questions.json`,
+scored 0–10 by its rubric): the face 89/100 (state «Report to you» 21:58 — need, native, a2a card, i2i, ask-person --secret, skills_find);
+the secretary (Haiku, soul+pack, harness `logs/993-9-place-probe/run.mjs q-<id>`) 44/100 (video → «CapCut», natives confabulated, skills
+«нет ответа»); the router 24/100 (`ask-router.mjs`: i2i = «image-to-image», Lagrix «не знаю», skills from GitHub — and it speaks as the HQ).
+Sent 3516: the face is alive; two NEW voices answer without the knowledge. Plan, waits his «да» (no core build): (1) a router desk «к
+агенту» for questions about the node/Fractera/elements/skills/marketplace — never answered by the router; (2) the secretary +1 line ≈ 200 B
+(5%): «beyond the matter's talk — a hand you lack, a neighbour, the marketplace, a key — read your skill first»; (3) the same 10 questions
+again: router → face 10/10, secretary ≥ 80, video → need. Router pack is 5057/5120 B — the desk needs room (trim or a raise with his words).
 **ALSO WAITS ROMA:** the Mini App LAZY LOADING «да» (3468): kub97 /ru/tg — 25 chunks ≈ 580 KB gzip on EVERY screen; plan: each screen by
 next/dynamic, target ≥ 2× lighter; the template's `.claude/modes/build*.md` lock rides that release (3474 promised).
-**NEXT (in order):** v0.3.319 → kub97 → his test → MORNING: Geochron integration + the core build (993-7, 993-8, 993-10 items 7–9, 11)
-→ phase 2 (his screenshots, mocks) → the new secretary ON for every custom element → the final instruction.
+**NEXT (in order):** his «да» to 3516 → the revival (router desk, secretary line, re-measure) → his feed test → MORNING: Geochron + the
+core build (993-7, 993-8, 993-10 items 7–9, 11) → phase 2 (his screenshots, mocks) → the new secretary ON for every custom element.
 **Clues:** a foreground command ≥ ~90 s or a sleep loop is refused — background + end the turn; a `&` background gives no notification —
 use run_in_background; never `cd` into WEB4-ITEMS (kub97 logs: `logs/svc-kub97-err.log`); a template release needs his gh key in a
 «Выполнить» card (`--run "bash logs/<script>.sh"`); every release's prebuild regenerates the tree snapshot — commit it, dry again;
