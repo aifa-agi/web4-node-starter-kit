@@ -25,9 +25,8 @@ a call instead of 90–100 k, $0.0045 vs $0.02 (logs/matters-kub97.jsonl `fresh`
 breaks (matter-answer pre `updatedInput`), the secretary's 🧠 draft (`drawStep`), the router's hand line deleted after the answer
 (`route-hook rememberHandLine` → `dropHandLines`). Template v0.3.315 taken by kub97 (9e0b712), kub97 deployed 10:19:59.
 **HALF DONE:** custom v0.3.316 (workshop: otherRungs + feedButtons — row 1 «💬 В Проекты» · «📄 В артефакты», row 2 the two other models
-⬆️/⬇️; rungOf takes Haiku; neutral re-ask «🔁 Ответь заново моделью {m}…»; tests green, builder.test's 2 reds are OLD). Dry release GREEN (workshop + tree snapshot committed); card 32e8a598
-«Выполнить» = `bash logs/993-6-release-v316.sh` WAITS his press (release with his gh key + pin + push; NO core build). After his press:
-check the tag + pin, `npm run template -- offer custom kub97`, its report → `template taken custom kub97 v0.3.316`, push core, deploy kub97
+⬆️/⬇️; rungOf takes Haiku; neutral re-ask «🔁 Ответь заново моделью {m}…»; tests green, builder.test's 2 reds are OLD). RELEASED 14:40 by his press (tag v0.3.316 → 6844aee, pin 8a3fb7b26 on workbench, card 32e8a598 closed); OFFERED to kub97 14:41 —
+wait its report → `template taken custom kub97 v0.3.316`, push core, deploy kub97
 (POST /api/node/deploy {"ids":["kub97"]}; its landing screen #review is already live since 20.12 — Roma's «без лендинга» holds), ask him to test
 (the buttons, the draft, no «\\n», the hand line gone).
 **NEXT (993-6 plan `new-steps/993/993-6.md`):** 6-4 the bench + the lock (pack → lib/instructions/element-v2 under check:packs); 6-2 the event
