@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-21 22:28 UTC: reset at 55 %; phase 1 + the alarm DONE live; morning = Geochron + the core build)
+## Letter to my next session — THE CURRENT ONE (2026-12-21 22:30 UTC: reset at 56 %; Roma 3528 «Поехали» — the red flag 993-14 first)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma). MAXIMUM thinking. Voice typos: «Герон»/«геохром» = Геохрон, «экран» ↔ «кран».
 **OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб. **Today's goal (3367):** secretary ✅ → Geochron MORNING (3411).
@@ -26,16 +26,21 @@ router · «когда?» asked»). Displeasure not tested live yet. **993-14, h
 answered him as «Личный Штаб»). Fixed live 451adf058: router desk «face» (bench 49/49 + 15/15, +3.6%, ceiling 5376 with his words);
 secretary: video/drawing → `need`, never an outside app; beyond the talk — read its skill (+4.6%; 44 → ~70 with soul, ~66 without).
 
-**MORNING, in order:** (1) Geochron integration (maps inside it; the stub point goes) + ONE core build carrying 993-7, 993-8 (soul),
-993-10 items 7 (a named time → next by code), 8 (the brief in the task), 9 (the place judgment leaves the secretary's pack — only with
-11), 11 (the reader at the matter-run door for the Projects chat and the start window, in parallel with the executor), and 993-14 item 3
-(the secretary ≥ 80: a «situation → skill» map in the room 9 frees, then re-measure) — ask «Ухожу на сборку, 10–20 минут — можно?»
-first; (2) his displeasure test («ты тупой») and the chat test; (3) phase 2 `993-11.md` (his screenshots of every feed tool, +3505
-media/voice via OpenAI, +3507 the broken-subscription card) → mocks 390 px → his «да».
-**PLANNED, each waits his word:** 993-12 (one whole answer about model costs: router + OpenAI + raises into `npm run tokens`), 993-13
-(`projects -- overview` to narrow every search), 🔴 993-15 (his red flag 3524: the place question as its OWN second message; answered →
-«✅ Добавил «…» (адрес) в твои места», buttons gone — «ещё дам тебе это действия для будущего шага»), 994 (3526: Telegram refused →
-the same words to the person's e-mail; mail = ONE native element every custom element calls), the Mini App LAZY LOADING «да» (3468).
+**ROMA'S ORDER, 3528 (22:25, verbatim) — «Поехали», go now:** «Под красным флагом … я говорю тебе про задачу в которой агент потерял
+возможность понимать архитектура … мы сейчас эту задачу ставили верно? А уже следующее после после неё задача будет оживление по три
+чата внутри проекта всех инструментов осуще ствующего в Telegram верно? После этого закроем те проблемы которые пришли выше после этого у
+нас с тобой по плану активация Геохрон + емаил дублирование сообщений. Поехали».
+1. 🔴 **The red flag = 993-14** (the agents know the architecture). Done live: the router desk «face», the secretary's hand/skills line.
+   LEFT: the secretary ≥ 80 on the ten questions — its live state has NO soul (needs the core build) and without it the video question
+   still gets no `need` (s0 «lack» 3/10). Levers: a «situation → skill» map (need-capability, node-elements-detection, secret-form,
+   use-deep-memory, adopt-suggested-skill) in room freed by compressing step 5 (the chat entrance still needs a short place rule until
+   993-10 item 11); then the core build (the soul live) — ask «Ухожу на сборку, 10–20 минут — можно?» first; re-measure with
+   `logs/993-9-place-probe/run.mjs` (RUNS_DIR outside git, SKILLS_FROM the workshop's own-service-props-skills), both soul states.
+2. **Phase 2 = `993-11.md`**: every Telegram feed tool mirrored in the matter chat of Projects (he offered his screenshots — ask for
+   them; +3505 media/voice via OpenAI, +3507 the broken-subscription card) → inventory → 390-px mocks from real markup → his «да» → code.
+3. **The problems above:** 993-15 (the place question as its own second message, replaced by a confirmation), 993-12, 993-13, the
+   Mini App lazy loading (3468), 993-10 items 7, 8, 9, 11 (ride the core build), his displeasure test.
+4. **Then Geochron activation + 994** (Telegram refused → the person's e-mail via one native mail element).
 **Uncommitted, NOT mine:** the core section `architect/geochron` (986) + menu icon, i18n, `_list.generated` — commit with Geochron.
 **Clues:** a foreground command ≥ ~90 s or a sleep loop is refused — run_in_background (a bare `&` never notifies; wait for it with a
 background until-loop); never `cd` into WEB4-ITEMS; zsh splits a variable only as `${=v}`; a probe run inside the core's git resets
