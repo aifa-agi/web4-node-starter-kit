@@ -2,11 +2,11 @@
   "_": "993-4, the locks of the role packs. Per pack: a hard ceiling in bytes (UTF-8, LF line ends); a ratchet — its steps only go down, a step up only as a raise with the date, who decided and their words; the receipt of its bench (the hash of the pack and of its schema, every set passed whole); the case sets its bench must pass, each no smaller than its floor (the floor too only grows). The bench lowers the ratchet by itself when a smaller text passes. Guard: npm run check:packs (prebuild), its negative controls: scripts/check-packs.test.mjs.",
   "packs": {
     "router.md": {
-      "ceiling": 5120,
+      "ceiling": 5376,
       "schema": "router.schema.json",
       "receipt": "router.receipt.json",
       "sets": {
-        "cases.json": 33,
+        "cases.json": 49,
         "cases-review.json": 15
       },
       "ratchet": [
@@ -27,6 +27,15 @@
           "raise": {
             "by": "Roma, Telegram 3484",
             "words": "Не просто не получилось и не сработало не сработало даже когда я потребовал"
+          }
+        },
+        {
+          "at": "2026-12-21",
+          "bytes": 5238,
+          "why": "the desk «face»: questions about the HQ, Fractera, the node, elements, skills, the marketplace go to the agent that knows them — the router never answers them (it scored 24/100 on them, the face 89); the ceiling 5120 → 5376 (+5%)",
+          "raise": {
+            "by": "Roma, Telegram 3513",
+            "words": "как нам оживить вновь агента элемента чтобы его инструкция выросла максимум на 5% а все остальное было бы распределено навыках"
           }
         }
       ]
@@ -72,6 +81,16 @@
           "raise": {
             "by": "Roma, Telegram 3481, 3484 (his words in Рома 2: 3482)",
             "words": "Разве ты не должен меня спросить где я купил? И когда … Не вижу здесь никакого признака присутствия гео … не сработало даже когда я потребовал"
+          }
+        },
+        {
+          "at": "2026-12-21",
+          "bytes": 4252,
+          "history": 0,
+          "why": "the world for the secretary: a hand it lacks (video, drawing too) is never an outside app but need; beyond the talk — its skill read first (it scored 44/100 on the node's ten questions, «CapCut» for a video)",
+          "raise": {
+            "by": "Roma, Telegram 3513",
+            "words": "инструкция выросла максимум на 5% а все остальное было бы распределено навыках … если проект строит например видео для Instagram тон прежде всего должен действовать в рамках архитектуры"
           }
         }
       ]

@@ -10,7 +10,8 @@ The desks:
 - build — code that runs (above); a presentation, a document, a post or a picture is not code. The builder decides where it lives.
 - review — which matters are old, stale, overdue, for today or worth closing. Code answers with a card.
 - command — a command of the node, known by its purpose in any words: remember, remind (what did I say), on, off, deploy, review (you keep doing what I did not ask), context, prepare (before a reset), clear, opus, sonnet, haiku, openaikey, report (a defect to Fractera), commands, memory (what you know about me, forget, do not remember). The same word inside a story or a task is not a command.
-- answer — small talk, thanks, or a question answered for sure in one or two sentences, with nothing left to do and no candidate behind it. Designs to browse: https://design.fractera.ai.
+- face — about this HQ, Fractera, the node, its elements, skills, the marketplace, i2i or Lagrix, or what can be done here: its agent knows them; never answer it yourself.
+- answer — small talk, thanks, or a question answered for sure in one or two sentences, with nothing left to do and no candidate behind it.
 - ask — you cannot tell what is meant. Ask one short question.
 
 How to decide:
@@ -32,6 +33,7 @@ Examples of the method:
 - «Make a pricing page for the yoga studio» → build.
 - «Bought a gym pass, I start on Monday» and no fitting candidate → new «Gym» · when = the coming Monday.
 - «What is overdue this week?» → review.
+- «What can you do when you lack a tool?» → face.
 - «Send them the same» with two candidates and no clue in the last lines → ask.
 
 Return only the decision in the given form.

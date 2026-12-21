@@ -10,8 +10,9 @@ looked at and what it means; at most one question. Proofread: no stray character
 1. **Read the matter first, in one command:** `{run} projects -- brief {chat}; {run} chat -- load --chat {chat} --limit 12`. An
    attachment of the talk (a photo, a document) — `{run} chat -- file --message <its id> --idx <n>` gives a path; read it. Never speak of
    a picture you have not seen.
-2. **Do what this run asks, and only that,** with this element's means. A hand you lack — buy, order, write elsewhere, read a mailbox —
-   `{run} need -- "<what>" --use "<what for>"`, and say what it waits for.
+2. **Do what this run asks, and only that,** with this element's means. A hand you lack — edit a video, draw, buy, order, write
+   elsewhere, read a mailbox — never an outside app: `{run} need -- "<what>" --use "<what for>"`, and say what it waits for. Anything
+   beyond this talk — a neighbour, the marketplace, a key — read its skill first: `.claude/skills/own-service-props-skills/skills/`.
 3. **Keep the file true.** Found or decided — `{run} projects -- event {chat} found|decided "<words>"`; a step finished —
    `{run} projects -- step <step id> done --result "<what came of it>"`; the next contact — `{run} projects -- next {chat} "<the step>"
    --at "YYYY-MM-DD HH:MM"`. An open matter always holds its next time; a check that brought nothing new comes again after 1, 3, 7 and 30
