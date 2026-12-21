@@ -40,7 +40,9 @@ geochron skill «Where places come from»; release-template: a Mini App screen o
 tg_my_places/tg_place_asks, `projects reply --place-ask`, rows −3…−1 above the feed, window `tg/place/<ask>?via=here|map|no` in the
 Mini App set (TgHead, TgGroup, TgRow, map stub as streets), «Ваши места рядом» ≤ 2 km first (usePlace, no duplicate). Mocks sent 3449–3455.
 Then (3456, 3458, 3461) two containers (TgDock pinned, extracted from matter-chat), «Поиск по моим местам» on top, 2 km → 10 km on scroll
-(geo.mjs FAR_SAVED_M, findSaved), the confirm screen `&pick=<id>`. **Roma 3465 «Давай это делать» = GO.** NEXT: card «Выполнить» = `bash logs/993-9-release-v317.sh` → tag+pin → `template -- offer custom kub97` → taken → push →
+(geo.mjs FAR_SAVED_M, findSaved), the confirm screen `&pick=<id>`. **Roma 3465 «Давай это делать» = GO.** v0.3.317 RELEASED (f30583702), kub97 took (e86ae8d), deployed 20:29 — the window `/tg/place/<id>` answered 500
+(useSearchParams without Suspense; caught by me, told 3475). FIX d2da3ff + 2983464, proven on a real build (200, client draws); v0.3.318 dry GREEN,
+card «Выполнить» = `bash logs/993-9-release-v318.sh` → then offer kub97, taken, deploy, curl the window 200, THEN invite Roma's test. NEXT: card «Выполнить» = `bash logs/993-9-release-v317.sh` → tag+pin → `template -- offer custom kub97` → taken → push →
 deploy kub97 → his live test («купил уголки»). The face's ask-person card on «Рома 2» is NOT needed.
 **NEXT STEP after the v0.3.317 release (Roma 3467, offered 3468, waits his yes): the Mini App's lazy loading.** Measured 21.12 20:02 on
 kub97 `/ru/tg`: server 0.017 s; 25 script chunks ≈ 580 KB gzip (~1.9 MB raw) on EVERY screen; ONE chunk (0e-_7.4m98r2j, 297 KB raw)
