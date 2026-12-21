@@ -28,7 +28,12 @@ breaks (matter-answer pre `updatedInput`), the secretary's 🧠 draft (`drawStep
 ⬆️/⬇️; rungOf takes Haiku; neutral re-ask «🔁 Ответь заново моделью {m}…»; tests green, builder.test's 2 reds are OLD). RELEASED 14:40 (tag v0.3.316, pin 8a3fb7b26), kub97 TOOK it (7a46080, e0d13fbc0) and is LIVE (builtAt 14:43:39) — Roma asked to test it.
 **993-7 (Roma 3403, 38dcd185c):** a pressed card leaves the Telegram feed at once (claim → deleteMessage, never moved down; again → sent anew;
 close → delete, edit only for a checklist's last card or > 48 h). CLI done/again + cardsDown live now; the press-time delete needs a CORE BUILD —
-asked by a card. OLD next-lines below (wait its report → `template taken custom kub97 v0.3.316`, push core, deploy kub97
+asked by card 58d1e9ab.
+**993-8 (Roma 3411, b9eb819a7):** «Душу строителя оставь … у личного штаба тоже должна быть душа … чтобы инструкции не раздавались. После
+этого … с утра Геохрон». Done: the lean secretary's run file = element soul (modes.elementSoul, 4.3 KB) + pack — live after the core
+build (the bridge caches secretary-launch.cjs); check:packs `texts` locks 8 start texts (bytes + history-line ratchets, 7 negatives).
+NOT yet: the template's `.claude/modes/build*.md` (52 KB, the builder's biggest text) — its lock rides the next custom template release.
+TOMORROW MORNING: Geochron integration. OLD next-lines below (wait its report → `template taken custom kub97 v0.3.316`, push core, deploy kub97
 (POST /api/node/deploy {"ids":["kub97"]}; its landing screen #review is already live since 20.12 — Roma's «без лендинга» holds), ask him to test
 (the buttons, the draft, no «\\n», the hand line gone).
 **NEXT (993-6 plan `new-steps/993/993-6.md`):** 6-4 the bench + the lock (pack → lib/instructions/element-v2 under check:packs); 6-2 the event
