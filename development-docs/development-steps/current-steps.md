@@ -15,16 +15,9 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma). MAXIMUM thinking. Voice typos: «Герон»/«геохром» = Геохрон, «экран» ↔ «кран».
 **OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб. **Today's goal (3367):** secretary ✅ → Geochron MORNING (3411).
 
-**Done today (all committed, core on workbench, last ea287b076):** 993-7/993-8 (need the CORE BUILD to go live: press-time delete, the
-secretary's soul); 993-9 «Новое место» v0.3.318; 993-9 live fix 23c7aca0f. **993-10 phase 1** (Roma 3499 «Хорошо это мы утвердили»;
-checklist `new-steps/993/993-10.md`): router `place` + `displeased` → `--attrs=<json>` (af29c0c7e); custom **v0.3.319** (place row,
-«🕐 Когда это было?», sorry + «⬆️ Подумать глубже», raises journal) released on his press, kub97 took it BY ITS BUILDER (21dccc9 — the
-face may no longer change code), deployed 21:57; **his live test 22:14 passed** (3524 «Отработало хорошо»: message 179, «read by the
-router · «когда?» asked»). Displeasure not tested live yet. **993-14, his MAXIMUM ALARM 3513** («Личный Штаб … не понимает ничего о том
-мире … он зомби … инструкция выросла максимум на 5% а все остальное … навыках … внутри проекта … видео для Instagram … действовать в
-рамках архитектуры»): measured 10 questions (`logs/993-alarm-knowledge/`): face 89 · secretary 44 · router 24 (the router had
-answered him as «Личный Штаб»). Fixed live 451adf058: router desk «face» (bench 49/49 + 15/15, +3.6%, ceiling 5376 with his words);
-secretary: video/drawing → `need`, never an outside app; beyond the talk — read its skill (+4.6%; 44 → ~70 with soul, ~66 without).
+**Done 21 Dec (committed):** 993-7/993-8 wait the CORE BUILD (press-time delete, the secretary's soul); 993-9 «Новое место» v0.3.318;
+993-10 phase 1 live on kub97 v0.3.319 (his test 3524 passed; displeasure not tested live); 993-14: the router desk «face» (451adf058),
+the secretary's world (2eacc153a: ~36 → ~72 on the ten questions; face 89). Plans: `new-steps/993/993-10.md` … `993-16.md`.
 
 **ROMA'S ORDER, 3528 (22:25, verbatim) — «Поехали», go now:** «Под красным флагом … я говорю тебе про задачу в которой агент потерял
 возможность понимать архитектура … мы сейчас эту задачу ставили верно? А уже следующее после после неё задача будет оживление по три
