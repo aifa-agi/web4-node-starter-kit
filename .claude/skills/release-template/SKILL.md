@@ -50,6 +50,10 @@ server without a workshop — `npm run template -- clone <kind>` first (the publ
   look») before the first line: `TgHead` (the large title, ☰), `TgGroup` cards, `TgRow` tiles, `TgNote`, the field as on «Домен», one
   blue button (✗ 2026-12-21, «Новое место» from bare fields on a sheet, Roma 3447–3448: «решил по-быстрому на скорую руку»). Its mock is
   cut from a live screen of the same set (`/tg/settings`), never from a sheet.
+- A new or changed SCREEN is opened on a real build before the release card — guards and tests never render a page: build the workshop
+  into its own folder (`NEXT_DIST_DIR=.next-probe npx next build`, no prebuild hook), `next start` on a free port, curl the screen's
+  address (a dynamic one too, with an id) and read 200 (✗ 2026-12-21, v0.3.317: «Новое место» answered 500 on «Рома 2» —
+  `useSearchParams()` without its `Suspense` bails the whole page out; mocks and a green prebuild had hidden it).
 - A test that fixes a date against the real clock is green on the release day and red later on every server (✗ 2026-12-07, custom
   v0.3.269: «Не стыдно?»): `release` runs the prebuild's tests again with every process's clock 3 days ahead (`scripts/clock-shift.mjs`);
   a red there is fixed in the template, never skipped.
