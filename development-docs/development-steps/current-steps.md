@@ -37,6 +37,14 @@ secretary: video/drawing → `need`, never an outside app; beyond the talk — r
    e212946d** («Выполнить» → `logs/993-14-release-v320.sh`: release, pin, push core to workbench). Then: `template -- offer custom
    kub97` → its builder merges → `template -- taken` → `node scripts/deploy-elements.mjs kub97` (background) → serve:status → a live
    proof (a world question in a matter chat of «Рома 2»). The soul rides the next core build (Geochron's) — no build for it alone.
+1b. 🔴 **NOW — 993-16 «разработка элемента»** (Roma 3546, 23:34: «Да создавай это уноси изменения в архитектуру добавляй кнопку в
+   интерфейс …»; the talk 3534 → 3537–3539 → 3542 → 3544 → 3546, my answers 3536, 3540, 3541, 3543, 3545, 3547 «Начинаю»). Plan with the
+   test checklist: `new-steps/993/993-16.md`. His trigger: a job that would spend the subscription the rest lives on (1000 posts, video
+   editing, the browser, weekly parsing) → a native with its own subscription, designed in a matter kind `element` on Opus max, ending
+   with `need`; one post stays a matter; own site/product → the quiz. Placement: ONE boundary «the fuel» in force 5 of shape-the-need
+   (core + element), the kind in the router (core, live) + routing.json/hand (template), the button «🧩 Разработать элемент» — a 390-px
+   mock to him BEFORE any release. 🛑 Template edits of 993-16 go into the workshop only AFTER v0.3.320 is tagged (the release script
+   ships whatever the workshop holds at his press) — core-side first: the router kind + bench cases (his 5 examples + negatives).
 2. **Phase 2 = `993-11.md`**: every Telegram feed tool mirrored in the matter chat of Projects (he offered his screenshots — ask for
    them; +3505 media/voice via OpenAI, +3507 the broken-subscription card) → inventory → 390-px mocks from real markup → his «да» → code.
 3. **The problems above:** 993-15 (the place question as its own second message, replaced by a confirmation), 993-12, 993-13, the
@@ -92,6 +100,9 @@ no deploy) unless his words name the act («запусти», «собери», 
 я её вижу»): what worked was speed, the real scene at once, his points kept as his, one honest truth said in passing. Talk light, send pictures.
 **19 Dec, part two of the landing:** «контраст на хуй … поэтому я тебя просил сначала прислать скриншот» (2701): a STILL first, a film only after his «да»; look at contrast before sending (dark translucent cards on a dark panel failed). «Вообще другой принцип моделирования» (2742) and «тут он избыточен, а нужный экран ты так и не создал» (2745): where he drew a mock himself, build HIS screen and never repeat what part one already shows.
 **19 Dec 12:19–12:35, «ты врёшь»:** an imitation of what we agreed (SVG pictures for React Flow; my own time-coordinate lines instead of Handle → Handle) is a LIE in his eyes, and he is right. He believed only after evidence in the same message — the source line, the page's own DOM count, a real-mouse video (2781 «Хорошо теперь ты доказал»). Never write «этот экран», «встраиваю» — send the thing.
+**21 Dec night (3534–3546):** a design talk of six rounds ended in «Да создавай это» because every answer carried a checked fact (the
+router 2/2 on his example, the face on Sonnet, the quiz header opus/max, his own 3488, force 5) and his idea said back in his words; my
+one correction (a native has no product quiz) made his version stronger. Two of my lines he answered faster than I sent — read 3538/3539.
 **Facts:** `claude auth status` → `email` (the agent's own Claude account; on a server each element its own); recall by meaning MIN_SCORE
 0.4 (expected 0.451–0.692, unrelated ≤0.348), 0.12–0.19 s per message; working-process laws file = `.claude/modes/work.md` (32 lines);
 the store's `forget` door erases a node's messages/bookmarks — never reuse that name.
