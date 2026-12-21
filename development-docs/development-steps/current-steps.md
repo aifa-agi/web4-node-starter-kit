@@ -54,6 +54,16 @@ media/voice via OpenAI, +3507 «в случае обрыва подписки �
 - Deferred to the MORNING core build with Geochron: items 7 (a named time → next by code), 8 (the brief in the task), 9 (the place
   judgment leaves the pack — only when 11 is live, the chat entrance still needs it), 11 (the reader at the matter-run door).
 - Roma re-logged at ~21:33 (a subscription broke; the session runs on another Claude account now).
+**🔴 MAXIMUM ALARM, Roma 3513 (21:53) — answer it RIGHT AFTER phase 1 (his order):** «Спросил Личный Штаб … он вообще не понимает ничего о
+том мире в которой он помещен … Раньше … он сразу пытался смотреть какие у нас есть элементы … навыки … маркетплейса … наши элемент мёртв в
+рамках архитектуры Fractera он зомби … мы слишком серьёзно подошли к процессу удаление инструкции для маршрутизатора … Попробуй
+перефразировать то что меня беспокоит, попробуй это проверить что он знает о Fractera у маркетплейсе о наших контрактах … оценку … от
+одного до 100 … как нам оживить вновь агента элемента чтобы его инструкция выросла максимум на 5% а все остальное было бы распределено
+навыках. И в равной степени внутри проекта все это должна работать с той же силой … если проект строит например видео для Instagram …
+действовать в рамках архитектуры». FOUND (router-live): msgs 173/175 (21:44/21:45) went to the ROUTER's own «answer» desk (router.md
+only, 5 KB) — the face never saw them (3514 screenshot: «Техническое устройство глубже этого я отсюда не вижу»). Told him (3515). Plan
+seeds: a desk the router never answers itself — questions about the HQ, the node, Fractera, elements, skills, the marketplace, i2i → the
+face; test the FACE's knowledge 1–100; the lean secretary (no CLAUDE.md, no skills) needs the architecture in ≤5% + skills.
 **ALSO WAITS ROMA:** the Mini App LAZY LOADING «да» (3468): kub97 /ru/tg — 25 chunks ≈ 580 KB gzip on EVERY screen; plan: each screen by
 next/dynamic, target ≥ 2× lighter; the template's `.claude/modes/build*.md` lock rides that release (3474 promised).
 **NEXT (in order):** v0.3.319 → kub97 → his test → MORNING: Geochron integration + the core build (993-7, 993-8, 993-10 items 7–9, 11)
