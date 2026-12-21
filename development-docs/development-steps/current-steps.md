@@ -25,7 +25,7 @@ a call instead of 90–100 k, $0.0045 vs $0.02 (logs/matters-kub97.jsonl `fresh`
 breaks (matter-answer pre `updatedInput`), the secretary's 🧠 draft (`drawStep`), the router's hand line deleted after the answer
 (`route-hook rememberHandLine` → `dropHandLines`). Template v0.3.315 taken by kub97 (9e0b712), kub97 deployed 10:19:59.
 **HALF DONE:** custom v0.3.316 (workshop: otherRungs + feedButtons — row 1 «💬 В Проекты» · «📄 В артефакты», row 2 the two other models
-⬆️/⬇️; rungOf takes Haiku; neutral re-ask «🔁 Ответь заново моделью {m}…»; tests green, builder.test's 2 reds are OLD). RELEASED 14:40 (tag v0.3.316, pin 8a3fb7b26), kub97 TOOK it (7a46080, e0d13fbc0) and is LIVE (builtAt 14:43:39) — Roma asked to test it.
+⬆️/⬇️; rungOf takes Haiku; neutral re-ask «🔁 Ответь заново моделью {m}…»; tests green, builder.test's 2 reds are OLD). RELEASED 14:40 (tag v0.3.316, pin 8a3fb7b26), kub97 TOOK it (7a46080, e0d13fbc0) and is LIVE (builtAt 14:43:39) — Roma TESTED it 18:55: «На тесте рома 2 было все идеально» (3415). 993-6 v0.3.316 DONE.
 **993-7 (Roma 3403, 38dcd185c):** a pressed card leaves the Telegram feed at once (claim → deleteMessage, never moved down; again → sent anew;
 close → delete, edit only for a checklist's last card or > 48 h). CLI done/again + cardsDown live now; the press-time delete needs a CORE BUILD —
 card 58d1e9ab CANCELLED by Roma 15:27 — no build now; 993-7 + 993-8 ride the next core build he asks for (Geochron's, likely).
