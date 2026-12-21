@@ -10,56 +10,39 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-21 14:25 UTC: the lean secretary is LIVE in «Рома 2»; v0.3.316 waits Roma's «Выполнить»)
+## Letter to my next session — THE CURRENT ONE (2026-12-21 20:45 UTC: «Новое место» LIVE on «Рома 2» v0.3.318, Roma invited to test 3478)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma). MAXIMUM thinking. Voice typos: «Герон»/«геохром» = Геохрон, «экран» ↔ «кран».
-**THE GOAL, Roma 3316:** «тот же самый визуальный опыт … ту же самую силу размышления … на новом экономии токенов». **TODAY'S GOAL, Roma 3367:**
-«аккуратно провести рефакторинг секретаря? Потом активировать Гоохрон и дальше окончательно переписать инструкцию?. Эта цель сегодняшнего дня.»
-**OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб. Every change to an element's feed is checked against the 30
-superstructures (`data/node/router-bench/chat-superstructures-ru.md`) and the checklist `data/node/secretary-bench/interactive-tools-ru.md` —
-I lost the card's buttons once today (Roma 3399), never again.
+**TODAY'S GOAL, Roma 3367:** «аккуратно провести рефакторинг секретаря? Потом активировать Гоохрон и дальше окончательно переписать инструкцию?»
+— 1 ✅ (secretary, his test 3415 «идеально»), 2 Geochron — TOMORROW MORNING (3411: «после этого перейдём с тобой к интеграции с утра Геохрон»), 3 later.
+**OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб. Feed changes are checked against
+`data/node/router-bench/chat-superstructures-ru.md` and `data/node/secretary-bench/interactive-tools-ru.md`.
 
-**LIVE now (proven):** core d00bbe754 + later lib commits (hooks, no build). The lean secretary (`lib/agent-kit/secretary-launch.cjs`,
-`secretary.md` 3 081 B, switch `data/services/kub97/secretary.json` ON): Roma's live test 14:06 — the message «📋 Секретарь · …», ~13 k tokens
-a call instead of 90–100 k, $0.0045 vs $0.02 (logs/matters-kub97.jsonl `fresh`). Fixes after it (a8cabfcc4, live without a build): real line
-breaks (matter-answer pre `updatedInput`), the secretary's 🧠 draft (`drawStep`), the router's hand line deleted after the answer
-(`route-hook rememberHandLine` → `dropHandLines`). Template v0.3.315 taken by kub97 (9e0b712), kub97 deployed 10:19:59.
-**HALF DONE:** custom v0.3.316 (workshop: otherRungs + feedButtons — row 1 «💬 В Проекты» · «📄 В артефакты», row 2 the two other models
-⬆️/⬇️; rungOf takes Haiku; neutral re-ask «🔁 Ответь заново моделью {m}…»; tests green, builder.test's 2 reds are OLD). RELEASED 14:40 (tag v0.3.316, pin 8a3fb7b26), kub97 TOOK it (7a46080, e0d13fbc0) and is LIVE (builtAt 14:43:39) — Roma TESTED it 18:55: «На тесте рома 2 было все идеально» (3415). 993-6 v0.3.316 DONE.
-**993-7 (Roma 3403, 38dcd185c):** a pressed card leaves the Telegram feed at once (claim → deleteMessage, never moved down; again → sent anew;
-close → delete, edit only for a checklist's last card or > 48 h). CLI done/again + cardsDown live now; the press-time delete needs a CORE BUILD —
-card 58d1e9ab CANCELLED by Roma 15:27 — no build now; 993-7 + 993-8 ride the next core build he asks for (Geochron's, likely).
-**993-8 (Roma 3411, b9eb819a7):** «Душу строителя оставь … у личного штаба тоже должна быть душа … чтобы инструкции не раздавались. После
-этого … с утра Геохрон». Done: the lean secretary's run file = element soul (modes.elementSoul, 4.3 KB) + pack — live after the next core
-build (the bridge caches secretary-launch.cjs); check:packs `texts` locks 8 start texts (bytes + history-line ratchets, 7 negatives).
-NOT yet: the template's `.claude/modes/build*.md` (52 KB, the builder's biggest text) — its lock rides the next custom template release.
-TOMORROW MORNING: Geochron integration.
-**993-9 «Новое место» (plan `new-steps/993/993-9.md`; Roma 3426, 3440, 3447, 3452) — BUILT, dry release v0.3.317 GREEN, waits his «да»:**
-core 2f261aa3c/ccb403095/158e7d3e0 (secretary pack + element instruction + proactivity: ask, never assume; locks raised with his words;
-geochron skill «Where places come from»; release-template: a Mini App screen only from its set). Workshop 4de1bad · 476653e · 311e4ad:
-tg_my_places/tg_place_asks, `projects reply --place-ask`, rows −3…−1 above the feed, window `tg/place/<ask>?via=here|map|no` in the
-Mini App set (TgHead, TgGroup, TgRow, map stub as streets), «Ваши места рядом» ≤ 2 km first (usePlace, no duplicate). Mocks sent 3449–3455.
-Then (3456, 3458, 3461) two containers (TgDock pinned, extracted from matter-chat), «Поиск по моим местам» on top, 2 km → 10 km on scroll
-(geo.mjs FAR_SAVED_M, findSaved), the confirm screen `&pick=<id>`. **Roma 3465 «Давай это делать» = GO.** v0.3.317 RELEASED (f30583702), kub97 took (e86ae8d), deployed 20:29 — the window `/tg/place/<id>` answered 500
-(useSearchParams without Suspense; caught by me, told 3475). FIX d2da3ff + 2983464, proven on a real build (200, client draws); v0.3.318 dry GREEN,
-card «Выполнить» = `bash logs/993-9-release-v318.sh` → then offer kub97, taken, deploy, curl the window 200, THEN invite Roma's test. NEXT: card «Выполнить» = `bash logs/993-9-release-v317.sh` → tag+pin → `template -- offer custom kub97` → taken → push →
-deploy kub97 → his live test («купил уголки»). The face's ask-person card on «Рома 2» is NOT needed.
-**NEXT STEP after the v0.3.317 release (Roma 3467, offered 3468, waits his yes): the Mini App's lazy loading.** Measured 21.12 20:02 on
-kub97 `/ru/tg`: server 0.017 s; 25 script chunks ≈ 580 KB gzip (~1.9 MB raw) on EVERY screen; ONE chunk (0e-_7.4m98r2j, 297 KB raw)
-holds every screen's client code (agent, artifact, choice, deploy, domain, file, geo, github, keys, matter-chat, model, search); the
-biggest (08pm8_s2lc7fa, 591 KB raw) not identified yet. Fix: each screen's client code by `next/dynamic` / its own entry; before → after.
-**Place — I was WRONG at 18:57 (Roma 3420 caught it):** the custom template has it since 917/918 — the Mini App's LocationManager track
-(`tg_places`, `lib/projects/places.mjs`, mode press|open, default press), events placed by time (±3 h), «Отметить место», near-reminders.
-Missing for 6-2: the lean secretary knows no `--place`; no named «мои места» + «Добавить в твои места?». Asked 3421: mode «open» by default? OLD next-lines below (wait its report → `template taken custom kub97 v0.3.316`, push core, deploy kub97
-(POST /api/node/deploy {"ids":["kub97"]}; its landing screen #review is already live since 20.12 — Roma's «без лендинга» holds), ask him to test
-(the buttons, the draft, no «\\n», the hand line gone).
-**NEXT (993-6 plan `new-steps/993/993-6.md`):** 6-4 the bench + the lock (pack → lib/instructions/element-v2 under check:packs); 6-2 the event
-envelope + «📍 Я здесь» in the Mini App (the plugin drops chat locations); then 6-5 switch ON for every custom element (the switch at birth);
-then Geochron; then the final instruction. Waits Roma: 5-5 doubt-as-a-question form; the limit line / «компьютер включился» lifetimes.
-**Clues:** a foreground command ≥ ~90 s is refused — background; never `cd` into WEB4-ITEMS (a later relative path is denied); probing claude
-with an element's launch inside its folder is refused by the permission check — prove by the ledger; a core build only by his press
-(detached `scripts/spawn-free.mjs scripts/serve.mjs rebuild`, the 986 files stashed first, popped after); the word «block» only in "double
-quotes"; a template release on this node needs his gh key in a «Выполнить» card; push the core only to `workbench`.
+**DONE today after the reset (all committed, core pushed to workbench):**
+- 993-7 (38dcd185c): a pressed card leaves the Telegram feed; close = delete (seen live: «telegram: deleted»); press-time delete needs a CORE BUILD.
+- 993-8 (b9eb819a7): the lean secretary gets the element soul (modes.elementSoul) — live only after a CORE BUILD (the bridge caches
+  secretary-launch.cjs); check:packs `texts` locks 9 start texts (bytes + history-line ratchets, a raise needs the decider's words).
+  Roma 3411: «Душе строителей оставь … у личного штаба тоже должна быть душа». His build card 58d1e9ab was CANCELLED 15:27 — ask again only
+  when a build is needed anyway (Geochron's).
+- 993-9 «Новое место» (plan `new-steps/993/993-9.md`): v0.3.317 (f30583702) + fix v0.3.318 (0d1eade1b), kub97 took both (6c8e5b1),
+  deployed 20:42:47, `/ru/tg/place/<id>` answers 200 live and draws. Secretary pack / element instruction / proactivity: «a place is asked,
+  never assumed» (`reply --place-ask "<kind>"`); window in the Mini App set: TgHead, «Поиск по моим местам» (any distance), «Где»,
+  «Ваши места рядом» 2 km → 10 km on scroll, TgDock pinned field + «Сохранить как новое место», confirm screen `&pick=<id>` → usePlace
+  (no duplicate). Map = STUB point (Leroy Merlin Adeje, OSM) until Geochron's door «место» (Roma 3438: maps are PART of Geochron).
+- Skills: release-template got two laws (a Mini App screen only from its set; a changed screen opened on a REAL build before the card:
+  `NEXT_DIST_DIR=.next-probe npx next build`, copy static, `cd .next-probe/standalone && PORT=… node server.js`, curl + eyes; then
+  `git checkout -- tsconfig.json`, rm -rf .next-probe, kill the probe pid). geochron skill: «Where places come from».
+
+**WAITS ROMA:** (1) his live test of «Новое место» (3478) — if the secretary never asks, make its pack rule firmer; (2) his «да» to the
+Mini App LAZY LOADING (3468): measured kub97 /ru/tg — 25 chunks ≈ 580 KB gzip on EVERY screen, one chunk (297 KB raw) holds every
+screen's client code; the 591 KB chunk unidentified; plan: each screen's client code by next/dynamic, before → after, target ≥ 2× lighter
+home; the template's `.claude/modes/build*.md` (52 KB) lock rides the same release (3474 promised).
+**NEXT (in order):** Roma's test → lazy loading (on his yes) → MORNING: Geochron integration (maps inside it, the stub point goes) →
+the new secretary switched ON for every custom element (today only kub97) → the final instruction (builder's inventory, 53 old history lines).
+**Clues:** a foreground command ≥ ~90 s or a sleep loop is refused — background + end the turn; a `&` background gives no notification —
+use run_in_background; never `cd` into WEB4-ITEMS (kub97 logs: `logs/svc-kub97-err.log`); a template release needs his gh key in a
+«Выполнить» card (`--run "bash logs/<script>.sh"`); every release's prebuild regenerates the tree snapshot — commit it, dry again;
+push the core only to `workbench`; mocks: `scratchpad/mkmock*.py` from kub97's live `/ru/tg/settings` (they vanish on reboot).
 **My own reset:** this letter + `npm run done -- --note`, then `npm run session -- clear --continue`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
