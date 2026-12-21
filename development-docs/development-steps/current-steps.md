@@ -33,7 +33,10 @@ card 58d1e9ab CANCELLED by Roma 15:27 — no build now; 993-7 + 993-8 ride the n
 этого … с утра Геохрон». Done: the lean secretary's run file = element soul (modes.elementSoul, 4.3 KB) + pack — live after the next core
 build (the bridge caches secretary-launch.cjs); check:packs `texts` locks 8 start texts (bytes + history-line ratchets, 7 negatives).
 NOT yet: the template's `.claude/modes/build*.md` (52 KB, the builder's biggest text) — its lock rides the next custom template release.
-TOMORROW MORNING: Geochron integration. OLD next-lines below (wait its report → `template taken custom kub97 v0.3.316`, push core, deploy kub97
+TOMORROW MORNING: Geochron integration.
+**Place — I was WRONG at 18:57 (Roma 3420 caught it):** the custom template has it since 917/918 — the Mini App's LocationManager track
+(`tg_places`, `lib/projects/places.mjs`, mode press|open, default press), events placed by time (±3 h), «Отметить место», near-reminders.
+Missing for 6-2: the lean secretary knows no `--place`; no named «мои места» + «Добавить в твои места?». Asked 3421: mode «open» by default? OLD next-lines below (wait its report → `template taken custom kub97 v0.3.316`, push core, deploy kub97
 (POST /api/node/deploy {"ids":["kub97"]}; its landing screen #review is already live since 20.12 — Roma's «без лендинга» holds), ask him to test
 (the buttons, the draft, no «\\n», the hand line gone).
 **NEXT (993-6 plan `new-steps/993/993-6.md`):** 6-4 the bench + the lock (pack → lib/instructions/element-v2 under check:packs); 6-2 the event
