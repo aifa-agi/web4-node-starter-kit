@@ -46,6 +46,10 @@ server without a workshop — `npm run template -- clone <kind>` first (the publ
 
 ## Laws (each was paid for)
 - A tag is never moved; a broken release gets the next patch. Guards run after `git add` — they read the index.
+- A screen of the Mini App you change in the workshop is drawn only from ITS set — read the template's skill `telegram-mini-app` («The
+  look») before the first line: `TgHead` (the large title, ☰), `TgGroup` cards, `TgRow` tiles, `TgNote`, the field as on «Домен», one
+  blue button (✗ 2026-12-21, «Новое место» from bare fields on a sheet, Roma 3447–3448: «решил по-быстрому на скорую руку»). Its mock is
+  cut from a live screen of the same set (`/tg/settings`), never from a sheet.
 - A test that fixes a date against the real clock is green on the release day and red later on every server (✗ 2026-12-07, custom
   v0.3.269: «Не стыдно?»): `release` runs the prebuild's tests again with every process's clock 3 days ahead (`scripts/clock-shift.mjs`);
   a red there is fixed in the template, never skipped.
