@@ -8,7 +8,7 @@ import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { bytes, checkPack, sha, text } from './check-packs.mjs'
+import { bytes, checkPack, checkText, historyLines, sha, text } from './check-packs.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = join(ROOT, 'lib', 'instructions', 'element-v2')
@@ -60,5 +60,24 @@ expect('a partial pass', run({ sets: { 'a.json': { cases: 3, passed: 2 } } }), '
 expect('a set never run on this text', run({ lock: { sets: { 'a.json': 3, 'b.json': 1 } } }), 'the set b.json has not passed')
 expect('no receipt', run({ receipt: null }), 'no receipt of its bench')
 
+// 993-8: a text without a bench (the soul, the secretary's and the builder's packs, the element's instruction) — bytes and history ratchet
+const SOUL = text(join(ROOT, 'lib', 'agent-kit', 'soul.md'))
+function runText(body, lock = {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'check-texts-'))
+  try {
+    writeFileSync(join(dir, 'soul.md'), body)
+    return checkText(dir, 'soul.md', { ceiling: 6144, ratchet: [{ at: AT, bytes: bytes(SOUL), history: historyLines(SOUL) }], ...lock })
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+}
+const up = (body, by = 'the test', words = 'a raise for this case') => ({ ratchet: [{ at: AT, bytes: bytes(SOUL), history: historyLines(SOUL) }, { at: AT, bytes: bytes(body), history: historyLines(body), raise: { by, words } }] })
+const soulPlus = (tail) => SOUL.replace(/\n$/, '') + tail + '\n'
+expect('text: the soul as it is, held', runText(SOUL), null)
+expect('text: one rule more without a raise', runText(soulPlus('\nOne more rule.')), 'above its ratchet of')
+expect('text: one rule more with the decider\'s words', runText(soulPlus('\nOne more rule.'), up(soulPlus('\nOne more rule.'))), null)
+expect('text: a raise without words', runText(soulPlus('\nOne more rule.'), up(soulPlus('\nOne more rule.'), 'someone', '')), 'goes up')
+expect('text: a history line inside the same bytes (a rule swapped for a dated one)', runText(SOUL.replace('The face — secondary', 'Since 2026-12-20 the face')), 'lines of history')
+expect('text: heavier than its ceiling even with a raise', runText(soulPlus('\n' + 'x'.repeat(1100)), up(soulPlus('\n' + 'x'.repeat(1100)))), 'above the ceiling of 6144')
+expect('text: a shorter text is held (the ratchet only stops growth)', runText(SOUL.slice(0, 2000)), null)
+
 if (failed) { console.log(`===PACKS_TEST_FAIL=== ${failed} case(s)`); process.exit(1) }
-console.log('===PACKS_TEST_OK=== 17 cases: the clean copy held, every spoiled copy refused for its own reason')
+console.log('===PACKS_TEST_OK=== 24 cases: the clean copies held, every spoiled copy refused for its own reason')

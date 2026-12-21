@@ -22,5 +22,96 @@
         }
       ]
     }
+  },
+  "_texts": "993-8 (Roma 3411: «чтобы теперь инструкции не раздавались»): every other text a model reads at a start, held without a bench — a ceiling, a ratchet of bytes and of history lines (dates, message and step numbers, the owner's name, tombstones); both only go down, a step up is a raise with the decider's words. Paths from the core's root.",
+  "texts": {
+    "lib/agent-kit/soul.md": {
+      "ceiling": 6144,
+      "ratchet": [
+        {
+          "at": "2026-12-21",
+          "bytes": 5145,
+          "history": 3,
+          "why": "the start of the text locks (993-8): as it stands"
+        }
+      ]
+    },
+    "lib/agent-kit/secretary.md": {
+      "ceiling": 5120,
+      "ratchet": [
+        {
+          "at": "2026-12-21",
+          "bytes": 3081,
+          "history": 0,
+          "why": "the start of the text locks (993-8): as it stands"
+        }
+      ]
+    },
+    "lib/agent-kit/builder.md": {
+      "ceiling": 4096,
+      "ratchet": [
+        {
+          "at": "2026-12-21",
+          "bytes": 3544,
+          "history": 1,
+          "why": "the start of the text locks (993-8): as it stands"
+        }
+      ]
+    },
+    "lib/agent-kit/matter.md": {
+      "ceiling": 4096,
+      "ratchet": [
+        {
+          "at": "2026-12-21",
+          "bytes": 3453,
+          "history": 4,
+          "why": "the start of the text locks (993-8): as it stands"
+        }
+      ]
+    },
+    "lib/agent-kit/chat.md": {
+      "ceiling": 3072,
+      "ratchet": [
+        {
+          "at": "2026-12-21",
+          "bytes": 2294,
+          "history": 3,
+          "why": "the start of the text locks (993-8): as it stands"
+        }
+      ]
+    },
+    "lib/agent-kit/cover.md": {
+      "ceiling": 2048,
+      "ratchet": [
+        {
+          "at": "2026-12-21",
+          "bytes": 1207,
+          "history": 3,
+          "why": "the start of the text locks (993-8): as it stands"
+        }
+      ]
+    },
+    "lib/agent-kit/own-app.md": {
+      "ceiling": 2048,
+      "ratchet": [
+        {
+          "at": "2026-12-21",
+          "bytes": 1473,
+          "history": 1,
+          "why": "the start of the text locks (993-8): as it stands"
+        }
+      ]
+    },
+    "lib/instructions/element/element-instruction.src.md": {
+      "ceiling": 53248,
+      "ratchet": [
+        {
+          "at": "2026-12-21",
+          "bytes": 52274,
+          "history": 53,
+          "why": "the start of the text locks (993-8): as it stands"
+        }
+      ]
+    }
   }
 }

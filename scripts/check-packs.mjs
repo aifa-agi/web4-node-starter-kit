@@ -83,6 +83,41 @@ export function checkPack(dir, name, lock) {
   return problems
 }
 
+/** The lines of a text that carry history (see HISTORY) → how many. */
+export function historyLines(t) {
+  return t.split('\n').filter((line) => HISTORY.some(([re]) => re.test(line))).length
+}
+
+/** 993-8 (Roma 2026-12-21, Telegram 3411: «Проработать так чтобы теперь инструкции не раздавались»): every other text a model reads at a
+ *  start — the soul, the secretary's and the builder's packs, the element's instruction — is held without a bench: a ceiling, a ratchet of
+ *  bytes, and a ratchet of its history lines (old texts still carry some; their count only goes down). A step up — a raise with the
+ *  decider's words, as for a pack. `rel` — from the core's root. */
+export function checkText(root, rel, lock) {
+  const problems = []
+  const file = join(root, rel)
+  if (!existsSync(file)) return [`${rel}: the text is missing`]
+  const t = text(file)
+  const size = bytes(t)
+  const hist = historyLines(t)
+  if (!(lock.ceiling > 0)) problems.push(`${rel}: the lock has no ceiling`)
+  else if (size > lock.ceiling) problems.push(`${rel}: ${size} bytes, above the ceiling of ${lock.ceiling}`)
+  const steps = Array.isArray(lock.ratchet) ? lock.ratchet : []
+  if (!steps.length) return [...problems, `${rel}: the lock has no ratchet`]
+  for (const [i, st] of steps.entries()) {
+    if (!(st.bytes > 0) || !st.at || !(st.history >= 0)) { problems.push(`${rel}: ratchet step ${i + 1} without bytes, history or a date`); continue }
+    if (i === 0) continue
+    const prev = steps[i - 1]
+    const up = st.bytes > prev.bytes || st.history > prev.history
+    if (up && !(st.raise && String(st.raise.by ?? '').trim() && String(st.raise.words ?? '').trim())) {
+      problems.push(`${rel}: ratchet step ${i + 1} goes up (${prev.bytes} B/${prev.history} → ${st.bytes} B/${st.history}) without a raise naming who decided and their words`)
+    }
+  }
+  const top = steps[steps.length - 1]
+  if (size > top.bytes) problems.push(`${rel}: ${size} bytes, above its ratchet of ${top.bytes} — a text only grows by a raise with the decider's words`)
+  if (hist > top.history) problems.push(`${rel}: ${hist} lines of history, above its ratchet of ${top.history} — history lives in git and the step documents`)
+  return problems
+}
+
 /** All packs of a folder → { problems, held }. */
 export function checkAll(dir = DIR) {
   const lFile = join(dir, 'locks.json')
@@ -95,6 +130,13 @@ export function checkAll(dir = DIR) {
     const p = checkPack(dir, name, lock)
     problems.push(...p)
     if (!p.length) held.push(`${name} ${bytes(text(join(dir, name)))}/${lock.ratchet.at(-1).bytes} B (ceiling ${lock.ceiling}), sets ${Object.keys(lock.sets ?? {}).join(' + ')}`)
+  }
+  // 993-8: the texts without a bench — paths from the core's root (a test folder passes `--dir` and its own root)
+  const root = locks.root === '.' ? dir : ROOT
+  for (const [rel, lock] of Object.entries(locks.texts ?? {})) {
+    const p = checkText(root, rel, lock)
+    problems.push(...p)
+    if (!p.length) { const t = text(join(root, rel)); held.push(`${rel.split('/').pop()} ${bytes(t)}/${lock.ratchet.at(-1).bytes} B, history ${historyLines(t)}/${lock.ratchet.at(-1).history}`) }
   }
   return { problems, held }
 }

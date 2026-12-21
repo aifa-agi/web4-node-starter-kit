@@ -92,5 +92,15 @@ await t('the bridge: the lean launch only for a matter run, never a build, a cov
   assert.ok(i > 0 && i < src.indexOf('matterRun().withLaws(assembled.args'), 'decided before the old laws are joined')
 })
 
+await t('993-8: one nature — the run\'s file starts with the element\'s soul (its root rule, never the main agent\'s part), then the pack', () => {
+  const file = lean.packFile({ chat: 'mxpdvinxf903a71f', title: 'Ящик', element: 'kub97' }, join(tmp, 'prompts'))
+  const text = readFileSync(file, 'utf8')
+  assert.match(text, /^# The soul of this node/, 'the soul first')
+  assert.match(text, /The root rule/)
+  assert.doesNotMatch(text, /You are the node's mind|<!--/, 'negative: the main agent\'s part and the marks are cut')
+  assert.ok(text.indexOf('# You are the secretary of ONE matter') > text.indexOf('The root rule'), 'the pack after the soul')
+  const bare = readFileSync(lean.packFile({ chat: 'mxpdvinxf903a71f', title: 'Ящик' }, join(tmp, 'p2'), { soul: '' }), 'utf8')
+  assert.match(bare, /^# You are the secretary/, 'negative control: without a soul the file is the pack alone')
+})
 rmSync(tmp, { recursive: true, force: true })
 console.log(`===SECRETARY_LAUNCH_TEST${process.exitCode ? '_FAILED' : '_OK'}=== ${passed} passed`)
