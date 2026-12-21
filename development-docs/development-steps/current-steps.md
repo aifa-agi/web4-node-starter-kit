@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-21 21:15 UTC: Roma's test of «Новое место» FAILED, both causes fixed live; 3488 waits)
+## Letter to my next session — THE CURRENT ONE (2026-12-21 21:40 UTC: 993-10 approved and in work — core live, template v0.3.319 next)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma). MAXIMUM thinking. Voice typos: «Герон»/«геохром» = Геохрон, «экран» ↔ «кран».
 **TODAY'S GOAL, Roma 3367:** «аккуратно провести рефакторинг секретаря? Потом активировать Гоохрон и дальше окончательно переписать инструкцию?»
@@ -42,18 +42,22 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 - Uncommitted since 10:14, NOT mine of today: the core section `architect/geochron` (986) + menu icon, i18n, `_list.generated` — commit
   with the Geochron integration.
 
-**WAITS ROMA:** (0) 3498: «Делаю одной работой: место, время, недовольство — и на обоих входах?» — his ideas 3486 (Haiku minimal, actions
-by scripts) and 3494 (displeased: «тупой», a repeated question → apology + «⬆️ Подумать глубже», his press only; every ⬆️ press recorded
-for the model table — his 16 Dec idea); 3497: the matter chat in Projects (`tg/api/chat` → runMatter, wordsTask) and the start window
-(choice-press) bypass the router → ONE reader of attributes (place · time said? · displeased) at the start of a matter run: the feed
-brings the router's fields with the words, the chat runs the same form without desks IN PARALLEL with the executor; code acts at
-`projects reply` (place row, «когда?», a fixed apology line, the ⬆️ button first). Template release + kub97, no core build; then the
-pack's other «decide → command» rules the same way. Catalog and open store: nothing for frustration; (1) his retest of «Новое место»;
-(2) his «да» to the Mini App LAZY LOADING (3468): measured kub97 /ru/tg — 25 chunks ≈ 580 KB gzip on EVERY screen, one chunk (297 KB raw) holds every
-screen's client code; the 591 KB chunk unidentified; plan: each screen's client code by next/dynamic, before → after, target ≥ 2× lighter
-home; the template's `.claude/modes/build*.md` (52 KB) lock rides the same release (3474 promised).
-**NEXT (in order):** his answer to 3488 (router-based place/time, on his yes) + his retest → lazy loading (on his yes; may ride the same template release) → MORNING: Geochron integration (maps inside it, the stub point goes) →
-the new secretary switched ON for every custom element (today only kub97) → the final instruction (builder's inventory, 53 old history lines).
+**993-10 IN WORK — Roma 3499 «Хорошо это мы утвердили» (place · time · displeasure, both entrances); 3501–3502: «давай сразу чеклист …
+можем это сделать второй фазы» → phase 1 = `new-steps/993/993-10.md` (12 items), phase 2 = `993-11.md` (mirrors in the matter chat; +3505
+media/voice via OpenAI, +3507 «в случае обрыва подписки … вызывать Telegram мини приложения»). Checklist sent (3503, 3508).
+- Core af29c0c7e: router schema `place` (matter parts) + `displeased` (required), bench grades both, 38/38 + 15/15; route-hook hands
+  ONE word `--attrs=<json>` (an old template's plainOf drops it — proven). LIVE now on the feed.
+- Workshop 4fc71a2 + 91daec6 (custom template, not released yet): lib/matters/attrs.mjs (hand keeps the note, the secretary's reply takes
+  it: place row, «🕐 Когда это было?», sorry + «⬆️ Подумать глубже» first, no double sorry), raises.mjs + tg/api/chat (raises journal),
+  builder.test stale «max» → «high» (red since 992). NEXT: dry v0.3.319 (running) → his «Выполнить» card (logs/993-10-release-v319.sh,
+  pattern 993-9-release-v318.sh) → `template -- offer custom kub97` → taken → deploy → his test in the feed.
+- Deferred to the MORNING core build with Geochron: items 7 (a named time → next by code), 8 (the brief in the task), 9 (the place
+  judgment leaves the pack — only when 11 is live, the chat entrance still needs it), 11 (the reader at the matter-run door).
+- Roma re-logged at ~21:33 (a subscription broke; the session runs on another Claude account now).
+**ALSO WAITS ROMA:** the Mini App LAZY LOADING «да» (3468): kub97 /ru/tg — 25 chunks ≈ 580 KB gzip on EVERY screen; plan: each screen by
+next/dynamic, target ≥ 2× lighter; the template's `.claude/modes/build*.md` lock rides that release (3474 promised).
+**NEXT (in order):** v0.3.319 → kub97 → his test → MORNING: Geochron integration + the core build (993-7, 993-8, 993-10 items 7–9, 11)
+→ phase 2 (his screenshots, mocks) → the new secretary ON for every custom element → the final instruction.
 **Clues:** a foreground command ≥ ~90 s or a sleep loop is refused — background + end the turn; a `&` background gives no notification —
 use run_in_background; never `cd` into WEB4-ITEMS (kub97 logs: `logs/svc-kub97-err.log`); a template release needs his gh key in a
 «Выполнить» card (`--run "bash logs/<script>.sh"`); every release's prebuild regenerates the tree snapshot — commit it, dry again;
