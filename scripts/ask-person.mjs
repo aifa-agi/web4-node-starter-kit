@@ -71,7 +71,9 @@ if (args[0] === 'list') {
   console.log(a ? `===ASK_DONE=== ${a.id} «${a.text}» — the window is closed (telegram: ${sent}); check the result yourself, then go on` : `===ASK_ALREADY=== ${id} is not open (closed in the panel already, or unknown) — tell the person it was already done`)
 } else if (args[0] === 'again') {
   const a = asks.again(ROOT, args[1] ?? '', args.slice(2).join(' '))
-  console.log(a ? `===ASK_AGAIN=== ${a.id} — the card shows «${a.again ?? ''}» and waits for the person again` : '===ASK_NOT_FOUND===')
+  // 993-7: the press took the card out of the feed — it goes there anew, its «again» words first
+  const back = a?.tg?.via ? await tg.announce(ROOT, { ...a, text: a.again ? `🔁 ${a.again}\n\n${a.text}` : a.text }).catch((e) => ({ detail: String(e) })) : null
+  console.log(a ? `===ASK_AGAIN=== ${a.id} — the card shows «${a.again ?? ''}» and waits for the person again${back ? ` (telegram: ${back.detail})` : ''}` : '===ASK_NOT_FOUND===')
   if (!a) process.exitCode = 1
 } else if (args[0] === 'drop') {
   // 922-0 (2026-12-07): two «Выполнить» cards were dropped AFTER the person's press had run them — 1.3.30 went out twice under one
