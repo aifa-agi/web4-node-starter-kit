@@ -34,6 +34,13 @@ card 58d1e9ab CANCELLED by Roma 15:27 — no build now; 993-7 + 993-8 ride the n
 build (the bridge caches secretary-launch.cjs); check:packs `texts` locks 8 start texts (bytes + history-line ratchets, 7 negatives).
 NOT yet: the template's `.claude/modes/build*.md` (52 KB, the builder's biggest text) — its lock rides the next custom template release.
 TOMORROW MORNING: Geochron integration.
+**993-9 «Новое место» (plan `new-steps/993/993-9.md`; Roma 3426, 3440, 3447, 3452) — BUILT, dry release v0.3.317 GREEN, waits his «да»:**
+core 2f261aa3c/ccb403095/158e7d3e0 (secretary pack + element instruction + proactivity: ask, never assume; locks raised with his words;
+geochron skill «Where places come from»; release-template: a Mini App screen only from its set). Workshop 4de1bad · 476653e · 311e4ad:
+tg_my_places/tg_place_asks, `projects reply --place-ask`, rows −3…−1 above the feed, window `tg/place/<ask>?via=here|map|no` in the
+Mini App set (TgHead, TgGroup, TgRow, map stub as streets), «Ваши места рядом» ≤ 2 km first (usePlace, no duplicate). Mocks sent 3449–3455.
+NEXT on his «да»: card «Выполнить» = `bash logs/993-9-release-v317.sh` → tag+pin → `template -- offer custom kub97` → taken → push →
+deploy kub97 → his live test («купил уголки»). The face's ask-person card on «Рома 2» is NOT needed.
 **Place — I was WRONG at 18:57 (Roma 3420 caught it):** the custom template has it since 917/918 — the Mini App's LocationManager track
 (`tg_places`, `lib/projects/places.mjs`, mode press|open, default press), events placed by time (±3 h), «Отметить место», near-reminders.
 Missing for 6-2: the lean secretary knows no `--place`; no named «мои места» + «Добавить в твои места?». Asked 3421: mode «open» by default? OLD next-lines below (wait its report → `template taken custom kub97 v0.3.316`, push core, deploy kub97
