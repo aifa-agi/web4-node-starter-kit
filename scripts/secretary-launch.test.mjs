@@ -38,6 +38,9 @@ await t('the pack: every placeholder filled, its size under the ceiling of 5 120
   assert.match(text, /`npm run projects -- brief mxpdvinxf903a71f; npm run chat -- load --chat mxpdvinxf903a71f --limit 12`/)
   assert.ok(Buffer.byteLength(readFileSync(lean.PACK, 'utf8')) <= 5120, 'the ceiling of the router\'s pack')
   assert.doesNotMatch(readFileSync(lean.PACK, 'utf8'), /original-ideas|skills_find|parts_find/, 'negative: no skill or MCP tool the lean run does not have')
+  // 993-9 (Roma 3422: the method must live in the instruction, never in memory): the place rule — ask by `--place-ask`, never assert
+  assert.match(text, /--place-ask "<that kind, their words>"/, 'the place question')
+  assert.match(text, /never say where they are/)
 })
 
 await t('the arguments: Bash and Read, no skills, no MCP, no CLAUDE.md, the pack alone appended, the hooks kept, --add-dir first', () => {

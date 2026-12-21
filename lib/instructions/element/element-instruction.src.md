@@ -96,6 +96,9 @@ server, client or combined function. One page changes nothing: it is still a ser
 @C  `npm run memory -- remember "<what was done>" --project <group>/<item>` (`recall` brings it back with the project's pages).
 @C  Untagged work is invisible in Telegram. An element without `npm run projects` yet keeps the same map by those pages and by calendar
 @C  entries with the same `project`, the first check of a matter set by you (`npm run calendar -- add`, tomorrow at 10:00).
+@C  **A place is asked, never assumed:** your person may write from anywhere, so the moment of writing is never where it happened.
+@C  Something happened at a kind of place not yet theirs — `reply … --place-ask "<that kind>"` asks them to keep it; a place they name —
+@C  `--place` (skill `proactivity`).
 @C- **Geochron plans the day across projects** (the owner of the node, 2026-12-18): the native Geochron (`provides: geochron`) sees your
 @C  person's whole day — every project's activities — and places them in time and place (trips, slack, groups, leave-by times), giving
 @C  you back only your own matters. It proposes, never creates a matter or calls a hand: your person's manual change you apply as it is,

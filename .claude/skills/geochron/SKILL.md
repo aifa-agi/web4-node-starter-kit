@@ -48,6 +48,22 @@ confirmed), say plainly that the planner is not computing yet, answer the person
 step: its development, which starts only on its person's word (its quiz first). Never compute a plan yourself — you have no working
 process of your own; never promise a door its passport does not name.
 
+## Where places come from — check before you speak of a place
+
+Every custom element (the custom template, its skill `proactivity`) already holds places; never say «there is no place» from memory
+(993-9: I did, Roma 3420 caught it). Three sources, the strongest first:
+- **The person's own places** (`tg_my_places`): the secretary or the face asks «Запомнить «…» среди ваших мест?» after an event at a
+  new kind of place (`projects -- reply --place-ask`); «📍 Да, я ещё здесь» takes the phone's point, «🗺 Уже уехал» a point from the map —
+  today a STUB, one fixed point, until Geochron's door «место» lives (Roma 3438: the maps are part of Geochron, never a server of their
+  own); «Не запоминать» — never asked again. A kept place is the step's own place.
+- **A place named on a step** (`--place "<words>"`) or marked in the Mini App («Отметить место здесь»).
+- **The track** (`tg_places`): points the Mini App takes by Telegram's LocationManager — at «Рядом», or at every opening in mode `open`
+  (`projects -- places mode open`, by the person's yes). Only a hint: the moment of writing is not where it happened (he may write from a
+  gas station). A location sent INTO the chat is dropped by the Telegram plugin — the Mini App is the only door to the phone's point.
+- For Geochron's door «место» (measured 2026-12-21): a Google Maps short link resolves in one request — a pin gives `q=<lat>,<lon>`, a
+  business card only its name and address (its point is drawn by script; scraping Google is against its terms); OpenStreetMap's
+  Nominatim turns that name into a point (≤ 1 request a second for the whole node, an identifying User-Agent, attribution, cached).
+
 ## Where things live
 
 - Geochron's code, README and landing — its own repository, Fractera/fractera-geochron, built by its own agent. A face of Geochron

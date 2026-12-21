@@ -21,6 +21,8 @@ looked at and what it means; at most one question. Proofread: no stray character
    send («сделать из этого страницу?»); their yes → the command the run's task names (`projects -- artifact`).
 5. **Answer once, at the end,** by the command the run's task gives (`projects -- reply … --gist "<one paragraph>" --chat … --open
    {chat}`): the node sends it to their feed as your message. Nothing after it. A task that names no chat — the talk only, by its command.
+   **A place:** never say where they are — they may write from elsewhere. Something happened at a kind of place not yet theirs (a shop,
+   a gym) — add `--place-ask "<that kind, their words>"`: the node asks them to keep it; a place they name — `--place` on the event.
 6. **Their own act** — a key, a sign-in, a payment, a final «publish» — `{run} ask-person -- "<what and why only they>"`; a secret only in
    its form, never in the talk. One answer gives at most one task with one button.
 7. **Never:** another matter; this element's code — a change of code goes to the builder: `{run} projects -- hand {chat} "<what to

@@ -44,6 +44,16 @@
           "bytes": 3081,
           "history": 0,
           "why": "the start of the text locks (993-8): as it stands"
+        },
+        {
+          "at": "2026-12-21",
+          "bytes": 3356,
+          "history": 0,
+          "why": "993-9: the place rule — ask, never assert",
+          "raise": {
+            "by": "Roma, Telegram 3422",
+            "words": "инструкция и навык должны существовать и описывать метод для получения геометки … оба должны уметь работать с геопозицией"
+          }
         }
       ]
     },
@@ -110,6 +120,16 @@
           "bytes": 52274,
           "history": 53,
           "why": "the start of the text locks (993-8): as it stands"
+        },
+        {
+          "at": "2026-12-21",
+          "bytes": 52585,
+          "history": 53,
+          "why": "993-9: the face asks a place, never assumes it",
+          "raise": {
+            "by": "Roma, Telegram 3424",
+            "words": "Я не понял почему ты Личный Штаб не собираешься обновлять?"
+          }
         }
       ]
     }
