@@ -30,14 +30,13 @@ the secretary's world (2eacc153a: ~36 → ~72 on the ten questions; face 89). Pl
    e212946d** («Выполнить» → `logs/993-14-release-v320.sh`: release, pin, push core to workbench). Then: `template -- offer custom
    kub97` → its builder merges → `template -- taken` → `node scripts/deploy-elements.mjs kub97` (background) → serve:status → a live
    proof (a world question in a matter chat of «Рома 2»). The soul rides the next core build (Geochron's) — no build for it alone.
-1b. 🔴 **NOW — 993-16 «разработка элемента»** (Roma 3546, 23:34: «Да создавай это уноси изменения в архитектуру добавляй кнопку в
-   интерфейс …»; the talk 3534 → 3537–3539 → 3542 → 3544 → 3546, my answers 3536, 3540, 3541, 3543, 3545, 3547 «Начинаю»). Plan with the
-   test checklist: `new-steps/993/993-16.md`. His trigger: a job that would spend the subscription the rest lives on (1000 posts, video
-   editing, the browser, weekly parsing) → a native with its own subscription, designed in a matter kind `element` on Opus max, ending
-   with `need`; one post stays a matter; own site/product → the quiz. Placement: ONE boundary «the fuel» in force 5 of shape-the-need
-   (core + element), the kind in the router (core, live) + routing.json/hand (template), the button «🧩 Разработать элемент» — a 390-px
-   mock to him BEFORE any release. 🛑 Template edits of 993-16 go into the workshop only AFTER v0.3.320 is tagged (the release script
-   ships whatever the workshop holds at his press) — core-side first: the router kind + bench cases (his 5 examples + negatives).
+1b. 🔴 **NOW — 993-16 «разработка элемента»** (Roma 3546 «Да создавай это …», 3548 the section). The talk 3534 → 3546 (his words
+   verbatim in `new-steps/993/993-14.md` and `993-16.md`). DONE: the fuel rule (core skill, element skill), the section `elements` as the
+   type (runMatter → Opus max + the design's task), the window button, the section README — template branch `w993-16` (d711354) in the
+   worktree `data/workshop/custom-993-16`, all tests green; the router desk `element` drafted and benched in `logs/993-16-router-draft/`,
+   NOT live. The mock (3550–3553, «Так делаем?») WAITS HIS «да»; v0.3.320 WAITS HIS PRESS (card e212946d). The full remaining order —
+   `993-16.md`, «State at 00:00». 🛑 The workshop's main gets w993-16 only AFTER v0.3.320 is tagged; the core router goes live only AFTER
+   kub97 has the section (the face would propose into a group it lacks).
 2. **Phase 2 = `993-11.md`**: every Telegram feed tool mirrored in the matter chat of Projects (he offered his screenshots — ask for
    them; +3505 media/voice via OpenAI, +3507 the broken-subscription card) → inventory → 390-px mocks from real markup → his «да» → code.
 3. **The problems above:** 993-15 (the place question as its own second message, replaced by a confirmation), 993-12, 993-13, the

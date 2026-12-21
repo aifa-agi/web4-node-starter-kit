@@ -26,8 +26,10 @@ const EFFORT = one('effort', 'medium')
 const TOP = one('top', 'opus')
 const TOP_EFFORT = one('top-effort', 'max')
 const LADDER = !args.includes('--no-ladder')
-const PROMPT = join(ROOT, 'lib', 'instructions', 'element-v2', 'router.md')
-const PACKS = join(ROOT, 'lib', 'instructions', 'element-v2')
+// 993-16: `--packs <dir>` benches a DRAFT copy of this folder (router.md, router.schema.json, locks.json) — the live router reads the
+// real folder, so a draft never answers the person before it passed; its receipt is written into the draft, to be copied with it.
+const PACKS = one('packs', join(ROOT, 'lib', 'instructions', 'element-v2'))
+const PROMPT = join(PACKS, 'router.md')
 const SCHEMA_FILE = join(PACKS, 'router.schema.json')
 const CASES = one('cases', join(ROOT, 'data', 'node', 'router-bench', 'cases.json'))
 const bench = JSON.parse(readFileSync(CASES, 'utf8'))
@@ -94,7 +96,7 @@ function grade(c, decision) {
 }
 
 /** One headless call of the router's pack — the one start of lib/agent-kit/router-run.cjs (bare: no tools, no MCP, no skills). */
-const decide = (input, model, effort) => routerRun.decide(input, { model, effort })
+const decide = (input, model, effort) => routerRun.decide(input, { model, effort, packDir: PACKS })
 const line = (r, f) => `${r.model} ${String(r.start).padStart(5)}+${String(r.tokens.out).padStart(4)} ${(r.ms / 1000).toFixed(1)}s${f.length ? ` ✗ ${f.join('; ')}` : ''}`
 const rows = []
 for (const c of cases) {

@@ -28,7 +28,10 @@ never seen — is answered from the forces below, on the node's facts.
 5. **Boundaries are real — and few.** A hand of its own is needed where one of these differs: the owner; the money or the secrets; the
    control (the one who is measured never controls the measure); a face of its own — a public site on its own address; a channel of
    its own — a bot with its own audience; the class of sleep — one must answer always while the other may sleep; the visibility in the
-   network. One difference is enough. A rhythm, a schedule, a platform, an account, an API or a format is never one: a single hand
+   network; the fuel — a job whose volume or autonomy would spend the subscription the rest lives on (a thousand posts, video editing,
+   the browser, a weekly parse of competitors) runs on a subscription of its own, designed first as a matter «разработка элемента» on the
+   strongest model, while one light piece — a post — stays a matter (the owner, 2026-12-21, Telegram 3546: «Если в процессе работы
+   Планировщика кончится токен и просто потому что лишний штаб начал монтаж видео это будет катастрофа»). One difference is enough. A rhythm, a schedule, a platform, an account, an API or a format is never one: a single hand
    keeps many of them — as routes, records and entries of its calendar (step 671; the owner, 2026-11-08: «чтобы подобные обновления …
    не заставили нас тратить лишние расходы на бесполезные задачи»). Several people never share one hand: an element per person, each
    platform of theirs a route in it; a heavy tool they all use (images, video, montage) is the operator's own hand serving theirs in a
