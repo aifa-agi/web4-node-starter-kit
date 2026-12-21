@@ -601,6 +601,20 @@ function runLaunch(element, job, { task = '', ctx = null } = {}) {
   // 971-1: the run knows its own model and effort — the answer it keeps carries them (`lib/agent-kit/run-model.cjs`)
   env = { ...runModel().withRunModel(env, assembled.model, assembled.effortArg), ...(build ? matterRun().BUILD_ENV : matterRun().RUN_ENV), FRACTERA_RUN_ROLE: build ? 'build' : 'matter',
     ...(build ? { FRACTERA_BUILD_PORT: String(ctx.port), FRACTERA_PASS: job.pass } : {}) }
+  // 993-6-3 (Roma 3367, 3381): the secretary's lean launch — its own pack alone, no CLAUDE.md, no skills, no MCP, Bash and Read, a fresh
+  // conversation every run; the switch is data (`data/services/<id>/secretary.json`), not behind a wall (the relay, Д3)
+  const leanFile = path.join(process.cwd(), 'lib', 'agent-kit', 'secretary-launch.cjs')
+  if (!build && !walled && job.why !== 'cover' && existsSync(leanFile) && require(leanFile).leanOn(process.cwd(), element)) {
+    try {
+      const lean = require(leanFile)
+      const prompt = lean.packFile(job, path.join(process.cwd(), 'data', 'node', 'agent-prompts'))
+      const guard = typeof modes.windowGuardHooks === 'function' ? modes.windowGuardHooks(element) : null
+      const hooks = {}
+      for (const set of [guard, runHooks]) for (const [event, list] of Object.entries(set ?? {})) hooks[event] = [...(hooks[event] ?? []), ...list]
+      const args = lean.leanArgs({ ownData: path.join(process.cwd(), 'data', 'services', element), prompt, model: assembled.model, effortArg: assembled.effortArg, hooks, plugin: telegram.PLUGIN })
+      return { ok: true, bin, args, env, cwd, fresh: true }
+    } catch (err) { return { ok: false, reason: `secretary: ${err instanceof Error ? err.message : String(err)}` } }
+  }
   // the lane's laws join the element's own prompt before the wall copies it into the element's folder
   let args
   try { args = matterRun().withLaws(assembled.args, job, path.join(process.cwd(), 'data', 'node', 'agent-prompts')) } catch (err) { return { ok: false, reason: `laws: ${err instanceof Error ? err.message : String(err)}` } }
