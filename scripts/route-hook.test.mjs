@@ -38,6 +38,20 @@ ok(hook.planOf({ parts: [{ desk: 'answer', reply: 'Hi' }, { desk: 'build', text:
 ok(hook.planOf(null, cands).act === 'pass', 'no decision passes to the face')
 ok(/Видео для Instagram/.test(hook.readingOf({ parts: [{ desk: 'new', title: 'Видео для Instagram' }] })), 'the face gets the router\'s reading')
 
+// 993-10 (Roma 3486, 3494): the listeners ride with the hand — a place of THIS message, whether a time was said, displeasure
+const placed = hook.planOf({ parts: [{ desk: 'matter', matter: 'm1', text: 'Купил шуруповёрт.', kind: 'talk', place: '  строительный   магазин ' }], displeased: false }, cands)
+ok(JSON.stringify(placed.hands[0].attrs) === '{"place":"строительный магазин","timed":false}', 'a place without a time rides with the hand')
+ok(hook.planOf({ parts: [{ desk: 'matter', matter: 'm1', text: 'x', kind: 'talk', place: 'заправка', when: '2026-12-20' }] }, cands).hands[0].attrs.timed === true, 'a place with its time says the time was told')
+ok(JSON.stringify(hook.planOf({ parts: [{ desk: 'matter', matter: 'm1', text: 'x', kind: 'talk' }], displeased: true }, cands).hands[0].attrs) === '{"displeased":true}', 'displeasure rides with the hand')
+ok(hook.planOf({ parts: [{ desk: 'matter', matter: 'm1', text: 'x', kind: 'talk' }], displeased: false }, cands).hands[0].attrs === null, 'negative: nothing read — no attributes')
+ok(hook.attrsArg(null).length === 0, 'negative: no attributes — no extra word in the hand')
+const word = hook.attrsArg(placed.hands[0].attrs)
+ok(word.length === 1 && word[0].startsWith('--attrs={'), 'the attributes are ONE word --attrs=<json>')
+// what an older template does with it (its lib/projects/args.mjs plainOf, v0.3.318): a word that starts with «--» never joins the words
+const oldPlainOf = (rest, flags = new Set(['--kind', '--chat', '--whole', '--msg'])) => rest.filter((a, i) => !a.startsWith('--') && !flags.has(rest[i - 1]))
+ok(JSON.stringify(oldPlainOf(['m1', 'Купил шуруповёрт.', '--kind', 'talk', '--msg', '171', ...word])) === '["m1","Купил шуруповёрт."]', 'negative: an older template keeps the person\'s words untouched')
+ok(JSON.stringify(oldPlainOf(['m1', 'Купил шуруповёрт.', '--place-ask', 'строительный магазин'])) !== '["m1","Купил шуруповёрт."]', 'negative control: a «--flag value» pair WOULD leak into an older template\'s words')
+
 // the lock of 3271
 ok(routerRun.bareOk(routerRun.argsOf('x', 'sonnet', 'medium')), 'the router\'s start is bare')
 ok(!routerRun.bareOk(routerRun.argsOf('x', 'sonnet', 'medium').filter((a) => a !== '--disable-slash-commands')), 'negative control: a start with skills is refused')

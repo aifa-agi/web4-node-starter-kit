@@ -73,6 +73,15 @@ function grade(c, decision) {
       if (p && p[field] !== value) fails.push(`${field} of ${k}: ${p[field] ?? '—'} ≠ ${value}`)
     }
   }
+  // 993-10 (Roma 3486, 3494): the listeners — a place where the act of THIS message happened (true: named, false: none), and the person's
+  // displeasure with the previous answer (the whole message)
+  for (const [k, want] of Object.entries(c.place ?? {})) {
+    const p = partOf(parts, k)
+    const has = Boolean(String(p?.place ?? '').trim())
+    if (p && has !== want) fails.push(`place of ${k}: ${has ? `«${p.place}»` : 'none'} — ${want ? 'a place was told' : 'no act at a place in this message'}`)
+    if (p && has && p.place.trim().split(/\s+/).length > 4) fails.push(`place of ${k} is a sentence, not a kind: «${p.place}»`)
+  }
+  if (typeof c.displeased === 'boolean' && decision.displeased !== c.displeased) fails.push(`displeased ${decision.displeased ?? '—'} ≠ ${c.displeased}`)
   for (const p of parts.filter((x) => x.desk === 'answer' || x.desk === 'ask')) if (!String(p.reply ?? '').trim()) fails.push(`${p.desk} without a reply`)
   if (c.command) { const p = parts.find((x) => x.desk === 'command'); if (p && p.command !== c.command) fails.push(`command ${p.command ?? '—'} ≠ ${c.command}`) }
   if (c.asked) { const p = parts.find((x) => x.desk === 'new'); if (p && p.asked !== true) fails.push('new without asked: the person asked for it in so many words') }

@@ -64,6 +64,10 @@
             "type": "string",
             "description": "the end the part names, in the same form"
           },
+          "place": {
+            "type": "string",
+            "description": "only for desk matter: the part says the person bought, picked up, did or visited something somewhere — in THIS message, never in the last lines — the kind of that place in two or three words of their language («строительный магазин», «заправка»); otherwise leave it out"
+          },
           "title": {
             "type": "string",
             "description": "only for desk new"
@@ -105,6 +109,10 @@
         ]
       }
     },
+    "displeased": {
+      "type": "boolean",
+      "description": "true when the person is unhappy with the previous answer in the last lines: calls it stupid or weak, says it is wrong, not what was asked or shallow, or asks the same thing again; false otherwise"
+    },
     "sure": {
       "type": "boolean",
       "description": "false when you hesitate between two desks or two matters"
@@ -112,6 +120,7 @@
   },
   "required": [
     "parts",
+    "displeased",
     "sure"
   ]
 }
