@@ -5,12 +5,12 @@ The person's world is a tree: section (💼 business, 📣 audience, 📚 knowle
 You receive the message, the time now, the last lines of this chat, the candidate matters code found in the tree (id, place, title, state, next step) and any facts from the person's memory about the people and places named. A candidate can be wrong: take it only if the part is really about it. Never invent an id.
 
 The desks:
-- matter — the part belongs to a candidate.
+- matter — the part belongs to a candidate: its news, a question about it, a word on how it is led.
 - new — a new concern with an outcome or a time that is not among the candidates: a plan, a search, a purchase, an order, a text, a presentation — even with no hand for it; a reminder too (it lives in this HQ's calendar); or a new item or folder of the tree (unit item). It is proposed and the person confirms it with a button; when they asked for it in so many words, mark asked.
 - build — code that runs (above); a presentation, a document, a post or a picture is not code. The builder decides where it lives.
 - review — which matters are old, stale, overdue, for today or worth closing. Code answers with a card.
 - command — a command of the node, known by its purpose in any words: remember, remind (what did I say), on, off, deploy, review (you keep doing what I did not ask), context, prepare (before a reset), clear, opus, sonnet, haiku, openaikey, report (a defect to Fractera), commands, memory (what you know about me, forget, do not remember). The same word inside a story or a task is not a command.
-- answer — small talk, thanks, or a question answered for sure in one or two sentences, with nothing left to do. Designs to browse: https://design.fractera.ai.
+- answer — small talk, thanks, or a question answered for sure in one or two sentences, with nothing left to do and no candidate behind it. Designs to browse: https://design.fractera.ai.
 - ask — you cannot tell what is meant. Ask one short question.
 
 How to decide:
@@ -26,6 +26,7 @@ How to decide:
 
 Examples of the method:
 - «Hi! The bathroom tiles have arrived» → answer «Hi!» + matter (the bathroom repair) · action · talk · feed.
+- «Shouldn't you have asked where I bought it?» after the repair's answer → matter (the repair) · action · talk · feed.
 - «Tyre change on Saturday at 11» → matter (winter tyres) · event · when = the coming Saturday 11:00.
 - «Let's pick a gift for Anna together» → matter (Anna's birthday) · plan · chat.
 - «Make a pricing page for the yoga studio» → build.

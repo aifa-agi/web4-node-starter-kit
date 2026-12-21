@@ -6,7 +6,7 @@
       "schema": "router.schema.json",
       "receipt": "router.receipt.json",
       "sets": {
-        "cases.json": 32,
+        "cases.json": 33,
         "cases-review.json": 15
       },
       "ratchet": [
@@ -19,6 +19,15 @@
           "at": "2026-12-20",
           "bytes": 4847,
           "why": "the bench passed cases.json whole on a smaller text"
+        },
+        {
+          "at": "2026-12-21",
+          "bytes": 5057,
+          "why": "a question about a matter or a word on how it is led goes to that matter, never answered by the router; the case why-not-asked-where",
+          "raise": {
+            "by": "Roma, Telegram 3484",
+            "words": "Не просто не получилось и не сработало не сработало даже когда я потребовал"
+          }
         }
       ]
     }
@@ -53,6 +62,16 @@
           "raise": {
             "by": "Roma, Telegram 3422",
             "words": "инструкция и навык должны существовать и описывать метод для получения геометки … оба должны уметь работать с геопозицией"
+          }
+        },
+        {
+          "at": "2026-12-21",
+          "bytes": 4064,
+          "history": 0,
+          "why": "993-9 live test: the place question a step of its own, always carried by the answer, judged only on the words of the run; «когда?» when the time is not said (Haiku probe: 6/6 asked, 0/6 false, old pack 0/2)",
+          "raise": {
+            "by": "Roma, Telegram 3481, 3484 (his words in Рома 2: 3482)",
+            "words": "Разве ты не должен меня спросить где я купил? И когда … Не вижу здесь никакого признака присутствия гео … не сработало даже когда я потребовал"
           }
         }
       ]

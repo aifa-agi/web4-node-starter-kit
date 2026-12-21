@@ -40,7 +40,13 @@ await t('the pack: every placeholder filled, its size under the ceiling of 5 120
   assert.doesNotMatch(readFileSync(lean.PACK, 'utf8'), /original-ideas|skills_find|parts_find/, 'negative: no skill or MCP tool the lean run does not have')
   // 993-9 (Roma 3422: the method must live in the instruction, never in memory): the place rule — ask by `--place-ask`, never assert
   assert.match(text, /--place-ask "<that kind, their words>"/, 'the place question')
-  assert.match(text, /never say where they are/)
+  assert.match(text, /[Nn]ever say where they are/)
+  // the live test of 993-9 (Roma 3481, 3484: Haiku skipped a conditional note inside the answer step): the place is a step of its own,
+  // ALWAYS carried by the answer (the node itself stays silent for a place kept or declined), and the answer step names it again
+  assert.match(text, /^5\. \*\*Where and when it happened/m, 'the place is its own numbered step')
+  assert.match(text, /ALWAYS\s+carries `--place-ask/, 'always — never «a kind not yet theirs», which the run cannot know')
+  assert.match(text, /with `--place-ask` of 5/, 'the answer step points back to it')
+  assert.doesNotMatch(text, /not yet theirs/, 'negative: the condition the run could not check is gone')
 })
 
 await t('the arguments: Bash and Read, no skills, no MCP, no CLAUDE.md, the pack alone appended, the hooks kept, --add-dir first', () => {
