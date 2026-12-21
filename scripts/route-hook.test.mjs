@@ -82,13 +82,12 @@ try {
   const b = await hook.handle(event('Купил уголки'), 'el1', io({ route: decision([{ desk: 'matter', matter: 'm1', text: 'Уголки для ящика куплены.', kind: 'talk' }]) }))
   const handArgs = calls.find((c) => c.includes('hand'))
   ok(b?.decision === 'block' && handArgs && handArgs.includes('m1') && handArgs.includes('--kind') && handArgs.includes('--chat') && handArgs.includes('9296863226'), 'a matter part: handed by the element\'s own command, blocked')
-  const card = calls.find((c) => c.includes('reply'))
-  ok(sent.length === 0 && card && card.includes('--open') && card.includes('m1') && card.some((a) => /Передал в дело «Ремонт ящика»/.test(a)), 'one handed matter: the element\'s card names it at once, with its button (Roma 3302)')
+  // 993-5-7 (Roma 3357): one line of talk with the HQ's voice — never the matter's card, which the secretary's answer would replace
+  ok(sent.length === 1 && /Передал в дело «Ремонт ящика» — секретарь уже работает/.test(sent[0].text) && !calls.some((c) => c.includes('reply')), 'one handed matter: one line names it at once; negative: no card of the matter')
 
   calls.length = 0; sent.length = 0
   const two = await hook.handle(event('Купил уголки, и кран течёт'), 'el1', io({ match: async () => ({ verdict: { named: [...cands, { id: 'm2', title: 'Кран', place: 'Дом' }] } }), route: decision([{ desk: 'matter', matter: 'm1', text: 'Уголки куплены.', kind: 'talk' }, { desk: 'matter', matter: 'm2', text: 'Кран течёт.', kind: 'talk' }]) }))
-  const card2 = calls.find((c) => c.includes('reply'))
-  ok(two?.decision === 'block' && card2 && card2.filter((a) => a === '--open').length === 2 && card2.some((a) => /Передал в дела/.test(a)), 'two matters: both handed and one card names both')
+  ok(two?.decision === 'block' && calls.filter((c) => c.includes('hand')).length === 2 && sent.length === 1 && /Передал в дела «Ремонт ящика», «Кран»/.test(sent[0].text) && !calls.some((c) => c.includes('reply')), 'two matters: both handed and one line names both, no card')
 
   const c = await hook.handle(event('Сделаем видео для Instagram'), 'el1', io({ route: decision([{ desk: 'new', title: 'Видео для Instagram', text: 'Сделать видео.' }]) }))
   ok(c?.hookSpecificOutput?.additionalContext?.includes('Видео для Instagram') && !c.decision, 'a new matter passes to the face with the router\'s reading')

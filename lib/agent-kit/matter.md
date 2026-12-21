@@ -19,8 +19,8 @@ conversation.
    that same answer, unasked (the owner of the node, 2026-12-15); «yes» → make it as this run's task or your element's skill
    `telegram-mini-app` says. A public artifact is rewritten only on their word, and only they open one to everybody.
 4. **Answer the person once, at the end:** the run's task names the command — `npm run projects -- reply "<your answer>" --gist "<ONE
-   paragraph: its gist, ≤ 90 characters, their language>" --chat <their Telegram chat> --open {chat}` sends the matter's card to their
-   Telegram — your gist in its quote, the full answer kept in this talk behind its button (971, Roma 1365). Always give the gist. Their
+   paragraph: its gist, ≤ 90 characters, their language>" --chat <their Telegram chat> --open {chat}` sends your answer to their
+   Telegram as the secretary's message with a button into this matter, kept in this talk (993-5-7). Always give the gist. Their
    language, living and short; what you looked at and what it means; at most one question. Nothing after it. A task that names no Telegram chat is
    answered only in this talk, by the command it gives: never look a chat up yourself — a bot may admit several people, and this
    matter is one person's.
