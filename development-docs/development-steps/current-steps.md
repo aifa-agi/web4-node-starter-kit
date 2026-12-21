@@ -42,6 +42,10 @@ Mini App set (TgHead, TgGroup, TgRow, map stub as streets), «Ваши мест�
 Then (3456, 3458, 3461) two containers (TgDock pinned, extracted from matter-chat), «Поиск по моим местам» on top, 2 km → 10 km on scroll
 (geo.mjs FAR_SAVED_M, findSaved), the confirm screen `&pick=<id>`. **Roma 3465 «Давай это делать» = GO.** NEXT: card «Выполнить» = `bash logs/993-9-release-v317.sh` → tag+pin → `template -- offer custom kub97` → taken → push →
 deploy kub97 → his live test («купил уголки»). The face's ask-person card on «Рома 2» is NOT needed.
+**NEXT STEP after the v0.3.317 release (Roma 3467, offered 3468, waits his yes): the Mini App's lazy loading.** Measured 21.12 20:02 on
+kub97 `/ru/tg`: server 0.017 s; 25 script chunks ≈ 580 KB gzip (~1.9 MB raw) on EVERY screen; ONE chunk (0e-_7.4m98r2j, 297 KB raw)
+holds every screen's client code (agent, artifact, choice, deploy, domain, file, geo, github, keys, matter-chat, model, search); the
+biggest (08pm8_s2lc7fa, 591 KB raw) not identified yet. Fix: each screen's client code by `next/dynamic` / its own entry; before → after.
 **Place — I was WRONG at 18:57 (Roma 3420 caught it):** the custom template has it since 917/918 — the Mini App's LocationManager track
 (`tg_places`, `lib/projects/places.mjs`, mode press|open, default press), events placed by time (±3 h), «Отметить место», near-reminders.
 Missing for 6-2: the lean secretary knows no `--place`; no named «мои места» + «Добавить в твои места?». Asked 3421: mode «open» by default? OLD next-lines below (wait its report → `template taken custom kub97 v0.3.316`, push core, deploy kub97
