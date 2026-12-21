@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-21 20:45 UTC: «Новое место» LIVE on «Рома 2» v0.3.318, Roma invited to test 3478)
+## Letter to my next session — THE CURRENT ONE (2026-12-21 21:15 UTC: Roma's test of «Новое место» FAILED, both causes fixed live; 3488 waits)
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma). MAXIMUM thinking. Voice typos: «Герон»/«геохром» = Геохрон, «экран» ↔ «кран».
 **TODAY'S GOAL, Roma 3367:** «аккуратно провести рефакторинг секретаря? Потом активировать Гоохрон и дальше окончательно переписать инструкцию?»
@@ -33,11 +33,23 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
   `NEXT_DIST_DIR=.next-probe npx next build`, copy static, `cd .next-probe/standalone && PORT=… node server.js`, curl + eyes; then
   `git checkout -- tsconfig.json`, rm -rf .next-probe, kill the probe pid). geochron skill: «Where places come from».
 
-**WAITS ROMA:** (1) his live test of «Новое место» (3478) — if the secretary never asks, make its pack rule firmer; (2) his «да» to the
-Mini App LAZY LOADING (3468): measured kub97 /ru/tg — 25 chunks ≈ 580 KB gzip on EVERY screen, one chunk (297 KB raw) holds every
+- 993-9 LIVE TEST FAILED (3481 «Не вижу … признака присутствия гео», 3484 «не сработало даже когда я потребовал»), fixed live with no
+  build (23c7aca0f): (a) the 20:50 secretary run (Haiku) had the place rule as a conditional inside step 5 and the task's reply command
+  (template `lib/matters/hand.mjs` handTask) shows no flag → `secretary.md` step 5 «Where and when» on the words QUOTED in the task only,
+  ALWAYS `--place-ask "<2–3 words>"`, «когда?» if no time; (b) his demand went to the ROUTER's own «answer» desk (route-hook «handled by
+  code: answer» — the face never sees it) → `router.md`: a question about a matter / a word on how it is led = matter. Bench 33/33 +
+  15/15 (ladder; Sonnet alone 14/15, build-status). Probe harness `logs/993-9-place-probe/` (`node run.mjs <label> new|old 0|1 <task>`).
+- Uncommitted since 10:14, NOT mine of today: the core section `architect/geochron` (986) + menu icon, i18n, `_list.generated` — commit
+  with the Geochron integration.
+
+**WAITS ROMA:** (0) 3488: «Переносим решения в маршрутизатор — начинаю с места и времени?» — his own idea 3486 (Haiku minimal, actions by
+scripts); design: router schema gets `place`/`when` for matter parts → route-hook passes `--place-ask` to `projects hand` → the template
+keeps it with the job and `projects reply` attaches it after the event (Haiku decides nothing; step 5 leaves the pack) — a template
+release + kub97, no core build; then the other «decide → command» rules of the pack the same way; (1) his retest of «Новое место»;
+(2) his «да» to the Mini App LAZY LOADING (3468): measured kub97 /ru/tg — 25 chunks ≈ 580 KB gzip on EVERY screen, one chunk (297 KB raw) holds every
 screen's client code; the 591 KB chunk unidentified; plan: each screen's client code by next/dynamic, before → after, target ≥ 2× lighter
 home; the template's `.claude/modes/build*.md` (52 KB) lock rides the same release (3474 promised).
-**NEXT (in order):** Roma's test → lazy loading (on his yes) → MORNING: Geochron integration (maps inside it, the stub point goes) →
+**NEXT (in order):** his answer to 3488 (router-based place/time, on his yes) + his retest → lazy loading (on his yes; may ride the same template release) → MORNING: Geochron integration (maps inside it, the stub point goes) →
 the new secretary switched ON for every custom element (today only kub97) → the final instruction (builder's inventory, 53 old history lines).
 **Clues:** a foreground command ≥ ~90 s or a sleep loop is refused — background + end the turn; a `&` background gives no notification —
 use run_in_background; never `cd` into WEB4-ITEMS (kub97 logs: `logs/svc-kub97-err.log`); a template release needs his gh key in a
@@ -89,6 +101,11 @@ no deploy) unless his words name the act («запусти», «собери», 
 the store's `forget` door erases a node's messages/bookmarks — never reuse that name.
 
 ## Measured — do not measure again (evergreen only)
+
+- Haiku as the secretary, 2026-12-21 (the real task of Roma's run, a stand-in `projects`): it EXECUTES a clear numbered step (a buried
+  conditional 0/2 → its own step 7/7) but JUDGES context badly (an «ALWAYS» step fired 3/5 times on messages with no purchase, pulled from
+  the talk's history; the kind came as a sentence). Anchoring it to «the words quoted in this run's task» gave 6/6 and 0/6. A run costs
+  $0.0035–0.005. Roma 3486: «инструкция в Хайко … минимально … действия … за счёт функции скриптов».
 
 - Google Maps share links (2026-12-21, Roma's two samples; never store his home): `maps.app.goo.gl/…` → ONE 302; a pin → `maps.google.com/?q=<lat>,<lon>`;
   a business card → `?q=<name, address>&ftid=…` with NO coordinates (the page draws them by script — scraping Google is against its terms).
