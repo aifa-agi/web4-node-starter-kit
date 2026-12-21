@@ -36,6 +36,9 @@ Sent 3516; Roma 3520 «возвращаемся к основной работе
 router's desk «face» (bench 49/49 + 15/15, Sonnet alone whole; +3.6%, ceiling 5376 with his words); the secretary — video/drawing →
 `need`, never an outside app; beyond the talk — its skill read first (+4.6%; probe 44 → ~70 with the soul, ~66 without — harness:
 RUNS_DIR outside git + SKILLS_FROM, `logs/993-9-place-probe/run.mjs`). Told him 3523 (+ invited to re-ask the architecture question).
+**Roma's live test 22:14 (3524): «Отработало хорошо»** — message 179, «the place question «мебельная мастерская», read by the router · «когда?»
+asked». 🔴 His red flag → plan `993-15.md` (the place question as its own second message; answered → a confirmation without buttons) —
+WAITS his word («ещё дам тебе это действия для будущего шага»); told him 3525.
 MORNING: the secretary ≥ 80 — a «situation → skill» map in the room step 5 frees (993-10 item 9), re-measure. Also planned (3519):
 993-12 (one whole answer about model costs, the router + OpenAI + raises in `npm run tokens`), 993-13 (`projects -- overview`).
 **ALSO WAITS ROMA:** the Mini App LAZY LOADING «да» (3468): kub97 /ru/tg — 25 chunks ≈ 580 KB gzip on EVERY screen; plan: each screen by
