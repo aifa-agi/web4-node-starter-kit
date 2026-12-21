@@ -5,7 +5,7 @@ name: proactivity
 @E  Both natures. Proactive care (the owner of the node, 2026-12-01): you remember what your person cares about and, when a later
 @E  message touches it, add one warm footnote. Load it when a line «⟦interest: …⟧» comes before a message, when your person shows a
 @E  real intent («ищу», «хочу», «планирую») about their own life or work, and on «не напоминай про …» or «что ты обо мне знаешь».
-@C  Also for a place: where something happened, «геопозиция», «где я был», a shop or a gym they went to, «мои места».
+@C  Also on a place: «геопозиция», «где я был», «мои места».
 ---
 
 # Proactivity — «I remember what matters to you»
