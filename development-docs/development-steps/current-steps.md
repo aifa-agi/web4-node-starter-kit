@@ -10,43 +10,39 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 16:50 UTC/Canary; THE CABIN'S SCREEN «КАРТЫ» IS SEEN AND PROVEN, ONE PRESS OF ROMA RELEASES IT AND BUILDS THE CORE)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 17:02 UTC/Canary: my own reset at 57 % of the window; «КАРТЫ» ARE PROVEN, ONE CARD OF ROMA RELEASES THEM AND BUILDS THE CORE)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters
 live in kub97 = «Рома 2». **HIS STANDING WORD, 3607:** «Ты у меня не спрашивай что тебе начать а просто делай и показывай работу …»; the list, 3528: mirrors → the problems → Geochron + mail (994).
-**HIS WORDS TODAY:** 3722: «Мне казалось что я согласовал с тобой эти экраны и ожидаю строительства немедленно вперёд Личный Штаб не должен отставать от Геохрон». 3734 (16:29, on the pictures of the real screen): «Выглядит хорошо. Но
-а так же ты показывал мне высших экранах и другие элементы интерфейса которые нам следует разработать на стороне личного штаба в настройках карт. Расскажи что предполагает эти настройки» — told in 3735 (three settings: my areas · my places ·
-how I travel), four stills sent 3736–3740 (`logs/996/stills-maps/5…8-*.png`, the mock `mock-2/`): the two rows «Мои места», «Дорога» in «Карты» · «Мои места» (дом, работа, the rest, a search on top) · «Новое место» (words or a finger on
-the map) · «Дорога» (на чём, запас, откуда минуты: улицы / прямая / всегда 30). Promised: «Мои места» right after the release; the search by words and «Дорога» when the engine counts them. His correction beats the stills.
 
-**THE DATA OF THE PLACES — HIS QUESTION 3741 (16:39), a DESIGN TALK, NOTHING IS BUILT UNTIL HE ANSWERS 3742:** «Хочу чтобы ты подумал потому что сам не знаю как сделать лучше как ты считаешь мои места а не связаны с картами? То есть сначала
-выбираем регион например Лондон а потом пишем дом предполагается речь идёт о доме в Лондоне? … Следующий вопрос с картой других пользователей это не конфиденциальная информация если речь идёт о том что эти карты уже загружены пользователи может
-просто подключить как CheckBox а они станут его списке также видны для использования? Подумай об этих вещах прежде чем я продолжим потому что ответ об этом будет формировать структуру базы данных не так ли?» My leaning, told in 3742: on the
-screen he goes through the region (open London → «дом», the search looks inside London), in the base a place is NOT tied to a map: its point says which area holds it (the smallest one), so a deleted map never takes the home away; several homes,
-the day takes the one he woke at, a flight day begins in one and ends in the other · another's map — a checkbox «Уже на этом компьютере, 0 МБ» with no name of who loaded it; an app of another owner never sees the list · three things: the map (one
-per computer) · the tick (who uses which) · the place (point, name, home/work, WHOSE). Asked: a place is private by default, a home may be switched to «общее для этого Штаба»? **Measured live (16:42):** a second element joined a ready area in
-0.1 s with no download; one released it, the other kept it (`holders:1, freed:0`); `state` shows a neighbour's area as `yours:false` with no name — but to ANY element, an app of another owner too: a line for Geochron's task. `tg_my_places` has no
-«whose» (id, name, lat, lon, source, at).
+**NOW — THE CARD «Выполнить»** (`npm run ask-person -- list` shows it): `bash logs/996-release-and-build.sh` = custom v0.3.324 (8f481cf), native v0.1.110 (ae95023), both pins, workbench, then the core build detached; his press is his yes to it. Both
+dries and the core's whole prebuild were RC=0 at 16:59. **While it waits or runs: commit NOTHING to the core, touch neither workshop** (the worktree `custom-993-10-11` is free). The subscription stood at ~90 % of its 5 hours, the reset 19:50:
+until then wait for his press and answer him, nothing heavy (no `task`, no `offer`).
+**AFTER THE BUILD** (it stops every agent and brings them back): `/api/health` → a new builtAt · `pair-key?provides=areas` answers (the way of `logs/996/bench-maps/serve.mjs`) · then `npm run template -- offer custom kub97 --dry`, without `--dry` → its
+agent merges → `taken` → my deploy → «Карты» seen live (`npm run eyes -- <its address>/ru/tg/settings --telegram`) → one line to him: open it, load Tenerife. His phone is the first proof that WebGL draws inside Telegram; a phone that cannot shows the
+rows without the picture. Then `offer native s1f03`, and the five questions once more (its instruction is new).
+986 is parked: the branch `parked-986` (a stash commit; `git stash apply parked-986` brings back its untracked folder too); the build carries nothing of it.
 
-**WHERE I WORK:** the harness keeps my session in the worktree `data/workshop/custom-993-10-11` (branch w-993-10-11 = the workshop's main): the core's commands by `npm --prefix <root> run …`, its git by `git -C <root>`. No `sleep`, no wait loop
-in the foreground (the node refuses), a slow check in parts side by side. Files of `WEB4-ITEMS/**` are closed to me by any tool.
+**«КАРТЫ» — WHAT WAS DONE:** custom 2f010ce + 8f481cf; 28 checks on the real build against the live engine (`logs/996/bench-maps/`: `serve.mjs <worktree> <data>` with ENGINE=none|dead, `shots.mjs <out> <scene>…`, pictures in `shots/`). MapLibre 6's worker
+works in Turbopack. The bench found: two statements in one database call (500), a stopped area that came back (one change at a time now), a grey band beyond a city's edge, a light credit in the dark theme. The engine is EMPTY for kub97: his first
+look is «Пока ни одной». He saw the real pictures (3730–3733): «Выглядит хорошо» (3734).
+**THE SETTINGS OF THE MAPS, his 3734 → four stills sent (3736–3740,** `logs/996/stills-maps/5…8-*.png`, the mock `mock-2/`): two rows in «Карты» — «Мои места», «Дорога» · «Мои места» (дом, работа, the rest, a search on top) · «Новое место» (words or a
+finger on the map) · «Дорога» (на чём · запас · откуда минуты: улицы / прямая / всегда 30, as Geochron's README says). Promised: «Мои места» right after the release; the search by words and «Дорога» when the engine counts them.
+**THE DATA OF THE PLACES — A DESIGN TALK, NOTHING IS BUILT BEFORE HIS WORD.** His 3741 (16:39): «… как ты считаешь мои места а не связаны с картами? То есть сначала выбираем регион например Лондон а потом пишем дом предполагается речь идёт о доме в
+Лондоне? … с картой других пользователей это не конфиденциальная информация если речь идёт о том что эти карты уже загружены пользователи может просто подключить как CheckBox … ответ об этом будет формировать структуру базы данных не так ли?» My
+answer (3742): on the screen through the region (open London → «дом», the search looks inside it); in the base a place is NOT tied to a map — its point says which area holds it, so a deleted map never takes the home away; several homes, the day takes
+the one he woke at, a flight day begins in one and ends in the other · another's map — a checkbox «Уже на этом компьютере, 0 МБ» with no name of who loaded it, and never shown to an app of another owner · three things: the map (one per computer),
+the tick (who uses which), the place (point, name, home/work, WHOSE). His 3743: «Домов может быть два у каждого пользователя верно?» — yes, each their own, as many as they have; a common home is ONE record with the tick «общее для этого Штаба» (3746).
+**OPEN, asked in 3742 and not answered yet:** a place is private by default, the home may be switched to «общее для этого Штаба». Measured live: a second element joins a ready area in 0.1 s with no download, one releases it — the other keeps it; `state`
+shows a neighbour's area as `yours:false`, no name, but to ANY element (a line for Geochron, below). `tg_my_places` has no «whose» (id, name, lat, lon, source, at); ready parts: `lib/projects/my-places.mjs`, `widget-dynamic-tg-place-new`.
+**GEOCHRON'S NEXT TASK is written:** `logs/999/task-part-1b.txt` (✗ «Адехе» → not-found, it knows only the big towns; an island by words comes without its archipelago; `state` shows neighbours' areas to an app of another owner): `npm run task -- s1f03
+"$(cat …)"` on high after 19:50; I told Roma «задачу ему уже написал» (3730). Then part 2, the road — PROMISED in 3706.
+**THE INSTRUCTION OF A SERVICE (999-4):** the elements' source was 59094 bytes against its lock 52585. Raising a lock is Roma's alone (auto mode refused my own raise — right). His answer (the card 5e4db708): «… не понимаю 52 кБ инструкции у элемента Геохрон ? …
+по сути это же набор функций и апи …»; 3748: «Дай ему короткую инструкцию о том что инструкции ему не нужны а если пользователь или агент отстаивает то пусть инструкциями обращается к агенту ядра … запланируй рефакторинг … срочности нет» → a native's text
+35.3 → 17.1 KB with that line, the custom one unchanged byte for byte, the source 52475; the rest — `development-docs/BACKLOG.md`. A new common line is asked «does a service's builder need it?», else it is `@C`.
 
-**DONE TODAY:** «Карты» — custom 2f010ce + the snapshot 8f481cf (the workshop's main), 28 checks on the real build against the live engine (`logs/996/bench-maps/`: `serve.mjs` with ENGINE=none|dead, `shots.mjs <out> <scene>…`), the pictures in
-`shots/`. MapLibre 6's worker works in Turbopack. The bench found and the commit holds: two statements in one database call (500), a stopped area that came back (one change at a time, a test the old code fails), a grey band beyond a city's edge, the light
-credit in the dark theme. The engine is EMPTY again for kub97: his first look is «Пока ни одной». The agent's lines — the skill proactivity, its source in the core 11b387323 (it was behind the template: 993-15). Native a39be5f: the same
-`lib/neighbour.mjs`.
-**THE LOCK OF THE ELEMENTS' INSTRUCTION (999-4), CLOSED WITH NO RAISE.** The source was 59094 bytes against its lock 52585; raising a lock is Roma's alone (auto mode refused my own raise — right). He answered the card 5e4db708 (16:50): «Хорошо что ты
-меня спрашиваешь о расширении инструкций. Хотя я и не понимаю 52 кБ инструкции у элемента Геохрон ? … по сути это же набор функций и апи Результате чего Личный Штаб обращается к нему и получает ответ откуда там вообще инструкции?» → told (3747): the
-work of Geochron spends no model, the text is read by its BUILDER, and it is too long → cut: a native's text 35.3 → 16.7 KB, the custom one unchanged byte for byte, the source 52098; the labels @R are dead and out. The native template goes with it in
-v0.1.110. **His word on it, 3748 (16:54):** «Дай ему короткую инструкцию о том что инструкции ему не нужны а если пользователь или агент отстаивает то пусть инструкциями обращается к
-агенту ядра и расскажи ему как он это может сделать … Давай мы отложим на потом эту задачу сейчас просто дополни инструкцию и запланируй рефакторинг … срочности нет» → the line is in (native ae95023), the rest — `development-docs/BACKLOG.md`. **A new common line is asked «does a service's builder need it?» — else it is `@C`.** After Geochron takes it: the five questions once more. 784d2d019: the field `stop` after the e-mail (S1 was red since 8573cc8d2).
-3743 «Домов может быть два у каждого пользователя верно?» — answered: each has their own, as many as they have; a common home is one record with the tick «общее для этого Штаба».
-**DO FIRST:** the card «Выполнить» with `bash logs/996-release-and-build.sh` (custom v0.3.324 at 8f481cf, native v0.1.110 at the head of the green dry — NATIVE_AT in the script, both pins, workbench, then the core build detached — his press is his yes). While it waits or runs — commit
-NOTHING to the core, touch neither workshop. `986` is parked on the branch `parked-986` (a stash commit: `git stash apply parked-986` brings it back with its untracked folder); the build carries nothing of it.
-**AFTER THE BUILD:** `/api/health` → a new builtAt · `pair-key?provides=areas` live · `npm run template -- offer custom kub97` → its merge → my deploy → its screen «Карты» seen live with `npm run eyes -- <address> --telegram` → one line to him: open it and load
-Tenerife; his phone is the first proof that WebGL draws inside Telegram (a phone that cannot shows the rows without the picture). Then Geochron takes the native v0.1.110 (`offer native s1f03`).
-**GEOCHRON'S NEXT TASK is written:** `logs/999/task-part-1b.txt` (✗ «Адехе» → not-found: it knows only the big towns; an island by words comes without its archipelago): `npm run task -- s1f03 "$(cat …)"` on high after the limit's reset
-(19:50; 74 % at 16:23); I told Roma «задачу ему уже написал» (3730). Then part 2, the road — PROMISED in 3706.
+**WHERE I WORK:** the harness keeps my session in the worktree `data/workshop/custom-993-10-11` (its branch is one commit behind the workshop's main: `git rebase main` before new work): the core's commands by `npm --prefix <root> run …`, its git by
+`git -C <root>`. No `sleep`, no wait loop in the foreground; slow checks side by side. Files of `WEB4-ITEMS/**` are closed to me by any tool.
 
 **A. GEOCHRON'S PART 1 IS LIVE** (builtAt 15:53:36; 964c807, 4b945a5, 7d53269), its agent is closed; told him with both pictures (3725–3727, `logs/999/adeje.png`, `london.png`): both areas at once (his case, 3717: «если человек живёт
 работает в двух разных регионах Лондон и Тенерифе …» → yes, two rows, nothing to change), 26 MB in 17 s, 99 MB in 50 s, zero requests outside, Paris → `no-area`, no key → 401. The contract, read live: `find {text|point|area, lang}` →
@@ -54,8 +50,7 @@ Tenerife; his phone is the first proof that WebGL draws inside Telegram (a phone
 date, yours}`; ONLY AN ELEMENT holds an area, the node's own key gets `no-name`; `news` in an answer = a holder whose door `/api/maps-ready` was silent. The registry took its description: `provides` has `areas`, `picture`.
 **PART 2 (the road) — PROMISED to him in 3706:** on high, `npm run session -- model opus s1f03 --effort high`; the plan agreed until 23 Dec 15:21 (260 calls, 950 thousand tokens: 330 · road · search · texts). Start it when the screen is with him.
 Its known limits, to tell when asked: Arabic, Hebrew, Thai, Hindi letters are not drawn; a point far from a town is named by the nearest one (my screen says «Вокруг меня» instead).
-**A1. The native v0.1.110 is DRY GREEN** (15:43, snapshot 297da9d): the release is his press, one card, now that part 1 is live; with it ride the button «Update» (b083e2f; custom d11bc9c), 799a4c5; `lib/neighbour.mjs` changed in the custom
-template (`provides:`) — the same file goes into the native one before it. Geochron merges the release by its own hand, then the five questions once more. The other natives get the text only after each one's §11 names its screens.
+**A1. The native v0.1.110** rides in the card above. Geochron merges it by its own hand, then the five questions once more. The other natives get the text only after each one's §11 names its screens.
 After a template's release close the element's session (`.claude/modes/build.md` enters only at its START). Old for people yet: the README on GitHub and the landing — drafts in `data/services/s1f03/999-role/`, shown after the maps.
 **B1. KUB97'S PLAN** (its f6fdd63), assessed `yes` 15:13, NOT SHOWN YET — a living layer over the old artifacts, four parts, part 1 ≈ 140 calls. Show it after the maps, one screen, with my two additions: the field takes TYPED words too; the
 move into the template costs apart. Short form: `npm run state -- kub97`. **B2. THE OPENAI KEY WORKS AGAIN** (14:42, proven); kub97 does not know: say it with his «да» to its plan, never a turn of its own.
