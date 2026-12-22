@@ -499,7 +499,8 @@ console.log('737-8 the domain on the server: DNS, certificates, HTTPS, the five 
     const root = serverRoot()
     const zone = Object.fromEntries(nodeNames({ root }).rows.map((r) => [r.host, { A: [r.host === 'auth.example.org' ? '198.51.100.1' : IP] }]))
     await dom.runDnsCheck(root, resolver(zone))
-    const st = dom.domainState(root, { certs: LIST })
+    // ✗ 2026-12-21: the wildcard of the fixture (Jan 20 2027) came within 30 days of the real clock and the build went red — the test's own clock
+    const st = dom.domainState(root, { certs: LIST, now: NOWMS })
     const issue = dom.namesToIssue(st)
     assert.ok(!issue.includes('example.org'), 'the apex has a valid certificate')
     assert.ok(!issue.includes('auth.example.org'), 'auth points elsewhere')
