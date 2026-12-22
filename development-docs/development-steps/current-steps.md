@@ -46,6 +46,8 @@ the secretary's world (2eacc153a: ~36 → ~72 on the ten questions; face 89). Pl
    Mini App lazy loading (3468), 993-10 items 7, 8, 9, 11 (ride the core build), his displeasure test.
 4. **Then Geochron activation + 994** (Telegram refused → the person's e-mail via one native mail element).
 **Uncommitted, NOT mine:** the core section `architect/geochron` (986) + menu icon, i18n, `_list.generated` — commit with Geochron.
+**CI:** the fork's scheduled `three-os` on main is red (19, 21 Dec): hosting.test 737-8's fixture wildcard (Jan 20 2027) came within 30
+days of the real clock — fixed with the test's own clock in 22c1e674f (workbench), reaches main with the next core release; nothing else.
 **Clues:** a foreground command ≥ ~90 s or a sleep loop is refused — run_in_background (a bare `&` never notifies; wait for it with a
 background until-loop); never `cd` into WEB4-ITEMS; zsh splits a variable only as `${=v}`; a probe run inside the core's git resets
 its shell to the core root — runs go to `RUNS_DIR` outside git, skills via `SKILLS_FROM` (`logs/993-9-place-probe/run.mjs`); the
