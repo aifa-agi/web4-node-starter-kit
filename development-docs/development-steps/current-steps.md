@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 04:35 UTC/Canary: mocks 11-4…11-6 made, 995 built, defects fixed; v0.3.322 waits Roma)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 09:45 UTC/Canary: v0.3.322 RELEASED, kub97 taking it; v0.3.323 dry running)
 
 **🌙 THE NIGHT ORDER, Roma 3571 (2026-12-22 01:54, verbatim):** «Я ухожу спать а ты продолжай все задачи которые мы определили в
 списке и потом я заведомо даю тебе разрешение на все необходимые сборки». NO message storm at night: the summary + ONE card (09642d10)
@@ -33,7 +33,7 @@ the card stays the last message.
   995 · 3b4d812 the Windows CI**). node_modules there is now a REAL copy (APFS clone: Turbopack refuses the link). Prebuild GREEN on 237ce02 (RC=0, 71 OK); on
   5d4b2e4 GREEN (`logs/995-lazy/prebuild-995.log`, RC=0, 71 OK + the shell-kit test). `next build` there: TypeScript green (30.7 s). `check:types` (the template's
   own script) still shows 8 errors, ALL in the untouched `widget-static-hello-agentic/hello-typewriter.client.tsx` (CSS module typing).
-  The workshop's main stays at f443e6c (Roma's card releases it).
+  Merged into the workshop main 09:42 (below).
 - **Step 995 — the Mini App's lazy loading (Roma 3467; his list 3528), plan `new-steps/995-the-mini-app-loads-only-the-open-screen.md`,
   done on w-993-13 (5d4b2e4):** the shell kit's script (342 KB, a React of its own, for a header the Mini App hides) skipped on /tg
   addresses; the matter, the artifact, Geo, keys, GitHub, deploy, domain through their own `lazy.client.tsx` — the entry of every screen
@@ -49,14 +49,15 @@ the card stays the last message.
 - **Mocks 11-4…11-6 made, NOT sent:** `logs/993-11-mock2/mock-{d-proposal,e1-morning-open,e2-morning-closed,f-subscription,g-media}.png`
   (kub97's real screens, every non-GET cut); plans `new-steps/993/993-11-4.md`, `-5.md`, `-6.md`. My pick: no general chat in the Mini App.
 
-**WAITS ROMA — the release card 09642d10** (`--run "bash logs/993-11-1-release-v322.sh"`, `--check tag:custom:v0.3.322`): my own run was
-REFUSED by the auto-mode classifier (his `gh auth token` pushing a tag to Fractera's public repo) — never around it. After the tag:
-1. `npm run template -- offer custom kub97` → its builder merges (`tail -1 logs/builds-kub97.jsonl`) → `npm run template -- taken custom
-   kub97 v0.3.322` → `node scripts/deploy-elements.mjs kub97` (background) → `serve:status` → `node logs/993-11-1/live-keys.mjs` + eyes
-   390 px → close 11-1…11-3 (summaries in completed-steps, plans deleted).
-2. Merge w-993-13 (3b4d812: 993-13, items 7–8, both word fixes, step 995, the Windows CI) into the workshop main (`git -C data/workshop/fractera-custom-item-starter merge --ff-only w-993-13`), remove the
-   worktree (`git -C data/workshop/fractera-custom-item-starter worktree remove ../custom-993-13`), `npm run template -- release custom
-   v0.3.323 --dry` (commit a regenerated tree snapshot, dry again) → a release card like 09642d10 for v0.3.323 (his press) → kub97 takes it.
+**🟢 RELEASED 22 Dec 09:40 — Roma pressed 09642d10:** tag custom v0.3.322 = f443e6c on GitHub, pin **655768c83** in the core (on
+workbench). Night summary sent (Telegram 3578). The release run with his key is his press only — my own run is REFUSED by the
+auto-mode classifier (his `gh auth token` pushing to Fractera's public repo), never around it.
+1. **09:41 `template offer custom kub97` — QUEUED in kub97's live session** (32 paths) → its builder merges (`tail -1 logs/builds-kub97.jsonl`)
+   → `npm run template -- taken custom kub97 v0.3.322` → `node scripts/deploy-elements.mjs kub97` (background) → `serve:status` → `node
+   logs/993-11-1/live-keys.mjs` + eyes 390 px → screenshots to him → close 11-1…11-3 (summaries in completed-steps, plans deleted).
+2. **DONE 09:42:** the workshop main fast-forwarded to **3b4d812**, the worktree removed, branch w-993-13 deleted. **Running:** `template
+   release custom v0.3.323 --dry` → `logs/995-lazy/release-v323-dry.log` (read RC) → commit a regenerated tree snapshot if asked, dry
+   again → a release card like 09642d10 for v0.3.323 (`logs/995-release-v323.sh` to write) — sent only AFTER the v0.3.322 screenshots.
 3. Live proofs, then the summaries: `node logs/993-13/overview-live.cjs kub97` from kub97's own folder code (8 = 2 · 1 · 4 · 1 at 03:40);
    item 8 — a real secretary run on kub97 calls no `projects brief`/`chat load` (its session journal); item 7 — Roma's phrase with a time
    ahead → `===PROJECTS_NEXT=== … set by code` (his test).
