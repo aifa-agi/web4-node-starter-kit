@@ -84,6 +84,71 @@ try {
     assert.ok(!all.includes('уголки') && !all.includes(SECRET), 'the words stay where they were')
     assert.equal(t.fromLedgers(root, 'nobody').runsWithoutTokens, 0, 'an element without ledgers is empty, not an error')
   })
+  // 993-12 — the router's journal (an old line without the split, a new one with it), the paid calls, the raises, the whole node
+  mkdirSync(join(root, 'data', 'node', 'router-live'), { recursive: true })
+  writeFileSync(join(root, 'data', 'node', 'router-live', 'kub97.jsonl'), jl([
+    { at: '2026-12-19T09:00:00Z', msg: 1, desks: ['answer'], act: 'code', calls: [{ model: 'sonnet', start: 4000, out: 100, ms: 5000 }], ms: 6000 },
+    { at: '2026-12-21T21:45:21Z', msg: 175, desks: ['answer'], act: 'code', calls: [{ model: 'sonnet', start: 4033, out: 483, ms: 7767 }], ms: 10896 },
+    { at: '2026-12-22T01:00:00Z', msg: 180, desks: ['new', 'answer'], unsure: true, act: 'pass', why: `hand x: ${SECRET}`, calls: [{ model: 'sonnet', start: 4100, out: 300, in: 2, cw: 700, cr: 3398, usd: 0.0044, ms: 7000 }, { model: 'opus', start: 4100, out: 200, usd: 0.02, ms: 9000, err: 'timeout' }], ms: 17000 },
+  ]))
+  test('993-12 the router: messages by code and face, desks, calls by model, failed, the price only where the call told it', () => {
+    const r = t.fromRouter(root, 'kub97', '2026-12-20')
+    assert.equal(r.messages, 2, 'the 19th left out')
+    assert.equal(r.code, 1); assert.equal(r.face, 1); assert.equal(r.unsure, 1)
+    assert.deepEqual(r.desks, { answer: 2, new: 1 })
+    assert.deepEqual(r.models, { sonnet: 2, opus: 1 })
+    assert.equal(r.calls, 3); assert.equal(r.failed, 1); assert.equal(r.start, 4033 + 4100 + 4100); assert.equal(r.out, 483 + 300 + 200)
+    assert.equal(r.usd, 0.0244); assert.equal(r.priced, 2, 'NEGATIVE: the old line without a price is counted, never priced')
+    assert.equal(r.msAvg, Math.round((10896 + 17000) / 2))
+    assert.equal(t.fromRouter(root, 'nobody').usd, null, 'no line — no price, never a zero')
+  })
+
+  test('993-12 a run\'s price: its own share, a fresh run whole, a resumed run without its share none', () => {
+    assert.equal(t.runUsd({ resume: true, result: { costUsd: 0.2275, own: { costUsd: 0.0147 } } }), 0.0147)
+    assert.equal(t.runUsd({ resume: false, result: { costUsd: 0.005 } }), 0.005)
+    assert.equal(t.runUsd({ resume: false, result: { tokens: { a: { usd: 0.001 }, b: { usd: 0.002 } } } }), 0.003)
+    assert.equal(t.runUsd({ resume: true, result: { costUsd: 0.2275 } }), null, 'NEGATIVE: the whole conversation\'s price is never one run\'s')
+    const l = t.fromLedgers(root, 'kub97', '2026-12-20')
+    assert.equal(l.roles.face.usd, null, 'the face: Claude Code keeps no price of a turn')
+  })
+
+  mkdirSync(join(root, 'data', 'services', 'kub97', 'usage'), { recursive: true })
+  mkdirSync(join(root, 'data', 'services', 'kub97', 'matters'), { recursive: true })
+  writeFileSync(join(root, 'data', 'services', 'kub97', 'usage', '2026-12-21.jsonl'), jl([
+    { at: '2026-12-21T10:00:00Z', who: 'voice/transcribe', provider: 'openai', model: 'gpt-4o-mini-transcribe', ok: true, tokensIn: 300, tokensOut: 40 },
+    { at: '2026-12-21T10:05:00Z', who: 'voice/transcribe', provider: 'openai', model: 'gpt-4o-mini-transcribe', ok: false, reason: 'no-funds', message: SECRET },
+    { at: '2026-12-21T11:00:00Z', who: 'web-search', provider: 'exa', ok: true, for: 'kub97', payer: 'own', costMicros: 5000 },
+  ]))
+  writeFileSync(join(root, 'data', 'services', 'kub97', 'matters', 'raises.jsonl'), jl([
+    { at: Date.parse('2026-12-19T10:00:00Z'), chat: 'm1', from: 'claude-haiku-5-5', to: 'sonnet' },
+    { at: Date.parse('2026-12-21T10:00:00Z'), chat: 'm1', from: 'claude-haiku-5-5', to: 'opus', effort: 'max' },
+  ]))
+  test('993-12 the paid calls and the raises: refusals by the provider\'s reason, a native\'s told cost, raises from → to', () => {
+    const p = t.fromUsage(t.usageLines(root, 'kub97', '2026-12-21'))
+    assert.equal(p.calls, 3); assert.equal(p.refused, 1)
+    assert.deepEqual(p.providers.openai.reasons, { 'no-funds': 1 })
+    assert.equal(p.providers.openai.in, 300); assert.equal(p.providers.openai.usd, null, 'OpenAI tells no price per call — none')
+    assert.equal(p.providers.exa.usd, 0.005)
+    assert.equal(t.fromUsage(t.usageLines(root, 'kub97', '2026-12-22')).calls, 0, 'since a later day — nothing')
+    const r = t.fromRaises(root, 'kub97', '2026-12-20')
+    assert.equal(r.raises, 1, 'an epoch at before --since is left out'); assert.deepEqual(r.pairs, { 'haiku→opus': 1 })
+  })
+
+  mkdirSync(join(root, 'WEB4-ITEMS-REGISTRY'), { recursive: true })
+  writeFileSync(join(root, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), JSON.stringify({ services: [{ id: 'kub97', kind: 'user' }, { id: 'auth', kind: 'core' }, { id: '../x' }] }))
+  writeFileSync(join(root, 'logs', 'turns-build.jsonl'), jl([{ at: '2026-12-21T12:00:00Z', element: 'build', models: { 'claude-opus-5-5': { in: 10, cw: 5000, cr: 400000, out: 2000, calls: 5 } }, calls: 5, trigger: 'telegram' }]))
+  test('993-12 the whole node in one answer: every element of the registry, the core\'s main agent, the quiet ones named, the totals', () => {
+    const all = t.nodeOf(root, '2026-12-20')
+    assert.deepEqual(Object.keys(all.elements), ['kub97']); assert.deepEqual(all.quiet, ['auth'], 'an element with nothing is named, not drawn')
+    assert.equal(all.core.roles.face.cr, 400000, 'the core\'s main agent from its own turns')
+    assert.equal(all.total.router.messages, 2); assert.equal(all.total.paid.refused, 1); assert.equal(all.total.raises, 1)
+    assert.equal(all.total.claude.cr, 789878 + 586266 + 126101 + 60000 + 177711 + 11217373 + 400000)
+    const e = all.elements.kub97
+    assert.equal(e.usd, Math.round((e.roles.secretary.usd ?? 0) * 1e6 + 0.0244 * 1e6 + 0.005 * 1e6 + (e.roles.cover?.usd ?? 0) * 1e6 + (e.roles['matter:words']?.usd ?? 0) * 1e6 + (e.roles.builder?.usd ?? 0) * 1e6) / 1e6)
+    assert.ok(!('../x' in all.elements), 'NEGATIVE: an id that is not an element id is never read as a path')
+    const text = JSON.stringify(all)
+    assert.ok(!text.includes('уголки') && !text.includes(SECRET), 'NEGATIVE: no word of the talk — a refusal\'s message and the router\'s why stay unread')
+  })
 } finally {
   rmSync(root, { recursive: true, force: true })
   rmSync(home, { recursive: true, force: true })

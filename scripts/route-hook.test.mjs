@@ -76,7 +76,7 @@ const spawnHandFails = (cmd, args) => { calls.push(args); return args.includes('
 const sent = []
 const sendOk = async (r, el, chat, text) => { sent.push({ chat, text }); return { ok: true, id: 777 } }
 const sendFails = async () => ({ ok: false, why: 'bot blocked' })
-const decision = (parts) => async () => ({ decision: { parts, sure: true }, first: { model: 'sonnet', start: 3400, tokens: { out: 120 }, ms: 5000 }, top: null, unsure: false })
+const decision = (parts) => async () => ({ decision: { parts, sure: true }, first: { model: 'sonnet', start: 3400, tokens: { in: 2, cw: 600, cr: 2798, out: 120 }, ms: 5000, usd: 0.0044 }, top: null, unsure: false })
 const match = async () => ({ verdict: { named: cands } })
 const io = (o) => ({ root, match, spawn: spawnOk, sendImpl: sendOk, episodes, memoryOn: () => true, ...o })
 const event = (text) => ({ prompt: msg(text), cwd: dir, session_id: 's1' })
@@ -96,6 +96,7 @@ try {
   ok(diary.some((r) => r.who === 'person' && r.text === 'Привет' && r.agent === 'el1') && diary.some((r) => r.who === 'agent' && r.text === 'Привет!'), 'the exchange is kept in the diary')
   const live = readFileSync(join(root, 'data', 'node', 'router-live', 'el1.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l))
   ok(live.at(-1).act === 'code' && !JSON.stringify(live.at(-1)).includes('Привет'), 'one line in router-live, without the words')
+  ok(live.at(-1).calls[0].cr === 2798 && live.at(-1).calls[0].usd === 0.0044, '993-12: the line keeps each call\'s split and the CLI\'s own price')
 
   calls.length = 0; sent.length = 0
   const b = await hook.handle(event('Купил уголки'), 'el1', io({ route: decision([{ desk: 'matter', matter: 'm1', text: 'Уголки для ящика куплены.', kind: 'talk' }]) }))
