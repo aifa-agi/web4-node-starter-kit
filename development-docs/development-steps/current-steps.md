@@ -23,7 +23,11 @@ activation → 3590 yes, step **996** (plan with his words; the landing section'
 Штаб думает» made him fear for the architecture, and the one-line cloud was not the full mirror he had asked for. Answered 3597; the
 mock on his own 11:03 steps sent 3599–3601 with «Так делаем?» — **THE CODE WAITS HIS «ДА»** (an answer in Telegram; no card). Then: A the
 header «Вы находитесь в проекте: …» and always three parts, B the cloud as Telegram's `<pre>` with every step, C one block of buttons in
-the chat — table, files, proofs there. First read how the running core loads `lib/agent-kit/matter-run.cjs` (a restart or a build for B).
+the chat — table, files, proofs there. **B's core half needs a RESTART, not a build** (read 22 Dec 11:20): `mount.cjs` → `bridge.cjs` → `matter-run.cjs` are
+plain requires cached since the core's start (21 Dec 10:14, so a200425a0's `act` waits it too); the door `/api/agents/matter` gives `status()` as it is;
+`architect/geochron/` has no `_agent-kit` — a restart mounts nothing of 986. The way: a detached script `noteBefore` → pm2 restart `fractera-web4` →
+`waitCore` → `wakeAfter` (`lib/deploy/agent-return.cjs`: every agent comes back), one line to Roma first. `status()` takes the lines from
+`secretary-<element>-<chat>.json` only when its `session` is this run's (`runJob.session`, the lean launch's fresh uuid — keep it on the slot).
 **2. v0.3.323 — the workshop main `data/workshop/fractera-custom-item-starter` = 888369b** (993-13, 993-10 items 7–8, quiet/state words,
 995 lazy screens, the Windows CI, his words before the cloud): types OK, dry GREEN 11:03. **Round 2 rides it** → dry again →
 **ONE press for both templates:** `logs/993-11-release-both.sh` (custom v0.3.323 + native v0.1.108, both pins) — set CUSTOM_AT and NATIVE_AT
