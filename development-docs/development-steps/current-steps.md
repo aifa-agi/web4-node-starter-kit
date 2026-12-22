@@ -36,17 +36,18 @@ in the morning ONE summary with the proofs (and the one thing he must do — bel
 - My defect of 21 Dec: «all tests green» on the template without `release --dry` — two guards were red (fixed 2f2ecbf). Rule: a template
   change is green only when `npm run template -- release custom <v> --dry` says `===TEMPLATE_DRY_OK===`.
 
-**NOW — 993-11-1 (design: `new-steps/993/993-11-1.md`), 22 Dec ~03:40 UTC:** the core part is DONE and pushed — chat tool 1.4.0
-(`_tools/chat/client/chat-keyboard.client.tsx`, `ChatMessage.buttons`), commit **bf67f883a** on `workbench` (render proof
-`logs/993-11-1/keyboard-check.mjs`). The template part is WRITTEN, UNCOMMITTED in the workshop (main 509ef3f): the tool 1.4.0 taken
-(`logs/993-11-1/take-into-workshop.mjs` = the core's own planTake/doTake), `DATA_SCHEMAS.buttons` + `replaceParts` + `messagesOfAsk`
-(store), `rowsOf`/`keptRows`/`closeAsk` + keepReply `rows`/`ask` (telegram.mjs), `cardRowsOf` (feed-card), shapeAnswer → `ask` as a
-second message, the place door closes it (`askDoneText`), matter-chat maps `data-buttons`, CSS `--chat-kb-*`; tests
-`lib/projects/answer-keys.test.mjs` 6/6 (in prebuild) + neighbours green, tsc green. NEXT: `npm run template -- release custom 0.3.322
---dry` ✅ (workshop main 2e8886b = 304cb4a + the tree snapshot; `logs/993-11-1/dry2-v0.3.322.log`). 02:51 UTC: the release was REFUSED by Claude Code's auto-mode classifier
-([Unauthorized Access]: the script pushes a tag to Fractera's public repo with Roma's `gh auth token`) — never around it: in the morning
-ONE card asks his yes (`bash logs/993-11-1/release-v322.sh`: tag v0.3.322, pin, push the core to workbench); after it → kub97 (offer → builder merges → taken → deploy) →
-`node logs/993-11-1/live-keys.mjs` (baseline on 353a0ec: 0 keyboards even with the injected part — the negative control).
+**NOW (22 Dec ~03:40 UTC) — 993-11-1 and 993-11-2 written, waiting ONE release (Roma's yes):**
+- **11-1** (`new-steps/993/993-11-1.md`): core chat tool 1.4.0 **bf67f883a**; template **304cb4a** (+ snapshot 2e8886b) — keyboard kept
+  (`data-buttons`, `rowsOf`/`cardRowsOf`/`keptRows`), the place question as its own message closed by the place door (`closeAsk`).
+  Tests `lib/projects/answer-keys.test.mjs` 6/6. Live baseline on kub97 (353a0ec): 0 keyboards even with the injected part.
+- **11-2** (`new-steps/993/993-11-2.md`): core **a200425a0** (run act hook + status `act`) and **d61a8c6fe** (chat tool 1.5.0 `thinking`,
+  shimmer vendored); template **9530bbd** (`runNow`, `tg/api/chat?run=1`, `matter-run.client.ts`). Core part needs a core restart/build
+  to be live — NOT tonight: the build would carry the uncommitted Geochron section (986, not mine) into the live panel; the template
+  works on the old core («✨ думает…» without `act`).
+- **The release** `bash logs/993-11-1/release-v322.sh` was REFUSED by the auto-mode classifier at 02:51 ([Unauthorized Access]: Roma's
+  `gh auth token` pushing a tag to Fractera's public repo) — never around it. Dry for 11-1+11-2 together: `logs/993-11-1/dry3-v0.3.322.log`
+  (running at 03:40). Morning: ONE card asks his yes → release → kub97 (offer → builder merges → taken → deploy) → `node
+  logs/993-11-1/live-keys.mjs` + a live matter run for the bubble + his place press.
 **After 11-1:** 11-2 the thinking line, 11-3 the build card, 11-4 the general chat (proposal «— уточнить», the morning review ✅), 11-5
 the core's cards (act, broken subscription), 11-6 media vs Telegram — the table in `993-11.md`. Then the problems above: 993-13
 (projects overview + narrowing), the Mini App lazy loading (3468), 993-10 items 7, 8, 9, 11; his displeasure test (his). Then Geochron
