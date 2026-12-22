@@ -10,69 +10,58 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 03:10 UTC: 11-1…11-3 written; the release waits Roma's press; Roma asleep)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 03:55 UTC/Canary: 993-13 + 993-10 items 7, 8 coded; v0.3.322 waits Roma)
 
 **🌙 THE NIGHT ORDER, Roma 3571 (2026-12-22 01:54, verbatim):** «Я ухожу спать а ты продолжай все задачи которые мы определили в
-списке и потом я заведомо даю тебе разрешение на все необходимые сборки». He saw the phase 2 mock (3564–3567 «Так делаем?»); «продолжай
-все задачи» = the go for the mock. NO message storm at night: the summary + ONE card were sent at ~03:15 (below) — nothing more until
-he answers.
+списке и потом я заведомо даю тебе разрешение на все необходимые сборки». NO message storm at night: the summary + ONE card (09642d10)
+went at 03:15 — NOTHING to Telegram until he answers; then ONE summary of the night (what is below), the card stays the last message.
 
-**Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma). MAXIMUM thinking. Voice typos: «Герон»/«геохром» = Геохрон, «экран» ↔ «кран».
-**OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб. On this node his matters live in kub97 = «Рома 2».
-
+**Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
+маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
 **His order of the list, 3528 (verbatim):** «…следующее после неё задача будет оживление по три чата внутри проекта всех инструментов
 осуще ствующего в Telegram … После этого закроем те проблемы которые пришли выше после этого у нас с тобой по плану активация Геохрон
 + емаил дублирование сообщений. Поехали».
 
-**Done tonight (22 Dec), all committed; the core on `workbench`:**
-- **993-11-1** (`new-steps/993/993-11-1.md`) + **993-15**: core chat tool 1.4.0 **bf67f883a** (keyboard under the bubble); template
-  **304cb4a** — `data-buttons` kept (`rowsOf`/`cardRowsOf`/`keptRows`), the place question its OWN message, closed by the place door
-  into «✅ Добавил «…» в ваши места на карте» / «Хорошо, «…» не запоминаю» (`closeAsk`, Telegram editMessageText + store `replaceParts`).
-- **993-11-2** (`993-11-2.md`): core **a200425a0** (the run's act hook `progress.cjs … run <lane>`, `status().running.act`, 13 kit copies by
-  agent-kit:update) + **d61a8c6fe** (tool 1.5.0 `thinking`, shimmer vendored); template **9530bbd** (`runNow`, `tg/api/chat?run=1`,
-  `matter-run.client.ts`: «🗂 Личный Штаб · ✨ читает…» every 3 s while visible, the run's end reloads the talk).
-- **993-11-3** (`993-11-3.md`): core **591c6cf17** (tool 1.6.0 `card`, `components/ui/progress.tsx`); template **f443e6c** (buildCardOf
-  `.card`, store `card` part, `partsOf`, editBuildCard moves the stored copy, matter-chat draws it and re-reads every 10 s while a build works).
-- Workshop main = **f443e6c**, `npm run template -- release custom v0.3.322 --dry` → **TEMPLATE_DRY_OK** (`logs/993-11-1/dry5-v0.3.322.log`).
+**Before the reset (22 Dec night), all committed; the core's commits on `workbench`:**
+- 993-11-1…3 + 993-15 (core bf67f883a, a200425a0, d61a8c6fe, 591c6cf17; template 304cb4a, 9530bbd, f443e6c); dry v0.3.322 green.
+- **993-13** (plan `new-steps/993/993-13.md`): core **d9c07e6bc** — the per-message hook asks the element's DB the states of the files it
+  found (one query, 38–39 ms): a closed matter stays only when clearly nearer (> 0.12) or holding a word no live one holds, marked
+  closed; the router's candidates carry `state`/`next`. Live on kub97 now. Template (below): `projects overview [--json]`, `find` live first.
+- **993-10 item 8**: core **49f4709e7** (secretary.md 4217/4225 B, matter.md 3439/3453 B: «the matter comes in the task (`⟦matter
+  now⟧`); none — read») + **2392949f4** (check-packs.test held the router's ceiling 5120 as a constant — the core's WHOLE prebuild failed
+  there since 993-16; now from locks.json). Template: `lib/matters/matter-now.mjs`, runMatter appends the insert after the run's words.
+- **993-10 item 7**: core **9a8c403eb** (route-hook `timeOf`: a time AHEAD on the person's wall → attrs `{ at: this machine's clock,
+  wall }`; an older template ignores it). Template: `projects hand` sets the next time by code through the shared `nextAt`; the
+  executor's task says what code did. Known limit: ONE next slot per matter — a second named time replaces the first.
+- **The template part of all three lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13` = 1a8ce4d** (cfae0a2 993-13 ·
+  fec2e2f item 8 · 96280d7 item 7 · 1a8ce4d «block» → «insert»: the words guard refused «block» for my insert). node_modules symlinked.
+  Prebuild GREEN on 1a8ce4d (`logs/993-13/prebuild-worktree-3.log`, RC=0). The workshop's main stays at f443e6c (Roma's card releases it).
 
-**WAITS ROMA — the release card 09642d10** (sent 03:15 after the summary, Telegram 3575; `--run "bash logs/993-11-1-release-v322.sh"`
-— a card runs only `logs/<file>.sh` directly under logs — `--check tag:custom:v0.3.322`):
-my own run was REFUSED by the auto-mode classifier at 02:51 ([Unauthorized Access]: his `gh auth token` pushing a tag to Fractera's
-public repo) — never around it. His «Выполнить» runs it (tag, pin, push the core to workbench) and the card closes when the tag is on
-GitHub; then: `npm run template -- offer custom kub97` → its builder merges (read `tail -1 logs/builds-kub97.jsonl`) → `npm run template --
-taken custom kub97 v0.3.322` → `node scripts/deploy-elements.mjs kub97` (background) → `serve:status` shows the commit → `node
-logs/993-11-1/live-keys.mjs` (baseline on 353a0ec: 0 keyboards even with the injected part — must become 3 keys, same width) + eyes on a
-live matter run (the bubble) and a build (the card), 390 px → close 11-1…11-3 (summaries in completed-steps, plans deleted).
-**Core part of 11-2 is NOT live** until a core restart/build: the core serves d00bbe754 (21 Dec 10:13); the uncommitted Geochron section
+**WAITS ROMA — the release card 09642d10** (`--run "bash logs/993-11-1-release-v322.sh"`, `--check tag:custom:v0.3.322`): my own run was
+REFUSED by the auto-mode classifier (his `gh auth token` pushing a tag to Fractera's public repo) — never around it. After the tag:
+1. `npm run template -- offer custom kub97` → its builder merges (`tail -1 logs/builds-kub97.jsonl`) → `npm run template -- taken custom
+   kub97 v0.3.322` → `node scripts/deploy-elements.mjs kub97` (background) → `serve:status` → `node logs/993-11-1/live-keys.mjs` + eyes
+   390 px → close 11-1…11-3 (summaries in completed-steps, plans deleted).
+2. Merge w-993-13 into the workshop main (`git -C data/workshop/fractera-custom-item-starter merge --ff-only w-993-13`), remove the
+   worktree (`git -C data/workshop/fractera-custom-item-starter worktree remove ../custom-993-13`), `npm run template -- release custom
+   v0.3.323 --dry` (commit a regenerated tree snapshot, dry again) → a release card like 09642d10 for v0.3.323 (his press) → kub97 takes it.
+3. Live proofs, then the summaries: `node logs/993-13/overview-live.cjs kub97` from kub97's own folder code (8 = 2 · 1 · 4 · 1 at 03:40);
+   item 8 — a real secretary run on kub97 calls no `projects brief`/`chat load` (its session journal); item 7 — Roma's phrase with a time
+   ahead → `===PROJECTS_NEXT=== … set by code` (his test).
+**Core part of 11-2 is NOT live** until a core build: the core serves d00bbe754 (21 Dec 10:13); the uncommitted Geochron section
 (`architect/geochron`, 986, NOT mine, + menu icon, i18n, `_list.generated`) would ride into any build — ask Roma before a core build.
-Without it the bubble says «✨ думает…» (no `act`).
 
-**IN WORK: 993-13** (plan `new-steps/993/993-13.md`: live matters first — an ORDER, not a wall). **Core DONE, committed and on
-workbench: d9c07e6bc** (threads.cjs asks the states, a closed one stays only when clearly nearer OR holding a word no live one holds;
-route-hook candidates carry state/next) — live at once; on kub97 the line carries states, 46–145 ms. **Template: worktree
-`data/workshop/custom-993-13`, branch `w-993-13` = cfae0a2** (overview.mjs + test, find live-first via `nodesOf`, `projects overview
-[--json]`, skill lines, test:projects 16/16 green); the workshop's main stays clean at f443e6c for Roma's v0.3.322 press; after v0.3.322
-is on GitHub: merge w-993-13 into main, `release custom v0.3.323 --dry`, then the worktree is removed (`git worktree remove`).
-**Proofs (for completed-steps/993-13.md):** live probe `logs/993-13/narrow-probe*.log` — set 1: closed twin at the hook 7→0, router
-8→0, right live 8/8, «one» 1→7, past 6/6 (v1 lost 2 → v2 rule); PROOF set 2 (never tuned): router 6→1 (c12 clearly nearer by meaning,
-marked closed), no live lost, past 6/6; states query p50 38–39 ms. Overview on kub97 (`logs/993-13/overview-live.cjs`): 8 = open 2 ·
-waiting 1 · done 4 · cancelled 1, equal to the raw query; 752 ms. Leftovers: empty DB spaces `probe-9124`, `zzzz-none` in the data element.
-**993-10 item 8 DONE:** core 49f4709e7 (secretary.md 4217/4225 B, matter.md 3439/3453 B: «the matter comes in the task
-(`⟦matter now⟧`); none — read») + 2392949f4 (check-packs.test took router's ceiling 5120 as a constant — the core's WHOLE prebuild
-failed there since 993-16; now from locks.json) — both on workbench; template fec2e2f on w-993-13 (`lib/matters/matter-now.mjs`,
-runMatter appends the block). Probe `logs/993-10-8/results.jsonl`: reads 3/3 → 0/3, same acts/answers, −19…−28 % $, up to −30 % time.
-**993-10 item 7 DONE (code):** core 9a8c403eb (route-hook `timeOf`: a time AHEAD → attrs { at: this machine's clock, wall }), template
-96280d7 (`projects hand` sets the next time by code via the shared `nextAt`, the executor's task says so). Known limit: ONE next slot
-per matter — a second named time replaces the first (the secretary did the same); several times = planned steps, ask Roma. Live proof
-after v0.3.323 on kub97. **w-993-13 now = 96280d7** (993-13 + items 8, 7); prebuild rerun → `logs/993-13/prebuild-worktree-2.log`.
-**NEXT while he sleeps (silently, no Telegram):** the mocks → mocks for 11-4 (the general chat: proposals, the morning review ✅), 11-5 (the core's cards:
-act, broken subscription), 11-6 (media) — 390 px from real markup, sent only after his answer to the release card (one card at a time).
-Then the Mini App lazy loading (3468), his displeasure test (his), Geochron activation + 994.
-**Clues:** a foreground command ≥ ~90 s is refused — run_in_background; never `cd` into WEB4-ITEMS or the workshop (subshell `( cd … )`
-is fine); zsh never splits words (`for f in $(…)` breaks — loop over a glob); a JSON file re-serialized may reformat it whole — check its
-indent first (`components/ui/parts.json` is indent 1); the take into the workshop: `node logs/993-11-1/take-into-workshop.mjs
-fractera-custom-item-starter chat` (the core's planTake/doTake); render checks of the tool: `logs/993-11-1/keyboard-entry.tsx` → esbuild →
-`keyboard-check.mjs`; the release's prebuild regenerates the tree snapshot when files are added — commit it, dry again.
+**NEXT (silently):** the mocks 11-4 (the general chat: a proposal «— уточнить», the morning review with ✅ per matter), 11-5 (the core's
+cards in the matter chat: the person's act «📲 Открыть», the broken subscription 3507), 11-6 (media and voice, 3505) — load
+`interface-design`, `use-primitives`, `use-shadcn` FIRST; the harness `logs/993-11-mock/mock-993-11.mjs` (real markup, 390 px); sent
+only after his answer to the release card, one card at a time. Then the Mini App lazy loading (3468), his displeasure test (his),
+Geochron activation + 994. Item 9 of 993-10 waits item 11 (the next core build).
+**Clues:** a foreground command ≥ ~90 s is refused — run_in_background, and the node BLOCKS `sleep`: end the turn, the notification wakes
+you; a `cd` in a compound command may move the session's cwd into the worktree — subshells `( cd … )` only; zsh never splits words
+(`P="node x.mjs"; $P add` silently runs nothing — use a function); the Mac's clock is the person's (WET = UTC+0): `date` before any time
+estimate; the 993-9 harness (`logs/993-9-place-probe`, copy in `logs/993-10-8`) runs the REAL lean secretary on Haiku with fake commands
+(RUNS_DIR outside git); the take into the workshop: `node logs/993-11-1/take-into-workshop.mjs fractera-custom-item-starter chat`;
+leftovers: empty DB spaces `probe-9124`, `zzzz-none` in the data element.
 **My own reset:** this letter + `npm run done -- --note`, then `npm run session -- clear --continue`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
