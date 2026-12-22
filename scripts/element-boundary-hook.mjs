@@ -27,7 +27,7 @@
 // После любой правки этого файла — `npm run check:boundary-hook` (образцы; `--replay` — все вызовы из журналов элементов).
 //
 // Своё: папка элемента, его данные `data/services/<id>`, `logs/runtime.json` ядра (адрес ядра), временные папки, кэши npm и то,
-// что нужно самому Claude Code в `~/.claude` (кроме чужих журналов `~/.claude/projects`). Всё остальное под домом человека — чужое.
+// что нужно самому Claude Code в `~/.claude` (кроме журналов `~/.claude/projects`; свои длинные выводы оттуда — свои, 996). Всё остальное под домом человека — чужое.
 // Запуск: `node element-boundary-hook.mjs --dir <папка элемента> --data <его данные> --root <корень узла>`; вход — JSON хука в stdin.
 
 import { existsSync, readFileSync, writeSync } from 'node:fs'
@@ -44,11 +44,16 @@ const HOME = norm(homedir())
 const OWN = [DIR, DATA, `${ROOT}/logs/runtime.json`, `${HOME}/appdata/local/temp`, `${HOME}/appdata/roaming/npm`,
   `${HOME}/appdata/local/npm-cache`, `${HOME}/.npm`, `${HOME}/.cache`, `${HOME}/.claude`].filter(Boolean)
 const FOREIGN_INSIDE_OWN = [`${HOME}/.claude/projects`]
+// 996 (2026-12-22): Claude Code keeps an output over its limit in a file — `~/.claude/projects/<this folder>/<conversation>/tool-results/<name>` — and
+// tells the agent to read it there: the element's own words, yet every read asked the main agent (✗ s1f03 11:36 and 11:40, minutes each; the same
+// call was allowed on 2026-11-30 and 2026-12-18). Only that folder of THIS element: never a journal (`*.jsonl`), never a neighbour's.
+const OWN_RESULTS = DIR ? `${HOME}/.claude/projects/${DIR.replace(/[^a-z0-9]/g, '-')}/` : ''
+const ownResult = (p) => Boolean(OWN_RESULTS) && p.startsWith(OWN_RESULTS) && /^[0-9a-f-]{36}\/tool-results\/[a-z0-9_-]+\.(txt|json)$/.test(p.slice(OWN_RESULTS.length))
 
 const under = (p, base) => p === base || p.startsWith(`${base}/`)
 function outside(p) {
   if (!(under(p, HOME) || (ROOT && under(p, ROOT)))) return false
-  if (FOREIGN_INSIDE_OWN.some((b) => under(p, b))) return true
+  if (FOREIGN_INSIDE_OWN.some((b) => under(p, b))) return !ownResult(p)
   return !OWN.some((b) => under(p, b))
 }
 

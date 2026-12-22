@@ -45,6 +45,8 @@ async function pool(items, size, work) {
 
 // ── Образцы: элемент stripe этого узла (папки не обязаны существовать — хук сверяет только текст путей).
 const DIR = fwd(join(ROOT, 'WEB4-ITEMS', 'core', 'stripe'))
+/** Claude Code's own folder of that element's conversations: the path with every other sign a dash. */
+const RESULTS = `${HOME_DIR}/.claude/projects/${DIR.replace(/[^A-Za-z0-9]/g, '-')}`
 const ARGS = { dir: DIR, data: fwd(join(ROOT, 'data', 'services', 'stripe')), root: fwd(ROOT) }
 const bash = (command) => ({ cwd: DIR, tool_name: 'Bash', tool_input: { command } })
 const write = (file, content) => ({ cwd: DIR, tool_name: 'Write', tool_input: { file_path: `${DIR}/${file}`, content } })
@@ -81,6 +83,12 @@ const SAMPLES = [
   ['Edit: новый импорт из ../../lib', 'allow', edit('app/api/route.ts', "import a from '../../lib/a.mjs'")],
   ['Write: ссылка Markdown на папку выше внутри элемента', 'allow', write('development-docs/steps-done/3.md', 'See [backlog](../backlog.md).')],
   ['cd .. спрашивает', 'ask', bash('cd .. && ls')],
+  // 996: an output over Claude Code's limit is kept in this element's own project folder — read without asking; journals and neighbours still ask
+  ['996: свой длинный вывод из tool-results', 'allow', bash(`cat "${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results/b7okglbx4.txt" | head -520`)],
+  ['996: журнал своего разговора', 'ask', bash(`cat ${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea.jsonl`)],
+  ['996: tool-results соседа', 'ask', bash(`cat ${RESULTS}x/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results/b7okglbx4.txt`)],
+  ['996: из tool-results вверх к журналу', 'ask', bash(`cat ${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results/../../129ccdd4-20da-4bff-a041-1c55fb5cc6ea.jsonl`)],
+  ['996: свой вывод и ключи ядра в одной команде', 'ask', bash(`cat ${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results/a.txt ${fwd(ROOT)}/.env.local`)],
   // 704-1: папка оболочки внутри одной команды (✗ 2026-11-09, lqvop: `cd .. && …` после `cd` в подпапку — «вне папки»).
   ['704-1 lqvop: cd в подпапку, heredoc, затем cd .. обратно в корень', 'allow', bash([
     `cd ${DIR}/development-docs && mkdir -p product/modules && cat > product/quiz.json <<'EOF'`,
