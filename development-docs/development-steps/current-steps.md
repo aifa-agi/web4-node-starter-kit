@@ -49,8 +49,9 @@ the secretary's world (2eacc153a: ~36 → ~72 on the ten questions; face 89). Pl
    «Следующий список» = his 3528 order: phase 2 (993-11) NOW, then the problems above, then Geochron + 994. The full remaining order —
    `993-16.md`, «State at 00:00». 🛑 The workshop's main gets w993-16 only AFTER v0.3.320 is tagged; the core router goes live only AFTER
    kub97 has the section (the face would propose into a group it lacks).
-2. **Phase 2 = `993-11.md`**: every Telegram feed tool mirrored in the matter chat of Projects (he offered his screenshots — ask for
-   them; +3505 media/voice via OpenAI, +3507 the broken-subscription card) → inventory → 390-px mocks from real markup → his «да» → code.
+2. 🔴 **NOW — phase 2 = `993-11.md`**: the finding (keepReply keeps only the text — the feed's web_app buttons are lost) and seven
+   substeps written; the 390-px MOCK sent 3564–3567 «Так делаем?» — WAITS HIS «да», then substep 1 (buttons under the answer) first.
+   kub97's face handed the v0.3.321 merge to its BUILDER (00:35) — its report wakes me → taken → deploy → router go-live.
 3. **The problems above:** 993-12 ✅ a5e7a15d9 (`npm run tokens -- --node`, taken while waiting; summary in completed-steps); 993-15
    (the place question as its own second message, replaced by a confirmation — waits his word), 993-13, the
    Mini App lazy loading (3468), 993-10 items 7, 8, 9, 11 (ride the core build), his displeasure test.
