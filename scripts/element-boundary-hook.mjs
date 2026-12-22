@@ -62,7 +62,9 @@ function outside(p) {
 // Пути в тексте: `C:\…`, `C:/…`, `/c/…`, `~/…`, `$HOME/…`, `%USERPROFILE%\…` и относительные с `..`. Адреса `scheme://` — не пути.
 function pathsIn(text, cwd) {
   const out = []
-  const t = String(text ?? '')
+  // 1000 (✗ 2026-12-22: seven questions of one element in an evening): `(?<=..)` of a regular expression — «after any two characters» — was
+  // read as the parent folder. A lookaround of dots alone is a path in no shell and in no program; everything else with `..` is read as before.
+  const t = String(text ?? '').replace(/\(\?<?[=!]\.+\)/g, ' ')
   for (const m of t.matchAll(/(?<![\w:/])([a-zA-Z]:[\\/][^\s"'`|&;<>()]*)/g)) out.push(m[1])
   for (const m of t.matchAll(/(?<![\w:./-])(\/[a-zA-Z]\/[^\s"'`|&;<>()]*)/g)) out.push(m[1])
   // ✗ 2026-11-04: an absolute path of macOS and Linux (`/Users/…`, `/home/…`) was not a path here at all — the hook was written on
