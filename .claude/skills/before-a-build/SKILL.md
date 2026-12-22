@@ -49,6 +49,10 @@ Write it into the step's plan as a table before the build; every touched cell ge
   the gate really sees.
 - What only the live server can prove is named in the plan as «after the update», with the exact check and who presses what.
 
+- The types of the whole core, before every core build and in every script that starts one: `npm run check:types` → RC=0, in the
+  background. The prebuild does NOT run it, and `next build` finds the first type error only with the lid already closed
+  (✗ 2026-12-22: a door calling a `.cjs` helper whose default was `null`; every test green, the build lost, the agents stopped).
+
 ## 3. Batch — what else rides in this build
 
 - Read the open substeps of the current step, `BACKLOG.md` and the defects found on the way: anything touching the same files or the
