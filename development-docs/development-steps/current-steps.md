@@ -57,7 +57,14 @@ is on GitHub: merge w-993-13 into main, `release custom v0.3.323 --dry`, then th
 8→0, right live 8/8, «one» 1→7, past 6/6 (v1 lost 2 → v2 rule); PROOF set 2 (never tuned): router 6→1 (c12 clearly nearer by meaning,
 marked closed), no live lost, past 6/6; states query p50 38–39 ms. Overview on kub97 (`logs/993-13/overview-live.cjs`): 8 = open 2 ·
 waiting 1 · done 4 · cancelled 1, equal to the raw query; 752 ms. Leftovers: empty DB spaces `probe-9124`, `zzzz-none` in the data element.
-**NEXT while he sleeps (silently, no Telegram):** 993-13 → 993-10 items 7, 8 (template) → mocks for 11-4 (the general chat: proposals, the morning review ✅), 11-5 (the core's cards:
+**IN WORK: 993-10 item 8** (the matter at this minute in the run's task — one Haiku turn less): template `lib/matters/matter-now.mjs`
++ test (3/3), `runMatter` appends the block after the run's words (not cover; ≤ 19 000), the 993-16 test adjusted; test:chat 52/52,
+test:projects green — UNCOMMITTED in the worktree (branch w-993-13). Core packs drafted under the ratchet, NOT yet applied:
+`logs/993-10-8/secretary-new.md` (4225 → 4217 B), `matter-new.md` (3453 → 3439 B). Probe running: `logs/993-10-8/` (run.mjs = the
+993-9 harness, fake commands, fixtures from kub97's drawer matter read-only; results.jsonl: old pack + no block vs new pack + block,
+3 tasks) — expect 0 `projects brief`/`chat load` calls in «new», the same answer. Then: apply the packs (check-packs), commit both.
+Item 7 next (router `when` in the future → attrs `at` → the template's hand sets the next time by code).
+**NEXT while he sleeps (silently, no Telegram):** 993-10 item 7 (template + core hook) → mocks for 11-4 (the general chat: proposals, the morning review ✅), 11-5 (the core's cards:
 act, broken subscription), 11-6 (media) — 390 px from real markup, sent only after his answer to the release card (one card at a time).
 Then the Mini App lazy loading (3468), his displeasure test (his), Geochron activation + 994.
 **Clues:** a foreground command ≥ ~90 s is refused — run_in_background; never `cd` into WEB4-ITEMS or the workshop (subshell `( cd … )`
