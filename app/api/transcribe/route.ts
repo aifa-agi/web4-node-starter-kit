@@ -8,6 +8,7 @@ import { transcribeAudio } from "@/_tools/voice-input/server/transcribe"
 import { openAiRefusal } from "@/lib/i18n/openai-error.i18n"
 import { callerElement, callerOf } from "@/lib/node/caller"
 import keyCard from "@/lib/node/openai-key-card.cjs"
+import { audioFacts, namedAudio } from "@/lib/node/audio-name.mjs"
 
 // Дверь расшифровки речи для приложения.
 //
@@ -45,7 +46,7 @@ export async function POST(req: NextRequest) {
   }
 
   const form = await req.formData().catch(() => null)
-  const file = form?.get("audio") ?? form?.get("file")
+  const file = await namedAudio(form?.get("audio") ?? form?.get("file"))
   // 617: голосовое из Telegram главному агенту — язык человека (`npm run transcribe`); голосовые поля страниц его не шлют.
   const language = form?.get("language")
 
@@ -54,6 +55,7 @@ export async function POST(req: NextRequest) {
   try {
     const result = await transcribeAudio(file, typeof language === "string" ? language.toLowerCase().slice(0, 2) : undefined)
     if (result.ok) return NextResponse.json(result)
+    if (result.reason === "bad-request") console.warn(`[transcribe] refused as a recording: ${await audioFacts(file)}`)
     // 726-0: a refusal of OpenAI carries the person's words, chosen HERE for the page's language (`uiLang`; a client carries no
     // dictionary) — the reason itself comes from the node's one reader of OpenAI's errors.
     const uiLang = form?.get("uiLang")
