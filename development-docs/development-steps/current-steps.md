@@ -55,9 +55,10 @@ auto-mode classifier (his `gh auth token` pushing to Fractera's public repo), ne
 1. **09:41 `template offer custom kub97` — QUEUED in kub97's live session** (32 paths) → its builder merges (`tail -1 logs/builds-kub97.jsonl`)
    → `npm run template -- taken custom kub97 v0.3.322` → `node scripts/deploy-elements.mjs kub97` (background) → `serve:status` → `node
    logs/993-11-1/live-keys.mjs` + eyes 390 px → screenshots to him → close 11-1…11-3 (summaries in completed-steps, plans deleted).
-2. **DONE 09:42:** the workshop main fast-forwarded to **3b4d812**, the worktree removed, branch w-993-13 deleted. **Running:** `template
-   release custom v0.3.323 --dry` → `logs/995-lazy/release-v323-dry.log` (read RC) → commit a regenerated tree snapshot if asked, dry
-   again → a release card like 09642d10 for v0.3.323 (`logs/995-release-v323.sh` to write) — sent only AFTER the v0.3.322 screenshots.
+2. **DONE 09:50:** the workshop main = **3350ff6** (3b4d812 + the regenerated tree snapshot), the worktree removed, w-993-13 deleted;
+   **dry v0.3.323 GREEN** (`logs/995-lazy/release-v323-dry2.log`: «every guard is green»). The release script `logs/995-release-v323.sh`
+   (syntax ok) waits for its card: `ask-person … --run "bash logs/995-release-v323.sh" --check tag:custom:v0.3.323` — sent only AFTER the
+   v0.3.322 screenshots, one card at a time.
 3. Live proofs, then the summaries: `node logs/993-13/overview-live.cjs kub97` from kub97's own folder code (8 = 2 · 1 · 4 · 1 at 03:40);
    item 8 — a real secretary run on kub97 calls no `projects brief`/`chat load` (its session journal); item 7 — Roma's phrase with a time
    ahead → `===PROJECTS_NEXT=== … set by code` (his test).
