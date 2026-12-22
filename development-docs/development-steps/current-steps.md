@@ -10,58 +10,51 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 02:10 UTC: reset at 47 % before a new piece of work; Roma asleep)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 03:10 UTC: 11-1…11-3 written; the release waits Roma's press; Roma asleep)
 
 **🌙 THE NIGHT ORDER, Roma 3571 (2026-12-22 01:54, verbatim):** «Я ухожу спать а ты продолжай все задачи которые мы определили в
-списке и потом я заведомо даю тебе разрешение на все необходимые сборки». He saw the phase 2 mock (3564–3567 «Так делаем?») and asked
-3568–3569 «Но это еще пока не история про строителя элементов? Сейчас его начинаем?» (answered 3570: two stories, 993-16 live now) —
-«продолжай все задачи» = the go for the mock. Builds, deploys and the template releases of the list: allowed in advance (3571; his
-standing word of 18 Dec: «разрешение на сборку на прерывание и прочее я тебе их даю заранее»). NO message storm at night: work silently;
-in the morning ONE summary with the proofs (and the one thing he must do — below).
+списке и потом я заведомо даю тебе разрешение на все необходимые сборки». He saw the phase 2 mock (3564–3567 «Так делаем?»); «продолжай
+все задачи» = the go for the mock. NO message storm at night: the summary + ONE card were sent at ~03:15 (below) — nothing more until
+he answers.
 
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma). MAXIMUM thinking. Voice typos: «Герон»/«геохром» = Геохрон, «экран» ↔ «кран».
-**OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб.
+**OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб. On this node his matters live in kub97 = «Рома 2».
 
 **His order of the list, 3528 (verbatim):** «…следующее после неё задача будет оживление по три чата внутри проекта всех инструментов
 осуще ствующего в Telegram … После этого закроем те проблемы которые пришли выше после этого у нас с тобой по плану активация Геохрон
 + емаил дублирование сообщений. Поехали».
 
-**Done this session (22 Dec, all committed and on `workbench`):**
-- 993-14 ✅ v0.3.320 released on his chat word 3558 (the card was invisible to him); 993-16 ✅ v0.3.321 on his 3562; kub97 merged both by
-  its builder (353a0ec), taken (e6ab03dad), deployed (serves 353a0ec; /ru/tg/projects/elements shows the four groups); the router's desk
-  `element` LIVE (7f10ba603; receipt 54/54 + 15/15; live pack: element-competitors → element, one-post → new). Core prep 320503b3f.
-  ⬜ HIS live test in the morning: his competitive-analysis phrase in «Рома 2» → a proposal in «Мониторинг и парсинг» with
-  «🧩 Разработать элемент» → press → an Opus max run that ends with `need`. Then close 993-16 (summary, delete the plan).
-- 993-12 ✅ closed (a5e7a15d9, 99705cc9f): `npm run tokens -- --node`. The bench's relative-path defect fixed (58212adf0).
-- My defect of 21 Dec: «all tests green» on the template without `release --dry` — two guards were red (fixed 2f2ecbf). Rule: a template
-  change is green only when `npm run template -- release custom <v> --dry` says `===TEMPLATE_DRY_OK===`.
+**Done tonight (22 Dec), all committed; the core on `workbench`:**
+- **993-11-1** (`new-steps/993/993-11-1.md`) + **993-15**: core chat tool 1.4.0 **bf67f883a** (keyboard under the bubble); template
+  **304cb4a** — `data-buttons` kept (`rowsOf`/`cardRowsOf`/`keptRows`), the place question its OWN message, closed by the place door
+  into «✅ Добавил «…» в ваши места на карте» / «Хорошо, «…» не запоминаю» (`closeAsk`, Telegram editMessageText + store `replaceParts`).
+- **993-11-2** (`993-11-2.md`): core **a200425a0** (the run's act hook `progress.cjs … run <lane>`, `status().running.act`, 13 kit copies by
+  agent-kit:update) + **d61a8c6fe** (tool 1.5.0 `thinking`, shimmer vendored); template **9530bbd** (`runNow`, `tg/api/chat?run=1`,
+  `matter-run.client.ts`: «🗂 Личный Штаб · ✨ читает…» every 3 s while visible, the run's end reloads the talk).
+- **993-11-3** (`993-11-3.md`): core **591c6cf17** (tool 1.6.0 `card`, `components/ui/progress.tsx`); template **f443e6c** (buildCardOf
+  `.card`, store `card` part, `partsOf`, editBuildCard moves the stored copy, matter-chat draws it and re-reads every 10 s while a build works).
+- Workshop main = **f443e6c**, `npm run template -- release custom v0.3.322 --dry` → **TEMPLATE_DRY_OK** (`logs/993-11-1/dry5-v0.3.322.log`).
 
-**NOW (22 Dec ~03:40 UTC) — 993-11-1 and 993-11-2 written, waiting ONE release (Roma's yes):**
-- **11-1** (`new-steps/993/993-11-1.md`): core chat tool 1.4.0 **bf67f883a**; template **304cb4a** (+ snapshot 2e8886b) — keyboard kept
-  (`data-buttons`, `rowsOf`/`cardRowsOf`/`keptRows`), the place question as its own message closed by the place door (`closeAsk`).
-  Tests `lib/projects/answer-keys.test.mjs` 6/6. Live baseline on kub97 (353a0ec): 0 keyboards even with the injected part.
-- **11-2** (`new-steps/993/993-11-2.md`): core **a200425a0** (run act hook + status `act`) and **d61a8c6fe** (chat tool 1.5.0 `thinking`,
-  shimmer vendored); template **9530bbd** (`runNow`, `tg/api/chat?run=1`, `matter-run.client.ts`). Core part needs a core restart/build
-  to be live — NOT tonight: the build would carry the uncommitted Geochron section (986, not mine) into the live panel; the template
-  works on the old core («✨ думает…» without `act`).
-- **The release** `bash logs/993-11-1/release-v322.sh` was REFUSED by the auto-mode classifier at 02:51 ([Unauthorized Access]: Roma's
-  `gh auth token` pushing a tag to Fractera's public repo) — never around it. Dry for 11-1+11-2 together: `logs/993-11-1/dry3-v0.3.322.log`
-  (running at 03:40). Morning: ONE card asks his yes → release → kub97 (offer → builder merges → taken → deploy) → `node
-  logs/993-11-1/live-keys.mjs` + a live matter run for the bubble + his place press.
-**After 11-1:** 11-2 the thinking line, 11-3 the build card, 11-4 the general chat (proposal «— уточнить», the morning review ✅), 11-5
-the core's cards (act, broken subscription), 11-6 media vs Telegram — the table in `993-11.md`. Then the problems above: 993-13
-(projects overview + narrowing), the Mini App lazy loading (3468), 993-10 items 7, 8, 9, 11; his displeasure test (his). Then Geochron
-activation + 994 (Telegram refused → e-mail via one native mail element).
-**Uncommitted, NOT mine:** the core section `architect/geochron` (986) + menu icon, i18n, `_list.generated` — commit with Geochron.
-**CI:** the fork's scheduled `three-os` on main is red (19, 21 Dec): hosting.test 737-8's fixture date — fixed 22c1e674f (workbench),
-reaches main with the next core release.
-**Clues:** a foreground command ≥ ~90 s is refused — run_in_background (wait for its notification, never poll); never `cd` into
-WEB4-ITEMS, and avoid `cd` into the workshop (the harness then calls it the primary directory) — use `git -C` and absolute paths; a patch
-with `${…}` or backticks goes as a file (Write) run by python, never an inline heredoc (the removal check refuses it); zsh `${pipestatus[1]}`
-after a pipe, and a failed `&&` before it means the later command never ran; the window-guard refuses a Telegram reply with the word «код»;
-the template release: its prebuild regenerates the tree snapshot — commit it, dry again; kub97: `template -- offer custom kub97` → its
-builder merges → `template -- taken custom kub97 <v>` → `node scripts/deploy-elements.mjs kub97` (background) → `serve:status` shows the
-commit → a check by effect (Playwright, `logs/993-11-mock/check-section.mjs` is the pattern); push the core only to `workbench`.
+**WAITS ROMA — the release card** (`npm run ask-person … --run "bash logs/993-11-1/release-v322.sh" --check tag:custom:v0.3.322`):
+my own run was REFUSED by the auto-mode classifier at 02:51 ([Unauthorized Access]: his `gh auth token` pushing a tag to Fractera's
+public repo) — never around it. His «Выполнить» runs it (tag, pin, push the core to workbench) and the card closes when the tag is on
+GitHub; then: `npm run template -- offer custom kub97` → its builder merges (read `tail -1 logs/builds-kub97.jsonl`) → `npm run template --
+taken custom kub97 v0.3.322` → `node scripts/deploy-elements.mjs kub97` (background) → `serve:status` shows the commit → `node
+logs/993-11-1/live-keys.mjs` (baseline on 353a0ec: 0 keyboards even with the injected part — must become 3 keys, same width) + eyes on a
+live matter run (the bubble) and a build (the card), 390 px → close 11-1…11-3 (summaries in completed-steps, plans deleted).
+**Core part of 11-2 is NOT live** until a core restart/build: the core serves d00bbe754 (21 Dec 10:13); the uncommitted Geochron section
+(`architect/geochron`, 986, NOT mine, + menu icon, i18n, `_list.generated`) would ride into any build — ask Roma before a core build.
+Without it the bubble says «✨ думает…» (no `act`).
+
+**NEXT while he sleeps (silently, no Telegram):** 993-13 (`new-steps/993/993-13.md`: `npm run projects -- overview`, template, rides
+v0.3.323) → 993-10 items 7, 8 (template) → mocks for 11-4 (the general chat: proposals, the morning review ✅), 11-5 (the core's cards:
+act, broken subscription), 11-6 (media) — 390 px from real markup, sent only after his answer to the release card (one card at a time).
+Then the Mini App lazy loading (3468), his displeasure test (his), Geochron activation + 994.
+**Clues:** a foreground command ≥ ~90 s is refused — run_in_background; never `cd` into WEB4-ITEMS or the workshop (subshell `( cd … )`
+is fine); zsh never splits words (`for f in $(…)` breaks — loop over a glob); a JSON file re-serialized may reformat it whole — check its
+indent first (`components/ui/parts.json` is indent 1); the take into the workshop: `node logs/993-11-1/take-into-workshop.mjs
+fractera-custom-item-starter chat` (the core's planTake/doTake); render checks of the tool: `logs/993-11-1/keyboard-entry.tsx` → esbuild →
+`keyboard-check.mjs`; the release's prebuild regenerates the tree snapshot when files are added — commit it, dry again.
 **My own reset:** this letter + `npm run done -- --note`, then `npm run session -- clear --continue`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
