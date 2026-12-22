@@ -38,14 +38,10 @@ went at 03:15 — NOTHING to Telegram until he answers; then ONE summary of the 
   addresses; the matter, the artifact, Geo, keys, GitHub, deploy, domain through their own `lazy.client.tsx` — the entry of every screen
   1442 → 1154 KB raw, 425 → 337 KB gzip. `next/dynamic` in a SERVER file split nothing (measured, reverted). Live plane after the
   release: `node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (kub97 before: 25 scripts, 873 KB, `before-kub97.txt`); /ru keeps shell-kit.
-- **Defect found 22 Dec 04:10 (kub97, «Дом» at 390 px), fixed in 3cac290:** «Не напоминать» with no words kept the English «quiet: no
-  reminders until a time is set again» as the matter's step and the Russian row showed it — now `quietWords(lang)`, the old line mapped
-  on the row; next.test 8/8, the new test fails on the old code. Same class, 237ce02: `projects state` with no words wrote «state: <state>» — now `stateWords(LANG)`, old lines mapped; 9/9.
-- **Mocks 11-4…11-6 made 22 Dec 04:20, NOT sent** (harness `logs/993-11-mock2/mock-993-11-456.mjs`, kub97's real screens, every non-GET
-  cut): `mock-d-proposal.png` (a proposal on top of Projects, «Ждёт вашего решения»), `mock-e1-morning-open.png` / `mock-e2-morning-closed.png`
-  (the morning question kept in its matter's chat over the REAL strip, then its outcome), `mock-f-subscription.png` (the node's stop
-  card, words of stop-line.cjs LINE.ru), `mock-g-media.png` (photo, PDF card, a photo in the REAL field via «+» → «Фото, видео или
-  файл»). Plans `new-steps/993/993-11-4.md`, `-5.md`, `-6.md`. My pick to say to him: no general chat screen in the Mini App.
+- **Defects fixed (seen on kub97's «Дом»):** 3cac290 — «Не напоминать» with no words wrote English «quiet: …» on a Russian row; 237ce02
+  — `projects state` with no words wrote «state: <state>»; both now in the person's language, old lines mapped on the row (next.test 9/9).
+- **Mocks 11-4…11-6 made, NOT sent:** `logs/993-11-mock2/mock-{d-proposal,e1-morning-open,e2-morning-closed,f-subscription,g-media}.png`
+  (kub97's real screens, every non-GET cut); plans `new-steps/993/993-11-4.md`, `-5.md`, `-6.md`. My pick: no general chat in the Mini App.
 
 **WAITS ROMA — the release card 09642d10** (`--run "bash logs/993-11-1-release-v322.sh"`, `--check tag:custom:v0.3.322`): my own run was
 REFUSED by the auto-mode classifier (his `gh auth token` pushing a tag to Fractera's public repo) — never around it. After the tag:
@@ -90,20 +86,11 @@ background wait — say what I wait for («куда пропал»); the servers
 wrong (2722); a person's own act is a window. An element's data never goes to the core (2757: «как зачем и почему интересы элемента
 попали в ядро?» — my design error, he was shocked); a «fix» is proven by effect before I tell him (my wrong key fix e72a8aae, reverted);
 after giving an element a task never go quiet — check `npm run state` (2805: «Почему ты молчишь?»: a report sat 70 minutes unread).
-
-**4 Dec night (912-6):** a product he never named (Telegram Business) rode into a plan line from MY reading of his words — «какого черта»
-(3717); it is a question of the say-back, never a plan line, and nothing of it is built until he answers. A channel to the outside
-world is a native element born on a need (3720) — our own law §3, which I forgot.
-**4 Dec lessons:** he wants the foundation, not tips (3484: «верхушки какой-то одной проблемы мне это не интересно»); every skill or
-law I make goes to the node AND to the elements in the same step — «займусь потом» is how the elements fell behind; say his scheme back
-hop by hop before building (3488's Mini App groups); on the phone he cannot paste into a terminal — a card with «Выполнить» (3466).
-
-**15 Dec 02:16 (1262):** «Ты как-то разговариваешь со мной на китайском языке может быть?» — my answers about laws, sessions and
-executors lost him. To him: the thing he sees (a field, a button, a page), yes/no, when, why — in ten words each; architecture stays in
-the documents.
-**15 Dec night:** he answers a screen fastest when it is the REAL code on the bench (he gave «Идеально» to the bubbles and the ☰ strip
-within minutes); he thinks in shapes («из двух в три, гамбургер в левом углу») — build exactly that, show two states. Reports: short,
-honest, only what matters (1246).
+**4 Dec (912-6, 3717 «какого черта»):** a product he never named rode into a plan from MY reading — a say-back question, never a plan line;
+a channel outward is a native element born on a need (3720). He wants the foundation, not tips (3484); a law goes to the node AND the
+elements in one step; his scheme said back hop by hop (3488); on the phone he cannot paste into a terminal — a card «Выполнить» (3466).
+**15 Dec (1262 «на китайском языке?»):** to him — the thing he sees, yes/no, when, why, ten words each; architecture stays in documents.
+He answers a screen fastest as REAL code on the bench («Идеально» in minutes); he thinks in shapes — build exactly that, show two states.
 **9 Dec (msg 31):** «Да блядь я не сказал тебе делать я с тобой разговариваю» — while he talks a design over, NO card «беру в работу?» and
 no plan to approve: discuss, give my leaning, one question; a card only when he asks for a decision.
 **17 Dec 23:09 (2255), THE SAME MISTAKE AGAIN:** «Я просто просил список сюда какой-то ещё дипло делаешь? У нас идёт обсуждение» — he asked
