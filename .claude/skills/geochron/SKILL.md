@@ -48,7 +48,7 @@ joined, the leave-by time, who decided, the plan version. A correction for an ev
 
 ## Sleep and wake
 
-Geochron's passport says it sleeps between calls and wakes on a call (about 115–150 MB awake). A call of its door wakes it; for a task of
+Geochron's passport says it sleeps between calls and wakes on a call (124 MB right after a wake, 183 after work — measured 22 Dec 2026). A call of its door wakes it; for a task of
 your own, `npm run power` (skill `element-power`). Never keep it awake without work, and never wake it to answer a person in chat: you
 answer, it computes only when a project asks.
 
