@@ -18,7 +18,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
-import { CLASSES_FILE, SKILLS_SRC, travellingSkills, coreSources, coreCopyOf, elementCopyOf } from '../lib/instructions/element/build.mjs'
+import { CLASSES_FILE, SKILLS_SRC, travellingSkills, carriedBy, coreSources, coreCopyOf, elementCopyOf } from '../lib/instructions/element/build.mjs'
 import { budgetOf, folderListing, PLUGIN_RESERVE } from '../lib/agent-kit/skill-budget.mjs'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -87,6 +87,7 @@ for (const [, , folder] of travellingSkills()) {
 // 915: two templates — the root template is retired (root is born from the custom one).
 const WORKSHOPS = { custom: 'fractera-custom-item-starter', native: 'fractera-native-item-starter' }
 const ELEMENT_CLASSES = ['shared', 'element', 'cut']
+for (const [name, e] of Object.entries(reg.element)) if (e.only && !WORKSHOPS[e.only]) bad.push(`${name}: only «${e.only}» — one of ${Object.keys(WORKSHOPS).join(', ')}`)
 const inTemplates = new Set()
 const passLines = []
 let modes = null
@@ -114,7 +115,9 @@ for (const [tpl, folder] of Object.entries(WORKSHOPS)) {
     if (e.class === 'cut') debts.push(`${tpl}: ${name} — to be cut by ${e.by}`)
   }
   const variant = tpl === 'native' ? 'native' : 'custom'
-  for (const [group, name, from] of travellingSkills()) for (const f of readdirSync(from)) {
+  // 999-3: a skill of one kind of element (`only`) never lies in the other kind's template
+  for (const [, name] of skills) if (!carriedBy(variant)(name)) (STRICT_FLAG ? bad : debts).push(`${tpl}: ${name} — a ${reg.element[name].only} element's skill alone; npm run instruction:element -- templates removes it`)
+  for (const [group, name, from] of travellingSkills(variant)) for (const f of readdirSync(from)) {
     if (!statSync(path.join(from, f)).isFile()) continue
     const at = path.join(base, group, 'skills', name, f === 'SKILL.src.md' ? 'SKILL.md' : f)
     const have = existsSync(at) ? lf(readFileSync(at, 'utf8')) : null

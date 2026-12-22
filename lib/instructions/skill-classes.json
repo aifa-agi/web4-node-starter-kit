@@ -1,5 +1,5 @@
 {
- "_": "910-1 (Roma 3484: «ты отправлял в узел сразу а про элементы писал займусь потом. Потом не наступала»): the class of every skill of the core and of the three templates. core: node (only the node) · shared (the element needs it too: `element` names its element skill, or `missing` names the substep that brings it; `source` — its one source in lib/instructions/skills, written to both sides by npm run instruction:element -- core / templates; `merge` — paired, to be merged) · retired (a mechanism of the previous line; off for the main agent). element: shared (`core` names its pair) · element (the element's own nature; `side-of` — its side of a node skill) · cut (removed by the named substep). A new entry carries `since` (its step) and a description of at most 200 characters. Guard: npm run check:skill-classes.",
+ "_": "910-1 (Roma 3484: «ты отправлял в узел сразу а про элементы писал займусь потом. Потом не наступала»): the class of every skill of the core and of the three templates. core: node (only the node) · shared (the element needs it too: `element` names its element skill, or `missing` names the substep that brings it; `source` — its one source in lib/instructions/skills, written to both sides by npm run instruction:element -- core / templates; `merge` — paired, to be merged) · retired (a mechanism of the previous line; off for the main agent). element: shared (`core` names its pair) · element (the element's own nature; `side-of` — its side of a node skill) · cut (removed by the named substep). `only` (999-3, Roma 3683): the one kind of element that carries it — `custom`: a skill about a person's life, matters, interests or channels never travels to a native, a service behind doors. A new entry carries `since` (its step) and a description of at most 200 characters. Guard: npm run check:skill-classes.",
  "core": {
   "act-with-the-person": {
    "class": "shared",
@@ -517,6 +517,7 @@
   },
   "automate-a-case": {
    "class": "shared",
+   "only": "custom",
    "core": "automate-a-case",
    "since": "912-6"
   },
@@ -540,6 +541,7 @@
   },
   "content-factory": {
    "class": "shared",
+   "only": "custom",
    "core": "content-factory",
    "since": "910-5",
    "note": "publishing from inside the element: channels, voice, numbers, topics"
@@ -566,6 +568,7 @@
   },
   "fractera-vs-anthropic": {
    "class": "shared",
+   "only": "custom",
    "core": "fractera-vs-anthropic",
    "since": "910-5",
    "note": "why the element and not a chat, said from one element"
@@ -587,6 +590,7 @@
   },
   "helpful-links": {
    "class": "shared",
+   "only": "custom",
    "core": "helpful-links",
    "since": "910-5",
    "note": "the core's checked links, asked by recommend (native: ask-core)"
@@ -625,6 +629,7 @@
   },
   "own-agents": {
    "class": "shared",
+   "only": "custom",
    "core": "own-agents",
    "since": "910-5",
    "note": "a person's own life inside the element's field; another field goes to the core"
@@ -645,6 +650,7 @@
   },
   "proactivity": {
    "class": "shared",
+   "only": "custom",
    "core": "proactivity"
   },
   "product-clone": {
@@ -703,6 +709,7 @@
   },
   "shape-the-need": {
    "class": "shared",
+   "only": "custom",
    "core": "shape-the-need",
    "since": "910-4",
    "note": "the method from inside the element: answer, route, clock, neighbour"
