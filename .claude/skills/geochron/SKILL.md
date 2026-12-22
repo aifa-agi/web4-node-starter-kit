@@ -11,6 +11,18 @@ The owner's shape (2026-12-18): the projects repository holds the projects, the 
 with every server and sleeps until a person starts working with projects or planning; how they work together is written compactly in
 the instruction (CLAUDE.md §3, «Geochron and the projects») and here.
 
+## The engine and the cabin — settle it before you hand Geochron any work
+
+Roma, 2026-12-22, Telegram 3675: «сам Герон это движок + landing без какого-либо интерфейса настроек для пользователя … все настройки должны
+приходить через личный штаб без каких-либо других вариантов … эти экраны работают на стороне личного штаба».
+- **Geochron is the engine:** doors and a landing. No screen, no setting, no question to the person. The maps' doors: the areas (the size before the
+  download · download · progress · remove), the picture of a loaded area, `place`, the road; later the day. It keeps public data only; a person's
+  place or position comes with a call and is forgotten. An area goes only when no «Личный Штаб» of the node needs it.
+- **«Личный Штаб» is the cabin:** the matters, the person's places, where they are now, the area they chose (their own — a town, an island, never one
+  picked for them), what counts the road, and every screen. Its screens open while the engine sleeps.
+- So a wish about the map or the day is two works: the engine's door (Geochron's agent) and the cabin's screen (the custom template). ✗ 22 Dec: my
+  task asked Geochron «who draws it, you or the template?», and it wrote a section and a question for the person.
+
 ## Who owns what
 
 - **The projects own the matters.** A matter is a file of a custom element's Projects (its `tg/_projects/…`): its card, steps,
@@ -19,7 +31,7 @@ the instruction (CLAUDE.md §3, «Geochron and the projects») and here.
   the order that keeps every window), parallel bundles (things that share time without sharing channels), series. It creates only
   objects of the day — trips, slack, groups, leave-by times — and gives each project back ONLY its own matters (another project's
   members show as a count; another element's data never crosses).
-- **The person decides.** Geochron's plan is a proposal from its own calculations. A manual change by the person is a hard rule: the
+- **The person decides, in the cabin.** Geochron's plan is a proposal from its own calculations. A manual change by the person is a hard rule: the
   project applies it as it is, Geochron replans the rest around it and says what it cost or saved.
 - **Never on the path of «now».** An urgent event goes from a hand to its project and the person, past Geochron; Geochron learns of it
   afterwards and rearranges the rest of the day. When Geochron is off or asleep, every project works as before.

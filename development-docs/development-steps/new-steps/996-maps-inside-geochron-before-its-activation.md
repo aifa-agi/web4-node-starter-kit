@@ -148,3 +148,25 @@ withdrawn mock 2.39 · after the deploy 1.78. **No plan was agreed: my task said
   screens: 0 «Какой район загрузить», 1 the day's map, 2 a trip, 3 an event, 4 what counts the road, 5 «Новое место», 6 a map in an artifact. They open without the engine too.
 - **So there are two plans:** the engine's (Geochron writes it since 14:20, the role sent at 14:27) and the cabin's screens — the custom template's, mine to write after the first.
   The map's component is a tool of the core's catalogue, not of Geochron (my earlier answer is withdrawn).
+
+## The role in every paper of his (Roma's 3677, 14:27) — the checklist and how each point is checked
+
+**Verbatim:** «Ты рассказал ему что он обязан переписать свою собственную инструкцию или у него нет на это права? Мне важно чтобы его основная инструкция содержало эту
+информацию чтобы он пробуждая себя сразу понимал свою роль в архитектуре чтобы эта роль была качественно описана не только на уровне инструкций но на уровне служебных
+файлов таких own-service-props файлов Марк дауна и даже на landing. Поэтому мы туда должны добавить не только информацию о уличных картах о том как они работают но и о
+том как ты сказал что это мотор и экран но не кабина. Это должно быть описана и в его служебных файлах Марк Down и llms и даже в его репозитории GitHub. Противном случае
+у нас так и будет время три всплывать информация о том что он должен делать что делать не должен. Я надеюсь он сам сможет эту всю информацию сделать а ты мне дает чеклист
+что он должен сделать и как ты его проверишь» — the checklist given in 3678.
+
+| # | What | Who | How I check it |
+|---|---|---|---|
+| 1 | `CLAUDE.md` §11: the engine, not the cabin (his own section; 1–10 are sealed) | Geochron, sent 14:33, no code | a fresh talk with no memory (`npm run session -- clear s1f03` after his work is kept), five questions: who are you · who draws the screens · who picks the area · what do you keep of a person · what do you answer to a wish for a setting. One wrong — not accepted |
+| 2 | OWN-SERVICE-PROPS: passport, A2A card, its README | Geochron, no code | `npm run card -- s1f03` read as a neighbour; no «shows», «by hand» |
+| 3 | `geochron-self`, the glossary, the quiz | Geochron, no code | his search of the old phrases — zero; mine over what he reports |
+| 4 | README and the repository's one line on GitHub | his draft → Roma's «да» → my push and `gh repo edit` | the public page, not signed in |
+| 5 | The landing: «Мотор и кабина», how the maps are built; no setting of his own | his draft → a picture to Roma → his «да» → code by an agreed plan | live, 390 and 1440, ru and en |
+| 6 | `llms.txt`, `llms-full.txt`, the Markdown copies | follow 5 | fetched from the internet, word for word with the landing |
+| 7 | Mine: `CLAUDE.md` §3, the skill `geochron`, the node's record of his role — DONE 14:36; the custom template's skill `proactivity` §3a and `CLAUDE.md` line 97 — with v0.3.324 | me | the same questions to a fresh «Личный Штаб» |
+
+Rule for 4–6: the maps are not installed — how they are built, never «works». What the old papers said: §11 «The thread is also where your person regroups by hand», the
+passport «shows the day … the person regroups by hand», GitHub «Own maps are a native element, «Routes»» and «Geochron has no doors to call».

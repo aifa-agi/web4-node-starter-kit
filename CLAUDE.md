@@ -166,8 +166,11 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   while `embeddings` is down; it does not read links and video yet.
 - **Geochron and the projects** (the owner, 2026-12-18): a person's matters live in the projects of custom elements, each knowing only
   its own; Geochron, a native of every node, sees the whole day — it places their activities in time and place (trips, slack, groups,
-  leave-by times) and gives each project back only its own. It proposes and never creates a matter, activates an event or calls a hand;
-  the person corrects by hand and the project applies it; an urgent event goes from a hand to its project and the person, past Geochron.
+  leave-by times) and gives each project back only its own. **It is the engine — doors and a landing; «Личный Штаб» is the cabin** (Roma,
+  2026-12-22, Telegram 3675: «движок + landing без какого-либо интерфейса настроек … эти экраны работают на стороне личного штаба»): every
+  screen, every setting, the person's places, where they are, which area of the map to load — the cabin's; Geochron keeps public data only and
+  never asks the person. It proposes and never creates a matter, activates an event or calls a hand; the person corrects in the cabin and the
+  project applies it; an urgent event goes from a hand to its project and the person, past Geochron.
   It sleeps until a person works with projects or planning and wakes on a call; its doors come with its build (skill `geochron`).
 - **Before you design how anything is kept or found** — storage, search, a mirror, a memory, in the core or for an element — which
   store of the node already does it (skill `use-deep-memory`, «Which store»; the owner, 2026-12-04: «…чуть-чуть не построил
