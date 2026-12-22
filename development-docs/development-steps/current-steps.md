@@ -29,8 +29,10 @@ went at 03:15 — NOTHING to Telegram until he answers; then ONE summary of the 
   slot per matter — a second named time replaces the first). Their template halves are on w-993-13 (below).
 - **The template part of all three lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13` = 237ce02** (cfae0a2 993-13 ·
   fec2e2f item 8 · 96280d7 item 7 · 1a8ce4d «block» → «insert»: the words guard refused «block» for my insert · **3cac290 + 237ce02 the defects
-  below**). node_modules symlinked. Prebuild GREEN on 3cac290 (prebuild-worktree-4.log, RC=0); on 237ce02 — `logs/993-13/types-worktree-5.log` + `prebuild-worktree-5.log` (read RC).
-  The workshop's main stays at f443e6c (Roma's card releases it).
+  below**). node_modules symlinked. Prebuild GREEN on 237ce02 (`logs/993-13/prebuild-worktree-5.log`, RC=0, 71 OK). `check:types`
+  in the worktree: 52 errors without the generated `next-env.d.ts` (copied in, gitignored) → 8, ALL in `widget-static-hello-agentic/
+  hello-typewriter.client.tsx` (CSS module typing), a widget the branch never touched; none in my files — judge again on the workshop main
+  after the merge, where `.next` exists. The workshop's main stays at f443e6c (Roma's card releases it).
 - **Defect found 22 Dec 04:10 (kub97, «Дом» at 390 px), fixed in 3cac290:** «Не напоминать» with no words kept the English «quiet: no
   reminders until a time is set again» as the matter's step and the Russian row showed it — now `quietWords(lang)`, the old line mapped
   on the row; next.test 8/8, the new test fails on the old code. Same class, 237ce02: `projects state` with no words wrote «state: <state>» — now `stateWords(LANG)`, old lines mapped; 9/9.
@@ -56,7 +58,7 @@ REFUSED by the auto-mode classifier (his `gh auth token` pushing a tag to Fracte
 
 **NEXT:** after his answer to the release card (and the rollout above) — the mocks to him ONE at a time, each with its one question:
 D (a proposal on top of Projects; «общего чата в Mini App не делаю — он и есть Telegram»), then E1+E2, then F, then G (G's live check is
-his own act, checklist l27d02ffc step 2). Code of 11-4…11-6 only after his «да» to each. Then the Mini App lazy loading (3467, OFFERED in
+his own act, checklist l27d02ffc step 2) — the four texts ready in `logs/993-11-mock2/messages.md`. Code of 11-4…11-6 only after his «да» to each. Then the Mini App lazy loading (3467, OFFERED in
 3468 — check his list covers it before starting), his displeasure test (his), Geochron activation + 994. Item 9 of 993-10 waits item 11.
 **Clues:** a foreground command ≥ ~90 s is refused — run_in_background, and the node BLOCKS `sleep`: end the turn, the notification wakes
 you; a `cd` in a compound command may move the session's cwd into the worktree — subshells `( cd … )` only; zsh never splits words
