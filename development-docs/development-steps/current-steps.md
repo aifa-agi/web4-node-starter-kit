@@ -10,49 +10,43 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 11:03 UTC/Canary: v0.3.322 LIVE and proven on Roma's own question; v0.3.323 in checks)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 11:20 UTC/Canary: round 2 of the cloud waits his «да»; v0.3.323 grows by it)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2». I run on Opus 5.6 since 10:52.
 **His order of the list, 3528 (verbatim):** «…следующее после неё задача будет оживление по три чата внутри проекта всех инструментов
 осуще ствующего в Telegram … После этого закроем те проблемы которые пришли выше после этого у нас с тобой по плану активация Геохрон
-+ емаил дублирование сообщений. Поехали». Night order 3571: all builds of the list allowed.
-**22 Dec, his words:** 3582 «у нас модель автоматически подключаются на максимально современную или … хард кодом … 5.5?» → aliases (Measured);
-card 9f8a576d «Да переключайся и переключи рома 2» → done; 3586 «Итак что у нас в плане ?» → 3587; **3589 maps inside Geochron BEFORE its
-activation** → 3590 yes, step **996** (its plan holds the words; no code before the section's mock; maps after the mocks unless he says).
++ емаил дублирование сообщений. Поехали». Night order 3571: all builds of the list allowed. **3589:** maps inside Geochron BEFORE its
+activation → 3590 yes, step **996** (plan with his words; the landing section's mock before code; after the mocks unless he says).
 
-**1. v0.3.322 — RELEASED 09:40 (his press), LIVE on kub97 10:55** (29bdd8c, builtAt 10:55:14, taken 510657d). **Proven on his own
-question 11:00** (voice about the tap): the router → the matter in 17 s, the bubble «✨ думает…», the answer in 20 s on claude-sonnet-5-6
-with the real keyboard «📄 В артефакты · ⬇️ Haiku · ⬆️ Opus» — screenshots `logs/993-11-1/live-110000-thinking.png`, `live-110018-keys.png`,
-sent 3591–3593. **Not yet live:** 993-15 (a purchase → the place question as its own message → its press edits it), 11-3 (the build card on
-a real build), 11-2's act words «читает…» (the core's part, d00bbe754 serves the core → they come with a core build).
-**11:03 he wrote FROM the Projects chat** (via miniapp, verbatim: «Обнови мне Artifact я хочу чтобы в нём был чеклист в котором я в
-магазине выберу несколько типов кранов мне же надо их согласовать с мастером? Хотелось бы где-то хранить фотографии и описание
-согласен?») → the secretary updated the artifact (47 s), its key «📄 В артефакты» opens it, and said honestly the ticks are only drawn —
-offered the builder (his «да» there = the real build card of 11-3).
-**Core defect found by his 11:03 run, fixed 715af64d8 (live at once — the hook runs from the core's files):** the Stop hook of
-matter-answer.cjs wanted the literal `npm run projects --`; the secretary writes `npm run -s projects -- reply` → its sent card was held as
-unsent (permission cecb6d, I denied with the way; no duplicate went out), and `npm run -s chat -- save` would have passed the refusal. One
-rule `lib/agent-kit/npm-command.cjs` (also chat-keep). Core prebuild RUNNING since 11:08 (`logs/993-11-1/core-prebuild.log`, read RC).
-**2. WAITS ROMA — card 13a3ce34 (`again`):** a photo to @roma_2_840a_bot about the tap (11-6's live check, checklist l27d02ffc step 2).
-The watcher `logs/993-11-1/watch-live.mjs` runs in the background (log `watch-photo2.log`, ends only on a photo; pictures `live-<time>-*.png`). His photo →
-is it in the matter's chat (`/ru/tg/api/chat?chat=mxrfznot60536553`, a file part) → a real screenshot to him → `ask-person -- done
-13a3ce34` → close 11-1 (summary, plan deleted; 993-15 stays open in it).
-**3. v0.3.323 — the workshop main `data/workshop/fractera-custom-item-starter` = 888369b:** 993-13 (projects overview, live matters
-first), 993-10 items 7–8 (a time ahead by code; the matter in the run's task), the words of quiet/state in his language (3cac290,
-237ce02), 995 (lazy screens, no shell kit in /tg), the Windows CI (3b4d812), **888369b: his words before the bubble** (the live defect of
-1). **Types OK (0 errors) and the dry run GREEN 11:03** (`logs/995-lazy/types-v323.log`, `release-v323-dry3.log`). The card is QUEUED —
-**3707a43c**, shown by itself when 13a3ce34 closes; its script `logs/995-release-v323.sh` is fixed by sha256 — never edit it now. My own run of a release is REFUSED (his gh key) — never around it. Then on kub97: `template offer custom
-kub97` → its builder → `template taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` → live: `node logs/995-lazy/
-measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB; /tg no shell-kit, /ru keeps it), his words before the bubble (watch-live.mjs on
-his next question), `node logs/993-13/overview-live.cjs kub97` (8 = 2 · 1 · 4 · 1), a real secretary run with no `projects brief`/`chat
-load` in its journal (item 8), his phrase with a time ahead → «set by code» (item 7, his test). **4. The mocks 11-4…11-6, one message each** (texts `logs/993-11-mock2/messages.md`, pictures beside it; plans `993-11-4/5/6.md`): the
-code only after his «да» to each. **5.** 996 maps in Geochron (the section's mock → code), its activation, 994 mail fallback (his word).
-**Waiting, not mine to push:** a core build (11-2's act words; ask him — the uncommitted `architect/geochron` section 986 is NOT mine and
-would ride in); the native template 45f942a (Windows CI) rides its next release; its foreign `use-route-parameters/SKILL.md` left.
+**1. NOW — ROUND 2 OF 993-11-2, his words 3595, 3596, 3598 verbatim in `new-steps/993/993-11-2.md` («Round 2»).** He was angry: «Личный
+Штаб думает» made him fear for the architecture, and the one-line cloud was not the full mirror he had asked for. Answered 3597; the
+mock on his own 11:03 steps sent 3599–3601 with «Так делаем?» — **THE CODE WAITS HIS «ДА»** (an answer in Telegram; no card). Then: A the
+header «Вы находитесь в проекте: …» and always three parts, B the cloud as Telegram's `<pre>` with every step, C one block of buttons in
+the chat — table, files, proofs there. First read how the running core loads `lib/agent-kit/matter-run.cjs` (a restart or a build for B).
+**2. v0.3.323 — the workshop main `data/workshop/fractera-custom-item-starter` = 888369b** (993-13, 993-10 items 7–8, quiet/state words,
+995 lazy screens, the Windows CI, his words before the cloud): types OK, dry GREEN 11:03. **Round 2 rides it** → dry again → fix
+`logs/995-release-v323.sh` (its guard commit and message) → the card `ask-person "…" --run "bash logs/995-release-v323.sh" --check
+tag:custom:v0.3.323`. My own run of a release is REFUSED (his gh key) — never around it. Then kub97: `template offer custom kub97` → its
+builder (`tail -1 logs/builds-kub97.jsonl`) → `template taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` → live:
+`node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB; /tg no shell-kit, /ru keeps it), `watch-live.mjs` on his
+next question (the cloud, one block, his words first), `node logs/993-13/overview-live.cjs kub97` (8 = 2 · 1 · 4 · 1), a secretary run with
+no `projects brief`/`chat load` in its journal (item 8), his phrase with a time ahead → «set by code» (item 7, his test).
+**3. v0.3.322 — LIVE on kub97 since 10:55** (29bdd8c), proven on his own words at 11:00 (the answer in 20 s on claude-sonnet-5-6 with the
+real keyboard; `logs/993-11-1/live-*.png`); at 11:03 he wrote FROM the Projects chat (the artifact's checklist of taps). Not yet live: 993-15
+(a purchase → the place question as its own message), 11-3 (the build's card). **Card 13a3ce34 (`again`)** waits a PHOTO about the tap — to
+the bot or in that chat (11-6's check); `watch-live.mjs` watches it (log `watch-photo2.log`). Photo in → a real screenshot to him → done →
+close 11-1 (summary, plan deleted).
+**4. The core today:** **715af64d8** — a matter's answer sent as `npm run -s projects -- reply` was held as unsent, and at 11:05 the code sent
+him a junk «Ответ отправлен в чат дела.» (I had told him no second message went out — corrected 3599); the hook runs from the core's files,
+live. **e16acf0af** — build-lane.test was stale since a200425a0, the prebuild red; the whole prebuild reruns: `logs/993-11-1/core-prebuild2.log`
+(read RC). **A core build** (B's lines, 11-2's act words) must not carry step 986: `architect/geochron/`, the registry entry, menu icon, i18n and
+`_list.generated.ts` are Roma's «Геохрон приезжает с каждым сервером», prepared uncommitted 21 Dec 10:14 — maps come first (3589): park
+them on a branch or ask him, never build with them unseen.
+**5. Then** the mocks 11-4…11-6, one message each (`logs/993-11-mock2/messages.md`; code after his «да» to each); 996 maps → Geochron's
+activation; 994 mail fallback (his word). The native template 45f942a (Windows CI) rides its next release.
 **Clues:** ≥ ~90 s → run_in_background, the node BLOCKS `sleep` — end the turn, the notification wakes you; `cd` into a workshop only in a
-subshell `( cd … )`; `date` before any time; macOS has no `timeout`; the 993-9 harness (`logs/993-9-place-probe`, `logs/993-10-8`) runs
-the REAL lean secretary on Haiku; leftovers: DB spaces `probe-9124`, `zzzz-none`.
+subshell `( cd … )`; independent slow checks in one call, in parallel; `date` before any time; the element's agents write `npm run -s`.
 **My own reset:** this letter + `npm run done -- --note`, then `npm run session -- clear --continue`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
@@ -88,6 +82,8 @@ no deploy) unless his words name the act («запусти», «собери», 
 **21 Dec night (3534–3546):** a design talk of six rounds ended in «Да создавай это» because every answer carried a checked fact (the
 router 2/2 on his example, the face on Sonnet, the quiz header opus/max, his own 3488, force 5) and his idea said back in his words; my
 one correction (a native has no product quiz) made his version stronger. Two of my lines he answered faster than I sent — read 3538/3539.
+**22 Dec 11:08 («Фатальная ошибка», «это что за урод»):** he asked for the FULL mirror of Telegram’s cloud and got one line with a wrong name
+— a stand-in again (2363, 19 Dec). When he shows a thing of Telegram, copy it whole, line by line, from its own screenshot, before code.
 **Facts:** `claude auth status` → `email` (the agent's own Claude account; on a server each element its own); recall by meaning MIN_SCORE
 0.4 (expected 0.451–0.692, unrelated ≤0.348), 0.12–0.19 s per message; working-process laws file = `.claude/modes/work.md` (32 lines);
 the store's `forget` door erases a node's messages/bookmarks — never reuse that name.
