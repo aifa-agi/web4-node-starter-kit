@@ -23,7 +23,7 @@
 //   supervise <id> main|architect|off [--max N] — кто ведёт элемент
 //   close <id>               — выключить агента элемента (548-20: включает поручение под надзором, выключает главный агент)
 //   trust <id> [<id> …]      — человек согласился: агент элемента работает в своей папке (604, вопрос доверия Claude Code)
-//   permit [<жетон> allow|deny "<почему>"] — вопрос разрешения агента элемента решаешь ты (704); без слов — кто ждёт
+//   permit [<жетон> allow|deny "<почему>"] — вопрос разрешения агента элемента решаешь ты (704); без слов — кто ждёт; show <жетон> — вызов целиком
 //   person                   — как связаться с архитектором из этой сессии (Telegram главного агента или терминал ядра)
 //   done [--close] [--note "<строка>"] — сказать узлу «закончил» (или закрыть свою сессию) без чтения ключей узла; `--note` — где
 //                              остановился, с неё начнётся твоя следующая сессия (595-7)
@@ -659,7 +659,23 @@ if (cmd === 'permit') {
     console.log('Decisions so far: data/node/permissions.jsonl. The full token is in the ⟦node · permission⟧ line that woke you.')
     process.exit(0)
   }
-  if (behavior !== 'allow' && behavior !== 'deny') fail('permit <token> allow|deny "<why — for deny: what to do instead, inside its folder>"')
+  // `permit show <token>` — the whole waiting call: the wake line cuts it after 1500 characters, and a call is judged whole, never by its start
+  if (token === 'show') {
+    if (!behavior) fail('permit show <token> — the full token stands in the ⟦node · permission⟧ line')
+    const r = await core(`/api/agents/permission?token=${encodeURIComponent(behavior)}&full=1`).catch((e) => fail(`the core did not answer: ${e.message}`))
+    const b = r.body ?? {}
+    if (!b.ok) { console.log(`===PERMIT_FAIL=== ${b.reason === 'unknown-token' ? 'no such question (decided, run out, or the token is cut)' : b.reason ?? r.status}`); process.exit(1) }
+    if (!b.tool) { console.log('===PERMIT_FAIL=== the core running now was built before this command — it comes with the next core build'); process.exit(1) }
+    const i = b.input ?? {}
+    const parts = [i.command, i.content, i.new_string, i.new_source, ...(Array.isArray(i.edits) ? i.edits.map((e) => e?.new_string) : [])].filter((x) => x != null)
+    const text = parts.length ? parts.join('\n--- the next piece\n') : JSON.stringify(i, null, 1)
+    const up = text.split('\n').map((l, n) => [n + 1, l]).filter(([, l]) => /(^|[^.\w])\.\.([\\/]|[^.\w]|$)/.test(l))
+    console.log(`${b.service} · ${b.tool}${i.file_path ? ` · ${i.file_path}` : ''} · until ${String(b.until).slice(11, 16)} UTC · its folder ${b.cwd}\nthe guard: ${b.reason || '—'}`)
+    console.log(up.length ? `lines with «..» (${up.length}):\n${up.slice(0, 40).map(([n, l]) => `  ${n}: ${l.trim().slice(0, 220)}`).join('\n')}` : 'no line holds «..»')
+    console.log(`--- the whole call, ${text.length} characters\n${text}`)
+    process.exit(0)
+  }
+  if (behavior !== 'allow' && behavior !== 'deny') fail('permit <token> allow|deny "<why — for deny: what to do instead, inside its folder>" · permit show <token>')
   const message = words.join(' ').trim()
   if (behavior === 'deny' && !message) fail('a deny needs the way: what the element does instead, inside its own folder')
   const r = await core('/api/agents/permission', { method: 'POST', body: JSON.stringify({ action: 'answer', token, behavior, message }) }).catch((e) => fail(`the core did not answer: ${e.message}`))
