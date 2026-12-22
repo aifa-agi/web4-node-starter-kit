@@ -1,5 +1,5 @@
-// GUARD: the product's growth by versions has ONE source (core step 871) — `lib/web4-items/quiz-plan.mjs` and its test. Both element
-// templates carry byte copies (`scripts/quiz-plan.mjs`, `scripts/quiz-plan.test.mjs`): the core's page and an element's agent must count the
+// GUARD: the product's growth by versions has ONE source (core step 871) — `lib/web4-items/quiz-plan.mjs` and its test. The custom
+// template carries byte copies (`scripts/quiz-plan.mjs`, `scripts/quiz-plan.test.mjs`): the core's page and an element's agent must count the
 // same trees. The copies are the creator's work, so they are compared only on the creator's node (the owner's GitHub key, 720).
 // ✗ 2026-11-30 09:12 UTC, fractera.ai: a server's own workshop of the native template stood at v0.1.82 (made for its own work), and this
 // guard stopped the server's update to Fractera 1.3.0 — a stale copy in someone's `data/` is never a reason to refuse an update.
@@ -17,7 +17,8 @@ if (!creator) {
 const FILES = ['quiz-plan.mjs', 'quiz-plan.test.mjs']
 const wrong = []
 let compared = 0
-for (const kind of ['custom', 'native']) {
+// 3683 (Roma, 2026-12-22): only the custom template — a native has no product quiz (CLAUDE.md §3, his 682).
+for (const kind of ['custom']) {
   const shop = join(root, 'data', 'workshop', `fractera-${kind}-item-starter`, 'scripts')
   if (!existsSync(shop)) continue
   for (const name of FILES) {
