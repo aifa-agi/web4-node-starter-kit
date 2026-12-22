@@ -41,8 +41,12 @@ the secretary's world (2eacc153a: ~36 → ~72 on the ten questions; face 89). Pl
    pinned fb9e4dfe5, core on workbench; card e212946d done. The workshop's main fast-forwarded to d711354 (w993-16); the first dry
    FAILED: tg-menu.test and projects-catalog T1 asserted four sections / 46 directions — my 21 Dec «all tests green» never ran them
    (defect: a template change is green only by `release --dry`). Fixed 2f2ecbf (+ texts ru/en, README, skill), the tree snapshot
-   509ef3f; dry #3 ✅ `===TEMPLATE_DRY_OK===` (00:4x). **ASKED him 3561 «Выпускаю v0.3.321?»** — his yes → `bash
-   logs/993-16-release-v321.sh` (sha 494d8c4f…, background, log next to it). The full remaining order —
+   509ef3f; dry #3 ✅. **Roma 3562 (00:32) «Да выпускай и сразу переходи к задачам из следующего списка»** → ✅ **v0.3.321 on GitHub**
+   (tag 13de46b → 509ef3f), pinned a2b2f7044, core on workbench; `template -- offer custom kub97` (v0.3.319 → v0.3.321, 36 paths) queued
+   into kub97's live session — WAIT its reply-core → `template -- taken custom kub97 v0.3.321` → `node scripts/deploy-elements.mjs kub97`
+   (background) → serve:status → the router go-live (copy the draft: router.md, router.schema.json, router.receipt.json, ONLY the
+   router.md entry of locks.json; draft cases.json → data/node/router-bench/cases.json; `npm run check:packs`) → commit → his live test.
+   «Следующий список» = his 3528 order: phase 2 (993-11) NOW, then the problems above, then Geochron + 994. The full remaining order —
    `993-16.md`, «State at 00:00». 🛑 The workshop's main gets w993-16 only AFTER v0.3.320 is tagged; the core router goes live only AFTER
    kub97 has the section (the face would propose into a group it lacks).
 2. **Phase 2 = `993-11.md`**: every Telegram feed tool mirrored in the matter chat of Projects (he offered his screenshots — ask for
