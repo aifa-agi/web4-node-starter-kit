@@ -24,6 +24,15 @@ await t('the page: noindex, data-block on its containers, both languages, no nod
   assert.ok(ru.includes('textContent') && !/innerHTML\s*=/.test(ru), 'the node\'s words are put as text, never as markup')
 })
 
+await t('1000: a card\'s link to a bot opens in Telegram itself; every other address — the browser (negative: a look-alike host)', () => {
+  const src = req(join(ROOT, 'lib', 'node', 'tg-app', 'page-window.cjs')).SOURCE
+  const at = src.indexOf('function openLink(u)')
+  const sent = []
+  const open = new Function('post', 'location', 'window', `${src.slice(at, src.indexOf('\n', at))}; return openLink`)((type, data) => sent.push([type, data]), { origin: 'https://node.example' }, { TelegramWebviewProxy: {} })
+  for (const u of ['https://t.me/Fractera_build_x_bot?start=a', '/ru/build', 'https://t.me.evil.example/x', 'https://example.com/', '']) open(u)
+  assert.deepEqual(sent, [['web_app_open_tg_link', { path_full: '/Fractera_build_x_bot?start=a' }], ['web_app_open_link', { url: 'https://node.example/ru/build' }], ['web_app_open_link', { url: 'https://t.me.evil.example/x' }], ['web_app_open_link', { url: 'https://example.com/' }]])
+})
+
 await t('818: a node update shows on the Pult with its stage, and the main agent offers no «Разбудить» meanwhile (negative: no update — nothing)', () => {
   const ru = page.html('ru')
   const at = ru.indexOf('function updating(u)'), end = ru.indexOf('function builds(', at)
