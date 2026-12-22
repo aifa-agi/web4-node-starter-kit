@@ -135,6 +135,23 @@ try {
   const bare = await hook.candidatesOf(base, 'el1', dir, 'ящик', { match: async () => ({ verdict: { named: [{ id: 'm1', title: 'Ремонт ящика', place: 'Дом' }] } }) })
   ok(JSON.stringify(bare) === '[{"id":"m1","title":"Ремонт ящика","place":"Дом"}]', 'negative: no state read — no state invented')
 
+  // 993-10 item 7: a time the part names that is still ahead → the matter's next time is set by code, on this machine's clock
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+  const clock = { wall: '2026-12-22 06:30', tz: zone }
+  ok(JSON.stringify(hook.timeOf('2026-12-26 11:00', clock)) === '{"at":"2026-12-26 11:00","wall":"2026-12-26 11:00"}', 'a moment ahead on the same clock — at and wall alike')
+  ok(JSON.stringify(hook.timeOf('2026-12-26', clock)) === '{"at":"2026-12-26","wall":"2026-12-26"}', 'a day ahead with no hour stays a day — the element fills its first-check hour')
+  const tokyo = hook.timeOf('2026-12-26 11:00', { wall: '2026-12-22 06:30', tz: 'Asia/Tokyo' })
+  ok(tokyo && tokyo.wall === '2026-12-26 11:00' && tokyo.at === require('../lib/node/person-zone.cjs').convert('2026-12-26 11:00', 'Asia/Tokyo'), 'their 11:00 in Tokyo is the calendar\'s minute on this machine\'s clock')
+  ok(hook.timeOf('2026-12-21 18:00', clock) === null && hook.timeOf('2026-12-22 06:30', clock) === null, 'negative: a moment behind or this very minute — no time set')
+  ok(hook.timeOf('2026-12-22', clock) === null, 'negative: today with no hour is no time to set')
+  ok(hook.timeOf('в субботу', clock) === null && hook.timeOf('2026-12-26 11:00', null) === null && hook.timeOf('', clock) === null, 'negative: a broken shape or no clock — code never invents a time')
+  const timed = hook.planOf({ parts: [{ desk: 'matter', matter: 'm1', text: 'Мастер придёт в субботу в 11', kind: 'talk', when: '2026-12-26 11:00' }] }, cands, clock)
+  ok(JSON.stringify(timed.hands[0].attrs) === '{"at":"2026-12-26 11:00","wall":"2026-12-26 11:00"}', 'a matter part with a time ahead carries it alone, no place needed')
+  const both = hook.planOf({ parts: [{ desk: 'matter', matter: 'm1', text: 'Купил петли, поставлю завтра', kind: 'talk', place: 'Леруа', when: '2026-12-23' }] }, cands, clock)
+  ok(JSON.stringify(both.hands[0].attrs) === '{"place":"Леруа","timed":true,"at":"2026-12-23","wall":"2026-12-23"}', 'a place and a day ahead ride together')
+  ok(hook.planOf({ parts: [{ desk: 'matter', matter: 'm1', text: 'Купил вчера', kind: 'talk', when: '2026-12-21 18:00' }] }, cands, clock).hands[0].attrs === null, 'negative: a past time alone is no attribute at all')
+  ok(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(hook.clockOf(base, 'el1').wall), 'no zone kept — the machine\'s own wall')
+
   const h = modes.routeHooks('el1')
   ok(h === null, 'modes reads the switch of the core it runs in, not a scratch node (negative control for the next line)')
 } finally {
