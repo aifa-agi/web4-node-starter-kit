@@ -204,6 +204,9 @@ function run(cmd, args, label) {
 const npm = IS_WIN ? 'npm.cmd' : 'npm'
 const node = (script, ...args) => [process.execPath, [join(ROOT, 'scripts', script), ...args]]
 const readJson = (f) => { try { return JSON.parse(readFileSync(f, 'utf8').replace(/^﻿/, '')) } catch { return null } }
+/** The registry as a commit holds it — the fork's, or the fork's at this node's last update. 1.3.46: never read from the folder after the
+ * merge — that file may be this node's own list of its last commit, with what its person deleted since (lib/deploy/update-registry.cjs). */
+const registryAt = (rev) => { try { return rev ? JSON.parse(git(['show', `${rev}:${REGISTRY_REL}`]).out.replace(/^﻿/, '')) : null } catch { return null } }
 
 /** `git status --porcelain=v1 -z`: [{ code: 'XY', path }]; у переименования — новый путь. */
 function statusEntries() {
@@ -493,8 +496,7 @@ say('пробное слияние прошло — обновляю')
 const depsOf = (rev) => { const j = JSON.parse(git(['show', `${rev}:package.json`]).out || '{}'); return JSON.stringify([j.dependencies, j.devDependencies, j.optionalDependencies]) }
 stage('room', 'место на диске для копий обновления')
 {
-  let theirs = null
-  try { theirs = JSON.parse(git(['show', `${FORK}:${REGISTRY_REL}`]).out) } catch { /* no registry in the fork — nothing moves */ }
+  const theirs = registryAt(FORK) // no registry in the fork — nothing moves
   const pins = new Map((theirs?.services ?? []).map((s) => [s.id, s.version]))
   const moving = (readJson(REGISTRY)?.services ?? []).filter((s) => !s.born && pins.has(s.id) && pins.get(s.id) !== s.version)
   const space = ret.room(ROOT, { moving, depsChange: depsOf('HEAD') !== depsOf(FORK) })
@@ -674,16 +676,19 @@ try {
 
   // ── 5. реестр: закрепления — форка, состояние — узла ──────────────────────────────────────────────────────────────────────
   stage('registry', 'реестр: закрепления форка, состояние узла')
-  const theirsRegistry = readJson(REGISTRY)
-  if (!theirsRegistry) await rollback('чтение реестра после слияния')
+  const theirsRegistry = registryAt(FORK)
+  if (!theirsRegistry) await rollback('чтение реестра форка')
   const retired = retiredNatives(theirsRegistry, oursRegistry)
   // 868: the fork's pins over this node's state; the switch of an element the node knows is the node's alone (lib/deploy/update-registry.cjs)
-  const registry = require('../lib/deploy/update-registry.cjs').mergeRegistry(theirsRegistry, oursRegistry, retired)
+  // 1.3.46: the fork's registry at this node's last update tells Fractera's news from what the person deleted here
+  const registry = require('../lib/deploy/update-registry.cjs').mergeRegistry(theirsRegistry, oursRegistry, retired, registryAt(git(['merge-base', oldHead, FORK]).out))
   writeFileSync(REGISTRY, JSON.stringify(registry, null, 2) + '\n')
   // 873-2: retired natives leave the node only after the check — until then a return finds them where they were
   if (retired.length) say(`нативные элементы, которых больше нет у Fractera: ${retired.join(', ')} — сняты с реестра узла, их процессы и папки уйдут после проверки`)
   const known = new Set((oursRegistry?.services ?? []).map((s) => s.id))
   newIds = registry.services.map((s) => s.id).filter((id) => !known.has(id))
+  const stay = (theirsRegistry.services ?? []).map((s) => s.id).filter((id) => !registry.services.some((s) => s.id === id))
+  if (stay.length) say(`удалены на этом узле — обновление их не возвращает: ${stay.join(', ')}`)
 
   // ── 5½. переходы новой версии — один журнал (743-3, `lib/migrations/`) ───────────────────────────────────────────────────────
   // Файл исполнителя — уже новой версии (дерево узла после слияния); упавшая миграция записана и будет повторена, обновление идёт дальше.

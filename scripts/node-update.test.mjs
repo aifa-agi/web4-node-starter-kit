@@ -17,6 +17,9 @@
 //   (h) a second press after (f) runs again to the same break, never «nothing to update» · (i) a good update ends new, checked, every copy
 //   dropped · (j) negative control: the released updater before 873-2 (d93112fe, when this checkout has it) leaves the node NEW at (f) ·
 //   (k) `check:migrations` refuses a migration without «keeps»; (l) the room: a margin above the free disk → refused, nothing touched.
+// 1.3.46 (✗ fractera.ai, 2026-12-22: an update brought a deleted element back on the port of its successor) — (z) a node whose own commit
+//   holds its list of elements, two of them deleted since: neither comes back, while a new native of Fractera comes and a retired one
+//   leaves; its negative control — the released updater before 1.3.46 (de407ee10, when this checkout has it) brings both back.
 // 873-3 (the same words of Roma) — an update CUT in the middle, its processes killed at a hang point of the stand-ins (the core build, an
 // element's build, the skills): (o) a power cut (the reader and every app dead too) → the stub's resurrect → the core's start takes it over
 // → the node exactly as before · (p) only the update's processes killed → the build reader opens the lid → the core starts → as before ·
@@ -96,7 +99,7 @@ const killAll = (file) => { for (const a of Object.values(stub(file))) if (alive
 const stubs = []
 
 try {
-  const [CORE, ALPHA, SOLO, BETA] = await freePorts(4, 25400)
+  const [CORE, ALPHA, SOLO, BETA, GAMMA, SITE] = await freePorts(6, 25400)
   const work = join(base, 'forkwork'); mkdirSync(work)
   const tar = spawnSync('git', ['-c', 'core.autocrlf=false', 'archive', '--format=tar', 'HEAD'], { cwd: REPO, maxBuffer: 512 * 1024 * 1024 })
   assert.equal(tar.status, 0, String(tar.stderr))
@@ -134,6 +137,15 @@ try {
   }
   const BETA_GIT = join(base, 'beta.git')
   git(base, 'clone', '-q', '--bare', betaWork, BETA_GIT)
+
+  // 1.3.46: a native the fork adds later, and a site the fork names itself (`kind: user`, as the root site) — for case (z) alone
+  const [GAMMA_GIT, SITE_GIT] = [['gamma', GAMMA], ['site', SITE]].map(([id, port]) => {
+    const w = join(base, `${id}-work`); mkdirSync(w)
+    git(w, 'init', '-q', '-b', 'main'); elementFiles(w, id, port, 'v1.0.0', 'good')
+    git(w, 'add', '-A'); git(w, ...T('commit', '-q', '-m', 'v1.0.0')); git(w, 'tag', 'v1.0.0')
+    git(base, 'clone', '-q', '--bare', w, join(base, `${id}.git`))
+    return join(base, `${id}.git`)
+  })
 
   // the fork's registry: one pinned native element (the base of every node)
   const REG = 'WEB4-ITEMS-REGISTRY/web4-items.json'
@@ -213,7 +225,7 @@ try {
 
   // ── 873-2: a node that runs — installed elements, a built core, processes up ───────────────────────────────────────────────────
   const vectorsSha = JSON.parse(readFileSync(join(REPO, 'lib', 'agent-kit', 'skills', 'catalog', 'release.json'), 'utf8')).vectorsSha
-  async function prepare(name, own) {
+  async function prepare(name, own, { deleted = [] } = {}) {
     const dir = node(name, own)
     const e = { ...env, PM2_STUB_STATE: join(base, `pm2-${name}.json`), FAKE_NPM_PREBUILD: 'pass' }
     stubs.push(e.PM2_STUB_STATE)
@@ -224,6 +236,7 @@ try {
     const solo = join(dir, 'WEB4-ITEMS', 'user', 'solo'); mkdirSync(solo, { recursive: true })
     git(solo, 'init', '-q', '-b', 'main'); elementFiles(solo, 'solo', SOLO, 'v0.3.0', 'good'); git(solo, 'add', '-A'); git(solo, ...T('commit', '-q', '-m', 'born'))
     const reg = JSON.parse(readFileSync(join(dir, REG), 'utf8'))
+    reg.services = reg.services.filter((x) => !deleted.includes(x.id)) // 1.3.46: the panel takes an element out of this file, never out of a commit
     reg.services.push({ id: 'solo', repo: null, version: 'v0.3.0', born: { from: 'custom', version: 'v0.3.0' }, kind: 'user', app: 'project', port: SOLO })
     writeFileSync(join(dir, REG), JSON.stringify(reg, null, 2) + '\n')
     const inst = spawnSync(process.execPath, [join(dir, 'scripts', 'services-install.mjs')], { cwd: dir, env: e, encoding: 'utf8', windowsHide: true, maxBuffer: 64 * 1024 * 1024 })
@@ -357,6 +370,55 @@ try {
     asBefore(n, was, r, 'core')
     assert.equal(readFileSync(join(n.dir, 'scripts', 'serve.mjs'), 'utf8').includes('the node own words'), true, 'the edit is back')
     assert.equal(readdirSync(join(n.dir, 'data', 'node', 'own-edits')).length, 1, 'and the patch stays')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+
+  // ── 1.3.46: what a person deleted never comes back with an update ─────────────────────────────────────────────────────────────
+  // The road of fractera.ai: the node committed its own registry once; since then its person deleted the element `gone` and the site the
+  // fork names, and `solo` was born on the port of `gone`. The fork's next release does not touch the registry — so the file in the folder
+  // after the merge is the node's own old list.
+  const commitOn = (from, msg, change) => {
+    git(work, 'reset', '-q', '--hard', from); change(work)
+    git(work, ...T('commit', '-q', '-am', msg)); git(work, 'push', '-q', '-f', bare, 'HEAD:main')
+    return git(work, 'rev-parse', 'HEAD')
+  }
+  const inRegistry = (dir, change) => { const r = JSON.parse(readFileSync(join(dir, REG), 'utf8')); r.services = change(r.services); writeFileSync(join(dir, REG), JSON.stringify(r, null, 2) + '\n') }
+  const listed = (dir) => JSON.parse(readFileSync(join(dir, REG), 'utf8')).services.map((x) => x.id)
+  const withSite = () => commitOn(BASE, 'the fork names a site', (w) => inRegistry(w, (l) => [...l, { id: 'site', repo: SITE_GIT, version: 'v1.0.0', port: SITE, kind: 'user' }]))
+  const deletedNode = (name, at) => prepare(name, (d) => {
+    git(d, 'fetch', '-q', 'origin'); git(d, 'reset', '-q', '--hard', at)
+    inRegistry(d, (l) => [...l, { id: 'gone', repo: null, version: 'v0.3.0', born: { from: 'custom', version: 'v0.3.0' }, kind: 'user', app: 'project', port: SOLO }])
+  }, { deleted: ['gone', 'site'] })
+  await t('(z) two elements deleted since the node\'s own commit → neither comes back; then a new native comes, a retired one leaves', async () => {
+    const at = withSite()
+    const n = await deletedNode('z', at)
+    assert.deepEqual(listed(n.dir), ['alpha', 'beta', 'solo'])
+    assert.match(git(n.dir, 'show', `HEAD:${REG}`), /"gone"/, 'the node\'s own commit still lists the deleted one, on the port of `solo`')
+    const next = commitOn(at, 'a release that does not touch the registry', (w) => edit(w, 'scripts/serve.mjs', 'Собираю сайт заново', 'Собираю сайт заново (the target words)'))
+    const r = update(n)
+    assert.equal(state(n.dir).state, 'done', `${state(n.dir).reason}${tail(r)}`)
+    assert.deepEqual(listed(n.dir), ['alpha', 'beta', 'solo'], tail(r))
+    assert.match(r.stdout, /удалены на этом узле — обновление их не возвращает: site/, tail(r))
+    for (const id of ['gone', 'site']) assert.equal(existsSync(join(n.dir, 'WEB4-ITEMS', 'user', id)), false, `no folder of ${id}`)
+    // negative: Fractera's own news and farewells still arrive on this very node
+    commitOn(next, 'a new native, a retired one', (w) => inRegistry(w, (l) => [...l.filter((x) => x.id !== 'beta'), { id: 'gamma', repo: GAMMA_GIT, version: 'v1.0.0', port: GAMMA, kind: 'core' }]))
+    const r2 = update(n)
+    assert.equal(state(n.dir).state, 'done', `${state(n.dir).reason}${tail(r2)}`)
+    assert.deepEqual(listed(n.dir).sort(), ['alpha', 'gamma', 'solo'], tail(r2))
+    const procs = snapshot(n).procs
+    assert.equal(procs['fractera-svc-gamma']?.up, true, 'the new native runs'); assert.equal(procs['fractera-svc-beta'], undefined, 'the retired one is gone')
+    killAll(n.env.PM2_STUB_STATE)
+  })
+  await t('(z) negative control: the released updater before 1.3.46 (de407ee10) brings the deleted ones back', async () => {
+    const old = ['scripts/node-update.mjs', 'lib/deploy/update-registry.cjs'].map((f) => [f, spawnSync('git', ['show', `de407ee10:${f}`], { cwd: REPO, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })])
+    if (old.some(([, x]) => x.status !== 0)) { console.log('    (skipped: de407ee10 is not in this checkout — a shallow CI clone; run it where the history is)'); return }
+    const at = withSite()
+    const n = await deletedNode('z-old', at); const was = snapshot(n)
+    commitOn(at, 'the same release with the updater of de407ee10', (w) => { for (const [f, x] of old) writeFileSync(join(w, f), x.stdout) })
+    const r = update(n)
+    assert.match(r.stdout, /── site — v1\.0\.0/, `the deleted site is installed again${tail(r)}`)
+    assert.match(r.stdout, /── gone — рождённый[^]*?папки рождённого элемента нет/, `the deleted element stops the installer${tail(r)}`)
+    asBefore(n, was, r, 'elements')
     killAll(n.env.PM2_STUB_STATE)
   })
 

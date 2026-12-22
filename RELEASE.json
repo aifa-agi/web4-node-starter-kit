@@ -1,6 +1,6 @@
 {
-  "version": "1.3.46",
-  "date": "2026-12-17",
+  "version": "1.3.47",
+  "date": "2026-12-22",
   "notes": {
     "en": [
       "An element you switch off on your own server keeps showing its public pages; sign-in and forms honestly say it is switched off. The pages stay open during a core build too.",
