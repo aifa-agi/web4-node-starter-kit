@@ -36,15 +36,14 @@ in the morning ONE summary with the proofs (and the one thing he must do — bel
 - My defect of 21 Dec: «all tests green» on the template without `release --dry` — two guards were red (fixed 2f2ecbf). Rule: a template
   change is green only when `npm run template -- release custom <v> --dry` says `===TEMPLATE_DRY_OK===`.
 
-**NOW — 993-11 phase 2, substep 1: `new-steps/993/993-11-1.md` (the full design is THERE — read it first).** Buttons under the answer
-in the matter chat (keepReply keeps the feed's web_app buttons as a `data-buttons` part; the core's chat tool 1.4.0 draws Telegram's inline
-keyboard under the bubble) + 993-15 (the place question as its OWN message, edited to «✅ Добавил …» / «Хорошо, … не запоминаю» when
-answered, in Telegram and in the store). Where: the core `_tools/chat` (load skills interface-design, use-primitives, use-shadcn, use-chat,
-use-tools BEFORE the first .tsx — the hook refuses otherwise) and the template workshop `data/workshop/fractera-custom-item-starter`
-(main = 509ef3f = v0.3.321, clean; the old worktree `data/workshop/custom-993-16` can be removed: `git -C data/workshop/fractera-custom-item-starter
-worktree remove ../custom-993-16`). Then: dry → release v0.3.322 (script like `logs/993-16-release-v321.sh`) → offer kub97 → its builder
-merges (it may report nothing — read `tail -1 logs/builds-kub97.jsonl`) → taken → deploy → eyes at 390 px on a real matter. The mock:
-`logs/993-11-mock/mock-993-11.mjs` (Playwright on kub97's live chat, its rows cloned; the keyboard rgba(36,72,28,.62) + white ≈ 4.8:1).
+**NOW — 993-11-1 (design: `new-steps/993/993-11-1.md`), 22 Dec ~03:40 UTC:** the core part is DONE and pushed — chat tool 1.4.0
+(`_tools/chat/client/chat-keyboard.client.tsx`, `ChatMessage.buttons`), commit **bf67f883a** on `workbench` (render proof
+`logs/993-11-1/keyboard-check.mjs`). The template part is WRITTEN, UNCOMMITTED in the workshop (main 509ef3f): the tool 1.4.0 taken
+(`logs/993-11-1/take-into-workshop.mjs` = the core's own planTake/doTake), `DATA_SCHEMAS.buttons` + `replaceParts` + `messagesOfAsk`
+(store), `rowsOf`/`keptRows`/`closeAsk` + keepReply `rows`/`ask` (telegram.mjs), `cardRowsOf` (feed-card), shapeAnswer → `ask` as a
+second message, the place door closes it (`askDoneText`), matter-chat maps `data-buttons`, CSS `--chat-kb-*`; tests
+`lib/projects/answer-keys.test.mjs` 6/6 (in prebuild) + neighbours green, tsc green. NEXT: `npm run template -- release custom 0.3.322
+--dry` (background) → commit → release → kub97 (offer → builder merges → taken → deploy) → eyes at 390 px + the live place press.
 **After 11-1:** 11-2 the thinking line, 11-3 the build card, 11-4 the general chat (proposal «— уточнить», the morning review ✅), 11-5
 the core's cards (act, broken subscription), 11-6 media vs Telegram — the table in `993-11.md`. Then the problems above: 993-13
 (projects overview + narrowing), the Mini App lazy loading (3468), 993-10 items 7, 8, 9, 11; his displeasure test (his). Then Geochron
