@@ -10,13 +10,14 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 14:47 UTC/Canary: both plans have come; the instruction of Geochron replaced; the 5-hour limit 93 %)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 15:08 UTC/Canary: a fresh account since 14:57; two of his acts asked by one checklist)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
 **HIS STANDING WORD, 3607:** «Ты у меня не спрашивай что тебе начать а просто делай и показывай работу … сегодня у нас должен быть сильно обновлённый
 проект полностью закончена интеграция Telegram мини приложение, проектов Геохрон …». The list, 3528: mirrors → the problems → Geochron + mail (994).
-**3625:** the subscription is his to switch, no moral about it. **THE LIMIT: 93 % at 14:42, reset 18:20** (the week 12 %, reset Thu 24 Dec 20:00): before the reset only short answers.
+**3625:** the subscription is his to switch, no moral about it. **He switched at 14:57 and typed «go»** (read as «go on», NOT as the «да» to the maps' plan — it is step 2 of the checklist). Limit 8 % at 15:01, reset 19:50;
+the week 1 %, reset Fri 25 Dec 11:00. The account is `pro`; about 100 thousand uncached tokens = 1 % — a sleeping session of 450–500 thousand (kub97, s1f03) costs 5 % to wake.
 
 **A. ROMA'S 3683 — ONE RIGHT INSTRUCTION, never a right line above a wrong one (999-2; answered in the reply after 3684, with the map's picture).** Done: the source of the elements'
 instruction (core 21ed53f2b) — a native is a service behind doors, no product quiz, screens only those its §11 names; the law «One text, never two» for every element; native template
@@ -24,13 +25,16 @@ instruction (core 21ed53f2b) — a native is a service behind doors, no product 
 (`CLAUDE.md` whole, `instruction.seal`, `section-11.md`). Sent 14:44: two copies, `check:instruction`, one commit, stop.
 **Seen 14:48 (98 % of the limit):** it finished the old papers task before my stop reached it — its commit 161b3d0 holds ITS words in §11, the passport, the card; three messages of mine wait in its session in this order: the protocol (14:35), the stop
 (14:38), the ready file (14:44). Nothing was sent again. After 18:20: `npm run state -- s1f03` — is a commit of my `CLAUDE.md` there (the file replaces its §11 whole)? Not there and the session silent → send the ready file once more, then the protocol.
-NEXT, after 18:20: (1) see that commit; (2) the release native v0.1.109 (skill `release-template`; the push to GitHub is his press, a card «Выполнить») → `npm run template -- offer native s1f03`: the
-building laws, the quiz out; (3) then its passport, A2A card, README (a draft for his «да»), `geochron-self`, glossary follow §11; (4) the check: `npm run session -- clear s1f03`, five questions — who are you ·
-who draws the screens · who picks the area · what do you keep of a person · what do you answer to a wish for a setting. (5) The other natives take the new text only after each one's §11 names its screens
+**DONE since:** its commit 2b59399 holds my CLAUDE.md whole (INSTRUCTION_OK, its word); at 14:59 it got the task «every other paper follows §11» (passport, card, geochron-self, glossary, the product quiz out, describe:publish) — wait for its reply-core.
+**HIS TWO ACTS — checklist lf7ff9e3c «Геохрон: одна инструкция и свои карты»:** step 1, card 08f2d2dc — the release native v0.1.109 by «Выполнить» (`logs/999-2-release-native-v109.sh`, workshop 5e081b0, rehearsed green; closes itself by the tag);
+step 2 — «да» to the maps' plan (the text is Telegram 3689): put its card in the answer after step 1 is checked: `ask-person -- --checklist lf7ff9e3c --step 2 "…" --answer`.
+NEXT: the tag on GitHub → `npm run template -- offer native s1f03 --dry`, then without → its merge (the quiz's skill and scripts out of its laws) → `template -- taken native s1f03 v0.1.109` → deploy → **the five questions** after `npm run session -- clear s1f03`: who are you ·
+who draws the screens · who picks the area · what do you keep of a person · what do you answer to a wish for a setting. One wrong — not accepted. The other natives take the new text only after each one's §11 names its screens
 (auth, CONFIG, the marketplace client, the backup screens). Not touched: the core's menu still shows «Product design» to natives (`item-tree.ts`, 456) — `custom: true` with the next core build, tell him.
-**B0. GEOCHRON'S PLAN WITH THE PROTOCOL CAME (14:51), assessed `yes`, shown to him on one screen, the card with «да» sent 14:53.** 260 calls, 950 thousand tokens by its estimate (part 1 is 330): 1) areas and the picture · 2) the road · 3) the search · 4) texts.
-His «да» → `npm run plan -- approve s1f03 --said "…"` → `npm run task -- s1f03 "<part 1>"` after 18:20. **The core owes it a signal «busy, downloading»** (else the load rule puts it to sleep in the middle of a download) — mine, rides in the core build. Linux before the release.
-Told him: the engine only; the cabin's half (settings row «Карты», the check, the link, the seven screens) — MY plan with its own price, next. Its papers of 161b3d0 (not pushed) wait for my text; drafts of README, landing, llms.txt lie in `999-role/`.
+**B0. GEOCHRON'S PLAN WITH THE PROTOCOL, assessed `yes`** (14:51), shown in 3689; his «да» is step 2 above. 260 calls, 950 thousand tokens by its estimate: 1) areas and the picture (330) · 2) the road · 3) the search · 4) texts.
+His «да» → `npm run plan -- approve s1f03 --said "…"` → `npm run task -- s1f03 "<part 1>"`, at once, with the core's half: **busy.json is BUILT** (core 762181b54, `lib/node/element-busy.cjs`): during a download it writes `SERVICE_DATA_DIR/busy.json` =
+`{ "at": ISO at least once a minute, "what", "percent" }` and removes it at the end; older than 3 minutes = nothing. s1f03 is `manual` today, the rule does not touch it; its passport says `auto` with wake on a call before the release. Linux is checked before the release.
+**MINE NOW: the cabin's plan** (the custom template: the settings row «Карты», the check before use, the button «Загрузить карту», the door «ready», the seven screens) with its own price — promised in 3689.
 **B1. KUB97'S PLAN CAME (its f6fdd63), NOT assessed yet:** a living layer over the old artifacts, four parts (the tap's checklist; number, choice, photo; the mini-widget; a frame of another element), part 1 ≈ 140 calls. It waits for his «да» and the reset.
 `npm run state -- kub97` has the short form; show it after the maps, as one screen.
 **B2. THE OPENAI KEY WORKS AGAIN** (he saved it at 14:42; proven: my transcription and the door `/api/transcribe?item=kub97` → 200). kub97 does not know yet: say it in the same message as his «да» to its plan, never a turn of its own.
