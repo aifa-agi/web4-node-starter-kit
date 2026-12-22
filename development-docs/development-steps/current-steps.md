@@ -19,11 +19,15 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **3625:** the subscription is his to switch, no moral about it (the account is `pro`). Limit 40 % at 15:35 (26 % at 15:20), reset 19:50; the week 5 %, reset Fri 25 Dec 11:00. What eats it is the size of the windows read again at every
 call: few calls, a fresh session for each big part. Waking kub97 (497 thousand, cold) costs about 5 %.
 
-**DO FIRST:** 1) in the background `npm run template -- release native v0.1.110 --dry` (it regenerates the tree snapshot: 7 skill folders are gone on purpose) → commit in the workshop → dry again; NO release before Geochron's part 1 is in.
-2) His answer to the card 410ef8ea (the screen «Карты») and Geochron's report wake me by themselves — wait for them, start nothing big beside a running build. 3) Geochron's permission calls: one I cannot read whole is denied WITH the way
+**DO FIRST:** 1) the native v0.1.110 is DRY GREEN (15:43, its snapshot 297da9d); the release is his press, one card, after part 1 is proven live.
+2) His answer to the card 410ef8ea (the screen «Карты») wakes me by itself. 3) Geochron's permission calls: one I cannot read whole is denied WITH the way
 (done 15:36: a short Bash for cp/mkdir, code files by the Write tool); its downloads of Protomaps (go-pmtiles 1.31.2, basemaps-assets, @protomaps/basemaps) are allowed, they are in the plan.
 
-**A. PART 1 OF THE MAPS IS RUNNING** on his «Ок» of 15:20, the plan approved until 23 Dec 15:21, the task `data/services/s1f03/999-maps/task-part-1.txt` (the doors of the areas, `no-area`, «ready», the picture; 330 thousand tokens).
+**A0. PART 1 CAME AT 15:48** (964c807, 4b945a5, 7d53269, f2e8de4, 3522b22; prebuild and types RC=0), held against the plan: the six calls, nothing dropped or added; its agent is closed, the deploy
+began 15:51 (`npm ci` + build, the server stands until it ends; old builtAt 13:54:03). The live check: `logs/999/doors.mjs` (contract · ask · get) and `logs/999/maps.mjs` (needs `ML_DIST`, MapLibre 6.23.1 unpacked
+from the local npm cache in the scratchpad `ml/x/package/dist`). **HIS CASE, 3717:** «если человек живёт работает в двух разных регионах Лондон и Тенерифе ваше решение позволяет их создать?» — answered in 3718: yes,
+two rows in «Мои карты», nothing to change, a flight is a matter of its own; PROMISED: part 1 is checked on BOTH areas at once and shown to him.
+**A. The order of part 1**, on his «Ок» of 15:20, the plan approved until 23 Dec 15:21, the task `data/services/s1f03/999-maps/task-part-1.txt` (the doors of the areas, `no-area`, «ready», the picture; 330 thousand tokens).
 **When its report comes:** hold it against the plan (nothing dropped, nothing added, the price) → deploy (it carries the code of v0.1.109 too) → live: order Tenerife, the percent moves, the picture of Adeje with zero requests outside, NEGATIVE `no-area` → the picture to him → the
 cabin's screen → part 2 (the road) — PROMISED to him in 3706: on high, `npm run session -- model opus s1f03 --effort high` (every new start of an element's agent begins with medium; today's turns were all Opus 5.6, `logs/turns-s1f03.jsonl`).
 The plan: 260 calls, 950 thousand tokens by its estimate: 1) areas and the picture (330) · 2) the road · 3) the search · 4) texts. The core's half is BUILT: `busy.json` (762181b54, `lib/node/element-busy.cjs`). Before the release: Linux; the passport `auto`, wake on a call.
@@ -58,8 +62,8 @@ it, `git merge` in a temporary worktree (git here 2.37: no `merge-tree --write-t
 **2. 11-4 DONE ON THE BENCH** (20/20, `logs/993-11-4/bench.mjs`, shots there; shown 3632–3636): template 11cac8c, eab2d4a, c11d93e, 0ad2ea9; core 3b2ff0cd2 (the notice id
 goes back). The bench caught what tests did not: `ensureChatTables` ran many statements through a one-statement executor (a local file with no data element).
 The summaries 11-4 and 11-5 are written when live.
-**3. THE LISTENER (993-10 item 11):** the core half is committed (see git log), benched on Haiku; **the template half is designed to the function in `new-steps/993/993-10.md`,
-«Item 11 — the design»** — five places, its tests; code it in the worktree `data/workshop/custom-993-10-11` (branch w-993-10-11), it rides v0.3.324 with the map's window.
+**3. THE LISTENER (993-10 item 11): BOTH HALVES CODED** — the core's (git log), the template's c7adb32 in the worktree `data/workshop/custom-993-10-11` (branch w-993-10-11), 28 test files green; it rides
+v0.3.324 with the map's window, live after that release and the core build. What differs from the design, what was found and what is open — `new-steps/993/993-10.md`, the end of «Item 11».
 **4. ONE CORE BUILD FOR ALL OF IT, his «yes» first** («Ухожу на сборку, 10–20 минут — можно?»): the live cloud (b06978c53), the windows (da2bc2de8, 8573cc8d2), the notice id,
 the listener, `permit show` (below), the two repairs of the not-started check (6e70e541a, 4342bdde8). Never while his command runs; Geochron told. **It must not carry step 986 unseen:** `architect/geochron/`, the registry entry,
 menu icon, i18n and `_list.generated.ts` (uncommitted since 21 Dec) go with Geochron's activation.
