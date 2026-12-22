@@ -48,6 +48,9 @@ work without an agreed plan, the elements' guard refuses the write and the commi
    added, a part far over its price — `npm run plan -- stop <id> "…"`, and the person hears it the same minute.
 6. Done and seen live → `npm run plan -- close <id> "…"` and one line to the person: what it cost against the plan.
 
+**A decision that changes an element's work goes to that element before, or together with, the words to the person** (✗ 22 Dec: «the picture is withdrawn» went
+to Roma; fifteen minutes later Geochron's own bot offered him the same picture with «подходит?»).
+
 A task that touches no code — `--no-code "<why>"`. A template's release opens the lock for its own files by itself. An element whose person gave
 it the work directly sends «PLAN: …» by `ask-core`: steps 3–5 are the same.
 

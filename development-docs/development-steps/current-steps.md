@@ -10,28 +10,28 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 14:15 UTC/Canary: the release live on kub97; his plan gate; four words of his awaited)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 14:26 UTC/Canary: the plan gate stands; two plans are being written, no code)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
 **HIS STANDING WORD, 3607:** «Ты у меня не спрашивай что тебе начать а просто делай и показывай работу … сегодня у нас должен быть сильно обновлённый
 проект полностью закончена интеграция Telegram мини приложение, проектов Геохрон …». The list, 3528: mirrors → the problems → Geochron + mail (994).
-**3625 (12:53):** the subscription is his to switch, no moral about it (switched 13:21; the 5-hour limit 53 % at 14:05, reset 18:20; the week 7 %, reset Thu 24 Dec 20:00). **3638 (13:39):** «…не хочу чтобы
+**3625 (12:53):** the subscription is his to switch, no moral about it (switched 13:21; the 5-hour limit 60 % at 14:18, reset 18:20; the week 8 %, reset Thu 24 Dec 20:00). **3638 (13:39):** «…не хочу чтобы
 простаивало хоть что-то …» → 3639 → **3641 «Да»**: the mail and the starters' updates (876). Then his own words changed the first — below.
 
 **HIS WORDS AWAITED (one yes each; nothing is built before it):**
-**A. THE PLAN GATE — asked in 3664 (14:12), his 3662 and 3663 verbatim in 996 and 998.** Geochron installed NO maps; $26.8 by the list went into a door, a switch and a wrong mock, because my task said «code
-now». His rule: an agent's PLAN without code → MY assessment (can it be done, is everything agreed inside, how many tokens) → his «да» → code; every token of an agent is my responsibility. His «да» to 3664 →
-(1) Geochron: `npm run supervise -- s1f03 main`, then `npm run task -- s1f03` — «a plan, no code»: the six agreed map screens with their pictures, my assessment (all at the end of `new-steps/996-….md`), the
-road on an Intel Mac (OSRM has no ready build for darwin-x64); the Google mock is withdrawn. Its door is live (`node logs/996/live-door.mjs` 5/5). Answers ready for it: the map as `_tools/place-map`, moved to the
-core's catalogue at acceptance · `GET /api/place` → `{ search }` yes · MapLibre 5.24.2 yes · «Дорога», «Точность» stop calling own maps working. (2) the living artifact — «a plan, no code» by the builder of
-«Личный Штаб» (kub97), from `new-steps/998-….md`. (3) the law into the core's `CLAUDE.md` (sealed: `npm run check:instruction -- --seal`) and the skill `supervise-element` — it ships to every node.
+**A. THE PLAN GATE IS BUILT AND ON (999, core 67c185627, `completed-steps/999.md`), confirmed to him in 3670.** Both agents write «a plan, no code» since 14:21 / 14:23 (`npm run plan`; supervised, 3 cycles each):
+**Geochron** — his own street map of the area the person chose (3666: «причём здесь Канары … Выбор … должен зависеть от самого пользователя»), seven screens, materials `data/services/s1f03/996-maps/agreed/`; **kub97** — the living
+artifact, nine points, `data/services/kub97/998-artifact/agreed.md`. WHEN A PLAN COMES (⟦node · supervision-done⟧ → `npm run state -- <id>`): assess it myself by the skill's step 3 (possible HERE: an Intel Mac has no ready OSRM; every screen
+inside; nothing added; the price) → `npm run plan -- assess` → to him ONE screen each: what he opens, presses, gets · what may fail · the price → his «да» → `plan -- approve <id> --said "…"` → `npm run task`. The rollback of Geochron:
+answered «no» (the door serves every map screen; what the plan does not use is cut). **He talks to Geochron himself since 14:16** (t.me/geohron_6efd_bot), 3669: «я сам не очень понимаю что он должен построить» → 3673, in plain words.
+Its bot offered him the withdrawn Google picture at 14:17 — told Geochron in the plan's task to take the question back: CHECK it did. **A decision that changes an element's work goes to the element first.**
 **B. THE MAIL (3645 «Стой почта пусть живёт внутри личного штаба», 3647 «…достаточно простого MCP и собственного конвейера разбора … Зачем … поднимать лишние сервера»)** — no element «Почта», none was born;
 `task-mail.md` is stale. HE IS RIGHT, read 13:58: Claude's own Gmail connector searches, reads, drafts, sends, replies (support.claude.com/en/articles/10166901); connected once in claude.ai it reaches Claude Code
 by itself, `claude -p` too (code.claude.com/docs/en/mcp; not with CLAUDE_CODE_OAUTH_TOKEN). In the custom template, off until connected: the clock wakes a cheap run → new letters → a matter or the shadow; sending
 only by his press — the reading run has no send in its tools (in auto mode the connector may send unasked). To change: `lib/agent-kit/secretary-launch.cjs:59` (`--strict-mcp-config` hides it);
 `disableClaudeAiConnectors: true` for every other agent of this account. Asked in 3648: his main Gmail or a separate one.
-**C. THE LIVING ARTIFACT (3653 → 3655)** — three floors, `new-steps/998-….md`; its next act is A(2). **D.** 3615: «Рома 2» back to Sonnet medium?
+**C.** 3615: «Рома 2» back to Sonnet medium?
 **876 NOT TOUCHED YET** (his «Да» stands; mine to do when he is quiet): the store speaks v1.7, so 876-1 writes **v1.8** — each item of `orders` gains `type` (the passport's `elementType`, never typed), `requires`
 (its `calls`), `latest { tag, commit, sha256, bytes, at, notes }`; `archive` takes an optional `tag` of a validated version. The merge without history: a commit of the kept base tree, ours over it, theirs over
 it, `git merge` in a temporary worktree (git here 2.37: no `merge-tree --write-tree`), the tree committed on main. The store's half — a letter to fractera.ai's agent.
