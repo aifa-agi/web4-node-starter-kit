@@ -47,8 +47,12 @@ live matter run (the bubble) and a build (the card), 390 px → close 11-1…11-
 (`architect/geochron`, 986, NOT mine, + menu icon, i18n, `_list.generated`) would ride into any build — ask Roma before a core build.
 Without it the bubble says «✨ думает…» (no `act`).
 
-**NEXT while he sleeps (silently, no Telegram):** 993-13 (`new-steps/993/993-13.md`: `npm run projects -- overview`, template, rides
-v0.3.323) → 993-10 items 7, 8 (template) → mocks for 11-4 (the general chat: proposals, the morning review ✅), 11-5 (the core's cards:
+**IN WORK (03:50 UTC, after my reset): 993-13** — plan rewritten in full (`new-steps/993/993-13.md`: live matters first — an ORDER,
+not a wall; the hook asks the states, 65 ms). Its TEMPLATE part lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13`
+(node_modules symlinked), so the workshop's main stays clean at f443e6c for Roma's v0.3.322 press; merge into main only after v0.3.322
+is on GitHub, then dry v0.3.323. Its CORE part: `lib/agent-kit/memory/threads.cjs` + `route-hook.cjs` (live at once — the hook runs
+from the core). Probe: `logs/993-13/state-probe.cjs` (kub97: 2 open · 1 waiting · 4 done · 1 cancelled).
+**NEXT while he sleeps (silently, no Telegram):** 993-13 → 993-10 items 7, 8 (template) → mocks for 11-4 (the general chat: proposals, the morning review ✅), 11-5 (the core's cards:
 act, broken subscription), 11-6 (media) — 390 px from real markup, sent only after his answer to the release card (one card at a time).
 Then the Mini App lazy loading (3468), his displeasure test (his), Geochron activation + 994.
 **Clues:** a foreground command ≥ ~90 s is refused — run_in_background; never `cd` into WEB4-ITEMS or the workshop (subshell `( cd … )`
