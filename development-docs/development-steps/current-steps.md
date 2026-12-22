@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 04:30 UTC/Canary: mocks 11-4…11-6 made, a defect fixed; v0.3.322 waits Roma)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 04:35 UTC/Canary: mocks 11-4…11-6 made, 995 built, defects fixed; v0.3.322 waits Roma)
 
 **🌙 THE NIGHT ORDER, Roma 3571 (2026-12-22 01:54, verbatim):** «Я ухожу спать а ты продолжай все задачи которые мы определили в
 списке и потом я заведомо даю тебе разрешение на все необходимые сборки». NO message storm at night: the summary + ONE card (09642d10)
@@ -27,12 +27,17 @@ went at 03:15 — NOTHING to Telegram until he answers; then ONE summary of the 
 - **993-13** core **d9c07e6bc** (live on kub97 now; details in its plan) · **993-10 item 8** core **49f4709e7** + **2392949f4** (the
   core's whole prebuild failed at check-packs.test since 993-16 — fixed) · **993-10 item 7** core **9a8c403eb** (known limit: ONE next
   slot per matter — a second named time replaces the first). Their template halves are on w-993-13 (below).
-- **The template part of all three lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13` = 237ce02** (cfae0a2 993-13 ·
-  fec2e2f item 8 · 96280d7 item 7 · 1a8ce4d «block» → «insert»: the words guard refused «block» for my insert · **3cac290 + 237ce02 the defects
-  below**). node_modules symlinked. Prebuild GREEN on 237ce02 (`logs/993-13/prebuild-worktree-5.log`, RC=0, 71 OK). `check:types`
-  in the worktree: 52 errors without the generated `next-env.d.ts` (copied in, gitignored) → 8, ALL in `widget-static-hello-agentic/
-  hello-typewriter.client.tsx` (CSS module typing), a widget the branch never touched; none in my files — judge again on the workshop main
-  after the merge, where `.next` exists. The workshop's main stays at f443e6c (Roma's card releases it).
+- **The template part of all lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13` = 5d4b2e4** (cfae0a2 993-13 ·
+  fec2e2f item 8 · 96280d7 item 7 · 1a8ce4d «block» → «insert» (the words guard) · **3cac290 + 237ce02 the defects below · 5d4b2e4 step
+  995**). node_modules there is now a REAL copy (APFS clone: Turbopack refuses the link). Prebuild GREEN on 237ce02 (RC=0, 71 OK); on
+  5d4b2e4 — `logs/995-lazy/prebuild-995.log` (read RC). `next build` there: TypeScript green (30.7 s). `check:types` (the template's
+  own script) still shows 8 errors, ALL in the untouched `widget-static-hello-agentic/hello-typewriter.client.tsx` (CSS module typing).
+  The workshop's main stays at f443e6c (Roma's card releases it).
+- **Step 995 — the Mini App's lazy loading (Roma 3467; his list 3528), plan `new-steps/995-the-mini-app-loads-only-the-open-screen.md`,
+  done on w-993-13 (5d4b2e4):** the shell kit's script (342 KB, a React of its own, for a header the Mini App hides) skipped on /tg
+  addresses; the matter, the artifact, Geo, keys, GitHub, deploy, domain through their own `lazy.client.tsx` — the entry of every screen
+  1442 → 1154 KB raw, 425 → 337 KB gzip. `next/dynamic` in a SERVER file split nothing (measured, reverted). Live plane after the
+  release: `node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (kub97 before: 25 scripts, 873 KB, `before-kub97.txt`); /ru keeps shell-kit.
 - **Defect found 22 Dec 04:10 (kub97, «Дом» at 390 px), fixed in 3cac290:** «Не напоминать» with no words kept the English «quiet: no
   reminders until a time is set again» as the matter's step and the Russian row showed it — now `quietWords(lang)`, the old line mapped
   on the row; next.test 8/8, the new test fails on the old code. Same class, 237ce02: `projects state` with no words wrote «state: <state>» — now `stateWords(LANG)`, old lines mapped; 9/9.
@@ -47,7 +52,7 @@ REFUSED by the auto-mode classifier (his `gh auth token` pushing a tag to Fracte
 1. `npm run template -- offer custom kub97` → its builder merges (`tail -1 logs/builds-kub97.jsonl`) → `npm run template -- taken custom
    kub97 v0.3.322` → `node scripts/deploy-elements.mjs kub97` (background) → `serve:status` → `node logs/993-11-1/live-keys.mjs` + eyes
    390 px → close 11-1…11-3 (summaries in completed-steps, plans deleted).
-2. Merge w-993-13 (237ce02, with both fixes) into the workshop main (`git -C data/workshop/fractera-custom-item-starter merge --ff-only w-993-13`), remove the
+2. Merge w-993-13 (5d4b2e4: 993-13, items 7–8, both word fixes, step 995) into the workshop main (`git -C data/workshop/fractera-custom-item-starter merge --ff-only w-993-13`), remove the
    worktree (`git -C data/workshop/fractera-custom-item-starter worktree remove ../custom-993-13`), `npm run template -- release custom
    v0.3.323 --dry` (commit a regenerated tree snapshot, dry again) → a release card like 09642d10 for v0.3.323 (his press) → kub97 takes it.
 3. Live proofs, then the summaries: `node logs/993-13/overview-live.cjs kub97` from kub97's own folder code (8 = 2 · 1 · 4 · 1 at 03:40);
@@ -58,8 +63,9 @@ REFUSED by the auto-mode classifier (his `gh auth token` pushing a tag to Fracte
 
 **NEXT:** after his answer to the release card (and the rollout above) — the mocks to him ONE at a time, each with its one question:
 D (a proposal on top of Projects; «общего чата в Mini App не делаю — он и есть Telegram»), then E1+E2, then F, then G (G's live check is
-his own act, checklist l27d02ffc step 2) — the four texts ready in `logs/993-11-mock2/messages.md`. Code of 11-4…11-6 only after his «да» to each. Then the Mini App lazy loading (3467, OFFERED in
-3468 — check his list covers it before starting), his displeasure test (his), Geochron activation + 994. Item 9 of 993-10 waits item 11.
+his own act, checklist l27d02ffc step 2) — the four texts ready in `logs/993-11-mock2/messages.md`. Code of 11-4…11-6 only after his «да» to each. The lazy loading is BUILT (995, above) — say it to
+him in one line with the numbers when v0.3.323 is offered. Then his displeasure test (his), Geochron activation + 994. Item 9 of 993-10
+waits item 11.
 **Clues:** a foreground command ≥ ~90 s is refused — run_in_background, and the node BLOCKS `sleep`: end the turn, the notification wakes
 you; a `cd` in a compound command may move the session's cwd into the worktree — subshells `( cd … )` only; zsh never splits words
 (`P="node x.mjs"; $P add` silently runs nothing — use a function); the Mac's clock is the person's (WET = UTC+0): `date` before any time
