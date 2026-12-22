@@ -61,7 +61,11 @@ waiting 1 · done 4 · cancelled 1, equal to the raw query; 752 ms. Leftovers: e
 (`⟦matter now⟧`); none — read») + 2392949f4 (check-packs.test took router's ceiling 5120 as a constant — the core's WHOLE prebuild
 failed there since 993-16; now from locks.json) — both on workbench; template fec2e2f on w-993-13 (`lib/matters/matter-now.mjs`,
 runMatter appends the block). Probe `logs/993-10-8/results.jsonl`: reads 3/3 → 0/3, same acts/answers, −19…−28 % $, up to −30 % time.
-**NEXT while he sleeps (silently, no Telegram):** 993-10 item 7 (template + core hook) → mocks for 11-4 (the general chat: proposals, the morning review ✅), 11-5 (the core's cards:
+**993-10 item 7 DONE (code):** core 9a8c403eb (route-hook `timeOf`: a time AHEAD → attrs { at: this machine's clock, wall }), template
+96280d7 (`projects hand` sets the next time by code via the shared `nextAt`, the executor's task says so). Known limit: ONE next slot
+per matter — a second named time replaces the first (the secretary did the same); several times = planned steps, ask Roma. Live proof
+after v0.3.323 on kub97. **w-993-13 now = 96280d7** (993-13 + items 8, 7); prebuild rerun → `logs/993-13/prebuild-worktree-2.log`.
+**NEXT while he sleeps (silently, no Telegram):** the mocks → mocks for 11-4 (the general chat: proposals, the morning review ✅), 11-5 (the core's cards:
 act, broken subscription), 11-6 (media) — 390 px from real markup, sent only after his answer to the release card (one card at a time).
 Then the Mini App lazy loading (3468), his displeasure test (his), Geochron activation + 994.
 **Clues:** a foreground command ≥ ~90 s is refused — run_in_background; never `cd` into WEB4-ITEMS or the workshop (subshell `( cd … )`
