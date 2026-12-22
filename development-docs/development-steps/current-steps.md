@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 15:08 UTC/Canary: a fresh account since 14:57; two of his acts asked by one checklist)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 15:11 UTC/Canary: native v0.1.109 is out, Geochron takes it; his «да» to the maps' plan is on a card)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
@@ -25,13 +25,13 @@ instruction (core 21ed53f2b) — a native is a service behind doors, no product 
 (`CLAUDE.md` whole, `instruction.seal`, `section-11.md`). Sent 14:44: two copies, `check:instruction`, one commit, stop.
 **Seen 14:48 (98 % of the limit):** it finished the old papers task before my stop reached it — its commit 161b3d0 holds ITS words in §11, the passport, the card; three messages of mine wait in its session in this order: the protocol (14:35), the stop
 (14:38), the ready file (14:44). Nothing was sent again. After 18:20: `npm run state -- s1f03` — is a commit of my `CLAUDE.md` there (the file replaces its §11 whole)? Not there and the session silent → send the ready file once more, then the protocol.
-**DONE since:** its commit 2b59399 holds my CLAUDE.md whole (INSTRUCTION_OK, its word); at 14:59 it got the task «every other paper follows §11» (passport, card, geochron-self, glossary, the product quiz out, describe:publish) — wait for its reply-core.
-**HIS TWO ACTS — checklist lf7ff9e3c «Геохрон: одна инструкция и свои карты»:** step 1, card 08f2d2dc — the release native v0.1.109 by «Выполнить» (`logs/999-2-release-native-v109.sh`, workshop 5e081b0, rehearsed green; closes itself by the tag);
-step 2 — «да» to the maps' plan (the text is Telegram 3689): put its card in the answer after step 1 is checked: `ask-person -- --checklist lf7ff9e3c --step 2 "…" --answer`.
-NEXT: the tag on GitHub → `npm run template -- offer native s1f03 --dry`, then without → its merge (the quiz's skill and scripts out of its laws) → `template -- taken native s1f03 v0.1.109` → deploy → **the five questions** after `npm run session -- clear s1f03`: who are you ·
-who draws the screens · who picks the area · what do you keep of a person · what do you answer to a wish for a setting. One wrong — not accepted. The other natives take the new text only after each one's §11 names its screens
-(auth, CONFIG, the marketplace client, the backup screens). Not touched: the core's menu still shows «Product design» to natives (`item-tree.ts`, 456) — `custom: true` with the next core build, tell him.
-**B0. GEOCHRON'S PLAN WITH THE PROTOCOL, assessed `yes`** (14:51), shown in 3689; his «да» is step 2 above. 260 calls, 950 thousand tokens by its estimate: 1) areas and the picture (330) · 2) the road · 3) the search · 4) texts.
+**DONE since:** its CLAUDE.md is my text whole (2b59399); every other paper follows it (e64355f, prebuild RC=0; I read the published card: zero old phrases, only `place` named as working); my role line and the memory figure (124 → 183 MB) corrected.
+**native v0.1.109 IS OUT** (he pressed at 15:05; tag and main 5e081b0 on GitHub, pinned e4f1e9df8, workbench pushed). Offered to s1f03 at 15:09 with one more small thing (the memory figure in its §11).
+**HIS ACT NOW — checklist lf7ff9e3c, step 2, card 740aa6ce:** «да» to the maps' plan (the text is Telegram 3689).
+NEXT: its report on the merge → `npm run template -- taken native s1f03 v0.1.109` → deploy → **the five questions** after `npm run session -- clear s1f03`: who are you · who draws the screens · who picks the area · what do you keep of a person · what do you answer
+to a wish for a setting. One wrong — not accepted. THEN part 1 of the maps in that fresh session. Still old for people: the README on GitHub and the landing — drafts in `data/services/s1f03/999-role/`, shown to him after the maps, published only by his word.
+The other natives take the new text only after each one's §11 names its screens (auth, CONFIG, the marketplace client, the backup screens). Not touched: the core's menu still shows «Product design» to natives (`item-tree.ts`, 456) — `custom: true` with the next core build, tell him.
+**B0. GEOCHRON'S PLAN WITH THE PROTOCOL, assessed `yes`** (14:51), shown in 3689; his «да» is card 740aa6ce. 260 calls, 950 thousand tokens by its estimate: 1) areas and the picture (330) · 2) the road · 3) the search · 4) texts.
 His «да» → `npm run plan -- approve s1f03 --said "…"` → `npm run task -- s1f03 "<part 1>"`, at once, with the core's half: **busy.json is BUILT** (core 762181b54, `lib/node/element-busy.cjs`): during a download it writes `SERVICE_DATA_DIR/busy.json` =
 `{ "at": ISO at least once a minute, "what", "percent" }` and removes it at the end; older than 3 minutes = nothing. s1f03 is `manual` today, the rule does not touch it; its passport says `auto` with wake on a call before the release. Linux is checked before the release.
 **THE CABIN'S PLAN IS WRITTEN, not shown yet** — the end of `996-….md`: five parts, ≈ 500 calls ± half; the find: a next step has EITHER a time OR a place, the day's map needs both. Show it after his «да» to the engine's plan, as one screen, with
