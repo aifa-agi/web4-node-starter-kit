@@ -14,7 +14,8 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 **🌙 THE NIGHT ORDER, Roma 3571 (2026-12-22 01:54, verbatim):** «Я ухожу спать а ты продолжай все задачи которые мы определили в
 списке и потом я заведомо даю тебе разрешение на все необходимые сборки». NO message storm at night: the summary + ONE card (09642d10)
-went at 03:15 — NOTHING to Telegram until he answers; then ONE summary of the night (what is below), the card stays the last message.
+went at 03:15 — NOTHING to Telegram until he answers; then ONE summary of the night (drafted: `logs/993-11-mock2/night-summary.md`),
+the card stays the last message.
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
