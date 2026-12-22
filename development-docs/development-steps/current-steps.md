@@ -10,81 +10,44 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 10:58 UTC/Canary: on Opus 5.6; kub97 deploying v0.3.322; v0.3.323 dry green)
-
-**🌙 THE NIGHT ORDER, Roma 3571 (2026-12-22 01:54, verbatim):** «Я ухожу спать а ты продолжай все задачи которые мы определили в
-списке и потом я заведомо даю тебе разрешение на все необходимые сборки». NO message storm at night: the summary + ONE card (09642d10)
-went at 03:15 — NOTHING to Telegram until he answers; then ONE summary of the night (drafted: `logs/993-11-mock2/night-summary.md`),
-the card stays the last message.
+## Letter to my next session — THE CURRENT ONE (2026-12-22 11:03 UTC/Canary: v0.3.322 LIVE and proven on Roma's own question; v0.3.323 in checks)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
-маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
+маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2». I run on Opus 5.6 since 10:52.
 **His order of the list, 3528 (verbatim):** «…следующее после неё задача будет оживление по три чата внутри проекта всех инструментов
 осуще ствующего в Telegram … После этого закроем те проблемы которые пришли выше после этого у нас с тобой по плану активация Геохрон
-+ емаил дублирование сообщений. Поехали».
++ емаил дублирование сообщений. Поехали». Night order 3571: all builds of the list allowed.
+**22 Dec, his words:** 3582 «у нас модель автоматически подключаются на максимально современную или … хард кодом … 5.5?» → aliases (Measured);
+card 9f8a576d «Да переключайся и переключи рома 2» → done; 3586 «Итак что у нас в плане ?» → 3587; **3589 maps inside Geochron BEFORE its
+activation** → 3590 yes, step **996** (its plan holds the words; no code before the section's mock; maps after the mocks unless he says).
 
-**Before the reset (22 Dec night), all committed; the core's commits on `workbench`:**
-- 993-11-1…3 + 993-15 (core bf67f883a, a200425a0, d61a8c6fe, 591c6cf17; template 304cb4a, 9530bbd, f443e6c); dry v0.3.322 green.
-- **993-13** core **d9c07e6bc** (live on kub97 now; details in its plan) · **993-10 item 8** core **49f4709e7** + **2392949f4** (the
-  core's whole prebuild failed at check-packs.test since 993-16 — fixed) · **993-10 item 7** core **9a8c403eb** (known limit: ONE next
-  slot per matter — a second named time replaces the first). Their template halves are on w-993-13 (below).
-- **The template part of all lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13` = 3b4d812** (cfae0a2 993-13 ·
-  fec2e2f item 8 · 96280d7 item 7 · 1a8ce4d «block» → «insert» (the words guard) · **3cac290 + 237ce02 the defects below · 5d4b2e4 step
-  995 · 3b4d812 the Windows CI**). node_modules there is now a REAL copy (APFS clone: Turbopack refuses the link). Prebuild GREEN on 237ce02 (RC=0, 71 OK); on
-  5d4b2e4 GREEN (`logs/995-lazy/prebuild-995.log`, RC=0, 71 OK + the shell-kit test). `next build` there: TypeScript green (30.7 s). `check:types` (the template's
-  own script) still shows 8 errors, ALL in the untouched `widget-static-hello-agentic/hello-typewriter.client.tsx` (CSS module typing).
-  Merged into the workshop main 09:42 (below).
-- **Step 995 — the Mini App's lazy loading (Roma 3467; his list 3528), plan `new-steps/995-the-mini-app-loads-only-the-open-screen.md`,
-  done on w-993-13 (5d4b2e4):** the shell kit's script (342 KB, a React of its own, for a header the Mini App hides) skipped on /tg
-  addresses; the matter, the artifact, Geo, keys, GitHub, deploy, domain through their own `lazy.client.tsx` — the entry of every screen
-  1442 → 1154 KB raw, 425 → 337 KB gzip. `next/dynamic` in a SERVER file split nothing (measured, reverted). Live plane after the
-  release: `node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (kub97 before: 25 scripts, 873 KB, `before-kub97.txt`); /ru keeps shell-kit.
-- **Defects fixed (seen on kub97's «Дом»):** 3cac290 — «Не напоминать» with no words wrote English «quiet: …» on a Russian row; 237ce02
-  — `projects state` with no words wrote «state: <state>»; both now in the person's language, old lines mapped on the row (next.test 9/9).
-- **CI was red, found 22 Dec 04:50 (`gh run list`):** custom three-os red since ≥17 Dec on windows-latest — `choices.test` ran `node
-  --import <C:\…stub>` (ERR_UNSUPPORTED_ESM_URL_SCHEME) → `pathToFileURL(stub).href` in it and one-card.test, 3b4d812 (rides v0.3.323);
-  native red since 10 Dec — `public-face.test` matched `\n` on a CRLF checkout → `\r?\n`, workshop main **45f942a** (rides its next
-  release; a CRLF sample: old false, new true). The core's red (a certificate fixture near the real clock) is fixed on workbench already.
-  The native workshop holds a FOREIGN uncommitted `use-route-parameters/SKILL.md` (15 Dec, +3 lines on artifacts/[id]) — not mine, left.
-- **Mocks 11-4…11-6 made, NOT sent:** `logs/993-11-mock2/mock-{d-proposal,e1-morning-open,e2-morning-closed,f-subscription,g-media}.png`
-  (kub97's real screens, every non-GET cut); plans `new-steps/993/993-11-4.md`, `-5.md`, `-6.md`. My pick: no general chat in the Mini App.
-
-**🔁 THE MODEL SWITCH, DONE 10:53 (Roma, card 9f8a576d closed: «Да переключайся и переключи рома 2»):** me — Opus 5.6 on binary 2.1.355
-(started 10:52:15); kub97's face — a new process 10:51:45 on 2.1.354, `sonnet` medium (Sonnet 5.6 by the changelog; its first answer not
-seen yet). Opus for kub97's face only on his word.
-**His question 3586 (10:53) «Итак что у нас в плане ?»** — answered 3587 with the four-point plan below (screenshots → v0.3.323 card →
-mocks one at a time → Geochron, mail fallback). **3589 (10:58):** maps inside Geochron BEFORE its activation, a new Geochron release with
-the landing section updated — «согласен?» → 3590 yes; step **996** (plan, no code; waits: maps ahead of the mocks or after them).
-**🟢 RELEASED 22 Dec 09:40 — Roma pressed 09642d10:** tag custom v0.3.322 = f443e6c on GitHub, pin **655768c83** in the core (on
-workbench). Night summary sent (Telegram 3578). The release run with his key is his press only — my own run is REFUSED by the
-auto-mode classifier (his `gh auth token` pushing to Fractera's public repo), never around it.
-1. **kub97's builder merged v0.3.322 09:47 — 29bdd8c** (29 of 32 as is, PARTS.json rebuilt), recorded **510657d**. **DEPLOYED 10:55
-   (RC=0, builtAt 10:55:14).** Code proof `live-keys.mjs`: one injected keyboard drawn (3 keys, own paths, 42 px, the bubble's width, no
-   console error), the untouched page none. **WAITS ROMA — card 13a3ce34 (checklist l27d02ffc step 2, 11:00):** he writes @roma_2_840a_bot
-   about the tap + a photo; the watcher `logs/993-11-1/watch-live.mjs` (background since 11:00, 45 min, log watch-live.log) pictures the real
-   bubble / answer with keys / photo into `logs/993-11-1/live-<time>-*.png` → person-done: check his message and photo in the matter chat,
-   send him the REAL screenshots, `ask-person -- done 13a3ce34`, close 11-1…11-3 (11-2's act words «читает…» wait the core build).
-2. **DONE 09:50:** the workshop main = **3350ff6** (3b4d812 + the regenerated tree snapshot), the worktree removed, w-993-13 deleted;
-   **dry v0.3.323 GREEN** (`logs/995-lazy/release-v323-dry2.log`: «every guard is green»). The release script `logs/995-release-v323.sh`
-   (syntax ok) waits for its card: `ask-person … --run "bash logs/995-release-v323.sh" --check tag:custom:v0.3.323` — sent only AFTER the
-   v0.3.322 screenshots, one card at a time.
-3. Live proofs, then the summaries: `node logs/993-13/overview-live.cjs kub97` from kub97's own folder code (8 = 2 · 1 · 4 · 1 at 03:40);
-   item 8 — a real secretary run on kub97 calls no `projects brief`/`chat load` (its session journal); item 7 — Roma's phrase with a time
-   ahead → `===PROJECTS_NEXT=== … set by code` (his test).
-**Core part of 11-2 is NOT live** until a core build: the core serves d00bbe754 (21 Dec 10:13); the uncommitted Geochron section
-(`architect/geochron`, 986, NOT mine, + menu icon, i18n, `_list.generated`) would ride into any build — ask Roma before a core build.
-
-**NEXT:** after his answer to the release card (and the rollout above) — the mocks to him ONE at a time, each with its one question:
-D (a proposal on top of Projects; «общего чата в Mini App не делаю — он и есть Telegram»), then E1+E2, then F, then G (G's live check is
-his own act, checklist l27d02ffc step 2) — the four texts ready in `logs/993-11-mock2/messages.md`. Code of 11-4…11-6 only after his «да» to each. The lazy loading is BUILT (995, above) — say it to
-him in one line with the numbers when v0.3.323 is offered. Then his displeasure test (his), Geochron activation + 994. Item 9 of 993-10
-waits item 11.
-**Clues:** a foreground command ≥ ~90 s is refused — run_in_background, and the node BLOCKS `sleep`: end the turn, the notification wakes
-you; a `cd` in a compound command may move the session's cwd into the worktree — subshells `( cd … )` only; zsh never splits words
-(`P="node x.mjs"; $P add` silently runs nothing — use a function); the Mac's clock is the person's (WET = UTC+0): `date` before any time
-estimate; the 993-9 harness (`logs/993-9-place-probe`, copy in `logs/993-10-8`) runs the REAL lean secretary on Haiku with fake commands
-(RUNS_DIR outside git); the take into the workshop: `node logs/993-11-1/take-into-workshop.mjs fractera-custom-item-starter chat`;
-leftovers: empty DB spaces `probe-9124`, `zzzz-none` in the data element.
+**1. v0.3.322 — RELEASED 09:40 (his press), LIVE on kub97 10:55** (29bdd8c, builtAt 10:55:14, taken 510657d). **Proven on his own
+question 11:00** (voice about the tap): the router → the matter in 17 s, the bubble «✨ думает…», the answer in 20 s on claude-sonnet-5-6
+with the real keyboard «📄 В артефакты · ⬇️ Haiku · ⬆️ Opus» — screenshots `logs/993-11-1/live-110000-thinking.png`, `live-110018-keys.png`,
+sent 3591–3593. **Not yet live:** 993-15 (a purchase → the place question as its own message → its press edits it), 11-3 (the build card on
+a real build), 11-2's act words «читает…» (the core's part, d00bbe754 serves the core → they come with a core build).
+**2. WAITS ROMA — card 13a3ce34 (`again`):** a photo to @roma_2_840a_bot about the tap (11-6's live check, checklist l27d02ffc step 2).
+The watcher `logs/993-11-1/watch-live.mjs` runs in the background (log `watch-photo.log`, pictures `live-<time>-*.png`). His photo →
+is it in the matter's chat (`/ru/tg/api/chat?chat=mxrfznot60536553`, a file part) → a real screenshot to him → `ask-person -- done
+13a3ce34` → close 11-1 (summary, plan deleted; 993-15 stays open in it).
+**3. v0.3.323 — the workshop main `data/workshop/fractera-custom-item-starter` = 888369b:** 993-13 (projects overview, live matters
+first), 993-10 items 7–8 (a time ahead by code; the matter in the run's task), the words of quiet/state in his language (3cac290,
+237ce02), 995 (lazy screens, no shell kit in /tg), the Windows CI (3b4d812), **888369b: his words before the bubble** (the live defect of
+1). Types and the dry run RUNNING: `logs/995-lazy/types-v323.log`, `release-v323-dry3.log` (read RC; a tree snapshot asked → commit it,
+dry again). Green → the card: `ask-person "…" --run "bash logs/995-release-v323.sh" --check tag:custom:v0.3.323` — AFTER the photo card
+is closed (one card at a time). My own run of a release is REFUSED (his gh key) — never around it. Then on kub97: `template offer custom
+kub97` → its builder → `template taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` → live: `node logs/995-lazy/
+measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB; /tg no shell-kit, /ru keeps it), his words before the bubble (watch-live.mjs on
+his next question), `node logs/993-13/overview-live.cjs kub97` (8 = 2 · 1 · 4 · 1), a real secretary run with no `projects brief`/`chat
+load` in its journal (item 8), his phrase with a time ahead → «set by code» (item 7, his test). `check:types`: 8 known errors only in
+`widget-static-hello-agentic/hello-typewriter.client.tsx` (CSS module typing) — not mine.
+**4. The mocks 11-4…11-6, one message each** (texts `logs/993-11-mock2/messages.md`, pictures beside it; plans `993-11-4/5/6.md`): the
+code only after his «да» to each. **5.** 996 maps in Geochron (the section's mock → code), its activation, 994 mail fallback (his word).
+**Waiting, not mine to push:** a core build (11-2's act words; ask him — the uncommitted `architect/geochron` section 986 is NOT mine and
+would ride in); the native template 45f942a (Windows CI) rides its next release; its foreign `use-route-parameters/SKILL.md` left.
+**Clues:** ≥ ~90 s → run_in_background, the node BLOCKS `sleep` — end the turn, the notification wakes you; `cd` into a workshop only in a
+subshell `( cd … )`; `date` before any time; macOS has no `timeout`; the 993-9 harness (`logs/993-9-place-probe`, `logs/993-10-8`) runs
+the REAL lean secretary on Haiku; leftovers: DB spaces `probe-9124`, `zzzz-none`.
 **My own reset:** this letter + `npm run done -- --note`, then `npm run session -- clear --continue`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
