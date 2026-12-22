@@ -454,6 +454,8 @@ export const ITEM_TREE: TreePage[] = [
       // подраздел «Строительства» — квиз и реверс-инжиниринг там же, где в Mini App элемента. Прежние адреса ведут сюда (`MOVED_PREFIXES`).
       {
         slug: "product-design",
+        // 999-3 (Roma 682, 3683): a native has no product quiz and no study of its own — the section is a custom element's
+        custom: true,
         words: w("Product design", "What the element should become, before its code.", "Проектирование продукта", "Каким должен стать элемент — до его кода."),
         pages: [
           { slug: "quiz", words: w("Product quiz", "Questions that shape the element.", "Продуктовый квиз", "Вопросы, из которых складывается элемент.") },
