@@ -22,6 +22,8 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 instruction (core 21ed53f2b) — a native is a service behind doors, no product quiz, screens only those its §11 names; the law «One text, never two» for every element; native template
 5c4f791 (the quiz's skill and 13 scripts removed, prebuild RC=0), custom template 69bb73d — both in the workshop, NOT released. §11 of Geochron written by me: `data/services/s1f03/999-role/`
 (`CLAUDE.md` whole, `instruction.seal`, `section-11.md`). Sent 14:44: two copies, `check:instruction`, one commit, stop.
+**Seen 14:48 (98 % of the limit):** it finished the old papers task before my stop reached it — its commit 161b3d0 holds ITS words in §11, the passport, the card; three messages of mine wait in its session in this order: the protocol (14:35), the stop
+(14:38), the ready file (14:44). Nothing was sent again. After 18:20: `npm run state -- s1f03` — is a commit of my `CLAUDE.md` there (the file replaces its §11 whole)? Not there and the session silent → send the ready file once more, then the protocol.
 NEXT, after 18:20: (1) see that commit; (2) the release native v0.1.109 (skill `release-template`; the push to GitHub is his press, a card «Выполнить») → `npm run template -- offer native s1f03`: the
 building laws, the quiz out; (3) then its passport, A2A card, README (a draft for his «да»), `geochron-self`, glossary follow §11; (4) the check: `npm run session -- clear s1f03`, five questions — who are you ·
 who draws the screens · who picks the area · what do you keep of a person · what do you answer to a wish for a setting. (5) The other natives take the new text only after each one's §11 names its screens
