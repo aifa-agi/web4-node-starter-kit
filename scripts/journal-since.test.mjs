@@ -73,5 +73,12 @@ const screen = createRequire(import.meta.url)(join(ROOT, 'app', '[lang]', '(arch
 ok(screen.turnOnScreen('\x1b[2K✻ Working… (12s · \x1b[1mesc to interrupt\x1b[22m)'), 'the spinner line is a running turn')
 ok(!screen.turnOnScreen('╭────╮\n│ > │\n╰────╯  ? for shortcuts'), 'an idle prompt is no turn')
 
+// 2026-12-22 14:22, s1f03: six pictures read in the three minutes after the paste — the task stands further back than the last 4 MB
+const picture = (min) => entry({ type: 'user', timestamp: iso(min), message: { role: 'user', content: [{ type: 'tool_result', content: 'A'.repeat(1_500_000) }] } })
+const heavy = [picture(-2), user(0.2, 'Build process: PLAN ONLY'), assistant(0.3), picture(1), picture(1.2), picture(1.4), picture(2), picture(2.2)]
+ok(scan(folder(heavy), AT).state === 'took', 'a task behind 7 MB of pictures is found')
+ok(scan(folder(heavy.filter((l) => !l.includes('PLAN ONLY'))), AT).state === 'not', 'NEGATIVE: the same pictures with no task are «not»')
+ok(JSON.parse(execFileSync(process.execPath, ['-e', inlineCode(), folder(heavy), String(AT)], { encoding: 'utf8' })).state === 'took', 'the inline program reads back as far')
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(`===JOURNAL_SINCE_OK=== ${passed} checks: took only from a prompt, a held queue seen, unreadable is unknown, the inline form agrees`)
