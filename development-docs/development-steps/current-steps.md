@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 13:50 UTC/Canary: 11-4 done and shown, v0.3.323 waits his press, the listener coded in the core)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 13:50 UTC/Canary: he pressed the release of v0.3.323 at 13:45 and said «Да» to the mail and the starters' updates)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
@@ -18,25 +18,26 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 проект полностью закончена интеграция Telegram мини приложение, проектов Геохрон …». The list, 3528: mirrors → the problems → Geochron + mail (994).
 **3625 (12:53):** the subscription is his to switch, no moral about it. He switched at 13:21 (week 1 %, reset Thu 24 Dec 20:00). **3638 (13:39, verbatim):**
 «…Сейчас оба очень ограниченный период бонусных токенов которые мне надо использовать по максимуму я не хочу чтобы простаивало хоть что-то …
-Твои рекомендации» → answered 3639, ends with a question he owes: **«Запускаю первые два?»** — (1) «Почта», a new NATIVE element (994 + BACKLOG 19 Dec, his
+Твои рекомендации» → answered 3639 «Запускаю первые два?» → **3641 (13:45), verbatim: «Да»**. TO START NOW, both, in parallel with everything else — (1) «Почта», a new NATIVE element (994 + BACKLOG 19 Dec, his
 2958), its own agent, led by me; (2) the updates of bought starters (step 876, its plan waits his «да» since 30 Nov), the store's half by fractera.ai's agent.
-On his «да»: skill `create-element` (native, `--start` with his words), then 876-1. (3) Geochron's day calculation after the maps — his short talk first.
+How: skill `create-element` (its order: `skills_find`, `npm run market`, `npm run lagrix` — `npm run find` said nobody, 13:43), `npm run create -- --native
+… --start "Да"` with his words 2958, 3526, 3639/3641 and the facts of 994 in the brief (what the Bot API answers, who calls it: the secretary, a refused delivery, the
+sign-in's magic link; the caller's own key — the native README «Callers»); the first act of its agent — the way out (his own mailbox by OAuth or a sending service, from
+the primary sources) as a PROPOSAL with prices, code after his choice. The brief is drafted: `data/services/build/briefs/task-mail.md`
+(his words verbatim, the laws, the first act, version 1). Then 876: its plan `new-steps/876/876-main.md`, 876-1 is mine (the standard v1.5 → read
+which version the store speaks today first, 881 took v1.5), the store's half — a letter to fractera.ai's agent. (3) Geochron's day calculation after the maps — his short talk first.
 Asked for the whole plan (3633) → given in 3637. This computer: 16 GB, two more agents fit.
 
-**1. THE RELEASE CARD 8c856f50 IS OUT (13:44):** custom v0.3.323 = 22eac24 (dry green 13:43) + native v0.1.108 = 7caf4d7, `logs/993-11-release-both.sh` (never edit it
-now). 🛑 The custom workshop's MAIN stays untouched until he pressed — new template work goes into a worktree. After ===RELEASED===: `template offer custom kub97` →
-its builder (`tail -1 logs/builds-kub97.jsonl`) → `template taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` → live proofs: `node
-logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB), `watch-live.mjs` on his next question, `node logs/993-13/overview-live.cjs kub97` (8 = 2 ·
-1 · 4 · 1), a secretary run with no `projects brief`/`chat load` (item 8), a time ahead → «set by code» (item 7). Then pictures to him.
+**1. THE RELEASE RUNS SINCE 13:45** (he pressed card 8c856f50): `logs/run-8c856f50.log`, the end is ===RUN_DONE=== (about 4 minutes); custom v0.3.323 = 22eac24, native
+v0.1.108 = 7caf4d7, both pins and the workbench push are in it. A failure — its ===RUN_STOPPED=== line names it. THEN, at once: `npm run template -- offer custom kub97` →
+its builder (`tail -1 logs/builds-kub97.jsonl`) → `npm run template -- taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` (background) → live proofs:
+`node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB), `watch-live.mjs` on his next question, `node logs/993-13/overview-live.cjs kub97` (8 = 2 ·
+1 · 4 · 1), a secretary run with no `projects brief`/`chat load` (item 8), a time ahead → «set by code» (item 7). Then pictures to him, and the workshop's main is free again.
 **2. 11-4 DONE ON THE BENCH** (20/20, `logs/993-11-4/bench.mjs`, shots there; shown 3632–3636): template 11cac8c, eab2d4a, c11d93e, 0ad2ea9; core 3b2ff0cd2 (the notice id
 goes back). The bench caught what tests did not: `ensureChatTables` ran many statements through a one-statement executor (a local file with no data element).
 The summaries 11-4 and 11-5 are written when live.
-**3. THE LISTENER (993-10 item 11), the core half CODED, uncommitted → commit after its bench:** `lib/agent-kit/matter-listen.cjs`, `matter-run.cjs` (`said`, `recent`),
-`router-run.cjs` (`pack`), the pack `lib/instructions/element-v2/listener.*`, `scripts/listener-bench.mjs` (Haiku 22/23 → the place rule sharpened, `--times 2`
-runs), `scripts/matter-listen.test.mjs` (in prebuild). $0.0003 and 5.5 s a message against the router's $0.0225. LEFT: a lock for listener.md in `locks.json`
-(check:packs), and THE TEMPLATE HALF for v0.3.324 in a worktree: `runMatter … said, recent` from `tg/api/chat`; `projects note <id> "<words>" --attrs=<json>`
-→ `keepNote`; the note keeps `at`/`wall`, and at the answer code sets the time ONLY when the executor set none in this run (it may know better: «напомни
-за час»), adding one line «⏰ …»; tests. The start window needs no ears (the person types nothing there).
+**3. THE LISTENER (993-10 item 11):** the core half is committed (see git log), benched on Haiku; **the template half is designed to the function in `new-steps/993/993-10.md`,
+«Item 11 — the design»** — five places, its tests; code it in the worktree `data/workshop/custom-993-10-11` (branch w-993-10-11), it rides v0.3.324 with the map's window.
 **4. ONE CORE BUILD FOR ALL OF IT, his «yes» first** («Ухожу на сборку, 10–20 минут — можно?»): the live cloud (b06978c53), the windows (da2bc2de8, 8573cc8d2), the notice id,
 the listener, `permit show` (below). Never while his command runs; Geochron told. **It must not carry step 986 unseen:** `architect/geochron/`, the registry entry,
 menu icon, i18n and `_list.generated.ts` (uncommitted since 21 Dec) go with Geochron's activation.

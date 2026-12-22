@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "place": { "type": "string", "description": "the kind of the place where the person bought, picked up, did or visited something, told in THIS message, two or three words of their language; otherwise leave it out" },
+    "when": { "type": "string", "description": "the day or the hour the message names: YYYY-MM-DD HH:MM, or YYYY-MM-DD with no hour; otherwise leave it out" },
+    "displeased": { "type": "boolean" }
+  },
+  "required": ["displeased"],
+  "additionalProperties": false
+}
