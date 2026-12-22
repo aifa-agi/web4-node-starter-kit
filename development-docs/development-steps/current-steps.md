@@ -27,10 +27,10 @@ went at 03:15 — NOTHING to Telegram until he answers; then ONE summary of the 
 - **993-13** core **d9c07e6bc** (live on kub97 now; details in its plan) · **993-10 item 8** core **49f4709e7** + **2392949f4** (the
   core's whole prebuild failed at check-packs.test since 993-16 — fixed) · **993-10 item 7** core **9a8c403eb** (known limit: ONE next
   slot per matter — a second named time replaces the first). Their template halves are on w-993-13 (below).
-- **The template part of all lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13` = 5d4b2e4** (cfae0a2 993-13 ·
+- **The template part of all lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13` = 3b4d812** (cfae0a2 993-13 ·
   fec2e2f item 8 · 96280d7 item 7 · 1a8ce4d «block» → «insert» (the words guard) · **3cac290 + 237ce02 the defects below · 5d4b2e4 step
-  995**). node_modules there is now a REAL copy (APFS clone: Turbopack refuses the link). Prebuild GREEN on 237ce02 (RC=0, 71 OK); on
-  5d4b2e4 — `logs/995-lazy/prebuild-995.log` (read RC). `next build` there: TypeScript green (30.7 s). `check:types` (the template's
+  995 · 3b4d812 the Windows CI**). node_modules there is now a REAL copy (APFS clone: Turbopack refuses the link). Prebuild GREEN on 237ce02 (RC=0, 71 OK); on
+  5d4b2e4 GREEN (`logs/995-lazy/prebuild-995.log`, RC=0, 71 OK + the shell-kit test). `next build` there: TypeScript green (30.7 s). `check:types` (the template's
   own script) still shows 8 errors, ALL in the untouched `widget-static-hello-agentic/hello-typewriter.client.tsx` (CSS module typing).
   The workshop's main stays at f443e6c (Roma's card releases it).
 - **Step 995 — the Mini App's lazy loading (Roma 3467; his list 3528), plan `new-steps/995-the-mini-app-loads-only-the-open-screen.md`,
@@ -40,6 +40,11 @@ went at 03:15 — NOTHING to Telegram until he answers; then ONE summary of the 
   release: `node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (kub97 before: 25 scripts, 873 KB, `before-kub97.txt`); /ru keeps shell-kit.
 - **Defects fixed (seen on kub97's «Дом»):** 3cac290 — «Не напоминать» with no words wrote English «quiet: …» on a Russian row; 237ce02
   — `projects state` with no words wrote «state: <state>»; both now in the person's language, old lines mapped on the row (next.test 9/9).
+- **CI was red, found 22 Dec 04:50 (`gh run list`):** custom three-os red since ≥17 Dec on windows-latest — `choices.test` ran `node
+  --import <C:\…stub>` (ERR_UNSUPPORTED_ESM_URL_SCHEME) → `pathToFileURL(stub).href` in it and one-card.test, 3b4d812 (rides v0.3.323);
+  native red since 10 Dec — `public-face.test` matched `\n` on a CRLF checkout → `\r?\n`, workshop main **45f942a** (rides its next
+  release; a CRLF sample: old false, new true). The core's red (a certificate fixture near the real clock) is fixed on workbench already.
+  The native workshop holds a FOREIGN uncommitted `use-route-parameters/SKILL.md` (15 Dec, +3 lines on artifacts/[id]) — not mine, left.
 - **Mocks 11-4…11-6 made, NOT sent:** `logs/993-11-mock2/mock-{d-proposal,e1-morning-open,e2-morning-closed,f-subscription,g-media}.png`
   (kub97's real screens, every non-GET cut); plans `new-steps/993/993-11-4.md`, `-5.md`, `-6.md`. My pick: no general chat in the Mini App.
 
@@ -48,7 +53,7 @@ REFUSED by the auto-mode classifier (his `gh auth token` pushing a tag to Fracte
 1. `npm run template -- offer custom kub97` → its builder merges (`tail -1 logs/builds-kub97.jsonl`) → `npm run template -- taken custom
    kub97 v0.3.322` → `node scripts/deploy-elements.mjs kub97` (background) → `serve:status` → `node logs/993-11-1/live-keys.mjs` + eyes
    390 px → close 11-1…11-3 (summaries in completed-steps, plans deleted).
-2. Merge w-993-13 (5d4b2e4: 993-13, items 7–8, both word fixes, step 995) into the workshop main (`git -C data/workshop/fractera-custom-item-starter merge --ff-only w-993-13`), remove the
+2. Merge w-993-13 (3b4d812: 993-13, items 7–8, both word fixes, step 995, the Windows CI) into the workshop main (`git -C data/workshop/fractera-custom-item-starter merge --ff-only w-993-13`), remove the
    worktree (`git -C data/workshop/fractera-custom-item-starter worktree remove ../custom-993-13`), `npm run template -- release custom
    v0.3.323 --dry` (commit a regenerated tree snapshot, dry again) → a release card like 09642d10 for v0.3.323 (his press) → kub97 takes it.
 3. Live proofs, then the summaries: `node logs/993-13/overview-live.cjs kub97` from kub97's own folder code (8 = 2 · 1 · 4 · 1 at 03:40);
