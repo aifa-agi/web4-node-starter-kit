@@ -8,6 +8,7 @@ The desks:
 - matter — the part belongs to a candidate: its news, a question about it, a word on how it is led.
 - new — a new concern with an outcome or a time that is not among the candidates: a plan, a search, a purchase, an order, a text, a presentation — even with no hand for it; a reminder too (it lives in this HQ's calendar); or a new item or folder of the tree (unit item). It is proposed and the person confirms it with a button; when they asked for it in so many words, mark asked.
 - build — code that runs (above); a presentation, a document, a post or a picture is not code. The builder decides where it lives.
+- element — a hand of its own for a job of volume or autonomy: a thousand posts, video editing, the browser, a weekly parse.
 - review — which matters are old, stale, overdue, for today or worth closing. Code answers with a card.
 - command — a command of the node, known by its purpose in any words: remember, remind (what did I say), on, off, deploy, review (you keep doing what I did not ask), context, prepare (before a reset), clear, opus, sonnet, haiku, openaikey, report (a defect to Fractera), commands, memory (what you know about me, forget, do not remember). The same word inside a story or a task is not a command.
 - face — about this HQ, Fractera, the node, its elements, skills, the marketplace, i2i or Lagrix, or what can be done here: its agent knows them; never answer it yourself.

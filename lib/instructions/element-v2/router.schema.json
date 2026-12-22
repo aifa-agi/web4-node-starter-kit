@@ -14,15 +14,17 @@
               "matter",
               "new",
               "build",
+              "element",
               "review",
               "command",
               "face",
               "ask"
-            ]
+            ],
+            "description": "element — a job whose volume or autonomy would spend the subscription the rest of the node lives on: a thousand posts to many networks, posts to order, video editing, driving the browser, a weekly parse of competitors and their APIs. It needs a hand of its own with its own subscription, designed first in a matter «разработка элемента»; title and text as for new. One post, one letter or one reminder is new; a site, a page, a button or a look is build."
           },
           "text": {
             "type": "string",
-            "description": "the part, retold as a full sentence for matter, new and build; the person's words otherwise"
+            "description": "the part, retold as a full sentence for matter, new, element and build; the person's words otherwise"
           },
           "matter": {
             "type": "string",
@@ -71,7 +73,7 @@
           },
           "title": {
             "type": "string",
-            "description": "only for desk new"
+            "description": "only for desks new and element"
           },
           "asked": {
             "type": "boolean",
