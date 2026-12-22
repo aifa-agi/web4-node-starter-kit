@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 13:52 UTC/Canary: v0.3.323 / v0.1.108 released and pinned; the mail is HELD on his 3645; 876 starts)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 14:05 UTC/Canary: v0.3.323 / v0.1.108 out; three talks open with him — the mail 3648, the living artifact 3655, Geochron's picture 3649)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
@@ -41,9 +41,13 @@ native element fall away. The shape inside the custom template: the clock wakes 
 whose tool list has no send, a second run with the send alone after the press (in auto mode the connector may send without asking). To change: `lib/agent-kit/secretary-launch.cjs:59` starts
 with `--strict-mcp-config` (no connector seen). One Claude account serves every agent of this node → `disableClaudeAiConnectors: true` in every other element and the core. No push from
 the connector: a look costs a Haiku run (< 1 cent). My question to him: his main Gmail or a separate one for the HQ. A TALK: nothing is built before his answer.
-**0-b. GEOCHRON'S SUPERVISION ENDED (13:50, cycle 1 of 1): no new task to it before his word;** its door ac33d84 deploys since 13:59 (`logs/deploy-state.json`), then the report to him with
-`data/services/s1f03/996-maps/mock/maps-section-390.png` and `-1440.png`: his «да» to the picture. My answers wait for that same task: the map as `_tools/place-map` (born in Geochron, moves
-to the core's catalogue at acceptance), `GET /api/place` → `{ search }` yes, MapLibre 5.24.2 yes (GHSA-jrc7-96c5-q579), «Дорога» and «Точность» stop calling own maps working.
+**0-b. GEOCHRON'S SUPERVISION ENDED (13:50, cycle 1 of 1): no new task to it before his word;** its door is live (builtAt 13:54:03, `node logs/996/live-door.mjs` 5/5, three negatives), reported with
+three pictures (3649–3652): his «да» to the picture is awaited, after the mail. My answers wait for that same task: the map as `_tools/place-map` (born in Geochron, moves to the core's
+catalogue at acceptance), `GET /api/place` → `{ search }` yes, MapLibre 5.24.2 yes (GHSA-jrc7-96c5-q579), «Дорога» and «Точность» stop calling own maps working.
+**0-c. A NEW TALK — A LIVING ARTIFACT (his 3653, 13:57; my 3655):** the whole of it — `new-steps/998-a-living-artifact-and-never-a-build.md`. My one question there: start with a picture of the
+tap's artifact? A TALK: nothing is built before his word.
+**0-d. 876 NOT TOUCHED YET** (only read): the store speaks v1.7 today, so 876-1 writes **v1.8** (`type`, `requires`, `versions`, `latest`), not v1.5; bought starters here — a7v66 (Exa, born
+v0.0.1, rehearsal-868). Next act of mine when the talks are quiet.
 **1. THE RELEASE IS OUT** (13:48, `logs/run-8c856f50.log` RUN_DONE): custom v0.3.323 = 22eac24, native v0.1.108 = 7caf4d7, pins af8e5caeb and 2e710f7df. Offered to kub97 at
 13:49 (80 paths), its builder queued. THEN: `tail -1 logs/builds-kub97.jsonl` → `npm run template -- taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` (background) → live proofs:
 `node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB), `watch-live.mjs` on his next question, `node logs/993-13/overview-live.cjs kub97` (8 = 2 ·
