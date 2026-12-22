@@ -57,10 +57,12 @@ mocks one at a time → Geochron, mail fallback).
 **🟢 RELEASED 22 Dec 09:40 — Roma pressed 09642d10:** tag custom v0.3.322 = f443e6c on GitHub, pin **655768c83** in the core (on
 workbench). Night summary sent (Telegram 3578). The release run with his key is his press only — my own run is REFUSED by the
 auto-mode classifier (his `gh auth token` pushing to Fractera's public repo), never around it.
-1. **kub97's builder merged v0.3.322 09:47 — 29bdd8c** (29 of 32 as is, PARTS.json rebuilt), recorded **510657d**. **Deploy RUNNING since
-   10:55** (`logs/993-11-1/deploy-kub97-v322.log`, read RC) → `serve:status` + builtAt → `node logs/993-11-1/live-keys.mjs` (it injects
-   ONE keyboard in the browser's copy — a proof of the code, NOT a real answer: say so to him) + eyes 390 px, no console error → REAL
-   screenshots come from his own test (checklist l27d02ffc step 2: he writes the kub97 bot about the tap, text and photo) → close 11-1…11-3.
+1. **kub97's builder merged v0.3.322 09:47 — 29bdd8c** (29 of 32 as is, PARTS.json rebuilt), recorded **510657d**. **DEPLOYED 10:55
+   (RC=0, builtAt 10:55:14).** Code proof `live-keys.mjs`: one injected keyboard drawn (3 keys, own paths, 42 px, the bubble's width, no
+   console error), the untouched page none. **WAITS ROMA — card 13a3ce34 (checklist l27d02ffc step 2, 11:00):** he writes @roma_2_840a_bot
+   about the tap + a photo; the watcher `logs/993-11-1/watch-live.mjs` (background since 11:00, 45 min, log watch-live.log) pictures the real
+   bubble / answer with keys / photo into `logs/993-11-1/live-<time>-*.png` → person-done: check his message and photo in the matter chat,
+   send him the REAL screenshots, `ask-person -- done 13a3ce34`, close 11-1…11-3 (11-2's act words «читает…» wait the core build).
 2. **DONE 09:50:** the workshop main = **3350ff6** (3b4d812 + the regenerated tree snapshot), the worktree removed, w-993-13 deleted;
    **dry v0.3.323 GREEN** (`logs/995-lazy/release-v323-dry2.log`: «every guard is green»). The release script `logs/995-release-v323.sh`
    (syntax ok) waits for its card: `ask-person … --run "bash logs/995-release-v323.sh" --check tag:custom:v0.3.323` — sent only AFTER the
