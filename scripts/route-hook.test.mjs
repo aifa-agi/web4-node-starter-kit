@@ -126,6 +126,15 @@ try {
   const g = await hook.handle({ prompt: msg('(photo)', ' image_path="/x/a.jpg"'), cwd: dir }, 'el1', io({ route: decision([{ desk: 'answer', reply: 'x' }]) }))
   ok(g === null, 'a photo is never routed, even with the switch on')
 
+  // 993-13: a candidate carries its state and next step into the router's input (its lines always had the place for them)
+  const named = [{ id: 'm1', title: 'Ремонт ящика', place: 'Дом', state: 'waiting', next: 'Ждём уголки', m: 0.6 }, { id: 'm9', title: 'Старый кран', place: 'Дом', state: 'done', m: 0.9 }]
+  const cs = await hook.candidatesOf(base, 'el1', dir, 'ящик', { match: async () => ({ verdict: { named } }) })
+  ok(JSON.stringify(cs) === JSON.stringify([{ id: 'm1', title: 'Ремонт ящика', place: 'Дом', state: 'waiting', next: 'Ждём уголки' }, { id: 'm9', title: 'Старый кран', place: 'Дом', state: 'done' }]), 'a candidate carries its state and next step, nothing else of the search')
+  const input = routerRun.inputText({ message: 'ящик', now: '2026-12-22 04:00, Tuesday', cands: cs })
+  ok(input.includes('- m1 · Дом › «Ремонт ящика» · waiting · next: Ждём уголки') && input.includes('- m9 · Дом › «Старый кран» · done'), 'the router reads each candidate\'s state, a closed one marked as closed')
+  const bare = await hook.candidatesOf(base, 'el1', dir, 'ящик', { match: async () => ({ verdict: { named: [{ id: 'm1', title: 'Ремонт ящика', place: 'Дом' }] } }) })
+  ok(JSON.stringify(bare) === '[{"id":"m1","title":"Ремонт ящика","place":"Дом"}]', 'negative: no state read — no state invented')
+
   const h = modes.routeHooks('el1')
   ok(h === null, 'modes reads the switch of the core it runs in, not a scratch node (negative control for the next line)')
 } finally {

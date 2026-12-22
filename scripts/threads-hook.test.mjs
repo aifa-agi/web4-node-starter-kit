@@ -103,3 +103,84 @@ test('negative controls: the main agent, an element without Projects, a person w
   assert.ok(await T.match('shop', 'Продолжим токенизацию', { root, dir, search, now }), 'a press 31 minutes ago is stale — searched')
   assert.equal(calls, 3)
 })
+
+// 993-13 (Roma 3519: «сузить поиск в граф вокруг актуальных задач»): the live matters first — an order, never a wall.
+const OLD = 'mold000000000001'
+const old = card(OLD, 'Сделка: токенизация гаража', 'Бизнес › Финтех', ['Гараж токенизировали в октябре, сделка закрыта'])
+const live = (rows) => new Map(rows.map(([id, state, next = null]) => [id, { state, next }]))
+
+test('993-13: a closed twin beside a live matter gives way; clearly nearer it stays, carries its state and the agent is told it is closed', () => {
+  const twin = [...scored(deal, [0.60, 0.52]), ...scored(old, [0.58, 0.50])]
+  assert.deepEqual(T.decide('что со сделкой по токенизации', twin).named.map((c) => c.id), [DEAL, OLD], 'control: unnarrowed, the closed twin stands beside the live deal')
+  const states = live([[DEAL, 'waiting', 'Ждём ответ юриста'], [OLD, 'done']])
+  const v = T.decide('что со сделкой по токенизации', twin, { states })
+  assert.equal(v.kind, 'one')
+  assert.deepEqual(v.named.map((c) => [c.id, c.state, c.next]), [[DEAL, 'waiting', 'Ждём ответ юриста']])
+  assert.doesNotMatch(T.lineOf(v), /closed|· waiting/, 'a live matter carries no mark in the line')
+  // the past, clearly meant: «гараж» is in the closed one alone, its meaning 0.25 above the live deal
+  const past = [...scored(deal, [0.55]), ...scored(old, [0.80, 0.71])]
+  const p = T.decide('как мы закрыли сделку по гаражу', past, { states })
+  assert.equal(p.kind, 'one')
+  assert.deepEqual(p.named.map((c) => [c.id, c.state]), [[OLD, 'done']])
+  const line = T.lineOf(p)
+  assert.match(line, /«Сделка: токенизация гаража» · Бизнес › Финтех · done · /)
+  assert.match(line, new RegExp(`; ${OLD} is closed — say so; it opens again only on their word: npm run projects -- state <id> open\\)$`))
+  // nothing live fits — the closed ones are named as before, each marked
+  const only = T.decide('токенизация гаража', [...scored(old, [0.70])], { states: live([[OLD, 'cancelled']]) })
+  assert.deepEqual(only.named.map((c) => [c.id, c.state]), [[OLD, 'cancelled']])
+})
+
+test('993-13: the router\'s LOOSE reading keeps the order too — its wide margin never lets a closed twin back beside a live one', () => {
+  const LOOSE = { minMeaning: 0.25, close: 1, tie: false }
+  const hits = [...scored(deal, [0.31]), ...scored(old, [0.40]), ...scored(post, [0.27])]
+  assert.deepEqual(T.decide('сделка', hits, LOOSE).named.map((c) => c.id), [OLD, DEAL, POST], 'control: unnarrowed, the closed one leads')
+  const v = T.decide('сделка', hits, { ...LOOSE, states: live([[DEAL, 'open'], [OLD, 'done'], [POST, 'open']]) })
+  assert.deepEqual(v.named.map((c) => [c.id, c.state]), [[DEAL, 'open'], [POST, 'open']], '0.09 nearer is not clearly nearer (0.12): the live ones only')
+})
+
+test('993-13 negative: a file the database does not hold is never named; no states — the verdict of 912-4 exactly; bad rows are skipped', () => {
+  const hits = [...scored(deal, [0.62, 0.55]), ...scored(post, [0.75])]
+  const v = T.decide('что там со сделкой по токенизации?', hits, { states: live([[DEAL, 'open']]) })
+  assert.deepEqual(v.named.map((c) => c.id), [DEAL], 'the post\'s vectors outlived its file — it is never named, however near')
+  assert.deepEqual(T.decide('токенизация', hits, { states: new Map() }), { kind: 'none', named: [] }, 'the database holds none of them — no line')
+  assert.deepEqual(T.decide('что там со сделкой по токенизации?', hits, { states: null }), T.decide('что там со сделкой по токенизации?', hits), 'no states — unchanged')
+  const m = T.statesFrom([{ id: DEAL, state: 'open', next_step: `${'шаг '.repeat(60)}` }, { id: '../x', state: 'open' }, { id: POST }, null])
+  assert.deepEqual([...m.keys()], [DEAL])
+  assert.ok(m.get(DEAL).next.length <= 160 && m.get(DEAL).next.endsWith('…'))
+})
+
+test('993-13: match asks the states of the files found, once; a reader that fails leaves the verdict unnarrowed; a given search alone reads none', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'threads-993-13-'))
+  const dir = join(root, 'WEB4-ITEMS', 'user', 'shop')
+  mkdirSync(join(dir, 'app', '[lang]', '(protectedLayer)', 'tg', '_data'), { recursive: true })
+  writeFileSync(join(dir, 'app', '[lang]', '(protectedLayer)', 'tg', '_data', 'projects.json'), '{}')
+  const search = async () => [...scored(deal, [0.60, 0.52]), ...scored(old, [0.58])]
+  const asked = []
+  const states = async (ids, ms) => { asked.push([[...ids].sort(), ms]); return live([[DEAL, 'open'], [OLD, 'done']]) }
+  const got = await T.match('shop', 'что со сделкой по токенизации', { root, dir, search, states })
+  assert.deepEqual(got.verdict.named.map((c) => c.id), [DEAL])
+  assert.deepEqual(asked, [[[DEAL, OLD].sort(), 1500]], 'one read, the found ids, at most 1.5 s')
+  const failed = await T.match('shop', 'что со сделкой по токенизации', { root, dir, search, states: async () => { throw new Error('data 503') } })
+  assert.deepEqual(failed.verdict.named.map((c) => c.id), [DEAL, OLD], 'the database did not answer — the line as before 993-13')
+  const alone = await T.match('shop', 'что со сделкой по токенизации', { root, dir, search })
+  assert.equal(alone.verdict.named.length, 2, 'tests that give a search and no reader see the old verdict')
+  assert.equal(await T.statesOf([], states), null, 'no hits — nothing asked')
+  assert.equal(asked.length, 1)
+})
+
+test('993-13: a word only the closed one holds keeps it beside the live one — the person names the past; an echo of the live one does not', () => {
+  const HOTEL = 'mhotel000000001'
+  const SPRING = 'mspring00000001'
+  const hotel = card(HOTEL, 'Отпуск на Лансароте: отель', 'Жизнь › Путешествия', ['Отель у океана на Лансароте в мае'])
+  const spring = card(SPRING, 'Отпуск на Лансароте прошлой весной: отель', 'Жизнь › Путешествия', ['Отель в апреле прошлого года, вид на океан'])
+  const states = live([[HOTEL, 'open'], [SPRING, 'done']])
+  // run 1 of the live probe: 0.85 vs 0.78 is not clearly nearer — yet «прошлой весной» is only in the closed one
+  const past = T.decide('в каком отеле мы жили на Лансароте прошлой весной?', [...scored(spring, [0.85]), ...scored(hotel, [0.78])], { states })
+  assert.equal(past.kind, 'ask')
+  assert.deepEqual(past.named.map((c) => [c.id, c.state]), [[SPRING, 'done'], [HOTEL, 'open']])
+  assert.match(T.lineOf(past), new RegExp(`; ${SPRING} is closed — say so`))
+  // negative: the same pair, a message whose words both hold — the closed echo gives way
+  const now = T.decide('нашёл отель на Лансароте?', [...scored(spring, [0.83]), ...scored(hotel, [0.79])], { states })
+  assert.deepEqual(now.named.map((c) => c.id), [HOTEL])
+  assert.equal(now.kind, 'one')
+})
