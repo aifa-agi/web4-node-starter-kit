@@ -18,6 +18,9 @@ A hint, not a law: models of late 2026 work worse under rigid step-by-step instr
   and its cost (920-5); `--for <element id>` — only what natives spent for that element.
 - `npm run money -- --balances` — today's burn against the daily budget, and what each provider tells about money. A few HTTP calls,
   no model, free; run it when the person agrees or asks, and say so.
+- `npm run tokens -- --node [--since YYYY-MM-DD] [--json]` — what the Claude models cost (993-12): every element and the core's main
+  agent by role, the router, the paid calls and the raises in ONE answer, no model; a price only where the CLI told it (a face's turn
+  has none). One element in depth — `npm run tokens -- <id>`.
 - The page «Dashboard → Все подписки» (`/<lang>/architect/dashboard/subscriptions`) — every service × every element that uses it, the
   elements' own ledgers too, the keys' state, the last refusal; the «Budget» popover and «Check balances». Give the person the link.
 
