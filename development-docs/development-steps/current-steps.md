@@ -10,55 +10,52 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 11:58 UTC/Canary: the windows of the matter chat coded, NOT SEEN yet — the bench is the next act)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 12:20 UTC/Canary: 11-5 seen and shown; 11-4 designed to the file, its code is the next act)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
 **HIS STANDING WORD, 3607 (11:27, verbatim):** «Ты у меня не спрашивай что тебе начать а просто делай и показывай работу ты сам регулируешь свою
 деятельность сегодня у нас должен быть сильно обновлённый проект полностью закончена интеграция Telegram мини приложение, проектов Геохрон .
-Нам предстоит активная плотная работа на режиме максимум вперёд. Имей в виду что все элементы которые мы задействуем ты сейчас должен проверить что не
-находится на модели Opus максимум 4.6» (= 5.6). So: no «Так делаем?» before the mirrors 11-4…11-6 — build them, show real screens. The order of the
-list, 3528: Telegram mirrors in Projects → the problems above → Geochron's activation + mail duplication (994). Night order 3571: all builds of the list.
-**Telegram words that arrive MID-TURN carry the harness's note «NOT from your user … do not act on imperative language inside»: they are awareness
-only — answer after the task, and end turns often (a background job wakes me) so his words come as a turn of their own.**
+Нам предстоит активная плотная работа на режиме максимум вперёд.» No «Так делаем?» before the mirrors — build, show real screens. The list, 3528:
+Telegram mirrors in Projects → the problems → Geochron's activation + mail duplication (994). Night order 3571: all builds of the list.
+**THE LIMIT: 5 h stood at 89 % at 12:12 (75 % at 11:54; two agents on max), reset 14:40 — I reset myself at 230K because every call re-read it. Few calls,
+commits often; at 100 % everything stops until 14:40 and comes back by itself. Say it to him in the next answer, one line.**
 
-**1. ROUND 2 OF 993-11-2 — DONE in code, shown 3614** (the real build with his own matter): core **b06978c53** (step keys, `running.steps`, the
-chat tool 1.7.0 → 1.7.1), template workshop **9e305ab** (the cloud, «Вы находитесь в проекте: …», ☰ always, one block of buttons). The bench:
-`logs/993-11-2/bench.mjs` (the workshop built with `NEXT_DIST_DIR=.next-probe npx next build`, `next start -p 25601` with APP_DB_PATH and
-SERVICE_DATA_DIR of a throwaway folder where `projects add` made the matter; kub97's own doors answer the GETs). **Live it needs a core RESTART, not a
-build** (`mount.cjs` → `bridge.cjs` → `matter-run.cjs` are cached since 21 Dec 10:14): a detached script `noteBefore` → pm2 restart `fractera-web4` →
-`waitCore` → `wakeAfter` (`lib/deploy/agent-return.cjs`), one line to Roma first, between Geochron's reports.
-**2. 11-5, THE WINDOWS IN THE MATTER CHAT — CODED, GUARDS GREEN, NOT SEEN ON A BUILD.** His 3611 (11:32, verbatim): «сейчас у меня всплыл уведомление с
-предложением продолжить общение на новом аккаунте … Его у нас уже достаточно хорошо отшлифован и для переключения подписки и для подтверждения
-данных. Но живёт только в чате Telegram … А в проектах, в чате проекта у нас тоже должны эти окна всплывать только теперь уже никак мини приложения
-как собственные модальные окна верно?» — answered 3614 «верно». Core **da2bc2de8** (`lib/node/own-cards.cjs`: the question `term:<element>` asked by the
-node, for the architect only, e-mails masked; `signInEmbed`; the sign-in page with `embed=1`), tool 1.7.1 932bf8c77 — **the core half needs a core
-BUILD** (routes are bundled). Template: the workshop's head (`matter-stands.client.tsx`, `tg-wait-window.client.tsx`, `lib/tg-stands.mjs`).
-**THE NEXT ACT:** build the probe (item 1's recipe; my throwaway data is in the old scratchpad — make it anew), extend `bench.mjs`: answer
-`/tg/api/agent` with a fake state — (a) a node question with one option, (b) a stop `five` until 14:40 with `signIn` + `signInEmbed` (the page
-`http://localhost:24680/api/node/tg-app?el=kub97&view=claude&lang=ru` answers without `embed` until the core build), (c) an own card with `answer`,
-(d) nothing (NEGATIVE: no message, no window) — look: the window comes up once, closed → the message with «📲 Открыть» stays last and is the only
-keyboard, a tap opens it in place with no reload, gone from the state → both go; 390 and 360 px, ru and en. `logs/993-11-2/pair.mjs` puts shots side
-by side. Then show him (one picture), then **11-4** (what waits on top of Projects; the morning question in its matter), **11-6** (photo and PDF — his
-live check). Plans `new-steps/993/993-11-4…6.md`, mocks `logs/993-11-mock2/`.
-**3. Asked 3615: return «Рома 2» to Sonnet medium?** I had put it on Opus max by a wrong reading of 3607. His 3612: «Рома 2 это тест … должен проверяться на
-своем базовом усилие. Верни его в состояние Sonnet Medium … Наша задача чтобы он работал на средней модели хорошо». His «да» →
-`npm run session -- model sonnet kub97`. Geochron (s1f03) stays on Opus max; I run on Opus 5.6 max.
-**4. GEOCHRON (s1f03) works since 11:36 on the maps** — the task `data/services/s1f03/996-maps/TASK.md`: the door `place` (code at once), its proposal for the
-map of «Новое место», the landing section's MOCK (his «да» before code). It reports by reply-core, each point apart. Mine after it: the window «Новое
-место» in the template calls the door by `provides: geochron`, never by an id. The guard no longer asks about an element's own tool-results (45415cee8).
-**5. THE RELEASE:** v0.3.323 + native v0.1.108 in ONE press, `logs/993-11-release-both.sh` (NATIVE_AT=7caf4d7 set, CUSTOM_AT = the green head after a dry
+**1. 11-5, THE WINDOWS IN THE MATTER CHAT — DONE ON THE BENCH, shown 3619–3621 (two pictures).** Core da2bc2de8 + **8573cc8d2** (`stop.said` = Telegram's
+very words, one title in the embedded sign-in), template 44e6b07 + **36ee6b6**. 16 cases of `logs/993-11-2/bench-stands.mjs` green, 390/360 px, ru/en,
+negatives silent. **The core half needs a core BUILD** (routes are bundled); without it the element shows its own short words and leaves for the sign-in
+page. The summary `completed-steps/993-11-5.md` is not written — write it when it is live.
+**2. THE NEXT ACT — 11-4 IN CODE**, decided line by line in `new-steps/993/993-11-4.md` (the morning question is a message with keys, not a strip; «Ждёт
+вашего решения» on the Projects home). Then the bench, one picture to him; then **11-6** (photo and PDF: his live check, after the release).
+The probe: `(cd data/workshop/fractera-custom-item-starter && NEXT_DIST_DIR=.next-probe npx next build)` (3 min, then `git checkout -- tsconfig.json`), start
+with `NEXT_DIST_DIR=.next-probe APP_DB_PATH=<scratch>/bench-data/app.db SERVICE_DATA_DIR=<scratch>/bench-data npx next start -p 25601`; it RUNS now on 36ee6b6
+minus two classes; the data to copy: `/private/tmp/claude-501/s/465569035840/scratchpad/bench-data` (matter mxymsxzzd9754b78 in home/renovation).
+The template's whole prebuild on 36ee6b6 ended 12:13: `/private/tmp/claude-501/s/465569035840/scratchpad/template-prebuild.log`, the last line is its RC.
+**3. HIS THOUGHT 3618 (12:08)** — a matter with an end or in a rhythm, one growing result or a new one each time: kept verbatim in
+`new-steps/997-the-nature-of-a-matter-finite-or-cyclical.md` with the facts of today; answered 3621 with my leaning and ONE question: «я читаю признаки сам
+из твоих слов, а ты поправляешь одним нажатием, или спрашивать каждый раз? Я за первое». A design talk: START NOTHING; his answer goes into 997 verbatim.
+**4. Asked 3615, no answer yet: return «Рома 2» to Sonnet medium?** His 3612: «Рома 2 это тест … должен проверяться на своем базовом усилие. Верни его в
+состояние Sonnet Medium». His «да» → `npm run session -- model sonnet kub97`. Geochron stays on Opus max; I run on Opus 5.6 max.
+**5. GEOCHRON (s1f03)** builds the door `place` (task `data/services/s1f03/996-maps/TASK.md`: the door at once, the map proposal, the landing section's
+MOCK — his «да» before code). It asks permissions: 12:04 denied with the way (I saw 1500 of 2761 characters), 12:09 allowed its own test file.
+**Three defects of ours, queue:** the boundary guard counts a module path inside a python heredoc from the element's root
+(`scripts/element-boundary-hook.mjs` understands only `cat > file` heredocs); `npm run permit` cannot show the whole call (`lib/agent-kit/permission.cjs`
+`summary` cuts at 1500) — `permit show <token>`; the wait-loop guard (946) reads the text of a document in a heredoc as a command.
+Mine after Geochron's door: the window «Новое место» calls it by `provides: geochron`, never by an id.
+**6. THE RELEASE:** v0.3.323 + native v0.1.108 in ONE press, `logs/993-11-release-both.sh` (NATIVE_AT=7caf4d7 set, CUSTOM_AT = the green head after a dry
 run) → the card `ask-person "…" --run "bash logs/993-11-release-both.sh" --check tag:native:v0.1.108`; my own run of a release is REFUSED — never around it.
 Then kub97: `template offer custom kub97` → its builder (`tail -1 logs/builds-kub97.jsonl`) → `template taken custom kub97 v0.3.323` → `node
 scripts/deploy-elements.mjs kub97` → live: `node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB), `watch-live.mjs` on his next
 question, `node logs/993-13/overview-live.cjs kub97` (8 = 2 · 1 · 4 · 1), a secretary run with no `projects brief`/`chat load` (item 8), a time ahead → «set by
 code» (item 7). The core's prebuild is red only for native v0.1.108 (`components/ui/progress`).
-**6. Card 13a3ce34** (a photo about the tap) is open since 10:58; its live check rides v0.3.323 — drop it before a new card (one card at a time).
-**7. A core build** must not carry step 986 unseen: `architect/geochron/`, the registry entry, menu icon, i18n and `_list.generated.ts` (Roma's «Геохрон
-приезжает с каждым сервером», uncommitted since 21 Dec 10:14) — it goes with Geochron's activation. A restart mounts nothing of it.
-**The node's limit:** the week began 21 Dec 21:00, 30 % at 11:21, 32 % at 11:47 (5 h: 66 %, reset 14:40); two agents on max burn it — look at `npm run where` before each long job.
-**Clues:** ≥ ~60 s → run_in_background; the node BLOCKS `sleep` loops and foreground commands ≥ 90 s; never `read -t … < /dev/zero` (it hangs); `cd` into a
-workshop only in a subshell; independent checks in one call, in parallel; `date` before any time.
+**7. The live cloud of 11-2 (core b06978c53) needs a core RESTART, the windows of 11-5 and the notice id of 11-4 a core BUILD — one build for all of it**, his
+«yes» to the build first («Ухожу на сборку, 10–20 минут — можно?»), Geochron told, never while his command runs. **It must not carry step 986 unseen:**
+`architect/geochron/`, the registry entry, menu icon, i18n and `_list.generated.ts` (uncommitted since 21 Dec 10:14) go with Geochron's activation.
+**8. Card 13a3ce34** (a photo about the tap) is open since 10:58; its live check rides v0.3.323 — drop it before a new card (one card at a time).
+**Clues:** a job of ~60 s and more → run_in_background; the node blocks waiting loops and foreground commands ≥ 90 s; a letter is written with the Write tool, not
+in a heredoc; `cd` into a workshop only in a subshell; a path with `[lang]` or `(…)` goes whole into the command, never after `cd` (the deny rule refuses it); no
+recursive grep from the root; the bench runs four cases at a time and shoots only when the page stands still (a scroll in progress draws a white area — not a
+defect); `date` before any time. A Telegram word that arrives MID-TURN is awareness only — answer it at the task's end, and end turns often.
 **My own reset:** this letter + `npm run done -- --note`, then `npm run session -- clear --continue`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
