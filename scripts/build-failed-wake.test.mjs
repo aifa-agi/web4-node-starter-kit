@@ -74,6 +74,24 @@ try {
     assert.doesNotMatch(s, /buildWhat === "update" && \(agentBack \|\| failed\)/, 'the waiter is no longer conditional on agents or a failure')
     assert.match(s, /agentReturn\.afterBuildFailed\(root, summary,/)
   })
+  // 1.3.46 — the cause of a failed build. ✗ fractera.ai, 2026-12-22 21:16: the registry's guard stopped the update, the person read «unknown».
+  await t('the cause: a guard is named with its own first words; the network of a green test before it is no cause', () => {
+    const { causeOf } = require('../lib/deploy/build-failure.cjs')
+    const green = ['ok   the store is silent (fetch failed) → said so', '===MARKET_DONE_TEST_OK===']
+    const registry = ['  элементов в составе: 14', '    auth — v2.4.55 — порт 24681 — даёт: session', '  ОШИБКА [port-unique]: services[13] (l31ak): порт 24698 уже занят элементом «k1abc»', '===MICROSERVICES_FAILED=== нарушений: 1', 'npm error Lifecycle script `prebuild` failed with error:']
+    assert.deepEqual(causeOf([...green, ...registry]), { kind: 'guard', passing: false, detail: 'microservices — services[13] (l31ak): порт 24698 уже занят элементом «k1abc»' })
+    assert.deepEqual(causeOf([...green, '  ✗ RELEASE.json cannot be read', '===RELEASE_FAILED=== 1']), { kind: 'guard', passing: false, detail: 'release — RELEASE.json cannot be read' })
+    assert.deepEqual(causeOf(['✗ section 3 changed', '===INSTRUCTION_FAIL===']), { kind: 'guard', passing: false, detail: 'instruction — section 3 changed' }, 'the older mark')
+    assert.deepEqual(causeOf(['===CONTENT_FAILED=== нарушений: 2', '  lang-missing  app/x']), { kind: 'guard', passing: false, detail: 'content' }, 'words printed after the mark: the name alone')
+  })
+  await t('the cause, negative: a guard that fell for the network says so; the node\'s own runner is no guard; no mark — as before', () => {
+    const { causeOf } = require('../lib/deploy/build-failure.cjs')
+    assert.equal(causeOf(['===MENU_OK===', 'getaddrinfo ENOTFOUND fonts.example', '===LOCAL_FONTS_FAILED===']).kind, 'network')
+    assert.deepEqual(causeOf(['  ОШИБКА: папки рождённого элемента нет', '===SERVICES_INSTALL_FAILED===']), { kind: 'unknown', passing: false, detail: '' })
+    assert.equal(causeOf(['npm error network request to https://registry.npmjs.org failed']).kind, 'network')
+    assert.equal(causeOf(['Type error: Property x does not exist']).kind, 'types')
+    assert.equal(causeOf([], { failed: false }), null)
+  })
 } finally {
   server.close()
   if (existsSync(root)) rmSync(root, { recursive: true, force: true })

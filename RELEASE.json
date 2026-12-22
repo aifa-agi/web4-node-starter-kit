@@ -1,12 +1,14 @@
 {
-  "version": "1.3.45",
+  "version": "1.3.46",
   "date": "2026-12-22",
   "notes": {
     "en": [
-      "Signing in to Claude from Telegram and on the computer at the same time: the two no longer stop each other, and the link comes at once — no core restart is needed."
+      "An element you deleted stays deleted: an update no longer brings it back and no longer stops because of it.",
+      "When an update cannot go through, the message names the reason in words instead of «unknown»."
     ],
     "ru": [
-      "Вход в Claude из Telegram и на компьютере одновременно: они больше не гасят друг друга, и ссылка приходит сразу. Перезапускать ядро для этого не нужно."
+      "Удалённый вами элемент остаётся удалённым: обновление больше не возвращает его и не останавливается из-за него.",
+      "Если обновление не прошло, сообщение называет причину словами, а не «unknown»."
     ]
   }
 }
