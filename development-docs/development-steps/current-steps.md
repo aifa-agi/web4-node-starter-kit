@@ -15,9 +15,9 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters
 live in kub97 = «Рома 2». **HIS STANDING WORD, 3607:** «Ты у меня не спрашивай что тебе начать а просто делай и показывай работу …»; the list, 3528: mirrors → the problems → Geochron + mail (994).
 
-**NOW — THE CARD «Выполнить»** (`npm run ask-person -- list` shows it): `bash logs/996-release-and-build.sh` = custom v0.3.324 (8f481cf), native v0.1.110 (ae95023), both pins, workbench, then the core build detached; his press is his yes to it. Both
-dries and the core's whole prebuild were RC=0 at 16:59. **While it waits or runs: commit NOTHING to the core, touch neither workshop** (the worktree `custom-993-10-11` is free). The subscription stood at ~90 % of its 5 hours, the reset 19:50:
-until then wait for his press and answer him, nothing heavy (no `task`, no `offer`).
+**NOW (17:21) — THE RELEASE IS DONE, THE CORE BUILD IS NOT:** he pressed at 17:02; custom v0.3.324 and native v0.1.110 are on GitHub and pinned; the build of 17:04 FELL on a type error of mine (`pair-key` → `whoGives`), the node runs the previous build
+(builtAt 21 Dec). Fixed in b197a0ea7: `check:types` RC=0, the whole prebuild RC=0. THE NEW CARD «Выполнить»: `bash logs/996-build.sh` = the types with the lid open, then the build. **While it waits or runs: commit NOTHING to the core.** The
+subscription 92 % of its 5 hours, the reset 19:50: nothing heavy until then. `npm run ask-person` has no `help`: any word becomes a card sent to him.
 **AFTER THE BUILD** (it stops every agent and brings them back): `/api/health` → a new builtAt · `pair-key?provides=areas` answers (the way of `logs/996/bench-maps/serve.mjs`) · then `npm run template -- offer custom kub97 --dry`, without `--dry` → its
 agent merges → `taken` → my deploy → «Карты» seen live (`npm run eyes -- <its address>/ru/tg/settings --telegram`) → one line to him: open it, load Tenerife. His phone is the first proof that WebGL draws inside Telegram; a phone that cannot shows the
 rows without the picture. Then `offer native s1f03`, and the five questions once more (its instruction is new).
