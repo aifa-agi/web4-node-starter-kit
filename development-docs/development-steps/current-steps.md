@@ -27,13 +27,13 @@ went at 03:15 — NOTHING to Telegram until he answers; then ONE summary of the 
 - **993-13** core **d9c07e6bc** (live on kub97 now; details in its plan) · **993-10 item 8** core **49f4709e7** + **2392949f4** (the
   core's whole prebuild failed at check-packs.test since 993-16 — fixed) · **993-10 item 7** core **9a8c403eb** (known limit: ONE next
   slot per matter — a second named time replaces the first). Their template halves are on w-993-13 (below).
-- **The template part of all three lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13` = 3cac290** (cfae0a2 993-13 ·
-  fec2e2f item 8 · 96280d7 item 7 · 1a8ce4d «block» → «insert»: the words guard refused «block» for my insert · **3cac290 the defect
-  below**). node_modules symlinked. Prebuild GREEN on 3cac290 (`logs/993-13/prebuild-worktree-4.log`, RC=0, 71 guards OK, 04:35).
+- **The template part of all three lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13` = 237ce02** (cfae0a2 993-13 ·
+  fec2e2f item 8 · 96280d7 item 7 · 1a8ce4d «block» → «insert»: the words guard refused «block» for my insert · **3cac290 + 237ce02 the defects
+  below**). node_modules symlinked. Prebuild GREEN on 3cac290 (prebuild-worktree-4.log, RC=0); on 237ce02 — `logs/993-13/types-worktree-5.log` + `prebuild-worktree-5.log` (read RC).
   The workshop's main stays at f443e6c (Roma's card releases it).
 - **Defect found 22 Dec 04:10 (kub97, «Дом» at 390 px), fixed in 3cac290:** «Не напоминать» with no words kept the English «quiet: no
   reminders until a time is set again» as the matter's step and the Russian row showed it — now `quietWords(lang)`, the old line mapped
-  on the row; next.test 8/8, the new test fails on the old code. Same class, NOT fixed: `setState`'s empty-why fallback «state: <state>».
+  on the row; next.test 8/8, the new test fails on the old code. Same class, 237ce02: `projects state` with no words wrote «state: <state>» — now `stateWords(LANG)`, old lines mapped; 9/9.
 - **Mocks 11-4…11-6 made 22 Dec 04:20, NOT sent** (harness `logs/993-11-mock2/mock-993-11-456.mjs`, kub97's real screens, every non-GET
   cut): `mock-d-proposal.png` (a proposal on top of Projects, «Ждёт вашего решения»), `mock-e1-morning-open.png` / `mock-e2-morning-closed.png`
   (the morning question kept in its matter's chat over the REAL strip, then its outcome), `mock-f-subscription.png` (the node's stop
@@ -45,7 +45,7 @@ REFUSED by the auto-mode classifier (his `gh auth token` pushing a tag to Fracte
 1. `npm run template -- offer custom kub97` → its builder merges (`tail -1 logs/builds-kub97.jsonl`) → `npm run template -- taken custom
    kub97 v0.3.322` → `node scripts/deploy-elements.mjs kub97` (background) → `serve:status` → `node logs/993-11-1/live-keys.mjs` + eyes
    390 px → close 11-1…11-3 (summaries in completed-steps, plans deleted).
-2. Merge w-993-13 (3cac290, with the quiet fix) into the workshop main (`git -C data/workshop/fractera-custom-item-starter merge --ff-only w-993-13`), remove the
+2. Merge w-993-13 (237ce02, with both fixes) into the workshop main (`git -C data/workshop/fractera-custom-item-starter merge --ff-only w-993-13`), remove the
    worktree (`git -C data/workshop/fractera-custom-item-starter worktree remove ../custom-993-13`), `npm run template -- release custom
    v0.3.323 --dry` (commit a regenerated tree snapshot, dry again) → a release card like 09642d10 for v0.3.323 (his press) → kub97 takes it.
 3. Live proofs, then the summaries: `node logs/993-13/overview-live.cjs kub97` from kub97's own folder code (8 = 2 · 1 · 4 · 1 at 03:40);
