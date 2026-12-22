@@ -30,8 +30,12 @@ a real build), 11-2's act words «читает…» (the core's part, d00bbe754 
 магазине выберу несколько типов кранов мне же надо их согласовать с мастером? Хотелось бы где-то хранить фотографии и описание
 согласен?») → the secretary updated the artifact (47 s), its key «📄 В артефакты» opens it, and said honestly the ticks are only drawn —
 offered the builder (his «да» there = the real build card of 11-3).
+**Core defect found by his 11:03 run, fixed 715af64d8 (live at once — the hook runs from the core's files):** the Stop hook of
+matter-answer.cjs wanted the literal `npm run projects --`; the secretary writes `npm run -s projects -- reply` → its sent card was held as
+unsent (permission cecb6d, I denied with the way; no duplicate went out), and `npm run -s chat -- save` would have passed the refusal. One
+rule `lib/agent-kit/npm-command.cjs` (also chat-keep). Core prebuild RUNNING since 11:08 (`logs/993-11-1/core-prebuild.log`, read RC).
 **2. WAITS ROMA — card 13a3ce34 (`again`):** a photo to @roma_2_840a_bot about the tap (11-6's live check, checklist l27d02ffc step 2).
-The watcher `logs/993-11-1/watch-live.mjs` runs in the background (log `watch-photo.log`, pictures `live-<time>-*.png`). His photo →
+The watcher `logs/993-11-1/watch-live.mjs` runs in the background (log `watch-photo2.log`, ends only on a photo; pictures `live-<time>-*.png`). His photo →
 is it in the matter's chat (`/ru/tg/api/chat?chat=mxrfznot60536553`, a file part) → a real screenshot to him → `ask-person -- done
 13a3ce34` → close 11-1 (summary, plan deleted; 993-15 stays open in it).
 **3. v0.3.323 — the workshop main `data/workshop/fractera-custom-item-starter` = 888369b:** 993-13 (projects overview, live matters
