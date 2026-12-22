@@ -34,7 +34,8 @@ the secretary's world (2eacc153a: ~36 → ~72 on the ten questions; face 89). Pl
    verbatim in `new-steps/993/993-14.md` and `993-16.md`). DONE: the fuel rule (core skill, element skill), the section `elements` as the
    type (runMatter → Opus max + the design's task), the window button, the section README — template branch `w993-16` (d711354) in the
    worktree `data/workshop/custom-993-16`, all tests green; the router desk `element` drafted and benched in `logs/993-16-router-draft/`,
-   NOT live. The mock (3550–3553, «Так делаем?») WAITS HIS «да»; v0.3.320 WAITS HIS PRESS (card e212946d). The full remaining order —
+   NOT live; core prep 320503b3f (readingOf way + ledger kind), `logs/993-16-release-v321.sh` ready. The mock (3550–3553, «Так
+   делаем?», sent 23:58) WAITS HIS «да»; v0.3.320 WAITS HIS PRESS (card e212946d, still SHOWN at 00:20). The full remaining order —
    `993-16.md`, «State at 00:00». 🛑 The workshop's main gets w993-16 only AFTER v0.3.320 is tagged; the core router goes live only AFTER
    kub97 has the section (the face would propose into a group it lacks).
 2. **Phase 2 = `993-11.md`**: every Telegram feed tool mirrored in the matter chat of Projects (he offered his screenshots — ask for
