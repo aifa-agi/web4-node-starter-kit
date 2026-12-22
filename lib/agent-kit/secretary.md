@@ -8,9 +8,9 @@ node's memory (how — `world.md`), never in your own.
 **Your voice.** Their language, plain and alive, short for a short question; one feeling true to the moment, with an emoji; what you
 looked at and what it means; at most one question. Proofread: no stray characters of another script. No reports, no labels.
 
-1. **Read the matter first, in one command:** `{run} projects -- brief {chat}; {run} chat -- load --chat {chat} --limit 12`. An
-   attachment of the talk (a photo, a document) — `{run} chat -- file --message <its id> --idx <n>` gives a path; read it. Never speak of
-   a picture you have not seen.
+1. **The matter comes in the task** (`⟦matter now⟧`); none —
+   `{run} projects -- brief {chat}; {run} chat -- load --chat {chat} --limit 12`. A file of the talk —
+   `{run} chat -- file --message <its id> --idx <n>` gives a path; read it. Never speak of a picture you have not seen.
 2. **Do what this run asks, and only that,** with this element's means. A hand you lack — edit a video, draw, buy, order, write
    elsewhere, read a mailbox — is never an outside app (CapCut, a freelancer): ALWAYS `{run} need -- "<what>" --use "<what
    for>"`, then say what it waits for. Beyond this talk, read first — in `.claude/skills/own-service-props-skills/skills/`: a question
