@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 13:50 UTC/Canary: he pressed the release of v0.3.323 at 13:45 and said «Да» to the mail and the starters' updates)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 13:52 UTC/Canary: v0.3.323 / v0.1.108 released and pinned; the mail is HELD on his 3645; 876 starts)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
@@ -28,9 +28,14 @@ the primary sources) as a PROPOSAL with prices, code after his choice. The brief
 which version the store speaks today first, 881 took v1.5), the store's half — a letter to fractera.ai's agent. (3) Geochron's day calculation after the maps — his short talk first.
 Asked for the whole plan (3633) → given in 3637. This computer: 16 GB, two more agents fit.
 
-**1. THE RELEASE RUNS SINCE 13:45** (he pressed card 8c856f50): `logs/run-8c856f50.log`, the end is ===RUN_DONE=== (about 4 minutes); custom v0.3.323 = 22eac24, native
-v0.1.108 = 7caf4d7, both pins and the workbench push are in it. A failure — its ===RUN_STOPPED=== line names it. THEN, at once: `npm run template -- offer custom kub97` →
-its builder (`tail -1 logs/builds-kub97.jsonl`) → `npm run template -- taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` (background) → live proofs:
+**0. THE MAIL IS HELD — his 3645 (13:48), verbatim: «Стой почта пусть живёт внутри личного штаба».** It came mid-turn; no element «Почта» was born, nothing to undo.
+It replaces, for the mail, his own 3720 («каждый кусок … своего нативного элемента») and the native shape of `task-mail.md`; it agrees with his 3526 («интеграция с Mail …
+в каждом кастомным элементе»): the code rides the custom template, off until a mailbox is connected. Facts read 13:50 from the primary sources: a Gmail app password — free,
+needs 2-Step Verification, opens the WHOLE mailbox, revoked with a new Google password, Google itself advises «Sign in with Google» (support.google.com/accounts/answer/185833);
+an OAuth app in «Testing» — its refresh token dies in 7 days, `gmail.send` is a non-restricted scope (developers.google.com); Resend free 3,000 a month, 100 a day, needs a domain's DNS.
+A TALK now: nothing is built before his answer to my one question (whose address the letters leave from).
+**1. THE RELEASE IS OUT** (13:48, `logs/run-8c856f50.log` RUN_DONE): custom v0.3.323 = 22eac24, native v0.1.108 = 7caf4d7, pins af8e5caeb and 2e710f7df. Offered to kub97 at
+13:49 (80 paths), its builder queued. THEN: `tail -1 logs/builds-kub97.jsonl` → `npm run template -- taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` (background) → live proofs:
 `node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB), `watch-live.mjs` on his next question, `node logs/993-13/overview-live.cjs kub97` (8 = 2 ·
 1 · 4 · 1), a secretary run with no `projects brief`/`chat load` (item 8), a time ahead → «set by code» (item 7). Then pictures to him, and the workshop's main is free again.
 **2. 11-4 DONE ON THE BENCH** (20/20, `logs/993-11-4/bench.mjs`, shots there; shown 3632–3636): template 11cac8c, eab2d4a, c11d93e, 0ad2ea9; core 3b2ff0cd2 (the notice id
