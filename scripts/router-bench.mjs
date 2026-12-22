@@ -12,7 +12,7 @@
 // locks.json by itself. npm run check:packs refuses a pack whose text is not the one its bench passed on every set of its lock.
 //   node scripts/router-bench.mjs [--model sonnet] [--effort medium] [--top opus] [--top-effort max] [--no-ladder] [--only <id>] [--cases <file>]
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { basename, dirname, join } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
 import { bytes, sha, text } from './check-packs.mjs'
@@ -28,7 +28,8 @@ const TOP_EFFORT = one('top-effort', 'max')
 const LADDER = !args.includes('--no-ladder')
 // 993-16: `--packs <dir>` benches a DRAFT copy of this folder (router.md, router.schema.json, locks.json) — the live router reads the
 // real folder, so a draft never answers the person before it passed; its receipt is written into the draft, to be copied with it.
-const PACKS = one('packs', join(ROOT, 'lib', 'instructions', 'element-v2'))
+// absolute: `claude` runs in an empty folder, where a relative pack path finds nothing and every call fails in 0.15 s (2026-12-22)
+const PACKS = resolve(one('packs', join(ROOT, 'lib', 'instructions', 'element-v2')))
 const PROMPT = join(PACKS, 'router.md')
 const SCHEMA_FILE = join(PACKS, 'router.schema.json')
 const CASES = one('cases', join(ROOT, 'data', 'node', 'router-bench', 'cases.json'))
@@ -142,6 +143,7 @@ console.log(`===ROUTER_BENCH=== ${summary.passed}/${rows.length} with the ladder
 const setName = basename(CASES)
 const lockSets = (() => { try { return JSON.parse(text(join(PACKS, 'locks.json'))).packs?.['router.md']?.sets ?? {} } catch { return {} } })()
 if (only) console.log('===ROUTER_RECEIPT=== not written: a run with --only is not a whole set')
+else if (!rows.some((r) => r.first?.decision || r.top?.decision)) console.log('===ROUTER_RECEIPT=== not written: no call answered — the environment failed, not the text (the receipt is left as it was)')
 else if (!(setName in lockSets)) console.log(`===ROUTER_RECEIPT=== not written: ${setName} is not a set of the lock (${Object.keys(lockSets).join(', ')})`)
 else if (sha(text(PROMPT)) !== PACK_HASH || sha(text(SCHEMA_FILE)) !== SCHEMA_HASH) console.log('===ROUTER_RECEIPT=== not written: the pack or its schema changed during the run')
 else {
