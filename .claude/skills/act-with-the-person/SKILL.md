@@ -48,6 +48,10 @@ npm run ask-person -- "<what to do, one sentence, their language>" --href <where
   где я не авторизовался это жутко»). No kind fits → build that kind first. Never a card of words «go to …, press …» with «Я выполнил» —
   it is a dead end on the phone. A newborn custom element that is part of the project puts two such cards itself: its admin and its bot
   (step 893-10); an app of its own is born free with none (step 904).
+- **An act on ANOTHER server is never a card with a link to it** (✗ 2026-12-22, Telegram 3810, a photo from the phone: «Действие не
+  возможно» — the card opened a page of a server where the person is not signed in on that phone, and its big button asked «Я
+  выполнил»). Ask for their word instead: `--answer`, «Нажать за тебя? Ответь «да»», with what the press does and how long it takes —
+  and press it yourself in their Chrome, where they are signed in. That evening the yes came in three minutes and the press passed.
 - **Let the node check what it can**: a template release → `--check tag:<custom|native>:<vX.Y.Z>` (the card closes by itself when the
   tag is on GitHub); an element's Claude sign-in → `--check claude:<id>`. A key, an admin, the autostart, a payment close by their own
   success already.
