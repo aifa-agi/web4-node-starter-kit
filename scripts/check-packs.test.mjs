@@ -4,7 +4,7 @@
 // number, the owner's name in Cyrillic, one letter changed without a bench, a changed schema, a set below its floor, a partial pass, no
 // receipt, a set never run — and the guard must refuse it for THAT reason; the clean copy and two lines that only look like history
 // must pass. In `prebuild`, beside scripts/check-packs.mjs. Reads only files in git.
-import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,6 +15,8 @@ const SRC = join(ROOT, 'lib', 'instructions', 'element-v2')
 const PACK = text(join(SRC, 'router.md'))
 const SCHEMA = text(join(SRC, 'router.schema.json'))
 const AT = '2026-12-20'
+// the router's real ceiling (993-16 raised it above 5120 — a constant here made the whole prebuild fail): its lock, never a number of the test
+const CEILING = JSON.parse(readFileSync(join(SRC, 'locks.json'), 'utf8')).packs['router.md'].ceiling
 let failed = 0
 
 /** One case: a folder with the pack (as given), its schema and a receipt; the lock as given → the guard's problems. */
@@ -26,12 +28,13 @@ function run({ pack = PACK, schema = SCHEMA, receipt = 'match', lock = {}, sets 
     const r = receipt === 'match' ? { pack: 'router.md', hash: sha(pack), schema: sha(schema), sets }
       : receipt === 'original' ? { pack: 'router.md', hash: sha(PACK), schema: sha(SCHEMA), sets } : null
     if (r) writeFileSync(join(dir, 'router.receipt.json'), JSON.stringify(r))
-    const full = { ceiling: 5120, schema: 'router.schema.json', receipt: 'router.receipt.json', sets: { 'a.json': 3 }, ratchet: [{ at: AT, bytes: bytes(PACK) }], ...lock }
+    const full = { ceiling: CEILING, schema: 'router.schema.json', receipt: 'router.receipt.json', sets: { 'a.json': 3 }, ratchet: [{ at: AT, bytes: bytes(PACK) }], ...lock }
     return checkPack(dir, 'router.md', full)
   } finally { rmSync(dir, { recursive: true, force: true }) }
 }
 const raiseTo = (n) => ({ ratchet: [{ at: AT, bytes: bytes(PACK) }, { at: AT, bytes: n, raise: { by: 'the test', words: 'a raise for this case' } }] })
-const grown = (tail) => { const p = PACK.replace(/\n$/, '') + tail + '\n'; return { pack: p, lock: raiseTo(bytes(p)) } }
+// a grown copy tests history and the ratchet, never the ceiling (its own case below): the ceiling rises with it
+const grown = (tail) => { const p = PACK.replace(/\n$/, '') + tail + '\n'; return { pack: p, lock: { ceiling: Math.max(CEILING, bytes(p)), ...raiseTo(bytes(p)) } } }
 
 function expect(name, problems, needle) {
   const ok = needle === null ? problems.length === 0 : problems.some((p) => p.includes(needle))
@@ -40,11 +43,11 @@ function expect(name, problems, needle) {
 }
 
 const base = PACK.replace(/\n$/, '') + '\n'
-const pad = base + 'x'.repeat(5121 - bytes(base) - 1) + '\n' // exactly one byte above the ceiling
-if (bytes(pad) !== 5121) { console.log(`===PACKS_TEST_FAIL=== the spoiled copy is ${bytes(pad)} bytes, not 5121`); process.exit(1) }
+const pad = base + 'x'.repeat(CEILING + 1 - bytes(base) - 1) + '\n' // exactly one byte above the ceiling
+if (bytes(pad) !== CEILING + 1) { console.log(`===PACKS_TEST_FAIL=== the spoiled copy is ${bytes(pad)} bytes, not ${CEILING + 1}`); process.exit(1) }
 expect('the clean copy is held', run({}), null)
 expect('«no longer than» and «YYYY-MM-DD HH:MM» are not history', run(grown('\nKeep it no longer than two sentences; a time is YYYY-MM-DD HH:MM.')), null)
-expect('heavier than the ceiling', run({ pack: pad, lock: raiseTo(6000) }), 'above the ceiling of 5120')
+expect('heavier than the ceiling', run({ pack: pad, lock: raiseTo(6000) }), `above the ceiling of ${CEILING}`)
 expect('grown without a raise', run({ pack: PACK.replace(/\n$/, '') + '\nOne more rule.\n' }), 'above its ratchet')
 expect('a raise without the decider\'s words', run({ pack: PACK.replace(/\n$/, '') + '\nOne more rule.\n', lock: { ratchet: [{ at: AT, bytes: bytes(PACK) }, { at: AT, bytes: bytes(PACK) + 50, raise: { by: 'someone' } }] } }), 'goes up')
 expect('a date in the text', run(grown('\nThis rule came on 2026-12-20.')), 'a date')
