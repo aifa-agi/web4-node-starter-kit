@@ -43,7 +43,9 @@ in the morning ONE summary with the proofs (and the one thing he must do — bel
 (store), `rowsOf`/`keptRows`/`closeAsk` + keepReply `rows`/`ask` (telegram.mjs), `cardRowsOf` (feed-card), shapeAnswer → `ask` as a
 second message, the place door closes it (`askDoneText`), matter-chat maps `data-buttons`, CSS `--chat-kb-*`; tests
 `lib/projects/answer-keys.test.mjs` 6/6 (in prebuild) + neighbours green, tsc green. NEXT: `npm run template -- release custom 0.3.322
---dry` (background) → commit → release → kub97 (offer → builder merges → taken → deploy) → eyes at 390 px + the live place press.
+--dry` ✅ (workshop main 2e8886b = 304cb4a + the tree snapshot; `logs/993-11-1/dry2-v0.3.322.log`). 02:50 UTC: RELEASE STARTED —
+`bash logs/993-11-1/release-v322.sh` (tag v0.3.322, pin, push the core to workbench) → kub97 (offer → builder merges → taken → deploy) →
+`node logs/993-11-1/live-keys.mjs` (baseline on 353a0ec: 0 keyboards even with the injected part — the negative control).
 **After 11-1:** 11-2 the thinking line, 11-3 the build card, 11-4 the general chat (proposal «— уточнить», the morning review ✅), 11-5
 the core's cards (act, broken subscription), 11-6 media vs Telegram — the table in `993-11.md`. Then the problems above: 993-13
 (projects overview + narrowing), the Mini App lazy loading (3468), 993-10 items 7, 8, 9, 11; his displeasure test (his). Then Geochron
