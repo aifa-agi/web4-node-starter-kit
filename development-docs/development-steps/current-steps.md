@@ -35,7 +35,8 @@ he answers.
   `.card`, store `card` part, `partsOf`, editBuildCard moves the stored copy, matter-chat draws it and re-reads every 10 s while a build works).
 - Workshop main = **f443e6c**, `npm run template -- release custom v0.3.322 --dry` → **TEMPLATE_DRY_OK** (`logs/993-11-1/dry5-v0.3.322.log`).
 
-**WAITS ROMA — the release card** (`npm run ask-person … --run "bash logs/993-11-1/release-v322.sh" --check tag:custom:v0.3.322`):
+**WAITS ROMA — the release card 09642d10** (sent 03:15 after the summary, Telegram 3575; `--run "bash logs/993-11-1-release-v322.sh"`
+— a card runs only `logs/<file>.sh` directly under logs — `--check tag:custom:v0.3.322`):
 my own run was REFUSED by the auto-mode classifier at 02:51 ([Unauthorized Access]: his `gh auth token` pushing a tag to Fractera's
 public repo) — never around it. His «Выполнить» runs it (tag, pin, push the core to workbench) and the card closes when the tag is on
 GitHub; then: `npm run template -- offer custom kub97` → its builder merges (read `tail -1 logs/builds-kub97.jsonl`) → `npm run template --
