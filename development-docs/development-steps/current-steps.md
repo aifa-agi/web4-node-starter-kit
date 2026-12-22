@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 11:19 UTC/Canary: round 2 of the cloud waits his «да»; one press for both templates ready)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 11:19 UTC/Canary: round 2 of the cloud waits his «да»; native v0.1.108 green, one press for both)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2». I run on Opus 5.6 since 10:52.
@@ -41,8 +41,8 @@ close 11-1 (summary, plan deleted).
 him a junk «Ответ отправлен в чат дела.» (I had told him no second message went out — corrected 3599); the hook runs from the core's files,
 live. **e16acf0af** — build-lane.test was stale since a200425a0, the prebuild red; the whole prebuild then
 stopped at tools-protocol: the chat tool 1.6.0 needs `components/ui/progress`, the released native v0.1.107 has none → **native v0.1.108**
-(workshop main 7caf4d7: progress + its card, the skill copy committed, the Windows CI, the badge off), dry3 RUNNING
-(`logs/993-11-1/native-v108-dry3.log`, read RC). The 59 checks after it all pass (`logs/993-11-1/tail/`): the core is red only until it. **A core build** (B's lines, 11-2's act words) must not carry step 986: `architect/geochron/`, the registry entry, menu icon, i18n and
+(workshop main 7caf4d7: progress + its card, the skill copy committed, the Windows CI, the badge off), dry GREEN 11:18
+(`logs/993-11-1/native-v108-dry3.log`; NATIVE_AT=7caf4d7 is set in the release script, CUSTOM_AT — after round 2). The 59 checks after it all pass (`logs/993-11-1/tail/`): the core is red only until it. **A core build** (B's lines, 11-2's act words) must not carry step 986: `architect/geochron/`, the registry entry, menu icon, i18n and
 `_list.generated.ts` are Roma's «Геохрон приезжает с каждым сервером», prepared uncommitted 21 Dec 10:14 — maps come first (3589): park
 them on a branch or ask him, never build with them unseen.
 **5. Then** the mocks 11-4…11-6, one message each (`logs/993-11-mock2/messages.md`; code after his «да» to each); 996 maps → Geochron's
