@@ -5,6 +5,7 @@
 // passes the element's code: the form is the core's door, opened by the element's bot's signed launch). Only its own — the element key
 // names it (`/api/node/my-agent`), another element's card or the node's keys never.
 import asks from "@/lib/node/person-asks.cjs"
+import ownCards from "@/lib/node/own-cards.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import noticesStore from "@/lib/node/notices.cjs"
 import webapp from "@/lib/node/telegram-webapp.cjs"
@@ -22,7 +23,7 @@ const no = (reason: string, status = 400): Out => ({ status, body: { ok: false, 
  *  документ … касается в равной степени нативных элементов и кастомных»): the element's Mini App gets the Pult's standard form — the
  *  comment rides «done» (an answer card refuses an empty one), a file is attached or taken back (`attach` / `unattach`); the voice is the
  *  element's own transcription proxy. Only ITS OWN card, as every act here. */
-export async function ownCardAct(element: string, act: string, id: string, lang: "ru" | "en", form: { reply?: unknown; file?: unknown; name?: unknown; option?: unknown } = {}): Promise<Out> {
+export async function ownCardAct(element: string, act: string, id: string, lang: "ru" | "en", form: { reply?: unknown; file?: unknown; name?: unknown; option?: unknown; architect?: unknown } = {}): Promise<Out> {
   if (!/^[a-f0-9]{8}$/.test(id)) return no("id required")
   if (act === "seen") {
     const n = noticesStore.seen(ROOT, id, { from: element }) as { group?: unknown[] } | null
@@ -39,7 +40,8 @@ export async function ownCardAct(element: string, act: string, id: string, lang:
     const out = bornAct(element, what, "element")
     return out.ok ? { status: 200, body: out } : no(out.reason, out.status)
   }
-  const ask = (asks.open(ROOT) as Ask[]).find((a) => a.id === id && a.by === element) ?? null
+  // 993-11-5: its own card — or the option of a question the node asked about ITS terminal (own-cards.cjs)
+  const ask = (asks.open(ROOT) as Ask[]).find((a) => a.id === id && ownCards.mayAct(a, element, act, { architect: form.architect === true })) ?? null
   if (!ask) return no("gone", 410)
   // 944-7: an answer to a question of Claude Code standing in this element's terminal — pressed there, checked on its screen
   if (act === "option") {

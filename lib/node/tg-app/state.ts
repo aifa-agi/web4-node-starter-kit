@@ -8,6 +8,7 @@ import { join } from "node:path"
 import { homedir } from "node:os"
 
 import asks from "@/lib/node/person-asks.cjs"
+import ownCards from "@/lib/node/own-cards.cjs"
 import personLists from "@/lib/node/person-lists.cjs"
 import noticesStore from "@/lib/node/notices.cjs"
 import personRun from "@/lib/node/person-run.cjs"
@@ -185,9 +186,9 @@ function claudeOfAgent(id: string): TgClaude {
 export type TgOwnLimits = { fiveHour: { used: number; resetsAt: string | null } | null; sevenDay: { used: number; resetsAt: string | null } | null; at: string | null }
 export type TgNative = { name: string; description: string | null; on: boolean }
 /** 893-9: an element's own card for its Mini App — what its window needs (never another element's, never the node's keys). */
-export type TgOwnAsk = { id: string; text: string; at: string; why: string | null; hint: string | null; href: string | null; copy: string | null; secret: { kind: string; name?: string; where?: string | null; for?: string; forName?: string } | null; claimedAt: string | null; again: string | null; answer?: boolean; reply?: string | null; files?: { name: string; type: string; size: number }[]; checklist?: TgChecklist | null; more?: number; options?: string[] | null }
-export type TgOwnAgent = { agent: TgAgent & { signIn?: string | null }; live: boolean; context: { percent: number; size: number | null; used: number | null } | null; limits: TgOwnLimits | null; asks: TgOwnAsk[]; notices: TgNotice[]; natives: TgNative[] }
-export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
+export type TgOwnAsk = { id: string; text: string; at: string; why: string | null; hint: string | null; href: string | null; copy: string | null; secret: { kind: string; name?: string; where?: string | null; for?: string; forName?: string } | null; claimedAt: string | null; again: string | null; answer?: boolean; reply?: string | null; files?: { name: string; type: string; size: number }[]; checklist?: TgChecklist | null; more?: number; options?: string[] | null; node?: boolean }
+export type TgOwnAgent = { agent: TgAgent & { signIn?: string | null; signInEmbed?: boolean }; live: boolean; context: { percent: number; size: number | null; used: number | null } | null; limits: TgOwnLimits | null; asks: TgOwnAsk[]; notices: TgNotice[]; natives: TgNative[] }
+export function ownAgentOf(id: string, lang: Lang = "en", { questions: withQuestions = false }: { questions?: boolean } = {}): TgOwnAgent {
   const live = ((sessions() as { service: string; running?: boolean }[]) ?? []).some((s) => s.service === id && s.running)
   const agent = agentOf(id, live)
   // 840-1 (the owner, Telegram 954: «не хватало раздела лимит текущей сессии и недельный лимит»): the limits of the account this element
@@ -198,7 +199,11 @@ export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   if (agent.account === "own") { try { email = masked(claudeAccount.ownEmail(ROOT, id) as string | null) } catch { email = null } }
   // 945-4: one card at a time for this element too — its queue's shown ones, each with its checklist
   const ownQ = asks.queue(ROOT, { by: id }) as { shown: { id: string; checklist?: string }[]; waiting: { id: string; checklist?: string }[] }
-  const mine = (ownQ.shown as unknown as (TgOwnAsk & { by?: string; checklist?: string; secret?: { kind: string; name?: string; where?: string | null; for?: string } | null })[]).map((a, i, all) => ({
+  type Card = TgOwnAsk & { by?: string; checklist?: string; secret?: { kind: string; name?: string; where?: string | null; for?: string } | null }
+  // 993-11-5 (Roma, Telegram 3611): a question of Claude Code standing in THIS element's terminal, asked by the node — only when the element
+  // says its viewer is the architect (`questions`), its e-mails masked (own-cards.cjs); it goes first: until it is answered the agent reads nothing
+  const questions = (withQuestions ? (ownCards.questionsOf(ROOT, id) as unknown as Card[]) : []).map((a) => ({ id: a.id, text: ownCards.masked(a.text), at: a.at, why: a.why ? ownCards.masked(a.why) : null, hint: null, href: null, copy: null, secret: null, claimedAt: null, again: null, options: optionLabels(a)?.map((o) => ownCards.masked(o)) ?? null, node: true }))
+  const mine = (ownQ.shown as unknown as Card[]).map((a, i, all) => ({
     checklist: personLists.view(ROOT, a) as TgChecklist | null,
     options: optionLabels(a),
     more: i === all.length - 1 ? ownQ.waiting.filter((x) => !a.checklist || x.checklist !== a.checklist).length : 0,
@@ -215,7 +220,8 @@ export function ownAgentOf(id: string, lang: Lang = "en"): TgOwnAgent {
   // 962-3 (Roma 974, mocks 986–988): a born element behind its template — the core's card «Обновить» / «Пропустить на сутки» stands
   // first in its own «Ждёт вас»; it comes from the core, so an element that is behind sees it without new code of its own
   const update = bornCard(id, lang) as TgOwnAsk | null
-  return { agent: { ...agent, email, signIn: signInOf(id, lang) }, live, context: contextOf(id), limits: limitsFor(id, agent.account), asks: update ? [update, ...mine] : mine, notices: own, natives: nativesOf(lang) }
+  // signInEmbed: the sign-in page can stand inside the element's own window (`&embed=1`) — an older core says nothing, the element then leaves for the page
+  return { agent: { ...agent, email, signIn: signInOf(id, lang), signInEmbed: true }, live, context: contextOf(id), limits: limitsFor(id, agent.account), asks: [...questions, ...(update ? [update] : []), ...mine], notices: own, natives: nativesOf(lang) }
 }
 
 /** 898-6: the core's sign-in page for this element's own bot (`?el=<id>&view=claude`, that bot's signature) — its Mini App opens it from
