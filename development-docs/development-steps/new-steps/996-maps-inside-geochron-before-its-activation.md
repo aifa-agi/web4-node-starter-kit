@@ -81,3 +81,33 @@ every server has the word search OFF (`GEOCODER_URL=off`), pins and links with c
 **My leaning (asked of Geochron as a paragraph of its proposal, nothing downloaded):** a place search of our own over one region's OpenStreetMap
 extract (the Canaries) in SQLite — it answers the policy for good, needs no key and no internet, and is the «offline region» he already agreed to.
 The second call of the planner (step 984 in Geochron's documents) is `confirm`; `place` is the map's.
+
+## Roma's 3656 (2026-12-22 14:00, on the mock's three pictures) — the task was narrower than what we agreed; my error
+
+**Verbatim:** «И так по поводу твоих картинок и информация о том что. Из Google карт становится местом на картах.? Правильно ли я понимаю что ты
+собираешься разместить эту информацию на главной странице Геохрон? Тот факт что ты решил использовать возможности Google карт уже существующих в
+телефоне это неплохо но насколько я понимаю все экраны как мы с тобой согласовали раньше должны были уйти в это техническое задание для того чтобы
+создать инструмент для работы с открытыми уличными картами? Тогда я хочу быть точно уверенным что все экраны которые мы с тобой разработали раньше
+перешли в разработку и все строительство было окружено мыслями о том как именно это должно работать? Просто хочу понять какое отношение ко всему это
+процессу имеет Google карты и не подменяется или понятия о том что мы делаем. Хочу знать что все экраны ушли в геохрон или ты вообще не понимаешь о
+чем я?» — answered 3658 with the four pictures; the question open: hand Geochron the whole task?
+
+**He is right.** 21 Dec 19:18, verbatim: «Теперь мы не будем говорить о Google картах так как мы уже говорим о том что у нас есть свои карты». My task of
+22 Dec kept the Google link as an entrance and wrote «Not in it: roads»; with the public word search off by its own policy, the link became the picture's
+hero. **The mock `maps-section-*.png` is withdrawn.**
+
+**The screens agreed, and where each lives today:**
+
+| # | Screen | Agreed | Today | In the task of 22 Dec |
+|---|---|---|---|---|
+| 1 | The day's map: every point of the day, the road along the streets, the place ahead lit, zoom, a tap on a point | 18 Dec 01:00–01:48 | the landing's demo (London), `logs/eyes/985-live-1440-key6-map.png` | no |
+| 2 | A trip's drawer: the map from A to B along the streets, from · to · minutes (Description · Chat · Map) | 19 Dec 15:04 | the landing's demo, `988-p2-dv-edge-map-1440.png` | no |
+| 3 | An event's drawer: Description · Chat · Map · Artifact | 19 Dec 13:58, 15:04 | the landing's demo, `988-p2-dv-tabs-map-1440.png` | no |
+| 4 | What counts the road: own maps · straight line · exactly 30 minutes · notes · trips · a paid API; «Проверить дороги» | 19 Dec 14:19–15:04 | words of the landing and Geochron's README, lines 118–182 | no |
+| 5 | «Новое место»: places nearby 2 → 10 km, a search over his own places, the confirming screen with the map, a tap on the map | 21 Dec 19:54–20:00 | live in the custom template, the map a stub | the map's proposal only |
+| 6 | In every artifact with a trip — a map, 16:9 | 18 Dec 02:33 | nowhere | no |
+
+**The whole task's heart (to write after his «да»):** one region's own map inside Geochron — downloaded once, only on the person's word, with its size and memory
+said first: the search of a place and the road along the streets both read it; no server of its own beside Geochron (his 21 Dec 19:15). **To read from primary
+sources BEFORE the code:** what a router (OSRM, Valhalla) needs for the Canaries' extract (58.4 MB) — memory at preparation and at work, a library in the
+process or a child that sleeps; the licence; a picture of the map without the internet (tiles of one region). A Google link stays a small help on one field.

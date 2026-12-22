@@ -41,9 +41,10 @@ native element fall away. The shape inside the custom template: the clock wakes 
 whose tool list has no send, a second run with the send alone after the press (in auto mode the connector may send without asking). To change: `lib/agent-kit/secretary-launch.cjs:59` starts
 with `--strict-mcp-config` (no connector seen). One Claude account serves every agent of this node → `disableClaudeAiConnectors: true` in every other element and the core. No push from
 the connector: a look costs a Haiku run (< 1 cent). My question to him: his main Gmail or a separate one for the HQ. A TALK: nothing is built before his answer.
-**0-b. GEOCHRON'S SUPERVISION ENDED (13:50, cycle 1 of 1): no new task to it before his word;** its door is live (builtAt 13:54:03, `node logs/996/live-door.mjs` 5/5, three negatives), reported with
-three pictures (3649–3652): his «да» to the picture is awaited, after the mail. My answers wait for that same task: the map as `_tools/place-map` (born in Geochron, moves to the core's
-catalogue at acceptance), `GET /api/place` → `{ search }` yes, MapLibre 5.24.2 yes (GHSA-jrc7-96c5-q579), «Дорога» and «Точность» stop calling own maps working.
+**0-b. GEOCHRON: THE TASK WAS TOO NARROW, HE CAUGHT IT (3656, 14:00; my 3658 with four pictures).** All of it — the end of `new-steps/996-….md`: six agreed map screens (the day's map, a trip,
+an event, what counts the road, «Новое место», a map in artifacts), only the fifth went into the task; the Google mock is WITHDRAWN. My question: hand Geochron the whole task? His «да» → write it with
+every screen's picture and his words, `npm run supervise -- s1f03 main` first (its cycles ended 13:50), then `npm run task`. Its door is live (`node logs/996/live-door.mjs` 5/5). Ready answers for it: the map as
+`_tools/place-map` (moves to the core's catalogue at acceptance), `GET /api/place` → `{ search }` yes, MapLibre 5.24.2 yes, «Дорога» and «Точность» stop calling own maps working.
 **0-c. A NEW TALK — A LIVING ARTIFACT (his 3653, 13:57; my 3655):** the whole of it — `new-steps/998-a-living-artifact-and-never-a-build.md`. My one question there: start with a picture of the
 tap's artifact? A TALK: nothing is built before his word.
 **0-d. 876 NOT TOUCHED YET** (only read): the store speaks v1.7 today, so 876-1 writes **v1.8** (`type`, `requires`, `versions`, `latest`), not v1.5; bought starters here — a7v66 (Exa, born
