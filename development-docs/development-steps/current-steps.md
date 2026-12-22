@@ -34,9 +34,10 @@ who draws the screens · who picks the area · what do you keep of a person · w
 **B0. GEOCHRON'S PLAN WITH THE PROTOCOL, assessed `yes`** (14:51), shown in 3689; his «да» is step 2 above. 260 calls, 950 thousand tokens by its estimate: 1) areas and the picture (330) · 2) the road · 3) the search · 4) texts.
 His «да» → `npm run plan -- approve s1f03 --said "…"` → `npm run task -- s1f03 "<part 1>"`, at once, with the core's half: **busy.json is BUILT** (core 762181b54, `lib/node/element-busy.cjs`): during a download it writes `SERVICE_DATA_DIR/busy.json` =
 `{ "at": ISO at least once a minute, "what", "percent" }` and removes it at the end; older than 3 minutes = nothing. s1f03 is `manual` today, the rule does not touch it; its passport says `auto` with wake on a call before the release. Linux is checked before the release.
-**MINE NOW: the cabin's plan** (the custom template: the settings row «Карты», the check before use, the button «Загрузить карту», the door «ready», the seven screens) with its own price — promised in 3689.
-**B1. KUB97'S PLAN CAME (its f6fdd63), NOT assessed yet:** a living layer over the old artifacts, four parts (the tap's checklist; number, choice, photo; the mini-widget; a frame of another element), part 1 ≈ 140 calls. It waits for his «да» and the reset.
-`npm run state -- kub97` has the short form; show it after the maps, as one screen.
+**THE CABIN'S PLAN IS WRITTEN, not shown yet** — the end of `996-….md`: five parts, ≈ 500 calls ± half; the find: a next step has EITHER a time OR a place, the day's map needs both. Show it after his «да» to the engine's plan, as one screen, with
+one question (the tile «Геохрон» → «Карта дня»). Its part 0 (seven stills, 390 px) needs no engine.
+**B1. KUB97'S PLAN CAME (its f6fdd63), assessed `yes` 15:13, not shown yet** — a living layer over the old artifacts, four parts, part 1 ≈ 140 calls. Show it after the maps, one screen, with my two additions: the field takes TYPED words too; the move into the
+template costs apart. Its short form: `npm run state -- kub97`.
 **B2. THE OPENAI KEY WORKS AGAIN** (he saved it at 14:42; proven: my transcription and the door `/api/transcribe?item=kub97` → 200). kub97 does not know yet: say it in the same message as his «да» to its plan, never a turn of its own.
 **The rule of the plan gate** — `completed-steps/999.md`, skill `supervise-element`. **FALSE ALARMS until the next core build:** `⟦node · not-started⟧` for an element that works (fixed in `journal-since.cjs`, rides in the build): `npm run session -- tail <id>` first.
 **A decision that changes an element's work goes to the element first.** A markdown table with the word «find» after a bar in a Bash heredoc is refused as a scan — use Edit.
