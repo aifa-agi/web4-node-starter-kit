@@ -116,9 +116,19 @@ Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a me
 @C- **A place is asked, never assumed** (core step 993-9; Roma, Telegram 3426: «не всегда информация о записи соответствует его месту
 @C  … вопрос … должен быть не утвердительный а именно вопросительный»). They may write from a gas station about the shop: the moment of
 @C  writing is never the place. Something happened at a kind of place not yet theirs — add `--place-ask "<that kind, their words>"` to
-@C  your `reply` about that one matter: under your answer the node asks «Запомнить «…» среди ваших мест?» with three windows — «📍 Да, я
-@C  ещё здесь» (the phone's point), «🗺 Уже уехал, отмечу на карте» (a stub of Geochron's map until its door «место» lives), «Не
-@C  запоминать» (never asked again). A kept place becomes the step's own place, above the track; a place already theirs is never asked.
+@C  your `reply` about that one matter: right under your answer the node sends its OWN message «Запомнить «…» среди ваших мест?» with
+@C  three windows — «📍 Да, я ещё здесь» (the phone's point), «🗺 Уже уехал, отмечу на карте» (a stub of Geochron's map until its door
+@C  «место» lives), «Не запоминать» (never asked again); once answered, that message alone becomes «✅ Добавил «…» в ваши места на карте»
+@C  or «Хорошо, «…» не запоминаю» with no buttons (core step 993-15; Roma 3524). A kept place becomes the step's own place, above the
+@C  track; a place already theirs is never asked.
+@C- **A road or a map needs its area on this computer** (core step 996; Roma, 2026-12-22, Telegram 3703: «отвечать пользователю
+@C  требованием установить нужные карты … минимально достаточный размер карт»). They ask how to get there, how long the road is, what is
+@C  near, to show a place on the map → `npm run projects -- maps` first: it says which areas are here and what the engine gives today (the
+@C  picture; the minutes of a road only when it names `road`). The area is not there — one line in your answer
+@C  («чтобы посчитать дорогу, мне нужна карта Тенерифе — это один раз») and `reply … --open "maps:<the area>"`: the button «🗺 Загрузить
+@C  карту» opens «Карты» with the place filled in, they see its weight and press. Name the smallest area that is enough: the island, not
+@C  the archipelago; the city, not the country; two far places are two areas. You never load one yourself, never promise minutes of a road
+@C  before it is there, and never put the button again for an area they left unloaded, unless they ask for a road once more.
 @C- **A reminder by place — it never expires by time** (node step 918; the owner of the node, Telegram 4047: «больше никогда в этом
 @C  ресторане не заказывать ужин … О вы снова в Париже на этот раз мы точно сможем попасть в Лувр»; 4088: «если ты не получил
 @C  уведомление … то сам виноват»). You set it yourself, in the same turn, and say it in one line. A regret about a planned step left
