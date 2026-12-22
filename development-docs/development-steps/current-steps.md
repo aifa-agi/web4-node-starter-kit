@@ -10,52 +10,48 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 12:20 UTC/Canary: 11-5 seen and shown; 11-4 designed to the file, its code is the next act)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 13:50 UTC/Canary: 11-4 done and shown, v0.3.323 waits his press, the listener coded in the core)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
-**HIS STANDING WORD, 3607 (11:27, verbatim):** «Ты у меня не спрашивай что тебе начать а просто делай и показывай работу ты сам регулируешь свою
-деятельность сегодня у нас должен быть сильно обновлённый проект полностью закончена интеграция Telegram мини приложение, проектов Геохрон .
-Нам предстоит активная плотная работа на режиме максимум вперёд.» No «Так делаем?» before the mirrors — build, show real screens. The list, 3528:
-Telegram mirrors in Projects → the problems → Geochron's activation + mail duplication (994). Night order 3571: all builds of the list.
-**THE LIMIT: 5 h stood at 89 % at 12:12 (75 % at 11:54; two agents on max), reset 14:40 — I reset myself at 230K because every call re-read it. Few calls,
-commits often; at 100 % everything stops until 14:40 and comes back by itself. Say it to him in the next answer, one line.**
+**HIS STANDING WORD, 3607:** «Ты у меня не спрашивай что тебе начать а просто делай и показывай работу … сегодня у нас должен быть сильно обновлённый
+проект полностью закончена интеграция Telegram мини приложение, проектов Геохрон …». The list, 3528: mirrors → the problems → Geochron + mail (994).
+**3625 (12:53):** the subscription is his to switch, no moral about it. He switched at 13:21 (week 1 %, reset Thu 24 Dec 20:00). **3638 (13:39, verbatim):**
+«…Сейчас оба очень ограниченный период бонусных токенов которые мне надо использовать по максимуму я не хочу чтобы простаивало хоть что-то …
+Твои рекомендации» → answered 3639, ends with a question he owes: **«Запускаю первые два?»** — (1) «Почта», a new NATIVE element (994 + BACKLOG 19 Dec, his
+2958), its own agent, led by me; (2) the updates of bought starters (step 876, its plan waits his «да» since 30 Nov), the store's half by fractera.ai's agent.
+On his «да»: skill `create-element` (native, `--start` with his words), then 876-1. (3) Geochron's day calculation after the maps — his short talk first.
+Asked for the whole plan (3633) → given in 3637. This computer: 16 GB, two more agents fit.
 
-**1. 11-5, THE WINDOWS IN THE MATTER CHAT — DONE ON THE BENCH, shown 3619–3621 (two pictures).** Core da2bc2de8 + **8573cc8d2** (`stop.said` = Telegram's
-very words, one title in the embedded sign-in), template 44e6b07 + **36ee6b6**. 16 cases of `logs/993-11-2/bench-stands.mjs` green, 390/360 px, ru/en,
-negatives silent. **The core half needs a core BUILD** (routes are bundled); without it the element shows its own short words and leaves for the sign-in
-page. The summary `completed-steps/993-11-5.md` is not written — write it when it is live.
-**2. THE NEXT ACT — 11-4 IN CODE**, decided line by line in `new-steps/993/993-11-4.md` (the morning question is a message with keys, not a strip; «Ждёт
-вашего решения» on the Projects home). Then the bench, one picture to him; then **11-6** (photo and PDF: his live check, after the release).
-The probe: `(cd data/workshop/fractera-custom-item-starter && NEXT_DIST_DIR=.next-probe npx next build)` (3 min, then `git checkout -- tsconfig.json`), start
-with `NEXT_DIST_DIR=.next-probe APP_DB_PATH=<scratch>/bench-data/app.db SERVICE_DATA_DIR=<scratch>/bench-data npx next start -p 25601`; it RUNS now on 36ee6b6
-minus two classes; the data to copy: `/private/tmp/claude-501/s/465569035840/scratchpad/bench-data` (matter mxymsxzzd9754b78 in home/renovation).
-The template's whole prebuild on 36ee6b6 ended 12:13: `/private/tmp/claude-501/s/465569035840/scratchpad/template-prebuild.log`, the last line is its RC.
-**3. HIS THOUGHT 3618 (12:08)** — a matter with an end or in a rhythm, one growing result or a new one each time: kept verbatim in
-`new-steps/997-the-nature-of-a-matter-finite-or-cyclical.md` with the facts of today; answered 3621 with my leaning and ONE question: «я читаю признаки сам
-из твоих слов, а ты поправляешь одним нажатием, или спрашивать каждый раз? Я за первое». A design talk: START NOTHING; his answer goes into 997 verbatim.
-**4. Asked 3615, no answer yet: return «Рома 2» to Sonnet medium?** His 3612: «Рома 2 это тест … должен проверяться на своем базовом усилие. Верни его в
-состояние Sonnet Medium». His «да» → `npm run session -- model sonnet kub97`. Geochron stays on Opus max; I run on Opus 5.6 max.
-**5. GEOCHRON (s1f03)** builds the door `place` (task `data/services/s1f03/996-maps/TASK.md`: the door at once, the map proposal, the landing section's
-MOCK — his «да» before code). It asks permissions: 12:04 denied with the way (I saw 1500 of 2761 characters), 12:09 allowed its own test file.
-**Three defects of ours, queue:** the boundary guard counts a module path inside a python heredoc from the element's root
-(`scripts/element-boundary-hook.mjs` understands only `cat > file` heredocs); `npm run permit` cannot show the whole call (`lib/agent-kit/permission.cjs`
-`summary` cuts at 1500) — `permit show <token>`; the wait-loop guard (946) reads the text of a document in a heredoc as a command.
-Mine after Geochron's door: the window «Новое место» calls it by `provides: geochron`, never by an id.
-**6. THE RELEASE:** v0.3.323 + native v0.1.108 in ONE press, `logs/993-11-release-both.sh` (NATIVE_AT=7caf4d7 set, CUSTOM_AT = the green head after a dry
-run) → the card `ask-person "…" --run "bash logs/993-11-release-both.sh" --check tag:native:v0.1.108`; my own run of a release is REFUSED — never around it.
-Then kub97: `template offer custom kub97` → its builder (`tail -1 logs/builds-kub97.jsonl`) → `template taken custom kub97 v0.3.323` → `node
-scripts/deploy-elements.mjs kub97` → live: `node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB), `watch-live.mjs` on his next
-question, `node logs/993-13/overview-live.cjs kub97` (8 = 2 · 1 · 4 · 1), a secretary run with no `projects brief`/`chat load` (item 8), a time ahead → «set by
-code» (item 7). The core's prebuild is red only for native v0.1.108 (`components/ui/progress`).
-**7. The live cloud of 11-2 (core b06978c53) needs a core RESTART, the windows of 11-5 and the notice id of 11-4 a core BUILD — one build for all of it**, his
-«yes» to the build first («Ухожу на сборку, 10–20 минут — можно?»), Geochron told, never while his command runs. **It must not carry step 986 unseen:**
-`architect/geochron/`, the registry entry, menu icon, i18n and `_list.generated.ts` (uncommitted since 21 Dec 10:14) go with Geochron's activation.
-**8. Card 13a3ce34** (a photo about the tap) is open since 10:58; its live check rides v0.3.323 — drop it before a new card (one card at a time).
-**Clues:** a job of ~60 s and more → run_in_background; the node blocks waiting loops and foreground commands ≥ 90 s; a letter is written with the Write tool, not
-in a heredoc; `cd` into a workshop only in a subshell; a path with `[lang]` or `(…)` goes whole into the command, never after `cd` (the deny rule refuses it); no
-recursive grep from the root; the bench runs four cases at a time and shoots only when the page stands still (a scroll in progress draws a white area — not a
-defect); `date` before any time. A Telegram word that arrives MID-TURN is awareness only — answer it at the task's end, and end turns often.
+**1. THE RELEASE CARD 8c856f50 IS OUT (13:44):** custom v0.3.323 = 22eac24 (dry green 13:43) + native v0.1.108 = 7caf4d7, `logs/993-11-release-both.sh` (never edit it
+now). 🛑 The custom workshop's MAIN stays untouched until he pressed — new template work goes into a worktree. After ===RELEASED===: `template offer custom kub97` →
+its builder (`tail -1 logs/builds-kub97.jsonl`) → `template taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` → live proofs: `node
+logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB), `watch-live.mjs` on his next question, `node logs/993-13/overview-live.cjs kub97` (8 = 2 ·
+1 · 4 · 1), a secretary run with no `projects brief`/`chat load` (item 8), a time ahead → «set by code» (item 7). Then pictures to him.
+**2. 11-4 DONE ON THE BENCH** (20/20, `logs/993-11-4/bench.mjs`, shots there; shown 3632–3636): template 11cac8c, eab2d4a, c11d93e, 0ad2ea9; core 3b2ff0cd2 (the notice id
+goes back). The bench caught what tests did not: `ensureChatTables` ran many statements through a one-statement executor (a local file with no data element).
+The summaries 11-4 and 11-5 are written when live.
+**3. THE LISTENER (993-10 item 11), the core half CODED, uncommitted → commit after its bench:** `lib/agent-kit/matter-listen.cjs`, `matter-run.cjs` (`said`, `recent`),
+`router-run.cjs` (`pack`), the pack `lib/instructions/element-v2/listener.*`, `scripts/listener-bench.mjs` (Haiku 22/23 → the place rule sharpened, `--times 2`
+runs), `scripts/matter-listen.test.mjs` (in prebuild). $0.0003 and 5.5 s a message against the router's $0.0225. LEFT: a lock for listener.md in `locks.json`
+(check:packs), and THE TEMPLATE HALF for v0.3.324 in a worktree: `runMatter … said, recent` from `tg/api/chat`; `projects note <id> "<words>" --attrs=<json>`
+→ `keepNote`; the note keeps `at`/`wall`, and at the answer code sets the time ONLY when the executor set none in this run (it may know better: «напомни
+за час»), adding one line «⏰ …»; tests. The start window needs no ears (the person types nothing there).
+**4. ONE CORE BUILD FOR ALL OF IT, his «yes» first** («Ухожу на сборку, 10–20 минут — можно?»): the live cloud (b06978c53), the windows (da2bc2de8, 8573cc8d2), the notice id,
+the listener, `permit show` (below). Never while his command runs; Geochron told. **It must not carry step 986 unseen:** `architect/geochron/`, the registry entry,
+menu icon, i18n and `_list.generated.ts` (uncommitted since 21 Dec) go with Geochron's activation.
+**5. GEOCHRON (s1f03):** 996-1 accepted (206db10), not deployed; it now writes the map proposal (996-2) and the landing section's MOCK. **Roma's decision waits with
+its mock:** the public address search is forbidden to platforms by its own policy → ships OFF, on this node by his informed word; my leaning — our own search over the
+Canaries' extract (996's file). It asks permissions: a call I cannot see whole is denied WITH the way that needs none.
+**Defects of ours, queue:** the boundary guard reads a file's prose as an access (`current-step.md` naming a core file) and `new URL('..', import.meta.url)` in a heredoc
+as a path — loosening a guard is Roma's word, ask in one line; `npm run permit` shows 300–1500 characters of a call — `permit show <token>`.
+**6. 11-6** (photo and PDF) — his live check after the release; the old card 13a3ce34 he cancelled himself at 13:38. **7. 997** — his thought, a talk: START NOTHING. **8.** 3615
+unanswered: «Рома 2» back to Sonnet medium?
+**Clues:** a job of ~60 s and more → run_in_background; no waiting loops, no foreground ≥ 85 s; a letter in python or the Write tool; `cd` into a workshop only in a subshell;
+a path with `[lang]` goes whole; no recursive grep from the root nor over a workshop — `git -C <it> grep`; the words guard of the template refuses «block» for a section;
+after a new template file: `build:parts-map`, then a dry — it regenerates the tree snapshot: commit, dry again. The probe: `(cd data/workshop/fractera-custom-item-starter
+&& NEXT_DIST_DIR=.next-probe npx next build)` (1 min), `git checkout -- tsconfig.json`, then seed + serve as `logs/993-11-4/bench.mjs` says; remove `.next-probe`, `data/app.db`
+after it. A Telegram word that arrives MID-TURN is awareness — answer it at the task's end, and end turns often.
 **My own reset:** this letter + `npm run done -- --note`, then `npm run session -- clear --continue`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
