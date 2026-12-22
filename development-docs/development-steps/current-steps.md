@@ -24,19 +24,13 @@ went at 03:15 — NOTHING to Telegram until he answers; then ONE summary of the 
 
 **Before the reset (22 Dec night), all committed; the core's commits on `workbench`:**
 - 993-11-1…3 + 993-15 (core bf67f883a, a200425a0, d61a8c6fe, 591c6cf17; template 304cb4a, 9530bbd, f443e6c); dry v0.3.322 green.
-- **993-13** (plan `new-steps/993/993-13.md`): core **d9c07e6bc** — the per-message hook asks the element's DB the states of the files it
-  found (one query, 38–39 ms): a closed matter stays only when clearly nearer (> 0.12) or holding a word no live one holds, marked
-  closed; the router's candidates carry `state`/`next`. Live on kub97 now. Template (below): `projects overview [--json]`, `find` live first.
-- **993-10 item 8**: core **49f4709e7** (secretary.md 4217/4225 B, matter.md 3439/3453 B: «the matter comes in the task (`⟦matter
-  now⟧`); none — read») + **2392949f4** (check-packs.test held the router's ceiling 5120 as a constant — the core's WHOLE prebuild failed
-  there since 993-16; now from locks.json). Template: `lib/matters/matter-now.mjs`, runMatter appends the insert after the run's words.
-- **993-10 item 7**: core **9a8c403eb** (route-hook `timeOf`: a time AHEAD on the person's wall → attrs `{ at: this machine's clock,
-  wall }`; an older template ignores it). Template: `projects hand` sets the next time by code through the shared `nextAt`; the
-  executor's task says what code did. Known limit: ONE next slot per matter — a second named time replaces the first.
+- **993-13** core **d9c07e6bc** (live on kub97 now; details in its plan) · **993-10 item 8** core **49f4709e7** + **2392949f4** (the
+  core's whole prebuild failed at check-packs.test since 993-16 — fixed) · **993-10 item 7** core **9a8c403eb** (known limit: ONE next
+  slot per matter — a second named time replaces the first). Their template halves are on w-993-13 (below).
 - **The template part of all three lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13` = 3cac290** (cfae0a2 993-13 ·
   fec2e2f item 8 · 96280d7 item 7 · 1a8ce4d «block» → «insert»: the words guard refused «block» for my insert · **3cac290 the defect
-  below**). node_modules symlinked. Prebuild GREEN on 1a8ce4d (`logs/993-13/prebuild-worktree-3.log`, RC=0); on 3cac290 —
-  `logs/993-13/prebuild-worktree-4.log` (read its RC line). The workshop's main stays at f443e6c (Roma's card releases it).
+  below**). node_modules symlinked. Prebuild GREEN on 3cac290 (`logs/993-13/prebuild-worktree-4.log`, RC=0, 71 guards OK, 04:35).
+  The workshop's main stays at f443e6c (Roma's card releases it).
 - **Defect found 22 Dec 04:10 (kub97, «Дом» at 390 px), fixed in 3cac290:** «Не напоминать» with no words kept the English «quiet: no
   reminders until a time is set again» as the matter's step and the Russian row showed it — now `quietWords(lang)`, the old line mapped
   on the row; next.test 8/8, the new test fails on the old code. Same class, NOT fixed: `setState`'s empty-why fallback «state: <state>».
