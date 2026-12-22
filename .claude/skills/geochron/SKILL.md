@@ -43,8 +43,8 @@ answer, it computes only when a project asks.
 ## What is built today — check before you speak
 
 Read Geochron's card first (`npm run card -- geochron`): its doors, its version, its state. Until its doors exist (they come with its
-first version and the projects' side of the standard: «check» — a what-if that holds a window tentatively; «place» — after the other side
-confirmed), say plainly that the planner is not computing yet, answer the person from what the projects already know, and offer one
+first version and the projects' side of the standard: «check» — a what-if that holds a window tentatively; «confirm» — after the other side
+agreed; `place` is the map's door, a point by words or a link, 996), say plainly that the planner is not computing yet, answer the person from what the projects already know, and offer one
 step: its development, which starts only on its person's word (its quiz first). Never compute a plan yourself — you have no working
 process of your own; never promise a door its passport does not name.
 

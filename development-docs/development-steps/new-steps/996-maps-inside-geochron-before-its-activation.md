@@ -67,3 +67,17 @@ restart of its session first gives it 5.6):
 
 **Mine in the chain:** the window «Новое место» calls the door by `provides: geochron` (never by an id), Geochron asleep or silent → today's stub
 way; a core restart or build stops its session too — only between its reports.
+
+## 996-1 is done in Geochron (2026-12-22 13:27) — and one decision that is Roma's
+
+`POST /api/place` (the node key or a neighbour's paired key): `{ text | link, near?, lang?, personal? }` → `{ ok, places: [{ point, name, address, source,
+exact }], attribution }`, at most five, or `{ ok: false, reason }` — not-found · link-unreadable · service-silent · wait. Commit 206db10 of s1f03, prebuild
+RC=0, 81 checks, twelve rules broken on purpose and caught; live: «Auditorio de Tenerife» twice — one request out. Not deployed yet (the live build
+answers 404). Accepted by the core 13:31.
+**The policy, read by both of us on its own page (operations.osmfoundation.org/policies/nominatim, 22 Dec):** the public Nominatim «must not be built
+into … no-code, low-code, or vibe-coding platforms as a generic geocoding» — only an application's developer may turn it on by a deliberate,
+informed decision; the limit of one request a second counts ALL installs of an application together; no personal data is sent. So what ships to
+every server has the word search OFF (`GEOCODER_URL=off`), pins and links with coordinates work without it; on this node it waits **Roma's word**.
+**My leaning (asked of Geochron as a paragraph of its proposal, nothing downloaded):** a place search of our own over one region's OpenStreetMap
+extract (the Canaries) in SQLite — it answers the policy for good, needs no key and no internet, and is the «offline region» he already agreed to.
+The second call of the planner (step 984 in Geochron's documents) is `confirm`; `place` is the map's.
