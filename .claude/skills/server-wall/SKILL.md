@@ -20,7 +20,7 @@ warning of `create-element` (the owner, 2026-11-27).
 | every custom element, root included | `fe-<id>` (no login, no sudo, group `fractera-el`, home `/var/lib/fractera-el/<id>`) | the helper `/usr/local/sbin/fractera-element` (`unit-start`, the element shim under pm2) |
 | an element's agent (`claude`) | `fe-<id>` | helper `agent <id> --unit agent -- <claude …>`: `systemd-run --pty`, `ProtectProc=invisible`, UMask 0007 (`lib/agent-kit/walled-session.cjs` walledLaunch) |
 | an element's headless run — a matter, a build (983) | `fe-<id>` | the same helper verb in a unit of ITS OWN: `--unit matter`, `--unit build`; its task is a file opened on claude's stdin by `bash -c` (walledLaunch `unit`, `task`) |
-| an element's login shell | `fe-<id>` | helper `agent <id> --unit shell [CLAUDE_CONFIG_DIR=…] -- /bin/bash -l` (walledShell) |
+| an element's login shell | `fe-<id>` | helper `agent <id> --unit shell<7 letters, new at every start> [CLAUDE_CONFIG_DIR=…] -- /bin/bash -l` (walledShell) |
 | a short command as the element | `fe-<id>` | helper `run <id> [KEY=VALUE …] -- <program>`: its folder, `env -i`, umask 007, waits |
 
 `lib/hosting/element-wall.cjs`: `wallOn(root)` (a server with the helper), `walled(entry)`, `userExists(id)`, `asElement`, `unitOf`,
@@ -74,6 +74,12 @@ LOGNAME, SHELL, NODE_OPTIONS.
 
 ## 5. Traps already paid for (newest first; add every new one here with its date and fix)
 
+- 2026-12-22 (paid: Roma could not sign a new element in to Claude on fractera.ai, and a restart of the core cut every agent's session; the
+  server's agent found the cause): TWO doors to one sign-in — the form in Telegram (`login-runner.cjs`) and the page «Подписка Claude
+  Code» — under ONE unit name `shell`. The second start stopped the first (the verb `agent` stops a unit of its name), the dying first
+  stopped the second by that name, `systemd-run --pty` hung on the dead unit and held the name, and every next start gave «no-link» at once.
+  Fix (1.3.45): a unit of its own for every start, and its `stop` names only itself. Rule: what a person can open from two places at once
+  has a name per START, not per kind; a stop by a shared name stops somebody else's work.
 - 2026-12-17 983-1 (caught in code before 1.3.44 shipped, not paid): a matter's headless run went through the helper's `agent` verb with the
   chat's unit name, and that verb's first act is `systemctl stop <unit>` — on a server every matter would have STOPPED the chat, and a wake
   of the chat the matter; the Mac, with no units, showed nothing. The same run gave its task on a pipe the verb does not read (`--pty`).

@@ -9,7 +9,7 @@ import page from "@/lib/node/tg-app/page.cjs"
 import choice from "@/lib/node/tg-app/model-choice.cjs"
 import nodeLine from "@/lib/agent-kit/node-line.cjs"
 import { tgState } from "@/lib/node/tg-app/state"
-import { closeAsk, saveSecret, type Ask } from "@/lib/node/person-secret-save"
+import { closeAsk, runEnded, saveSecret, type Ask } from "@/lib/node/person-secret-save"
 import personRun from "@/lib/node/person-run.cjs"
 import noticesStore from "@/lib/node/notices.cjs"
 import { powerState, runElementPower } from "@/lib/web4-items/run-element-power"
@@ -168,7 +168,9 @@ export async function POST(req: NextRequest) {
     if (action === "runStatus") return NextResponse.json({ ok: true, run: personRun.status(ROOT, id), open: !!ask }, { headers: HEADERS })
     const fresh = webapp.check(typeof body?.initData === "string" ? body.initData : "", bot.token, { allow: bot.chats, maxAgeS: 3600 })
     if (!fresh.ok) return no(fresh.reason ?? "stale", 401)
-    const r = personRun.start(ROOT, ask) as { ok: boolean; reason?: string }
+    // the script's end is the node's word: five seconds later, so an open window claims the card itself first
+    const startedAt = new Date().toISOString()
+    const r = personRun.start(ROOT, ask, undefined, (s: { rc: number | null }) => { setTimeout(() => void runEnded(id, startedAt, s.rc).catch((e: unknown) => console.error(`[node/tg-app] run ${id}: ${e}`)), 5000) }) as { ok: boolean; reason?: string }
     console.log(`[node/tg-app] run ${id} by ${fresh.user} → ${r.ok ? "started" : r.reason}`)
     return r.ok ? NextResponse.json({ ok: true }, { headers: HEADERS }) : no(r.reason ?? "refused", 409)
   }
