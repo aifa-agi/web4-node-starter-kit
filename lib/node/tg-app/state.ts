@@ -223,7 +223,7 @@ export function ownAgentOf(id: string, lang: Lang = "en", { questions: withQuest
   const update = bornCard(id, lang) as TgOwnAsk | null
   // signInEmbed: the sign-in page can stand inside the element's own window (`&embed=1`) — an older core says nothing, the element then leaves for the page
   const stop = agent.stop ? { ...agent.stop, said: ownCards.stopWords(ROOT, id, agent.stop, { lang, architect: withQuestions }) as string | null } : null
-  return { agent: { ...agent, stop, email, signIn: signInOf(id, lang), signInEmbed: true }, live, context: contextOf(id), limits: limitsFor(id, agent.account), asks: [...questions, ...(update ? [update] : []), ...mine], notices: own, natives: nativesOf(lang) }
+  return { agent: { ...agent, email, signIn: signInOf(id, lang), signInEmbed: true, stop }, live, context: contextOf(id), limits: limitsFor(id, agent.account), asks: [...questions, ...(update ? [update] : []), ...mine], notices: own, natives: nativesOf(lang) }
 }
 
 /** 898-6: the core's sign-in page for this element's own bot (`?el=<id>&view=claude`, that bot's signature) — its Mini App opens it from
