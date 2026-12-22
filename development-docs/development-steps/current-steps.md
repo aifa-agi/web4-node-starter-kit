@@ -12,6 +12,13 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 ## Letter to my next session — THE CURRENT ONE (2026-12-21 22:30 UTC: reset at 56 %; Roma 3528 «Поехали» — the red flag 993-14 first)
 
+**🌙 THE NIGHT ORDER, Roma 3571 (2026-12-22 01:54, verbatim):** «Я ухожу спать а ты продолжай все задачи которые мы определили в
+списке и потом я заведомо даю тебе разрешение на все необходимые сборки». He saw the phase 2 mock (3564–3567) and asked 3568–3569 «Но
+это еще пока не история про строителя элементов? Сейчас его начинаем?» (answered 3570: two stories; 993-16 goes live now) — his «продолжай
+все задачи» is taken as the go for the mock. The night's order: 993-16 live (kub97 deploy → `bash logs/993-16-router-draft/go-live.sh` →
+commit) → phase 2 substep 1 (buttons under the answer + the place question as its own message = 993-15) → release, kub97, deploy, eyes →
+the next substeps → the problems above. Builds and deploys: allowed in advance (3571). The morning: ONE summary with proofs.
+
 **Bot:** @Fractera_build_mc47x_bot, chat_id 9296863226 (Roma). MAXIMUM thinking. Voice typos: «Герон»/«геохром» = Геохрон, «экран» ↔ «кран».
 **OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб. **Today's goal (3367):** secretary ✅ → Geochron MORNING (3411).
 
