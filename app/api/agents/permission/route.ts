@@ -9,7 +9,8 @@ import { actsFor, callerOf, isNode, refusal } from "@/lib/node/caller"
 //        `{ state:"allow"|"deny", message }` сразу (закон, тот же вызов) или `{ state:"pending", token, deadline }` — главный агент разбужен;
 //   GET  `?token=…&wait=<с>` — длинный опрос до 25 с: `{ state, message }`;
 //   POST `{ action:"answer", token, behavior:"allow"|"deny", message }` — главный агент (`npm run permit`); без полного жетона — отказ;
-//   GET  без жетона — ждущие вопросы (начало жетона, не весь).
+//   GET  без жетона — ждущие вопросы (начало жетона, не весь);
+//   GET  `?token=…&full=1` — the whole waiting call for the main agent (`npm run permit -- show <token>`): the node's key and the full token.
 export const dynamic = "force-dynamic"
 
 const HEADERS = { "Cache-Control": "no-store" }
@@ -20,6 +21,7 @@ type Permission = {
   wait: (token: string, ms: number) => Promise<Out>
   answer: (token: string, behavior: string, message: string) => Out
   list: () => unknown[]
+  full?: (token: string) => Out
 }
 
 function permission(): Permission | null {
@@ -37,6 +39,11 @@ export async function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get("token") ?? ""
   // 818-7a (817 H6): the list of everyone's waiting calls is the node's; an element waits on its own one-time token.
   if (!token) return isNode(caller) ? NextResponse.json({ ok: true, pending: p.list() }, { headers: HEADERS }) : refuse(refusal(caller).reason, 403)
+  if (req.nextUrl.searchParams.get("full") === "1") {
+    if (!isNode(caller)) return refuse(refusal(caller, "a waiting call is shown whole only to the one who decides it").reason, 403)
+    const whole = p.full?.(token) ?? { ok: false, reason: "this core was built before the command" }
+    return NextResponse.json(whole, { status: whole.ok ? 200 : 404, headers: HEADERS })
+  }
   const wait = Math.max(0, Math.min(25, Number(req.nextUrl.searchParams.get("wait")) || 0)) * 1000
   const out = await p.wait(token, wait)
   return NextResponse.json(out, { status: out.ok ? 200 : 404, headers: HEADERS })

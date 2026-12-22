@@ -147,6 +147,16 @@ export async function saveSecret(ask: Ask, raw: unknown, { skip = false, defer =
   return ask.secret?.kind === "openai" ? saveOpenAiSecret(raw, ask.secret.element ?? null) : saveEnvSecret(ask, raw)
 }
 
+/** A card's script has ended: the node says so itself to the one who asked (`person-asks.cjs` runEnd decides whether there is anything to say). */
+export async function runEnded(id: string, startedAt: string, rc: number | null) {
+  const end = asks.runEnd(ROOT, id, startedAt, rc) as { ask: Ask; text: string } | null
+  if (!end) return
+  const asker = end.ask.by && end.ask.by !== "build" && knownElement(end.ask.by) ? end.ask.by : "build"
+  const wake = (globalThis as { __web4AgentWake?: Wake }).__web4AgentWake
+  const out = typeof wake === "function" ? await wake(asker, { text: `${nodeLine.head("person-done", asker)}${end.text}`, from: "node", confirmed: true }) : null
+  console.log(`[node/person-asks] ${id} its script ended RC=${rc} → ${asker}: ${out ? (out.ok ? "woken" : out.reason ?? "refused") : "no-agent-kit"}`)
+}
+
 /** Close the request once and wake the one who asked; Telegram learns it. `null` — it was already closed. */
 export async function closeAsk(id: string, { saved = null, via = "window" }: { saved?: Saved | null; via?: "window" | "telegram" } = {}) {
   // 833-6: a sign-in window stays open until the element's own Claude account is really signed in (`check: "claude:<id>"`)

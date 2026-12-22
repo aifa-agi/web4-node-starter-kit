@@ -1,7 +1,7 @@
 // Node step 893-4: «Выполнить» from the phone — only the main agent's card, only `bash logs/<file>.sh [plain args]`, its fingerprint
 // fixed at the card's birth, no sudo; the run is detached and its exit code lands in its log.
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -54,6 +54,40 @@ await t('a failing script reports its exit code', async () => {
   for (let i = 0; i < 50; i++) { s = run.status(tmp, a.id); if (!s.running) break; await new Promise((r) => setTimeout(r, 100)) }
   assert.equal(s.rc, 3)
   assert.match(s.tail, /broken/)
+})
+
+// 2026-12-22 19:39: a release ended with its window closed and nobody told the main agent
+// the child is unref'ed: a server lives on by itself, this test must be kept awake until the word comes
+const ended = (a, seen = () => {}) => new Promise((ok, no) => {
+  const late = setTimeout(() => no(new Error('no word of the end in 5 s')), 5000)
+  assert.deepEqual(run.start(tmp, a, undefined, (s) => { seen(s); clearTimeout(late); ok(s) }), { ok: true })
+})
+await t('the end of a script is said by the node: once, with its exit code; the card is claimed and the words name the log', async () => {
+  writeFileSync(join(tmp, 'logs', 'good.sh'), '#!/bin/bash\necho done\n')
+  const a = asks.add(tmp, { text: 'Выпустить', run: run.parse(tmp, 'bash logs/good.sh').run })
+  const began = new Date().toISOString()
+  const ends = []
+  await ended(a, (s) => ends.push(s))
+  assert.equal(ends.length, 1); assert.equal(ends[0].rc, 0); assert.equal(ends[0].running, false)
+  const e = asks.runEnd(tmp, a.id, began, 0)
+  assert.match(e.text, new RegExp(`ENDED with RC=0.*logs/run-${a.id}\\.log`)); assert.ok(asks.open(tmp).find((x) => x.id === a.id).claimedAt)
+  assert.equal(asks.runEnd(tmp, a.id, began, 0), null, 'NEGATIVE: an open window claimed it already — nobody is woken twice')
+})
+await t('a script that stopped wakes the one who asked and keeps the button; a closed card says nothing (negative)', async () => {
+  const a = asks.add(tmp, { text: 'Сломается', run: run.parse(tmp, 'bash logs/fail.sh').run })
+  const s = await ended(a)
+  assert.equal(s.rc, 3)
+  const e = asks.runEnd(tmp, a.id, new Date().toISOString(), s.rc)
+  assert.match(e.text, /RC=3 — it STOPPED/); assert.ok(!asks.open(tmp).find((x) => x.id === a.id).claimedAt, 'the button stays')
+  asks.drop(tmp, a.id)
+  assert.equal(asks.runEnd(tmp, a.id, new Date().toISOString(), 0), null)
+  const plain = asks.add(tmp, { text: 'Без сценария' })
+  assert.equal(asks.runEnd(tmp, plain.id, new Date().toISOString(), 0), null, 'a card with no script never comes this way')
+})
+await t('the press gives the script its end word, and only through the door that checked the signature', () => {
+  const door = readFileSync(join(ROOT, 'app', 'api', 'node', 'tg-app', 'route.ts'), 'utf8')
+  const at = door.indexOf('personRun.start(ROOT, ask, undefined,')
+  assert.ok(at > 0 && door.indexOf('runEnded(id, startedAt, s.rc)', at) > at && door.lastIndexOf('if (!fresh.ok)', at) > 0)
 })
 
 rmSync(tmp, { recursive: true, force: true })
