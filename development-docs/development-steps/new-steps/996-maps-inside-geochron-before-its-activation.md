@@ -170,3 +170,31 @@ withdrawn mock 2.39 · after the deploy 1.78. **No plan was agreed: my task said
 
 Rule for 4–6: the maps are not installed — how they are built, never «works». What the old papers said: §11 «The thread is also where your person regroups by hand», the
 passport «shows the day … the person regroups by hand», GitHub «Own maps are a native element, «Routes»» and «Geochron has no doors to call».
+
+**Roma's 3683 (14:35) on points 1–3, verbatim:** «Ты говоришь что у него есть пользовательские настройки куда он должен вписать свою часть инструкции? Фатальная ошибка речь не
+идёт о том чтобы он добавил в свою неправильную инструкцию дополнительную правильную речь идёт о том что у него должна быть правильная инструкция если это твоя работа значит
+сделай её ты не должно быть для противоречащих инструкций под концов ты уже начнёшь думать или нет». He is right: the common part for natives (mine, sealed) spoke of a product
+quiz, inner pages and a person who «builds further by words»; §11 «From the core» was mine too. So the work is the core's (999-2, core 21ed53f2b, native template 5c4f791):
+the common part says a service behind doors, screens only those §11 names; the quiz left the native template with its skill and scripts; §11 whole — `data/services/s1f03/999-role/section-11.md`.
+Points 1–3 are no longer Geochron's to write: it replaces the old text word for word, then its passport, card and own skill follow the new one.
+
+## The protocol between the cabin and the engine (Roma's 3680, 14:32)
+
+**Verbatim:** «Апи протокол между личным штабом и Геохрон в следующем шаге? Будем из настроек личного штаба , где в настройках мы должны создать информацию какие регионы открытых
+уличных карт должны быть закачены? Агент личного масштаба должен иметь навык который проверяет существует ли указан регион в настройках и загружен ли он и в случае если невозможно
+продолжить работу Личный Штаб должен возвращать ссылку и информацию пожалуйста перейдите в настройку вашего аккаунта и сделайте загрузку географических карт которые вам понадобится
+для работы. Ну как это будет работать и как это отправит задание в гео хрон внутри его уличных карт непонятно это требует разработки возможно это один из первых базовых принципов
+интеграции тоже» — answered in 3682; Geochron's half sent to its plan as six calls.
+
+| Call | The engine (Geochron's plan) | The cabin (my plan, the custom template) |
+|---|---|---|
+| Finding an area | words or a point give areas with bytes and minutes, nothing downloaded | Settings, a new row «Карты» beside «Ключи», screen 0 |
+| The order | a job at once, no model; the holder comes from the key; one file for all | «Загрузить»; the chosen areas are the cabin's data |
+| The state | ready · loading % · failed · the date of the data | the same screen |
+| The one refusal | `no-area` with the state and the area, the same from `place`, `road`, the picture | code before each use; a message with «Загрузить карту» that opens the row with the area filled in |
+| Ready | one call to the door of every holder, no polling | «Карта … загружена» to the person; the approximate roads counted again |
+| Release | the file goes with its last holder | «Удалить» on the same screen |
+
+**Decided by me, said to him:** the check is code, not the agent (no tokens, cannot be forgotten); the agent's skill holds what to do with the three answers. A matter never stops: with
+no area the road is counted in a straight line and marked «примерно». **The principle, his thought, agreed:** check → a link into the settings → the order → the signal «ready» — for any
+engine later. Not in the template today: the row «Карты», a door for the signal, finding a neighbour by `provides` (`/api/node/pair-key` takes an id only).
