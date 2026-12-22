@@ -31,7 +31,8 @@ A hint, not a law: models of late 2026 work worse under rigid step-by-step instr
 
 Every element designs its own pages: its sections are its own code (`components/sections/` of that element), built by its agent's design
 pass in the element's approved design; the node has no shared catalogue of sections and no shared design. A request for a page or a
-section of element X goes to X's agent, never to you — `npm run task -- <id> "Build process, design: <the person's words>"` (the node
+section of element X goes to X's agent, never to you — its plan first (`--plan-only`, skill `supervise-element`, «The plan gate»), then
+`npm run task -- <id> "Build process, design: <the person's words>"` (the node
 starts the session of that pass with its own skills) or X's terminal and Telegram bot (`route-to-element`). Why one change needs a build
 and another does not, in the person's words: a new section is code — the element is built once (beside the running version, switched in
 seconds); a new page made of sections the element already has, other words or another order is page data — no build.

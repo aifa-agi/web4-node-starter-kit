@@ -160,7 +160,7 @@ if (cmd === 'add') {
   if (r.error) { console.log(`===SKILLS_HAND_FAIL=== ${r.error}`); process.exit(1) }
   console.log(r.task)
   const send = rest.includes('--send')
-  if (send) spawnSync(process.execPath, [join(ROOT, 'scripts', 'main-agent-cli.mjs'), 'task', to, r.task], { stdio: 'inherit' })
+  if (send) spawnSync(process.execPath, [join(ROOT, 'scripts', 'main-agent-cli.mjs'), 'task', to, '--no-code', 'a skill the person agreed to hand over: files of .claude/skills only', r.task], { stdio: 'inherit' }) // 999
   console.log(`===SKILLS_HANDED=== ${id} (${r.from}) → ${to} · ${r.archive} · sha256 ${r.sha256}${send ? ' · the task was given' : ' · not given yet: add --send'}`)
 } else if (cmd === 'base-sync') {
   try {

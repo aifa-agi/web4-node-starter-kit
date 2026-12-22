@@ -30,7 +30,9 @@
 // что нужно самому Claude Code в `~/.claude` (кроме журналов `~/.claude/projects`; свои длинные выводы оттуда — свои, 996). Всё остальное под домом человека — чужое.
 // Запуск: `node element-boundary-hook.mjs --dir <папка элемента> --data <его данные> --root <корень узла>`; вход — JSON хука в stdin.
 
-import { existsSync, readFileSync, writeSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { existsSync, readFileSync, statSync, writeSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { homedir } from 'node:os'
 import { dirname, isAbsolute, resolve } from 'node:path'
 
@@ -281,6 +283,38 @@ if (event === 'PreToolUse' && DIR && existsSync(`${arg('--dir')}/lib/matters/bui
     writeSync(1, JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: `${code ? `The main code (${code})` : `${moved} in the main folder`}: refused. ${why}` } }))
     process.exit(0)
   }
+}
+
+// 999 (Roma, 2026-12-22, Telegram 3665: «гарантируешь что теперь разработка любого другого элемента или внесения в него изменения будет
+// проходить через согласование плана с тобой»): no code of an element — its builder's copy included — is written without a plan the core's main
+// agent agreed (`lib/main-agent/plan-gate.cjs`, the core's own record). Records, data, laws and settings stay free. The gate broken or absent —
+// the work goes on as before: a guard that cannot read its record must not stop a whole node.
+// Code that a program wrote (`sed -i`, `cp`, a script) is caught at its commit: what is staged, named by `git add` in the same command, or swept
+// by `-A` / `-a`. Git is asked only in a folder of this same user — behind a server's wall the core never runs git in an element's folder.
+if (event === 'PreToolUse' && DIR && arg('--root')) {
+  try {
+    const gate = createRequire(import.meta.url)('../lib/main-agent/plan-gate.cjs')
+    const wrote = []
+    if (['Write', 'Edit', 'MultiEdit', 'NotebookEdit'].includes(tool) && (ti.file_path ?? ti.notebook_path)) wrote.push(norm(resolve(cwd, ti.file_path ?? ti.notebook_path)))
+    if (tool === 'Bash') for (const f of shellParts(ti.command, cwd).files) wrote.push(norm(resolve(f.cwd, f.file)))
+    const command = tool === 'Bash' ? String(ti.command ?? '') : ''
+    if (/\bgit\b[^|;&\n]*\bcommit\b/.test(command) && under(norm(cwd), DIR) && (!process.getuid || statSync(arg('--dir')).uid === process.getuid())) {
+      const git = (...a) => spawnSync('git', ['-C', cwd, ...a], { encoding: 'utf8', timeout: 5000, windowsHide: true }).stdout ?? ''
+      const top = git('rev-parse', '--show-toplevel').trim()
+      const adds = [...command.matchAll(/\bgit\b[^|;&\n]*?\badd\b([^|;&\n]*)/g)].flatMap((m) => m[1].trim().split(/\s+/).filter(Boolean).map(unquote))
+      const sweep = adds.some((w) => ['-A', '--all', '-u', '--update', '.', ':/'].includes(w)) || /\bcommit\b[^|;&\n]*\s(-[a-z]*a[a-z]*|--all)(\s|$)/.test(command)
+      const names = [...git('diff', '--cached', '--name-only').split('\n'), ...(sweep ? git('status', '--porcelain').split('\n').map((l) => l.slice(3)) : [])].filter(Boolean)
+      if (top) wrote.push(...names.map((n) => norm(resolve(top, unquote(n)))), ...adds.filter((w) => !w.startsWith('-') && w !== '.').map((w) => norm(resolve(cwd, w))))
+    }
+    const id = String(arg('--data')).replace(/\\/g, '/').replace(/\/+$/, '').split('/').pop()
+    for (const p of wrote) {
+      if (!under(p, DIR)) continue
+      const may = gate.mayWrite(arg('--root'), id, p.slice(DIR.length + 1).replace(/^\.builder\//, ''))
+      if (may.ok) continue
+      writeSync(1, JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: may.why } }))
+      process.exit(0)
+    }
+  } catch { /* the gate cannot be read — as before it */ }
 }
 
 const hits = [...new Set(found)].filter(outside)

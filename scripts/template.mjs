@@ -71,6 +71,7 @@ const pin = readJson(pinFile, null)
 // 915-4: retired templates whose live elements take the custom template by `offer` (the history is shared) — the name → its repository.
 // 962: one map, kept in lib/web4-items/template-lag.cjs (the cards of born elements behind their template read it too)
 const { RETIRED_INTO_CUSTOM } = createRequire(import.meta.url)('../lib/web4-items/template-lag.cjs')
+const planGate = createRequire(import.meta.url)('../lib/main-agent/plan-gate.cjs')
 if (!pin) fail('FAIL', `no pin file ${pinFile}`)
 const shop = join(ROOT, 'data', 'workshop', pin.from)
 
@@ -456,6 +457,7 @@ if (cmd === 'offer' || cmd === 'taken') {
     if (DRY) { console.log(`===TEMPLATE_DRY_OK=== ${id} would record ${tag}`); process.exit(0) }
     writeFileSync(join(ROOT, registryRel), setTaken(readFileSync(join(ROOT, registryRel), 'utf8')))
     const commit = commitOne(registryRel, setTaken(git(ROOT, ['show', `HEAD:${registryRel}`])), `${id} took the ${kind} template ${tag} (npm run template -- taken)`)
+    planGate.endRelease(ROOT, id)
     console.log(`===TEMPLATE_TAKEN=== ${id} ${tag} recorded in ${commit.slice(0, 7)} — push the core: git push origin main`)
     process.exit(0)
   }
@@ -486,6 +488,8 @@ if (cmd === 'offer' || cmd === 'taken') {
     `Then run your prebuild (RC=0), commit in English «Take the ${kind} template ${target}», do NOT deploy.${retired ? ` After your report the core records it (npm run template -- taken ${kind} ${id} ${target}) and your born origin stays ${entry.born.from} ${base}.` : ''} Report with npm run reply-core in at most 6 lines: the commit hash, the prebuild result, the conflicts and how you resolved them.`,
   ].filter(Boolean).join('\n')
   if (DRY) { console.log(text); console.log(`===TEMPLATE_DRY_OK=== offer ${id}: ${base} → ${target}, ${changed.length} path(s); nobody woken`); process.exit(0) }
+  // 999: a release's own files were agreed with the release — the element's lock opens for them alone, until `taken` (or 6 hours)
+  planGate.openForRelease(ROOT, id, `take the ${kind} template ${target}`)
   try {
     const out = execFileSync(process.execPath, [join(ROOT, 'scripts', 'main-agent-cli.mjs'), 'task', id, text], { cwd: ROOT, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
     console.log(out.trim().split('\n').pop())

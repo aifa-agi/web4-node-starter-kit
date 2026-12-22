@@ -48,6 +48,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(import.meta.url)
 const supervision = require('../lib/web4-items/supervision.cjs')
+const planGate = require('../lib/main-agent/plan-gate.cjs') // 999: no build task without an agreed plan
 // 670-2: поручение рабочему процессу элемента — запись, которую его «закончил» забирает и будит тебя с отчётом.
 const jobs = require('../lib/web4-items/jobs.cjs')
 const elementApp = require('../lib/web4-items/element-app.cjs')
@@ -852,6 +853,29 @@ if (cmd === 'transcribe') {
   process.exit(1)
 }
 
+if (cmd === 'plan') {
+  // 999: the plans of the elements — asked by `task --plan-only`, assessed by you, agreed with the person, closed when the work is done.
+  const [act, id, ...said] = rest.filter((w, i) => !w.startsWith('--') && !['--can', '--tokens', '--said', '--mine', '--hours'].includes(rest[i - 1]))
+  const say = (p) => `${p.state}${p.can ? ` · can: ${p.can}` : ''}${p.tokens ? ` · ${p.tokens}` : ''}${p.until ? ` · until ${p.until.slice(0, 16).replace('T', ' ')} UTC` : ''}${p.by ? ` · by ${p.by}${p.said ? ` «${p.said}»` : ''}` : ''}\n    goal: ${p.goal ?? '—'}${p.assessment ? `\n    assessment: ${p.assessment}` : ''}`
+  if (!act || act === 'list') {
+    const all = planGate.read(ROOT)
+    console.log(`the lock on the elements' code: ${all.on ? 'ON — no code without an agreed plan' : 'off (npm run plan -- on)'}`)
+    for (const [one, p] of Object.entries(all.elements)) console.log(`· ${one}: ${say(p)}`)
+    if (!Object.keys(all.elements).length) console.log('no plans yet')
+    process.exit(0)
+  }
+  if (act === 'on' || act === 'off') { planGate.turn(ROOT, act === 'on'); console.log(`===PLAN_LOCK=== ${act}`); process.exit(0) }
+  if (!id || !registry().some((s) => s.id === id)) fail('plan list | on | off | assess <id> --can yes|partly|no --tokens "<price>" "<the assessment>" | approve <id> --said "<the person\'s words>" | --mine "<why>" [--hours 24] | close <id> "<result>" | stop <id> "<why>"')
+  const words = said.join(' ').trim()
+  const r = act === 'assess' ? planGate.assess(ROOT, id, { can: flag('--can'), tokens: flag('--tokens'), words })
+    : act === 'approve' ? planGate.approve(ROOT, id, { said: flag('--said') ?? '', mine: flag('--mine') ?? '', hours: flag('--hours') ?? undefined })
+    : act === 'close' || act === 'stop' ? (words ? { ok: true, plan: planGate.close(ROOT, id, words, act === 'stop' ? 'stopped' : 'closed') } : { ok: false, error: `${act} <id> "<in words>"` })
+    : { ok: false, error: `no act «${act}»` }
+  if (!r.ok) fail(r.error)
+  console.log(`===PLAN_OK=== ${id}: ${say(r.plan)}`)
+  process.exit(0)
+}
+
 if (cmd === 'task') {
   // 670-2 (владелец 2026-11-07: «i2i we can use just now»): работа для элемента будит его РАБОЧИЙ процесс — `--work`, сессия `<id>--work`
   // у элемента с группами навыков (552-4), — а не строителя; `--skill` называет, какой из его агентов (навык карточки) её делает; `--dry`
@@ -860,7 +884,8 @@ if (cmd === 'task') {
   const work = has('--work')
   const dry = has('--dry')
   const skill = flag('--skill')
-  const skip = new Set(rest.flatMap((w, i) => (w === '--work' || w === '--dry' ? [i] : w === '--skill' || w === '--lang' || w === '--within' ? [i, i + 1] : [])))
+  const planOnly = has('--plan-only')
+  const skip = new Set(rest.flatMap((w, i) => (['--work', '--dry', '--plan-only'].includes(w) ? [i] : ['--skill', '--lang', '--within', '--no-code'].includes(w) ? [i, i + 1] : [])))
   // 960: the task's term — when it passes with no «done» and no report, the node looks once and tells you what it sees (60 min by default)
   const within = flag('--within') ? Math.round(Number(String(flag('--within')).replace(/m(in)?$/, ''))) : null
   if (within !== null && !(within >= 1 && within <= 720)) fail('--within <minutes>: 1 to 720')
@@ -908,7 +933,20 @@ if (cmd === 'task') {
   }
   if (!registry().some((s) => s.id === id)) fail(`no element ${id} in the registry`)
   if (skill !== null && !work) fail('--skill names which of the element\'s agents does a job — use it with --work')
+  // 999 (Roma, 2026-12-22, Telegram 3662–3665): every token of an element's agent is the main agent's to answer for — no build task leaves here
+  // without an agreed plan. `--plan-only` asks for the plan itself; `--no-code "<why>"` is a task that touches no code (a check, a report, a
+  // record) and says so to the agent; `--work` changes data only. ✗ That day: «install the street maps» went out as «code now» — $27, no map.
+  const noCode = flag('--no-code')
+  if (planOnly && (work || noCode !== null)) fail('--plan-only is a task of its own: no --work, no --no-code beside it')
+  if (!work && !planOnly && noCode === null && !planGate.isMessage(said) && !planGate.ownApp(ROOT, id) && !planGate.planOf(ROOT, id)?.open) {
+    const p = planGate.planOf(ROOT, id)
+    fail(`===TASK_NO_PLAN=== ${id}: ${!p || p.state === 'none' ? 'no plan was agreed' : p.state === 'approved' ? 'the agreed plan\'s term ended' : `its plan is ${p.state}`} — nothing was sent. First: npm run task -- ${id} --plan-only "<the person's words, every agreed screen>" → npm run plan -- assess ${id} … → the person's «да» → npm run plan -- approve ${id} --said "…"`)
+  }
+  if (noCode !== null && noCode.trim().length < 10) fail('--no-code "<why this task needs no code>" — in words')
   let text = said
+  if (planOnly) text = `${planGate.PLAN_ONLY}\n\n${said}`
+  else if (noCode !== null) text = `NO CODE in this task (${noCode.trim()}): read, check, keep your records, report. It needs code after all — stop and send a plan (npm run ask-core -- "PLAN: …").\n\n${said}`
+  else if (!work && !planGate.isMessage(said) && planGate.planOf(ROOT, id)?.open && !planGate.planOf(ROOT, id).byRelease) text = `AGREED PLAN (node step 999): build exactly it and nothing beside it; a step that turns out impossible, a screen left out or a new one — stop and tell the core before the code.\n\n${said}`
   if (skill !== null) {
     const d = selfAll().find((x) => x.id === id)
     const own = (d?.ownSkills ?? []).map((k) => k.id)
@@ -938,6 +976,7 @@ if (cmd === 'task') {
   // включала ли она элемент сама (✗ живой круг 2026-10-20: template остался включённым). `state` печатает, `close` стирает.
   // 670-2: рабочая сессия закрывается сама своим «закончил» (552-4) — её не отмечаем.
   if (b.ok && !b.pending && !work) markWoken(id, !b.already)
+  if (b.ok && planOnly) planGate.ask(ROOT, id, said)
   const its = work ? `its worker (${session})` : 'its agent'
   console.log(b.ok ? (b.pending ? `===TASK_OK=== ${id}: asked its person in Telegram to turn ${work ? 'its worker' : 'the agent'} on` : b.already ? `===TASK_OK=== ${id}: queued for the live session ${session} — the node pastes it when its screen is free (its folder question answered for you), and in 3 minutes tells you with ⟦node · not-started⟧ if it did not start (736)` : `===TASK_OK=== ${id}: ${its} woke with the ${work ? 'job' : 'task'}${work ? ' — its «done» wakes you with its report (npm run state)' : ''}`) : `===TASK_FAIL=== ${id}: ${b.reason ?? r.status}${b.freeMb ? ` (free ${b.freeMb} MB, needs ${b.perSessionMb} MB — try later)` : ''}`)
   process.exit(b.ok ? 0 : 1)

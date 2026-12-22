@@ -21,6 +21,10 @@ the element (`npm run task -- <id> "Answer from the core to «…»: …"`), one
   link, the words to say), for the element to tell the architect in its own chat. Never «sent to the architect» when it went only to
   your chat.
 
+## «PLAN: …» — the element asks to agree its plan
+
+Not a question about the node: skill `supervise-element`, «The plan gate», steps 3–5 — assess it, bring it to the person, open the gate.
+
 ## A question about the node
 
 1. Two to four English words of the question (the core's instruction is English):

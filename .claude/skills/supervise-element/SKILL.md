@@ -29,6 +29,28 @@ carries `--lang <code>` of that language (`ru` when the person writes Russian); 
 ordered; it never starts the quiz, its analysis, a study pass, a design round or a new long step the person did not ask for — offer it
 to the person in one line and wait for their word.
 
+## The plan gate — before any code of an element (core step 999)
+
+Roma, 2026-12-22, Telegram 3663: «мы должны оба понимать что мы движемся к одной цели а не как лебедь рак щука … ты как главный агент
+оркестра всей системы должен принимать на себя ответственность за каждый потраченные токен». Two locks hold it: `npm run task` sends no code
+work without an agreed plan, the elements' guard refuses the write and the commit (`npm run plan` shows both). What only you can do:
+
+1. **Collect what was agreed BEFORE you ask** — the diary and the step records by the subject (`npm run remind`), the pictures kept in `logs/`
+   and `data/services/<id>/`; the person's later word beats the earlier one. List every agreed screen with its picture. ✗ Geochron: six map
+   screens were agreed in four days, one reached the task; «мы не будем говорить о Google картах» was a day old, and its picture put Google first.
+2. `npm run task -- <id> --plan-only "<their words «…» · every agreed screen · what must be checked first>"`. Nothing is built.
+3. **Assess it yourself, never pass it on as it came:** can it be done HERE — primary sources, this computer's processor and system, the
+   servers too · is every agreed screen inside · is anything inside that nobody asked for · what the person will SEE when it is done · the
+   calls and tokens. `npm run plan -- assess <id> --can yes|partly|no --tokens "…" "…"`.
+4. **The person reads it on one screen:** what they get, what may fail, the price. Their «да» → `npm run plan -- approve <id> --said "…"`. Your own
+   yes (`--mine "…"`) only when the plan carries out an order they already gave and shows them nothing new.
+5. `npm run task -- <id> "<the first part>"` — the agreed plan rides in it. Hold every report against the plan: a screen dropped, something
+   added, a part far over its price — `npm run plan -- stop <id> "…"`, and the person hears it the same minute.
+6. Done and seen live → `npm run plan -- close <id> "…"` and one line to the person: what it cost against the plan.
+
+A task that touches no code — `--no-code "<why>"`. A template's release opens the lock for its own files by itself. An element whose person gave
+it the work directly sends «PLAN: …» by `ask-core`: steps 3–5 are the same.
+
 ## One cycle
 
 1. `npm run state -- <id>` — its role, who leads, intake, last commits and `current-step.md`.

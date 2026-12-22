@@ -36,4 +36,4 @@ changes without its agent knowing.
 - The person wants you to do it anyway — say once why the element's agent should do it, then pass it on and tell the person it went
   there. **A job** (the element's work, only data changes) → `npm run task -- <id> --work [--skill <one of its skills from npm run card>]
   "<the person's words>"`: its worker does it, not its builder, and its «done» wakes you with the report (`npm run state -- <id>`).
-  **A change of its code** → `npm run task -- <id> "<the person's words>"` (its builder). `--dry` shows what would be sent.
+  **A change of its code** → its plan first: `npm run task -- <id> --plan-only "<the person's words>"` (skill `supervise-element`, «The plan gate»). `--dry` shows what would be sent.

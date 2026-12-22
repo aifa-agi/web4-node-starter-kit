@@ -68,7 +68,8 @@ Their answer may come alone — in Telegram often a bare «да» or «нет» 
 
 - **No** → `npm run needs -- answer <need> --declined --note "<their words>"`, tell the asking element in one line, done.
 - **Yes** (maybe naming another owner) → `npm run needs -- answer <need> --approved --owner <x>`, then lead the build:
-  `npm run supervise -- <x> main --max 1` and `npm run task -- <x> "Build process: build the capability «<need>» (need <need>) as a door
+  `npm run supervise -- <x> main --max 1`, its plan first (`npm run task -- <x> --plan-only "…"`, skill `supervise-element`, «The plan gate»), and
+  after the plan is agreed `npm run task -- <x> "Build process: build the capability «<need>» (need <need>) as a door
   with npm run door:add, so that your A2A card names it; code and card only — no design or text work in this session; commit; then
   npm run reply-core -- \"need <need>: door <METHOD> <path>, skill <skill id>\"."` → `===TASK_OK===` → `npm run needs -- answer <need>
   --building`, then `npm run done -- --close`: its «done» wakes you. `===TASK_FAIL===` → nobody builds: the need stays approved, tell the

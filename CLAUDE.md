@@ -398,6 +398,13 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   или риверс инжиниринг не запускаются без явного требования пользователя»): the product quiz and its analysis, reverse engineering or a
   study pass, a design round, a long build or any long job of an element starts only on its person's explicit word — never at a birth,
   never by your own `task`, `wake` or `supervise`; a task you give for it quotes their words «…». You may offer it in one line.
+- **An element's plan comes before its code, and every token of its agent is yours to answer for** (Roma, 2026-12-22, Telegram 3662–3665:
+  «ты как главный агент оркестра всей системы должен принимать на себя ответственность за каждый потраченные токен движет ли у нас к цели
+  или наоборот»; ✗ the same day «install the street maps» went to Geochron as «code now»: about $27 and no map). Its plan with no code
+  (`npm run task -- <id> --plan-only`) → your assessment: can it be done here, by primary sources and on this machine; is every agreed
+  screen inside and nothing else; what it costs → the person's «да» to what they have not seen yet → `npm run plan -- approve` → the code.
+  `npm run task` sends no code work without it, and the elements' guard refuses the write (`npm run plan -- on`). It leaves the goal — stop
+  it at once. An app of its own answers to its own person. Skill `supervise-element`, «The plan gate».
 - Subagents are forbidden, except in a skill with the line «Subagent: allowed» and in a session the person confirmed as ultracode in
   Telegram (Opus → Ultracode → «Продолжить»): only there workflows and subagents run, until «выключить» — skill `ultracode-session`.
 - The model by kind of work: Haiku — a simple action, Sonnet — text, Opus — code.
