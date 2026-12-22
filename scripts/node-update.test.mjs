@@ -56,7 +56,8 @@ const git = (cwd, ...a) => {
   return r.stdout.trim()
 }
 let passed = 0
-// `NODE_UPDATE_ONLY=i,j` — only those cases (a debugging aid; CI runs them all)
+// `NODE_UPDATE_ONLY=i,j` — only those cases (a debugging aid; CI runs them all). Parts side by side: each with its own TMPDIR and its own
+// `NODE_UPDATE_PORTS=<first port>`, else they take each other's ports and count each other's temporary copies.
 const ONLY = process.env.NODE_UPDATE_ONLY ? process.env.NODE_UPDATE_ONLY.split(',') : null
 const t = async (name, fn) => {
   const letter = /^\((\w)\)/.exec(name)?.[1]
@@ -99,7 +100,7 @@ const killAll = (file) => { for (const a of Object.values(stub(file))) if (alive
 const stubs = []
 
 try {
-  const [CORE, ALPHA, SOLO, BETA, GAMMA, SITE] = await freePorts(6, 25400)
+  const [CORE, ALPHA, SOLO, BETA, GAMMA, SITE] = await freePorts(6, Number(process.env.NODE_UPDATE_PORTS) || 25400)
   const work = join(base, 'forkwork'); mkdirSync(work)
   const tar = spawnSync('git', ['-c', 'core.autocrlf=false', 'archive', '--format=tar', 'HEAD'], { cwd: REPO, maxBuffer: 512 * 1024 * 1024 })
   assert.equal(tar.status, 0, String(tar.stderr))
