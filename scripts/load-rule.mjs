@@ -24,6 +24,7 @@ const require = createRequire(import.meta.url)
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const power = require('../lib/web4-items/element-power.cjs')
 const { LIMITS } = require('../lib/free-memory.cjs')
+const { sleepOrder } = require('../lib/node/element-busy.cjs')
 
 const args = process.argv.slice(2)
 const opt = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : undefined)
@@ -101,7 +102,8 @@ if (!rep) { say('===LOAD_RULE=== замер не удался (load.mjs)'); proc
 const free = rep.freeMb
 const els = rep.elements
 const asleepByRule = els.filter((e) => e.status === 'off' && e.byRuleOff)
-const candidates = els.filter((e) => e.switch === 'auto' && e.status === 'online').sort((a, b) => loss(a) - loss(b) || b.mb - a.mb)
+// 996: занятый (качает район карты) в предложение не входит; ниже 0,5 ГБ засыпает последним и продолжит после пробуждения
+const candidates = sleepOrder(els.filter((e) => e.switch === 'auto' && e.status === 'online'), loss, { danger: rep.zone === 'auto' })
 const never = els.filter((e) => e.switch === 'never').reduce((t, e) => t + e.mb, 0)
 const decision = { at: new Date().toISOString(), why, free, zone: rep.zone, did: [], proposed: [], alarm: null }
 

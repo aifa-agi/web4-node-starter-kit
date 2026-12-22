@@ -23,6 +23,7 @@ const { readElementProps } = require('../lib/web4-items/element-props.cjs')
 const { visibilityOf } = require('../lib/web4-items/element-web4.cjs')
 const calendar = require('../lib/web4-items/element-calendar.cjs')
 const { availableMb, LIMITS } = require('../lib/free-memory.cjs')
+const { busyOf } = require('../lib/node/element-busy.cjs')
 
 const args = process.argv.slice(2)
 const asJson = args.includes('--json')
@@ -70,6 +71,8 @@ const rows = services.map((s) => {
     web4: visibilityOf(s.id, ROOT) === 'network',
     publicAddress: own ? `https://${own}` : zone ? `https://${address}.${zone}` : null,
     calledBy: callers(s.id),
+    // 996: the element says it is in the middle of a long job (a download) — the rule leaves it awake
+    busy: busyOf(ROOT, s.id),
   }
 })
 
@@ -99,6 +102,7 @@ console.log('')
 console.log('элемент       сон       МБ   состояние      что теряем во сне')
 for (const r of [...rows].sort((a, b) => b.mb - a.mb)) {
   const loss = [
+    r.busy ? `занят: ${r.busy.what}${r.busy.percent === null ? '' : ` ${r.busy.percent} %`}` : null,
     r.nextEntry ? `календарь ${r.nextEntry.local}` : null,
     r.web4 ? 'виден в Web4' : null,
     r.publicAddress ? `адрес ${r.publicAddress}` : null,
