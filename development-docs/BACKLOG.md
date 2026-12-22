@@ -175,3 +175,8 @@ window «on behalf of»), its door (text + voice → audio), the voices to choos
 reply (like 989-1's voice line, no model) only while that element answers — a `web_app` or `url` button, never a callback (the Telegram
 plugin drops foreign presses, 989 facts); then ONE line in the element instruction. Without the element: no button, never a button to nowhere.
 What it costs: a native element (new repository, its release), a core build, a template release; one step of its own, planned with Roma.
+
+- **Before Geochron's road leaves this node (a release to others):** its streets come from SliceOSM (slice.openstreetmap.us, OpenStreetMap US) — a public service whose
+  README shows the API with curl, but no terms of use were found on 2026-12-22 (the repository's README and the site read). On one node it is one cut per area; on every
+  server it is a load on somebody's free machine. Before the release: their word or their published terms, a named User-Agent, one cut at a time, and Geofabrik's regional
+  file as the second source (measured: Canary Islands 61 MB). Step 999, part 2.
