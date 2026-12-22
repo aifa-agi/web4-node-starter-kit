@@ -4,11 +4,13 @@
   "notes": {
     "en": [
       "An element you deleted stays deleted: an update no longer brings it back and no longer stops because of it.",
-      "When an update cannot go through, the message names the reason in words instead of «unknown»."
+      "When an update cannot go through, the message names the reason in words instead of «unknown».",
+      "The main agent no longer gets a false alarm that an element «did not start» when the element is already busy with the task."
     ],
     "ru": [
       "Удалённый вами элемент остаётся удалённым: обновление больше не возвращает его и не останавливается из-за него.",
-      "Если обновление не прошло, сообщение называет причину словами, а не «unknown»."
+      "Если обновление не прошло, сообщение называет причину словами, а не «unknown».",
+      "Главный агент больше не получает ложную тревогу «элемент не начал задачу», когда элемент уже занят ею."
     ]
   }
 }
