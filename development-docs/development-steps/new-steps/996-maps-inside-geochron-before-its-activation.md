@@ -111,3 +111,21 @@ hero. **The mock `maps-section-*.png` is withdrawn.**
 said first: the search of a place and the road along the streets both read it; no server of its own beside Geochron (his 21 Dec 19:15). **To read from primary
 sources BEFORE the code:** what a router (OSRM, Valhalla) needs for the Canaries' extract (58.4 MB) — memory at preparation and at work, a library in the
 process or a child that sleeps; the licence; a picture of the map without the internet (tiles of one region). A Google link stays a small help on one field.
+
+## Roma's 3662 (14:06) — «на что он потратил наши токены», and the gate I skipped
+
+**Verbatim:** «Я вообще не понял что делал сейчасГелхрон. Я же по-моему ясно дал задание он должен установить в себя открытый уличные карты для того чтобы
+начать с ними работать он тратил токены что он рисовал все это время он поставил открытый уличной карты? Он вообще с тобой свой план согласовал он должен
+был на первом этапе рассказать я тебе что он собирается сделать а ты должен был дать оценку может он это делать или не может это делатьжду репорт на что
+он потратил наши токены»
+
+**Measured (its session's counters by time, `logs/996/tokens.mjs`; the rates are those of Claude Code's own cost lines: 4 · 20 · 8 write · 0.2 read a million):**
+135 calls, 357 706 tokens out, ≈ $26.8 by the API's list. The door `place` 15.76 · the word search switched off 6.89 · the window's proposal, own search, the
+withdrawn mock 2.39 · after the deploy 1.78. **No plan was agreed: my task said «the code now, no question first».**
+
+**The assessment I owed before the first token (primary sources, 14:10):**
+- THE PICTURE — yes. Protomaps builds the planet daily (kept a week, maps.protomaps.com/builds); `pmtiles extract <url> out.pmtiles --bbox=…` cuts one region
+  into one file; MapLibre reads it by the `pmtiles` library (docs.protomaps.com/pmtiles/maplibre). Its size for the Canaries — not measured.
+- A PLACE — yes: Geofabrik's Canaries 58.4 MB, daily; FTS5 in the data layer (Geochron's own measure on invented rows: 27 MB, 4 ms).
+- THE ROAD — in question: `@project-osrm/osrm` 26.10.0 has ready builds for darwin-arm64, linux-arm64, linux-x64, win32-x64 and **none for darwin-x64**, and
+  this Mac is Intel (i7-6820HQ, macOS 12.7). Choices for the plan: a road count of our own over the same extract · a build from source · another router.

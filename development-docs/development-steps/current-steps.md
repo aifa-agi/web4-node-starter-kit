@@ -10,49 +10,34 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 14:05 UTC/Canary: v0.3.323 / v0.1.108 out; three talks open with him — the mail 3648, the living artifact 3655, Geochron's picture 3649)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 14:15 UTC/Canary: the release live on kub97; his plan gate; four words of his awaited)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
 **HIS STANDING WORD, 3607:** «Ты у меня не спрашивай что тебе начать а просто делай и показывай работу … сегодня у нас должен быть сильно обновлённый
 проект полностью закончена интеграция Telegram мини приложение, проектов Геохрон …». The list, 3528: mirrors → the problems → Geochron + mail (994).
-**3625 (12:53):** the subscription is his to switch, no moral about it. He switched at 13:21 (week 1 %, reset Thu 24 Dec 20:00). **3638 (13:39, verbatim):**
-«…Сейчас оба очень ограниченный период бонусных токенов которые мне надо использовать по максимуму я не хочу чтобы простаивало хоть что-то …
-Твои рекомендации» → answered 3639 «Запускаю первые два?» → **3641 (13:45), verbatim: «Да»**. TO START NOW, both, in parallel with everything else — (1) «Почта», a new NATIVE element (994 + BACKLOG 19 Dec, his
-2958), its own agent, led by me; (2) the updates of bought starters (step 876, its plan waits his «да» since 30 Nov), the store's half by fractera.ai's agent.
-How: skill `create-element` (its order: `skills_find`, `npm run market`, `npm run lagrix` — `npm run find` said nobody, 13:43), `npm run create -- --native
-… --start "Да"` with his words 2958, 3526, 3639/3641 and the facts of 994 in the brief (what the Bot API answers, who calls it: the secretary, a refused delivery, the
-sign-in's magic link; the caller's own key — the native README «Callers»); the first act of its agent — the way out (his own mailbox by OAuth or a sending service, from
-the primary sources) as a PROPOSAL with prices, code after his choice. The brief is drafted: `data/services/build/briefs/task-mail.md`
-(his words verbatim, the laws, the first act, version 1). Then 876: its plan `new-steps/876/876-main.md`, 876-1 is mine (the standard v1.5 → read
-which version the store speaks today first, 881 took v1.5), the store's half — a letter to fractera.ai's agent. (3) Geochron's day calculation after the maps — his short talk first.
-Asked for the whole plan (3633) → given in 3637. This computer: 16 GB, two more agents fit.
+**3625 (12:53):** the subscription is his to switch, no moral about it (switched 13:21; the 5-hour limit 53 % at 14:05, reset 18:20; the week 7 %, reset Thu 24 Dec 20:00). **3638 (13:39):** «…не хочу чтобы
+простаивало хоть что-то …» → 3639 → **3641 «Да»**: the mail and the starters' updates (876). Then his own words changed the first — below.
 
-**0. THE MAIL IS HELD — his 3645 (13:48), verbatim: «Стой почта пусть живёт внутри личного штаба».** It came mid-turn; no element «Почта» was born, nothing to undo.
-It replaces, for the mail, his own 3720 («каждый кусок … своего нативного элемента») and the native shape of `task-mail.md`; it agrees with his 3526 («интеграция с Mail …
-в каждом кастомным элементе»): the code rides the custom template, off until a mailbox is connected. Facts read 13:50 from the primary sources: a Gmail app password — free,
-needs 2-Step Verification, opens the WHOLE mailbox, revoked with a new Google password, Google itself advises «Sign in with Google» (support.google.com/accounts/answer/185833);
-an OAuth app in «Testing» — its refresh token dies in 7 days, `gmail.send` is a non-restricted scope (developers.google.com); Resend free 3,000 a month, 100 a day, needs a domain's DNS.
-**3647 (13:50), verbatim:** «Какой смысл радио научно создавать целое решение, это же платформа для рассылок а средства для уведомлений я почти уверен что там достаточно
-простого MCP и соб твенного конвейера разбора почты это почти нативно необходимый инструмент разве нет? Зачем усложнять запуск проекта и поднимать лишние сервера итак проект с
-стартует почти час». HE IS RIGHT, checked 13:58: Claude's own Gmail connector (support.claude.com/en/articles/10166901) searches, reads, drafts, sends, replies; connected once in claude.ai it
-reaches Claude Code by itself, `claude -p` too (code.claude.com/docs/en/mcp, «Use MCP servers from claude.ai»; not with CLAUDE_CODE_OAUTH_TOKEN). So the app password, Resend and a
-native element fall away. The shape inside the custom template: the clock wakes a cheap run → new letters → into the matter / the shadow; sending only by the person's press — a run
-whose tool list has no send, a second run with the send alone after the press (in auto mode the connector may send without asking). To change: `lib/agent-kit/secretary-launch.cjs:59` starts
-with `--strict-mcp-config` (no connector seen). One Claude account serves every agent of this node → `disableClaudeAiConnectors: true` in every other element and the core. No push from
-the connector: a look costs a Haiku run (< 1 cent). My question to him: his main Gmail or a separate one for the HQ. A TALK: nothing is built before his answer.
-**0-b. GEOCHRON: THE TASK WAS TOO NARROW, HE CAUGHT IT (3656, 14:00; my 3658 with four pictures).** All of it — the end of `new-steps/996-….md`: six agreed map screens (the day's map, a trip,
-an event, what counts the road, «Новое место», a map in artifacts), only the fifth went into the task; the Google mock is WITHDRAWN. My question: hand Geochron the whole task? His «да» → write it with
-every screen's picture and his words, `npm run supervise -- s1f03 main` first (its cycles ended 13:50), then `npm run task`. Its door is live (`node logs/996/live-door.mjs` 5/5). Ready answers for it: the map as
-`_tools/place-map` (moves to the core's catalogue at acceptance), `GET /api/place` → `{ search }` yes, MapLibre 5.24.2 yes, «Дорога» and «Точность» stop calling own maps working.
-**0-c. A NEW TALK — A LIVING ARTIFACT (his 3653, 13:57; my 3655):** the whole of it — `new-steps/998-a-living-artifact-and-never-a-build.md`. My one question there: start with a picture of the
-tap's artifact? A TALK: nothing is built before his word.
-**0-d. 876 NOT TOUCHED YET** (only read): the store speaks v1.7 today, so 876-1 writes **v1.8** (`type`, `requires`, `versions`, `latest`), not v1.5; bought starters here — a7v66 (Exa, born
-v0.0.1, rehearsal-868). Next act of mine when the talks are quiet.
-**1. THE RELEASE IS OUT** (13:48, `logs/run-8c856f50.log` RUN_DONE): custom v0.3.323 = 22eac24, native v0.1.108 = 7caf4d7, pins af8e5caeb and 2e710f7df. Offered to kub97 at
-13:49 (80 paths), its builder queued. THEN: `tail -1 logs/builds-kub97.jsonl` → `npm run template -- taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` (background) → live proofs:
-`node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB), `watch-live.mjs` on his next question, `node logs/993-13/overview-live.cjs kub97` (8 = 2 ·
-1 · 4 · 1), a secretary run with no `projects brief`/`chat load` (item 8), a time ahead → «set by code» (item 7). Then pictures to him, and the workshop's main is free again.
+**HIS WORDS AWAITED (one yes each; nothing is built before it):**
+**A. THE PLAN GATE — asked in 3664 (14:12), his 3662 and 3663 verbatim in 996 and 998.** Geochron installed NO maps; $26.8 by the list went into a door, a switch and a wrong mock, because my task said «code
+now». His rule: an agent's PLAN without code → MY assessment (can it be done, is everything agreed inside, how many tokens) → his «да» → code; every token of an agent is my responsibility. His «да» to 3664 →
+(1) Geochron: `npm run supervise -- s1f03 main`, then `npm run task -- s1f03` — «a plan, no code»: the six agreed map screens with their pictures, my assessment (all at the end of `new-steps/996-….md`), the
+road on an Intel Mac (OSRM has no ready build for darwin-x64); the Google mock is withdrawn. Its door is live (`node logs/996/live-door.mjs` 5/5). Answers ready for it: the map as `_tools/place-map`, moved to the
+core's catalogue at acceptance · `GET /api/place` → `{ search }` yes · MapLibre 5.24.2 yes · «Дорога», «Точность» stop calling own maps working. (2) the living artifact — «a plan, no code» by the builder of
+«Личный Штаб» (kub97), from `new-steps/998-….md`. (3) the law into the core's `CLAUDE.md` (sealed: `npm run check:instruction -- --seal`) and the skill `supervise-element` — it ships to every node.
+**B. THE MAIL (3645 «Стой почта пусть живёт внутри личного штаба», 3647 «…достаточно простого MCP и собственного конвейера разбора … Зачем … поднимать лишние сервера»)** — no element «Почта», none was born;
+`task-mail.md` is stale. HE IS RIGHT, read 13:58: Claude's own Gmail connector searches, reads, drafts, sends, replies (support.claude.com/en/articles/10166901); connected once in claude.ai it reaches Claude Code
+by itself, `claude -p` too (code.claude.com/docs/en/mcp; not with CLAUDE_CODE_OAUTH_TOKEN). In the custom template, off until connected: the clock wakes a cheap run → new letters → a matter or the shadow; sending
+only by his press — the reading run has no send in its tools (in auto mode the connector may send unasked). To change: `lib/agent-kit/secretary-launch.cjs:59` (`--strict-mcp-config` hides it);
+`disableClaudeAiConnectors: true` for every other agent of this account. Asked in 3648: his main Gmail or a separate one.
+**C. THE LIVING ARTIFACT (3653 → 3655)** — three floors, `new-steps/998-….md`; its next act is A(2). **D.** 3615: «Рома 2» back to Sonnet medium?
+**876 NOT TOUCHED YET** (his «Да» stands; mine to do when he is quiet): the store speaks v1.7, so 876-1 writes **v1.8** — each item of `orders` gains `type` (the passport's `elementType`, never typed), `requires`
+(its `calls`), `latest { tag, commit, sha256, bytes, at, notes }`; `archive` takes an optional `tag` of a validated version. The merge without history: a commit of the kept base tree, ours over it, theirs over
+it, `git merge` in a temporary worktree (git here 2.37: no `merge-tree --write-tree`), the tree committed on main. The store's half — a letter to fractera.ai's agent.
+
+**1. THE RELEASE IS OUT AND LIVE ON kub97** (builtAt 14:03:14): custom v0.3.323 = 22eac24, native v0.1.108 = 7caf4d7; `/ru/tg` loads 444 KB in 22 scripts (was 873 in 25); `logs/993-13/overview-live-main.cjs kub97` → 10 =
+1 · 1 · 7 · 1. Left to see live, on his next question to «Рома 2»: `watch-live.mjs`, a secretary run with no `projects brief`/`chat load` (item 8), a time ahead → «set by code» (item 7), the question in the matter's chat.
 **2. 11-4 DONE ON THE BENCH** (20/20, `logs/993-11-4/bench.mjs`, shots there; shown 3632–3636): template 11cac8c, eab2d4a, c11d93e, 0ad2ea9; core 3b2ff0cd2 (the notice id
 goes back). The bench caught what tests did not: `ensureChatTables` ran many statements through a one-statement executor (a local file with no data element).
 The summaries 11-4 and 11-5 are written when live.
