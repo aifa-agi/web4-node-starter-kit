@@ -543,10 +543,25 @@ console.log('811-5b the walled launch — files copied, the skills server relaye
     assert.equal(r.status, 0, r.stderr)
     assert.equal(r.stdout, `--model|opus|-p|--output-format|stream-json|\n${long}`)
   })
-  t('a work session is the unit «work»; the login shell is the unit «shell» with its own Claude folder only', () => {
+  t('a work session is the unit «work»; the login shell is a unit «shell…» with its own Claude folder only', () => {
     assert.equal(walledLaunch({ root: n, id: 'shop', key: 'k', args: [], env: {}, port: 1, mode: 'work', opts: { prefix: ['sudo'] } }).unitTag, 'work')
     const sh = walledShell({ root: n, id: 'shop', home: '/h/claude', opts: { prefix: ['sudo'] } })
-    assert.deepEqual(sh.args.slice(1), ['agent', 'shop', '--unit', 'shell', 'CLAUDE_CONFIG_DIR=/h/claude', '--', '/bin/bash', '-l'])
+    assert.deepEqual(sh.args.slice(1), ['agent', 'shop', '--unit', sh.unitTag, 'CLAUDE_CONFIG_DIR=/h/claude', '--', '/bin/bash', '-l'])
+  })
+  // fractera.ai, 2026-12-22: Telegram's sign-in and the panel's page killed each other under one name, and the name stayed taken
+  await ta('two sign-in doors of one element stand side by side: a name for every start, taken by the helper, and `stop` reaches only its own', async () => {
+    const seen = join(n, 'stops.txt'), spy = join(n, 'sudo-spy')
+    writeFileSync(spy, `#!/bin/bash\necho "$*" >> "${seen}"\n`, { mode: 0o755 })
+    const door = () => walledShell({ root: n, id: 'shop', home: '/h/claude', opts: { prefix: [spy], helper: 'HELPER' } })
+    const telegram = door(), panel = door()
+    assert.notEqual(telegram.unitTag, panel.unitTag)
+    for (const d of [telegram, panel]) {
+      assert.match(d.unitTag, /^shell[a-z]{7}$/)
+      assert.match(helperRun(['agent', 'shop', '--unit', d.unitTag, '--', '/bin/bash']).out, new RegExp(`--unit=fractera-el-shop-${d.unitTag}`), 'the helper that stands on the servers today takes it')
+    }
+    telegram.stop()
+    for (let i = 0; i < 40 && !existsSync(seen); i++) await new Promise((r) => setTimeout(r, 50))
+    assert.equal(readFileSync(seen, 'utf8').trim(), `HELPER unit-stop shop --unit ${telegram.unitTag}`, 'the closing door never names the other one')
   })
 }
 
