@@ -26,6 +26,10 @@ question 11:00** (voice about the tap): the router → the matter in 17 s, the b
 with the real keyboard «📄 В артефакты · ⬇️ Haiku · ⬆️ Opus» — screenshots `logs/993-11-1/live-110000-thinking.png`, `live-110018-keys.png`,
 sent 3591–3593. **Not yet live:** 993-15 (a purchase → the place question as its own message → its press edits it), 11-3 (the build card on
 a real build), 11-2's act words «читает…» (the core's part, d00bbe754 serves the core → they come with a core build).
+**11:03 he wrote FROM the Projects chat** (via miniapp, verbatim: «Обнови мне Artifact я хочу чтобы в нём был чеклист в котором я в
+магазине выберу несколько типов кранов мне же надо их согласовать с мастером? Хотелось бы где-то хранить фотографии и описание
+согласен?») → the secretary updated the artifact (47 s), its key «📄 В артефакты» opens it, and said honestly the ticks are only drawn —
+offered the builder (his «да» there = the real build card of 11-3).
 **2. WAITS ROMA — card 13a3ce34 (`again`):** a photo to @roma_2_840a_bot about the tap (11-6's live check, checklist l27d02ffc step 2).
 The watcher `logs/993-11-1/watch-live.mjs` runs in the background (log `watch-photo.log`, pictures `live-<time>-*.png`). His photo →
 is it in the matter's chat (`/ru/tg/api/chat?chat=mxrfznot60536553`, a file part) → a real screenshot to him → `ask-person -- done
@@ -33,15 +37,12 @@ is it in the matter's chat (`/ru/tg/api/chat?chat=mxrfznot60536553`, a file part
 **3. v0.3.323 — the workshop main `data/workshop/fractera-custom-item-starter` = 888369b:** 993-13 (projects overview, live matters
 first), 993-10 items 7–8 (a time ahead by code; the matter in the run's task), the words of quiet/state in his language (3cac290,
 237ce02), 995 (lazy screens, no shell kit in /tg), the Windows CI (3b4d812), **888369b: his words before the bubble** (the live defect of
-1). Types and the dry run RUNNING: `logs/995-lazy/types-v323.log`, `release-v323-dry3.log` (read RC; a tree snapshot asked → commit it,
-dry again). Green → the card: `ask-person "…" --run "bash logs/995-release-v323.sh" --check tag:custom:v0.3.323` — AFTER the photo card
-is closed (one card at a time). My own run of a release is REFUSED (his gh key) — never around it. Then on kub97: `template offer custom
+1). **Types OK (0 errors) and the dry run GREEN 11:03** (`logs/995-lazy/types-v323.log`, `release-v323-dry3.log`). The card is QUEUED —
+**3707a43c**, shown by itself when 13a3ce34 closes; its script `logs/995-release-v323.sh` is fixed by sha256 — never edit it now. My own run of a release is REFUSED (his gh key) — never around it. Then on kub97: `template offer custom
 kub97` → its builder → `template taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` → live: `node logs/995-lazy/
 measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB; /tg no shell-kit, /ru keeps it), his words before the bubble (watch-live.mjs on
 his next question), `node logs/993-13/overview-live.cjs kub97` (8 = 2 · 1 · 4 · 1), a real secretary run with no `projects brief`/`chat
-load` in its journal (item 8), his phrase with a time ahead → «set by code» (item 7, his test). `check:types`: 8 known errors only in
-`widget-static-hello-agentic/hello-typewriter.client.tsx` (CSS module typing) — not mine.
-**4. The mocks 11-4…11-6, one message each** (texts `logs/993-11-mock2/messages.md`, pictures beside it; plans `993-11-4/5/6.md`): the
+load` in its journal (item 8), his phrase with a time ahead → «set by code» (item 7, his test). **4. The mocks 11-4…11-6, one message each** (texts `logs/993-11-mock2/messages.md`, pictures beside it; plans `993-11-4/5/6.md`): the
 code only after his «да» to each. **5.** 996 maps in Geochron (the section's mock → code), its activation, 994 mail fallback (his word).
 **Waiting, not mine to push:** a core build (11-2's act words; ask him — the uncommitted `architect/geochron` section 986 is NOT mine and
 would ride in); the native template 45f942a (Windows CI) rides its next release; its foreign `use-route-parameters/SKILL.md` left.
