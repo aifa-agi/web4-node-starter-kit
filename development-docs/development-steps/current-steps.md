@@ -50,11 +50,10 @@ The summaries 11-4 and 11-5 are written when live.
 **3. THE LISTENER (993-10 item 11):** the core half is committed (see git log), benched on Haiku; **the template half is designed to the function in `new-steps/993/993-10.md`,
 «Item 11 — the design»** — five places, its tests; code it in the worktree `data/workshop/custom-993-10-11` (branch w-993-10-11), it rides v0.3.324 with the map's window.
 **4. ONE CORE BUILD FOR ALL OF IT, his «yes» first** («Ухожу на сборку, 10–20 минут — можно?»): the live cloud (b06978c53), the windows (da2bc2de8, 8573cc8d2), the notice id,
-the listener, `permit show` (below). Never while his command runs; Geochron told. **It must not carry step 986 unseen:** `architect/geochron/`, the registry entry,
+the listener, `permit show` (below), the two repairs of the not-started check (6e70e541a, 4342bdde8). Never while his command runs; Geochron told. **It must not carry step 986 unseen:** `architect/geochron/`, the registry entry,
 menu icon, i18n and `_list.generated.ts` (uncommitted since 21 Dec) go with Geochron's activation.
-**5. GEOCHRON (s1f03):** 996-1 accepted (206db10), not deployed; it now writes the map proposal (996-2) and the landing section's MOCK. **Roma's decision waits with
-its mock:** the public address search is forbidden to platforms by its own policy → ships OFF, on this node by his informed word; my leaning — our own search over the
-Canaries' extract (996's file). It asks permissions: a call I cannot see whole is denied WITH the way that needs none.
+**5. GEOCHRON (s1f03), what is live:** the door `place` (206db10, ac33d84; `node logs/996/live-door.mjs` 5/5): a link with a point works, the public word search ships OFF by its own policy and stays off. The area of the map is the
+PERSON's choice (3666, never «the Canaries»). It asks permissions: a call I cannot see whole is denied WITH the way that needs none.
 **Defects of ours, queue:** the boundary guard reads a file's prose as an access (`current-step.md` naming a core file) and `new URL('..', import.meta.url)` in a heredoc
 as a path — loosening a guard is Roma's word, ask in one line; `npm run permit` shows 300–1500 characters of a call — `permit show <token>`.
 **6. 11-6** (photo and PDF) — his live check after the release; the old card 13a3ce34 he cancelled himself at 13:38. **7. 997** — his thought, a talk: START NOTHING. **8.** 3615
