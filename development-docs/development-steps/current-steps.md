@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 11:47 UTC/Canary: round 2 coded and shown; Geochron builds the maps; next — windows in the matter chat)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 11:58 UTC/Canary: the windows of the matter chat coded, NOT SEEN yet — the bench is the next act)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
@@ -23,16 +23,24 @@ list, 3528: Telegram mirrors in Projects → the problems above → Geochron's a
 only — answer after the task, and end turns often (a background job wakes me) so his words come as a turn of their own.**
 
 **1. ROUND 2 OF 993-11-2 — DONE in code, shown 3614** (the real build with his own matter): core **b06978c53** (step keys, `running.steps`, the
-chat tool 1.7.0), template workshop main **9e305ab** (the cloud, «Вы находитесь в проекте: …», ☰ always, one block of buttons). The bench:
+chat tool 1.7.0 → 1.7.1), template workshop **9e305ab** (the cloud, «Вы находитесь в проекте: …», ☰ always, one block of buttons). The bench:
 `logs/993-11-2/bench.mjs` (the workshop built with `NEXT_DIST_DIR=.next-probe npx next build`, `next start -p 25601` with APP_DB_PATH and
 SERVICE_DATA_DIR of a throwaway folder where `projects add` made the matter; kub97's own doors answer the GETs). **Live it needs a core RESTART, not a
 build** (`mount.cjs` → `bridge.cjs` → `matter-run.cjs` are cached since 21 Dec 10:14): a detached script `noteBefore` → pm2 restart `fractera-web4` →
 `waitCore` → `wakeAfter` (`lib/deploy/agent-return.cjs`), one line to Roma first, between Geochron's reports.
-**2. NEXT, all into v0.3.323:** **11-5** the subscription and the confirmations inside the matter chat — his 3611 (11:32, verbatim): «сейчас у меня всплыл
-уведомление с предложением продолжить общение на новом аккаунте … Его у нас уже достаточно хорошо отшлифован и для переключения подписки и для
-подтверждения данных. Но живёт только в чате Telegram … А в проектах, в чате проекта у нас тоже должны эти окна всплывать только теперь уже никак мини
-приложения как собственные модальные окна верно?» — answered 3614 «верно»; then **11-4** (what waits on top of Projects, the morning question in its
-matter), **11-6** (photo and PDF — his live check). Plans `new-steps/993/993-11-4…6.md`, mocks `logs/993-11-mock2/`.
+**2. 11-5, THE WINDOWS IN THE MATTER CHAT — CODED, GUARDS GREEN, NOT SEEN ON A BUILD.** His 3611 (11:32, verbatim): «сейчас у меня всплыл уведомление с
+предложением продолжить общение на новом аккаунте … Его у нас уже достаточно хорошо отшлифован и для переключения подписки и для подтверждения
+данных. Но живёт только в чате Telegram … А в проектах, в чате проекта у нас тоже должны эти окна всплывать только теперь уже никак мини приложения
+как собственные модальные окна верно?» — answered 3614 «верно». Core **da2bc2de8** (`lib/node/own-cards.cjs`: the question `term:<element>` asked by the
+node, for the architect only, e-mails masked; `signInEmbed`; the sign-in page with `embed=1`), tool 1.7.1 932bf8c77 — **the core half needs a core
+BUILD** (routes are bundled). Template: the workshop's head (`matter-stands.client.tsx`, `tg-wait-window.client.tsx`, `lib/tg-stands.mjs`).
+**THE NEXT ACT:** build the probe (item 1's recipe; my throwaway data is in the old scratchpad — make it anew), extend `bench.mjs`: answer
+`/tg/api/agent` with a fake state — (a) a node question with one option, (b) a stop `five` until 14:40 with `signIn` + `signInEmbed` (the page
+`http://localhost:24680/api/node/tg-app?el=kub97&view=claude&lang=ru` answers without `embed` until the core build), (c) an own card with `answer`,
+(d) nothing (NEGATIVE: no message, no window) — look: the window comes up once, closed → the message with «📲 Открыть» stays last and is the only
+keyboard, a tap opens it in place with no reload, gone from the state → both go; 390 and 360 px, ru and en. `logs/993-11-2/pair.mjs` puts shots side
+by side. Then show him (one picture), then **11-4** (what waits on top of Projects; the morning question in its matter), **11-6** (photo and PDF — his
+live check). Plans `new-steps/993/993-11-4…6.md`, mocks `logs/993-11-mock2/`.
 **3. Asked 3615: return «Рома 2» to Sonnet medium?** I had put it on Opus max by a wrong reading of 3607. His 3612: «Рома 2 это тест … должен проверяться на
 своем базовом усилие. Верни его в состояние Sonnet Medium … Наша задача чтобы он работал на средней модели хорошо». His «да» →
 `npm run session -- model sonnet kub97`. Geochron (s1f03) stays on Opus max; I run on Opus 5.6 max.
@@ -48,7 +56,7 @@ code» (item 7). The core's prebuild is red only for native v0.1.108 (`component
 **6. Card 13a3ce34** (a photo about the tap) is open since 10:58; its live check rides v0.3.323 — drop it before a new card (one card at a time).
 **7. A core build** must not carry step 986 unseen: `architect/geochron/`, the registry entry, menu icon, i18n and `_list.generated.ts` (Roma's «Геохрон
 приезжает с каждым сервером», uncommitted since 21 Dec 10:14) — it goes with Geochron's activation. A restart mounts nothing of it.
-**The node's limit:** the week began 21 Dec 21:00, 30 % at 11:21; two agents on max burn it — look at `npm run where` before each long job.
+**The node's limit:** the week began 21 Dec 21:00, 30 % at 11:21, 32 % at 11:47 (5 h: 66 %, reset 14:40); two agents on max burn it — look at `npm run where` before each long job.
 **Clues:** ≥ ~60 s → run_in_background; the node BLOCKS `sleep` loops and foreground commands ≥ 90 s; never `read -t … < /dev/zero` (it hangs); `cd` into a
 workshop only in a subshell; independent checks in one call, in parallel; `date` before any time.
 **My own reset:** this letter + `npm run done -- --note`, then `npm run session -- clear --continue`.
