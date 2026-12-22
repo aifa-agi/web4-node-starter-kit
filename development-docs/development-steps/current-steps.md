@@ -49,6 +49,9 @@ stopped at tools-protocol: the chat tool 1.6.0 needs `components/ui/progress`, t
 (`logs/993-11-1/native-v108-dry3.log`; NATIVE_AT=7caf4d7 is set in the release script, CUSTOM_AT — after round 2). The 59 checks after it all pass (`logs/993-11-1/tail/`): the core is red only until it. **A core build** (B's lines, 11-2's act words) must not carry step 986: `architect/geochron/`, the registry entry, menu icon, i18n and
 `_list.generated.ts` are Roma's «Геохрон приезжает с каждым сервером», prepared uncommitted 21 Dec 10:14 — maps come first (3589): park
 them on a branch or ask him, never build with them unseen.
+**1b. IN PARALLEL — Geochron builds the maps itself (996), his wish 3604, 3605 (verbatim in the plan «In parallel with the cloud»), answered 3606 with
+one question for both works: «Отправить Геохрону это задание, а мне начать код облачка и шапки?»** His «да» → send the ready task from the plan to
+s1f03 with his words in it, then code round 2; his «да» to one of them only — that one. One subscription is fine for him; never his account for him.
 **5. Then** the mocks 11-4…11-6, one message each (`logs/993-11-mock2/messages.md`; code after his «да» to each); 996 maps → Geochron's
 activation; 994 mail fallback (his word). The native template 45f942a (Windows CI) rides its next release.
 **Clues:** ≥ ~90 s → run_in_background, the node BLOCKS `sleep` — end the turn, the notification wakes you; `cd` into a workshop only in a

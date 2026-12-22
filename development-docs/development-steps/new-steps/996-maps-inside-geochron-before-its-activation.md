@@ -30,3 +30,40 @@ Canaries extract (the later roads step).
 | 4 | Release of Geochron's new version; then its activation (what activation means exactly — asked of him when it comes) | s1f03 → GitHub | tag, builtAt |
 
 **Not in it:** roads along the streets, traffic, the offline region (later steps); the planner's plan itself.
+
+## In parallel with the cloud (Roma, 2026-12-22 11:21–11:24)
+
+**3604 (verbatim):** «Ещё одно пожелание я могу активировать подписку для Геохрон и в рамках той подписки параллельно запустить разработку его
+обновления? Ты можешь одновременно координирует работу двух задач без потери контекста? Другими словами можешь ли ты ему рассказать что он
+должен сделать сам внутри себя для наших с тобой целей?» **3605 (verbatim):** «В Целом вы можете оставаться на одной подписке это не страшно ,
+просто я хотел бы быть немного более эффективным во времени и запустить работу не последовательно а параллельно. Можешь отправить ему задание
+по интеграции с уличными картами? Тем более что практически все что мы сейчас разработаем это параллельно связанные с задачи и проект и
+Геохрон и уличные карты хорошо бы тебе держать в своей голове как одна работа».
+Answered 3606: yes to all three; one subscription is enough (the week began 21 Dec 21:00, 30 % used by 11:21), an own one stays possible on
+Geochron's page; the task's three points; the question «Отправить Геохрону это задание, а мне начать код облачка и шапки?» — **the send waits
+his answer.** One chain, held as one work: the place of a matter → a point on the map → (later) the road → the plan of the day.
+
+**The task, ready to send** (`npm run task -- s1f03 "<text>"`; its session is on, idle, 8 % of its window, Opus 5.5 of an older program — a
+restart of its session first gives it 5.6):
+
+> Build process: open street maps inside Geochron, before it is activated. Led by: the core's main agent. The person's words: 3589, 3604 and his
+> answer (quoted here when it comes). Read first, from the primary sources, and name what you took: the Nominatim usage policy and the tile usage
+> policy (operations.osmfoundation.org/policies), the terms of the tile source you pick (OSM's own tiles forbid heavy use).
+> 1. THE DOOR `place` (`npm run door:add`, the A2A card names it), for the elements of this node: `{ text | link, near?, lang?, personal? }` →
+> `{ ok, places: [{ point, name, address, source }], attribution }` or `{ ok: false, reason }` in words a screen can say. Text → Nominatim
+> `search?format=jsonv2`; ONE queue for the whole node, at most one request a second, an identifying User-Agent with the project's public address and
+> no person's e-mail; a cache in your own space; `personal: true` — answered and never kept. A Google link: only the hosts maps.app.goo.gl, goo.gl
+> and google.*/maps, one redirect read by hand, never an arbitrary address: a pin gives its coordinates, a business card gives its name and address
+> → Nominatim; Google's pages are never scraped. Tests with a fake Nominatim: the rate, the cache, a personal one not kept, a foreign host refused, a
+> business card without coordinates, the network silent.
+> 2. THE MAP for the Mini App's window «Новое место» of the custom template (today a stub picture with one fixed point): send me your proposal
+> first — how the window shows a map and gives back the tapped point, its weight, whose tiles and their terms, the attribution on the screen. The
+> window itself I change in the template once your part answers.
+> 3. THE LANDING'S SECTION about the maps — a MOCK first, no code: 390 and 1440 px, Russian, what works today in the present tense, the roads
+> along the streets and the offline region named as next. The person says «да» to it, then the code. The README lines 125 and 152 («own maps are a
+> native element, «Routes»») are wrong since 21 Dec — the maps live inside you.
+> Not in it: roads, traffic, the offline region, the planner. Commit in your folder, prebuild RC=0; never push, never deploy — the core does. Report
+> with `npm run reply-core`, at most 1500 characters in Russian: point 1 done with its proofs, point 2's proposal, the mock's path; then done.
+
+**Mine in the chain:** the window «Новое место» calls the door by `provides: geochron` (never by an id), Geochron asleep or silent → today's stub
+way; a core restart or build stops its session too — only between its reports.
