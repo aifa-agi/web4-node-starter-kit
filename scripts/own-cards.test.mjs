@@ -48,17 +48,28 @@ t('the node\'s accounts are never told to an element: every e-mail of a question
   assert.equal(own.masked('Продолжить в 10:00 @kub97'), 'Продолжить в 10:00 @kub97')
   assert.equal(own.masked(null), '')
 })
-t('the sign-in page inside a window: with embed it speaks to its own window, never to Telegram; without it — as before', () => {
+t('the sign-in page inside a window: with embed it speaks to its own window, never to Telegram, and its own title goes; without it — as before', () => {
   const html = page.signinHtml('ru', 'kub97')
   const post = html.slice(html.indexOf('function post('), html.indexOf('try{var th='))
   const run = (search, proxy) => {
     const said = []
     const window = { parent: { postMessage: (m) => said.push(['window', JSON.parse(m).eventType]) }, ...(proxy ? { TelegramWebviewProxy: { postEvent: (e) => said.push(['telegram', e]) } } : {}) }
-    new Function('window', 'location', 'URLSearchParams', `${html.slice(html.indexOf('var embed='), html.indexOf('function post('))}${post};post('web_app_close')`)(window, { search }, URLSearchParams)
+    const document = { documentElement: { setAttribute: (k) => said.push(['page', k]) } }
+    new Function('window', 'location', 'URLSearchParams', 'document', `${html.slice(html.indexOf('var embed='), html.indexOf('function post('))}${post};post('web_app_close')`)(window, { search }, URLSearchParams, document)
     return said
   }
-  assert.deepEqual(run('?el=kub97&view=claude&embed=1', true), [['window', 'web_app_close']])
+  assert.deepEqual(run('?el=kub97&view=claude&embed=1', true), [['page', 'data-embed'], ['window', 'web_app_close']])
   assert.deepEqual(run('?el=kub97&view=claude', true), [['telegram', 'web_app_close']], 'negative: opened by Telegram itself')
+  assert.match(html, /\[data-embed\] h1\{display:none\}/)
+})
+t('a stopped account in a matter\'s chat: the very words of Telegram — for the architect and for an invited person; an unknown stop says nothing', () => {
+  const now = Date.parse('2026-12-22T11:58:00Z')
+  const five = { kind: 'five', until: '2026-12-22T14:40:00Z', login: 'node', plan: 'max', together: 14, mainBot: null }
+  const said = own.stopWords(root, 'kub97', five, { lang: 'ru', architect: true, now })
+  assert.match(said, /^⏸ Агент «kub97» сейчас не ответит: исчерпан лимит 5 часов подписки Claude\.\nСброс сегодня в 14:40\.\nПодписка общая с главным агентом узла/)
+  assert.match(own.stopWords(root, 'kub97', five, { lang: 'ru', now }), /Архитектор уже знает/, 'an invited person is never sent to renew the node\'s account')
+  assert.match(own.stopWords(root, 'kub97', { ...five, login: 'own' }, { lang: 'en', architect: true, now }), /the 5-hour limit of your Claude subscription is used up\.\nIt resets today at 14:40\.\nIn the app/)
+  assert.deepEqual([null, { ...five, kind: 'other' }, { ...five, login: 'x' }].map((s) => own.stopWords(root, 'kub97', s, { lang: 'ru' })), [null, null, null], 'negatives: nothing stands; a stop nobody knows')
 })
 rmSync(root, { recursive: true, force: true })
 console.log(`${passed} passed`)

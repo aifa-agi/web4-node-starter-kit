@@ -70,8 +70,9 @@ export type TgNotice = { id: string; at: string; from: string; who: string | nul
  */
 export type TgAgent = { mode: "coding" | "waiting" | "sleeping"; model: string | null; effort: string | null; ultracode: boolean; account: "node" | "own" | null; email: string | null; bot: string | null; botReady: boolean; claude: TgClaude; stop: TgStop | null }
 /** 944-1: why the agent cannot work now (`lib/agent-kit/claude-stop.cjs`) — the kind, the reset, whose subscription, its plan, how many
- *  agents stand on it, and the main agent's chat for those on the node's subscription. Null while the account works. */
-export type TgStop = { kind: "five" | "week" | "inactive" | "none"; until: string | null; login: "node" | "own"; plan: string | null; together: number; mainBot: string | null }
+ *  agents stand on it, and the main agent's chat for those on the node's subscription. Null while the account works. 993-11-5: `said` — the
+ *  very words Telegram says about it (`own-cards.cjs` stopWords), for a matter's chat; only in an element's own state. */
+export type TgStop = { kind: "five" | "week" | "inactive" | "none"; until: string | null; login: "node" | "own"; plan: string | null; together: number; mainBot: string | null; said?: string | null }
 /** 898-2: the state of the Claude account the agent runs on — noted by the node where it saw a refused call, cleared by a good turn
  *  (`lib/agent-kit/claude-state.cjs`). `until` — a limit's reset. Never a word of the session. */
 export type TgClaude = { state: "ok" | "none" | "inactive" | "limit"; until: string | null; at: string | null }
@@ -221,7 +222,8 @@ export function ownAgentOf(id: string, lang: Lang = "en", { questions: withQuest
   // first in its own «Ждёт вас»; it comes from the core, so an element that is behind sees it without new code of its own
   const update = bornCard(id, lang) as TgOwnAsk | null
   // signInEmbed: the sign-in page can stand inside the element's own window (`&embed=1`) — an older core says nothing, the element then leaves for the page
-  return { agent: { ...agent, email, signIn: signInOf(id, lang), signInEmbed: true }, live, context: contextOf(id), limits: limitsFor(id, agent.account), asks: [...questions, ...(update ? [update] : []), ...mine], notices: own, natives: nativesOf(lang) }
+  const stop = agent.stop ? { ...agent.stop, said: ownCards.stopWords(ROOT, id, agent.stop, { lang, architect: withQuestions }) as string | null } : null
+  return { agent: { ...agent, stop, email, signIn: signInOf(id, lang), signInEmbed: true }, live, context: contextOf(id), limits: limitsFor(id, agent.account), asks: [...questions, ...(update ? [update] : []), ...mine], notices: own, natives: nativesOf(lang) }
 }
 
 /** 898-6: the core's sign-in page for this element's own bot (`?el=<id>&view=claude`, that bot's signature) — its Mini App opens it from
