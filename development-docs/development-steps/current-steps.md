@@ -21,7 +21,8 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 **HIS WORDS AWAITED (one yes each; nothing is built before it):**
 **A. THE PLAN GATE IS BUILT AND ON (999, core 67c185627, `completed-steps/999.md`), confirmed to him in 3670.** Both agents write «a plan, no code» since 14:21 / 14:23 (`npm run plan`; supervised, 3 cycles each):
-**Geochron** — his own street map of the area the person chose (3666: «причём здесь Канары … Выбор … должен зависеть от самого пользователя»), seven screens, materials `data/services/s1f03/996-maps/agreed/`; **kub97** — the living
+**Geochron** — THE ENGINE ONLY (3675, agreed in 3676: «движок + landing без какого-либо интерфейса … эти экраны работают на стороне личного штаба»): the doors `areas` · the map's picture · `place` · `road`; the seven screens are the CABIN's — a second plan, mine, for
+the custom template, after the engine's (the end of `996-….md`); materials `data/services/s1f03/996-maps/agreed/`; **kub97** — the living
 artifact, nine points, `data/services/kub97/998-artifact/agreed.md`. WHEN A PLAN COMES (⟦node · supervision-done⟧ → `npm run state -- <id>`): assess it myself by the skill's step 3 (possible HERE: an Intel Mac has no ready OSRM; every screen
 inside; nothing added; the price) → `npm run plan -- assess` → to him ONE screen each: what he opens, presses, gets · what may fail · the price → his «да» → `plan -- approve <id> --said "…"` → `npm run task`. The rollback of Geochron:
 answered «no» (the door serves every map screen; what the plan does not use is cut). **He talks to Geochron himself since 14:16** (t.me/geohron_6efd_bot), 3669: «я сам не очень понимаю что он должен построить» → 3673, in plain words.

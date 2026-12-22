@@ -129,3 +129,22 @@ withdrawn mock 2.39 · after the deploy 1.78. **No plan was agreed: my task said
 - A PLACE — yes: Geofabrik's Canaries 58.4 MB, daily; FTS5 in the data layer (Geochron's own measure on invented rows: 27 MB, 4 ms).
 - THE ROAD — in question: `@project-osrm/osrm` 26.10.0 has ready builds for darwin-arm64, linux-arm64, linux-x64, win32-x64 and **none for darwin-x64**, and
   this Mac is Intel (i7-6820HQ, macOS 12.7). Choices for the plan: a road count of our own over the same extract · a build from source · another router.
+
+## The role, settled (Roma, 14:12–14:23) — Geochron is the engine, «Личный Штаб» is the cabin
+
+**3666 (14:12), verbatim:** «То что загрузка весит 58 МБ причём здесь Канары???? я тебе когда-то говорил что мы делаем сервис для Канар? Выбор того что пользователь
+должен загрузить должен зависеть от самого пользователя лично я живу на тенерифе и почти никогда не выезжаю по делам на другие острова так зачем мне Канары, если
+мне достаточно будет одного тенерифе но другим людям Тенерифе и даром не нужен им нужен Париж или Нью-Йорк у каждого свой». **3669 (14:17):** «Наверное я могу лично
+участвовать в диалоге с Геохрон проблема в том что я сам не очень понимаю что он должен построить». **3674 (14:23):** «Сейчас я с ним пообщался и из диалога понял что
+он совершенно не понимает свою роль в архитектуре возможно и скорее всего даже ты не понимаешь его роль он должен обратиться к тебе с обращением». **3675 (14:23):**
+«Насколько я понимаю сам Герон это движок + landing без какого-либо интерфейса настроек для пользователя во сколько все настройки должны приходить через личный штаб без
+каких-либо других вариантов ты со мной согласен? Именно Личный Штаб определит какие он должен загрузить карты каких регионов а также где сейчас находятся пользователь и
+все то что мы согласовали в экранах эти экраны работают на стороне личного штаба» — agreed in 3676.
+
+- **The engine (Geochron):** doors and a landing; no screen, no setting, no question to the person. `areas` (size before the download · download · progress · remove · what is
+  loaded) · the picture of a loaded area · `place` · `road`; later `day`. It keeps public data only — files of areas, the cache of public places; a person's place or
+  position comes with a call and is forgotten. An area goes only when no «Личный Штаб» of the node needs it.
+- **The cabin («Личный Штаб», the Projects of the custom template):** the matters, the places, the phone's point, the chosen areas, what counts the road — and all seven
+  screens: 0 «Какой район загрузить», 1 the day's map, 2 a trip, 3 an event, 4 what counts the road, 5 «Новое место», 6 a map in an artifact. They open without the engine too.
+- **So there are two plans:** the engine's (Geochron writes it since 14:20, the role sent at 14:27) and the cabin's screens — the custom template's, mine to write after the first.
+  The map's component is a tool of the core's catalogue, not of Geochron (my earlier answer is withdrawn).
