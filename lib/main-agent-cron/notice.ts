@@ -60,7 +60,7 @@ type OwnKit = {
 
 /** Отправить уведомление в главный чат. `who` — имя агента на языке человека (дверь берёт его из дерева ядра). 989-9: `own` — the element
  *  asks the core to deliver its own-chat copy (it wins over `ownBot: false`); the answer counts those copies in `own`. */
-export async function sendNotice(root: string, n: { kind: NoticeKind; from: string; who: string; text: string; ownBot?: boolean; own?: Own | null }): Promise<{ ok: boolean; sent: number; own?: number; detail: string }> {
+export async function sendNotice(root: string, n: { kind: NoticeKind; from: string; who: string; text: string; ownBot?: boolean; own?: Own | null }): Promise<{ ok: boolean; sent: number; own?: number; id?: string; detail: string }> {
   const text = n.text.trim()
   if (!text) return { ok: false, sent: 0, detail: "no text" }
   // 893-2 (Roma 2864): the words stay for the Pult's «Уведомления» until «Понятно» — kept before sending, a failed send included
@@ -109,7 +109,9 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
   // 947-2 (Roma 452): the repeats this signal replaced leave the chat once it is there
   if (sent && kept?.replaced?.length) await (noticeRetract as { retract: (r: string, items: unknown[]) => Promise<unknown> }).retract(root, kept.replaced).catch(() => null)
   journal(root, { from: n.from, kind: n.kind, ok: sent > 0, sent, ...(own ? { own } : {}), ...(why ? { detail: why.slice(0, 200) } : {}) })
-  return sent ? { ok: true, sent, own, detail: `sent to ${sent} chat(s)${own ? ` and ${own} of the element's own bot` : ""}` } : { ok: false, sent, own, detail: `Telegram did not take it: ${why}` }
+  // 993-11-4: the notice's id goes back — the element keeps the same question in each matter's own chat and settles it by this id (990-3)
+  const id = kept ? { id: kept.id } : {}
+  return sent ? { ok: true, sent, own, ...id, detail: `sent to ${sent} chat(s)${own ? ` and ${own} of the element's own bot` : ""}` } : { ok: false, sent, own, ...id, detail: `Telegram did not take it: ${why}` }
 }
 
 type Follow = {
