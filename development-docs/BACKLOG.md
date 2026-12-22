@@ -18,6 +18,18 @@ is a note.
 
 ---
 
+## 🔶 The rest of the refactoring of a service's instruction (Roma, Telegram 3748, 2026-12-22)
+
+His words: «Дай ему короткую инструкцию о том что инструкции ему не нужны а если пользователь или агент отстаивает то пусть инструкциями
+обращается к агенту ядра … запланируй рефакторинг инструкции Геохрон потому что если он не использует искусственный интеллект то по сути
+неважно какие у него инструкции в работе с пользователем конфликты из этого не возникнет … срочности нет».
+**What works (999-4):** `CLAUDE.md` of a native element 35.3 → 17.1 KB, with the line «Your work takes no instructions …» and the command that
+passes a person's words to the core's main agent; the custom text unchanged; the source is under its lock.
+**What is missing:** (1) what a service's builder reads beside it — `.claude/modes/build.md` (19.8 KB), the soul, 64 skills in its list — asked
+line by line «does a service's builder need it?»; (2) Geochron's own section 11, README and skills by the same question; (3) the five
+questions once more after Geochron has taken the native template v0.1.110.
+**Its cost:** one clean window, about 150 thousand tokens. No urgency — his word.
+
 ## 🔶 Control of the Telegram Mini App's languages — a server's Mini App came up half English (Roma, Telegram 1685, 2026-12-16)
 
 His words: «Отдельно зафиксируй требования к контролю за мультиязычность Telegram мини приложения. Сейчас делать это не будем но
