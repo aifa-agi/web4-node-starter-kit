@@ -10,68 +10,54 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 18:25 UTC/Canary: «КАРТЫ» ARE LIVE IN «РОМА 2», ROMA LOADS HIS FIRST MAP; GEOCHRON BUILDS THE ROAD)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 19:30 UTC/Canary: ONE CARD RELEASES 1.3.45 FOR THE SERVERS AND THE REPAIR OF «КАРТЫ»; GEOCHRON BUILDS THE SEARCH OF AN ADDRESS)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters
-live in kub97 = «Рома 2». **HIS STANDING WORD, 3607:** «Ты у меня не спрашивай что тебе начать а просто делай и показывай работу …»; the list, 3528: mirrors → the problems → Geochron + mail (994).
+live in kub97 = «Рома 2». **HIS STANDING WORD, 3607:** «Ты у меня не спрашивай что тебе начать а просто делай и показывай работу …»; the list, 3528: mirrors → the problems → Geochron + mail (994). 3770: «Не пытайся экономить токены …» — he
+switches the subscription himself (last 17:50).
+**THE MODE OF BUILDING, 3792 (19:15):** «На всякий случай повторяю что мы работаем только на модели опус на режим усилия Макс до 25 декабря. Проверяй всегда чтобы все элементы оставались на этом режиме когда речь заходит у строительстве». Then
+nobody was on max; I said so and asked (3793): Geochron, «Рома 2»'s builder and its chat all to Opus max now? HIS ANSWER IS AWAITED. I run on max since 19:15:58. On «да»: `npm run session -- model opus s1f03 --effort max` and kub97 the same; the builder's own effort is `high`
+in the template's `lib/matters/routing.json` (`build`) — his choice in a matter wins. Until 25 Dec every building task is given after a look at `data/services/<id>/session-mode.json`.
 
-**NOW (18:25) — «КАРТЫ» ARE LIVE:** the core built 17:25 (the door `provides=areas` → s1f03), kub97 on v0.3.324 (a4bbe8e, builtAt 18:11), Geochron's repair of `find` (cc47bfc, builtAt 18:14); `logs/996/bench-maps/live.mjs` looks at the live screen: 8 of 8.
-**WAITS FOR ROMA (3780):** he loads Tenerife on his phone — the first proof that WebGL draws inside Telegram; a phone that cannot shows only rows → repair. He switched the subscription at 17:50 (3770: «Не пытайся экономить токены …»).
-**RUNS:** Geochron's PART 2, the road (`logs/999/task-part-2.txt`, given 18:17, high, a clean window) → its report → deploy → live look → part 3, the search of an address. ORDER: the agreed plan is road, then search; in 3769 I told Roma the
-other way round — say so in the next message. His three rows on the screen (map of the day · road · address) are a caption, not buttons; he asked if it is time for them (3767), my answer: in turn, after his first map.
-**READY FOR THE NEXT RELEASE:** custom 3a8eb0b («Адехе и окрестности», the GeoNames credit; prebuild and types RC=0) and f385962 (the line on outside models), native 3384f2b (the same line); the core 5608bd03a. His word on the line — 3763, 3765; tried
-live: with it the agent names an outside service and a price, without it neither. `npm run check:types` before every build AND every template release: no prebuild runs it.
-986 is parked: the branch `parked-986` (a stash commit; `git stash apply parked-986` brings back its untracked folder too); the build carries nothing of it.
+**NOW — THE CARD «Выполнить»: `bash logs/release-1345.sh`** (`npm run ask-person -- list`); `--check` writes nothing; a second press goes on. While it waits or runs: commit NOTHING to the core, touch neither workshop.
+1. **Fractera 1.3.45 for the servers** = the released 1.3.43 + two commits (branch `hotfix-1345`, de407ee10): (a) fractera.ai's report of 22 Dec (his file, 3788; 3790 «сначала пофиксить … потом сразу выпустить»): Telegram's sign-in and the panel's page shared ONE unit
+name `fractera-el-<id>-shell`, each start stopped the other and the name stayed taken until a core restart → every start has a name of its own (`shell` + 7 letters, the helper on the servers takes it) and stops only itself; (b) the certificates test had a date in it and went red on
+21 Dec — NO server could have updated. Checked on that very commit: guards 70/70, tests 127/127, types, tests 21 days ahead (three reds there are the method: a shifted clock against a real shell). **GitHub's Fractera main is 1.3.43; 1.3.44 never went out**; what it was
+to be, with 420 commits, is **1.3.46** — released apart, after its look behind the wall. fractera.ai runs 1.3.43, aifa.dev 1.3.40.
+2. **custom v0.3.325** (1a9dde2: a refused location says what to do and opens Telegram's settings, his 3785; «Адехе и окрестности»; the GeoNames credit; the line on outside models) and **native v0.1.111** (c8f6c54, the same line), both dry runs green; the pins; no core build.
+**AFTER THE PRESS:** `npm run template -- offer custom kub97` → its report → `taken` → `POST /api/node/deploy` → `logs/996/bench-maps/live.mjs` and the refused scene · «Обновить» on fractera.ai is Roma's press, only after ===RELEASE_DONE=== → proof there: a walled element with no
+account, the form in Telegram → the link → the panel's page → back: the link is there; both closed → no `agent <id> --unit shell…` left (its main agent looks). Then aifa.dev.
+**READY ON A BRANCH:** `w-signin-doors` 435255c39 (worktree `data/workshop/core-signin`) — `npm run permit -- show <token>` prints an element's waiting call whole; the script lives after the merge, its door after the next core build. Until then the call is in the newest journal of
+`~/.claude/projects/…-WEB4-ITEMS-user-<id>/` (the `tool_use` with no result). Merge it after the release.
 
-**«КАРТЫ» — WHAT WAS DONE:** custom 2f010ce + 8f481cf; 28 checks on the real build against the live engine (`logs/996/bench-maps/`: `serve.mjs <worktree> <data>` with ENGINE=none|dead, `shots.mjs <out> <scene>…`, pictures in `shots/`). MapLibre 6's worker
-works in Turbopack. The bench found: two statements in one database call (500), a stopped area that came back (one change at a time now), a grey band beyond a city's edge, a light credit in the dark theme. The engine is EMPTY for kub97: his first
-look is «Пока ни одной». He saw the real pictures (3730–3733): «Выглядит хорошо» (3734).
-**THE SETTINGS OF THE MAPS, his 3734 → four stills sent (3736–3740,** `logs/996/stills-maps/5…8-*.png`, the mock `mock-2/`): two rows in «Карты» — «Мои места», «Дорога» · «Мои места» (дом, работа, the rest, a search on top) · «Новое место» (words or a
-finger on the map) · «Дорога» (на чём · запас · откуда минуты: улицы / прямая / всегда 30, as Geochron's README says). Promised: «Мои места» right after the release; the search by words and «Дорога» when the engine counts them.
-**THE DATA OF THE PLACES — A DESIGN TALK, NOTHING IS BUILT BEFORE HIS WORD.** His 3741 (16:39): «… как ты считаешь мои места а не связаны с картами? То есть сначала выбираем регион например Лондон а потом пишем дом предполагается речь идёт о доме в
-Лондоне? … с картой других пользователей это не конфиденциальная информация если речь идёт о том что эти карты уже загружены пользователи может просто подключить как CheckBox … ответ об этом будет формировать структуру базы данных не так ли?» My
-answer (3742): on the screen through the region (open London → «дом», the search looks inside it); in the base a place is NOT tied to a map — its point says which area holds it, so a deleted map never takes the home away; several homes, the day takes
-the one he woke at, a flight day begins in one and ends in the other · another's map — a checkbox «Уже на этом компьютере, 0 МБ» with no name of who loaded it, and never shown to an app of another owner · three things: the map (one per computer),
-the tick (who uses which), the place (point, name, home/work, WHOSE). His 3743: «Домов может быть два у каждого пользователя верно?» — yes, each their own, as many as they have; a common home is ONE record with the tick «общее для этого Штаба» (3746).
-**OPEN, asked in 3742 and not answered yet:** a place is private by default, the home may be switched to «общее для этого Штаба». Measured live: a second element joins a ready area in 0.1 s with no download, one releases it — the other keeps it; `state`
-shows a neighbour's area as `yours:false`, no name, but to ANY element (a line for Geochron, below). `tg_my_places` has no «whose» (id, name, lat, lon, source, at); ready parts: `lib/projects/my-places.mjs`, `widget-dynamic-tg-place-new`.
-**THE INSTRUCTION OF A SERVICE (999-4):** the elements' source was 59094 bytes against its lock 52585. Raising a lock is Roma's alone (auto mode refused my own raise — right). His answer (the card 5e4db708): «… не понимаю 52 кБ инструкции у элемента Геохрон ? …
-по сути это же набор функций и апи …»; 3748: «Дай ему короткую инструкцию о том что инструкции ему не нужны а если пользователь или агент отстаивает то пусть инструкциями обращается к агенту ядра … запланируй рефакторинг … срочности нет» → a native's text
-35.3 → 17.1 KB with that line, the custom one unchanged byte for byte, the source 52475; the rest — `development-docs/BACKLOG.md`. A new common line is asked «does a service's builder need it?», else it is `@C`.
+**«КАРТЫ» ARE LIVE** in kub97 (v0.3.324, builtAt 18:11), the core's door `provides=areas` → s1f03. **WAITS FOR ROMA:** he loads Tenerife (59 MB with the streets) on his phone — the first proof that WebGL draws inside Telegram; a phone that cannot shows only rows → repair. He tried at
+18:58: «Район вокруг меня» → Telegram had refused this bot his location (3785); told him to type «Тенерифе» (3786). `node logs/999/road.mjs state` says whether he holds a map (empty at 19:22).
+**GEOCHRON (s1f03):** LIVE — `areas`, `picture`, `road` (0268aad, builtAt 18:47; proven on the real Tenerife: ready in 69 s, Adeje → the airport's terminal 24690 m and 23.3 min = the open reference to the metre; `logs/999/live-road.mjs`, `airport.mjs`; it orders in another
+element's name and must release after). RUNS — part 3, the search by words and the address of a point (`logs/999/task-part-3.txt`, given 18:56, high) → its report → deploy → live look → tell him. The plan is agreed until 23 Dec 15:21. Left in it: the texts (README, landing, `llms.txt` — drafts in
+`data/services/s1f03/999-role/`, shown to him first). Its terms: the streets come from SliceOSM — settled before a release to others (BACKLOG). Not drawn: Arabic, Hebrew, Thai, Hindi letters. It takes native v0.1.110/111 by its own hand, then the five questions once more.
+**HIS THREE ROWS** on the screen (Карта дня · Дорога · Поиск адреса) are a caption, not buttons; he asked if it is time for them (3767–3768), my answer (3769): only the launch is being joined now, no common work yet; first his map, then address + «Мои места», the road, the day's
+map; after it the day's planner. In the day's map a next step has EITHER a time OR a place — both are needed.
+**THE SETTINGS OF THE MAPS,** four stills he saw (3736–3740, `logs/996/stills-maps/5…8-*.png`): «Мои места» (дом, работа, the rest) · «Новое место» (words or a finger on the map) · «Дорога» (на чём · запас · откуда минуты). Promised right after his first map.
+**THE DATA OF THE PLACES — A DESIGN TALK, NOTHING IS BUILT BEFORE HIS WORD** (3741–3746): on the screen through the region, in the base a place is NOT tied to a map; several homes, each their own; another's map — a checkbox «Уже на этом компьютере, 0 МБ»; three things: the map (one
+per computer), the tick (who uses which), the place (point, name, home/work, WHOSE). OPEN (3742): a place is private by default, the home may be switched to «общее для этого Штаба». `tg_my_places` has no «whose»; ready parts: `lib/projects/my-places.mjs`,
+`widget-dynamic-tg-place-new`.
+986 is parked: the branch `parked-986` (`git stash apply parked-986`) — `architect/geochron/`, its registry entry, icon, i18n go with Geochron's activation, never unseen.
 
-**WHERE I WORK:** the harness keeps my session in the worktree `data/workshop/custom-993-10-11` (its branch is one commit behind the workshop's main: `git rebase main` before new work): the core's commands by `npm --prefix <root> run …`, its git by
-`git -C <root>`. No `sleep`, no wait loop in the foreground; slow checks side by side. Files of `WEB4-ITEMS/**` are closed to me by any tool.
-
-**A. GEOCHRON'S PART 1 IS LIVE** (builtAt 15:53:36; 964c807, 4b945a5, 7d53269), its agent is closed; told him with both pictures (3725–3727, `logs/999/adeje.png`, `london.png`): both areas at once (his case, 3717: «если человек живёт
-работает в двух разных регионах Лондон и Тенерифе …» → yes, two rows, nothing to change), 26 MB in 17 s, 99 MB in 50 s, zero requests outside, Paris → `no-area`, no key → 401. The contract, read live: `find {text|point|area, lang}` →
-`areas[{id, kind: island|island group|city|around, name, country, box[w,s,e,n], state, percent, why, size{bytes,date}|null}]` (only the first has a size; 4–8 s after a long silence) · `order|state|release {area}` → `area{…, bytes,
-date, yours}`; ONLY AN ELEMENT holds an area, the node's own key gets `no-name`; `news` in an answer = a holder whose door `/api/maps-ready` was silent. The registry took its description: `provides` has `areas`, `picture`.
-**PART 2 (the road) — PROMISED to him in 3706:** on high, `npm run session -- model opus s1f03 --effort high`; the plan agreed until 23 Dec 15:21 (260 calls, 950 thousand tokens: 330 · road · search · texts). Start it when the screen is with him.
-Its known limits, to tell when asked: Arabic, Hebrew, Thai, Hindi letters are not drawn; a point far from a town is named by the nearest one (my screen says «Вокруг меня» instead).
-**A1. The native v0.1.110** rides in the card above. Geochron merges it by its own hand, then the five questions once more. The other natives get the text only after each one's §11 names its screens.
-After a template's release close the element's session (`.claude/modes/build.md` enters only at its START). Old for people yet: the README on GitHub and the landing — drafts in `data/services/s1f03/999-role/`, shown after the maps.
-**B1. KUB97'S PLAN** (its f6fdd63), assessed `yes` 15:13, NOT SHOWN YET — a living layer over the old artifacts, four parts, part 1 ≈ 140 calls. Show it after the maps, one screen, with my two additions: the field takes TYPED words too; the
-move into the template costs apart. Short form: `npm run state -- kub97`. **B2. THE OPENAI KEY WORKS AGAIN** (14:42, proven); kub97 does not know: say it with his «да» to its plan, never a turn of its own.
-**B. THE MAIL (3645 «Стой почта пусть живёт внутри личного штаба», 3647 «…достаточно простого MCP и собственного конвейера разбора … Зачем … поднимать лишние сервера»)** — no element «Почта». Claude's own Gmail connector searches, reads,
-drafts, sends (support.claude.com/en/articles/10166901); connected once in claude.ai it reaches Claude Code by itself, `claude -p` too (code.claude.com/docs/en/mcp; not with CLAUDE_CODE_OAUTH_TOKEN). In the custom template, off until connected:
-the clock wakes a cheap run → new letters → a matter or the shadow; sending only by his press — the reading run has no send in its tools. To change: `lib/agent-kit/secretary-launch.cjs:59` (`--strict-mcp-config` hides it);
-`disableClaudeAiConnectors: true` for every other agent of this account. Asked in 3648: his main Gmail or a separate one.
-**C.** 3615 unanswered: «Рома 2» back to Sonnet medium? **997** — his thought, a talk: START NOTHING. **11-6** (photo and PDF) — his live check after the release.
-**876 NOT TOUCHED YET** (his «Да» stands): the store speaks v1.7, so 876-1 writes **v1.8** — each item of `orders` gains `type` (the passport's `elementType`, never typed), `requires` (its `calls`), `latest { tag, commit, sha256, bytes, at, notes }`;
-`archive` takes an optional `tag`. The merge without history: a commit of the kept base tree, ours over it, theirs over it, `git merge` in a temporary worktree (git here 2.37). The store's half — a letter to fractera.ai's agent.
-**1. LIVE ON kub97 (custom v0.3.323, builtAt 14:03:14)**, to see on his next question to «Рома 2»: `watch-live.mjs`, a secretary run with no `projects brief`/`chat load` (item 8), a time ahead → «set by code» (item 7), the question in the matter's
-chat. The summaries 11-4 and 11-5 are written when live.
-**2. THE LISTENER (993-10 item 11): BOTH HALVES CODED** (c7adb32 here, the core's in git log); what differs from the design, found and open — `new-steps/993/993-10.md`, the end of «Item 11». Found today: the template's prebuild ran only the first of
-two test files in one `node a b` (fixed in 2e73ce9).
-**3. ONE CORE BUILD FOR ALL OF IT, his «yes» first** («Ухожу на сборку, 10–20 минут — можно?»): the live cloud (b06978c53), the windows (da2bc2de8, 8573cc8d2), the notice id, the listener, `provides` (f7d0ae854), `permit show`, the two repairs of
-the not-started check (6e70e541a, 4342bdde8; until then `⟦node · not-started⟧` lies: `npm run session -- tail <id>` first), «Product design» only for custom (de8f8b17a — tell him then). Never when his command runs. **It must not carry step 986
-unseen:** `architect/geochron/`, the registry entry, menu icon, i18n and `_list.generated.ts` (uncommitted since 21 Dec) go with Geochron's activation.
-**Defects of ours, queue:** the boundary guard reads a file's prose as an access and `new URL('..', import.meta.url)` in a heredoc as a path; the guard of 946 reads a letter's prose in a heredoc as a wait loop — loosening a guard is Roma's word;
-`npm run permit` shows 300–1500 characters of a call — `permit show <token>`.
-**Next to show, one question:** the tile «Геохрон» → «Карта дня»; the find: a next step has EITHER a time OR a place, the day's map needs both.
-**Clues:** a job of ~60 s and more → run_in_background; a letter — by the Write tool into the scratchpad, then a short splice; a path with `[lang]` goes whole; no recursive grep from the root nor over a workshop — `git -C <it> grep`, never over a
-minified file; the words guard of the template refuses «block» for a section; after a new template file: `build:parts-map`, then a dry — it regenerates the tree snapshot: commit, dry again. A Telegram word that arrives MID-TURN is awareness —
-answer it at the task's end, end turns often. A decision that changes an element's work goes to the element first. The rule of the plan gate — `completed-steps/999.md`, skill `supervise-element`.
+**B1. KUB97'S PLAN** (its f6fdd63), assessed `yes`, NOT SHOWN YET — a living layer over the old artifacts, four parts, part 1 ≈ 140 calls. Show it after the maps, one screen, with my two additions: the field takes TYPED words too; the move into the template costs apart.
+**B2.** The OpenAI key works again (14:42); kub97 does not know: said with his «да» to its plan.
+**B. THE MAIL (3645, 3647)** — no element «Почта»: Claude's own Gmail connector (support.claude.com/en/articles/10166901), off until connected, a clock's cheap run reads, sending only by his press. To change: `lib/agent-kit/secretary-launch.cjs:59`; `disableClaudeAiConnectors: true`
+for every other agent of the account. Asked in 3648: his main Gmail or a separate one.
+**C.** **997** — his thought, a talk: START NOTHING. **11-6** (photo and PDF) — his live check. Not told him yet: «Product design» is only for custom elements since the build of 17:25.
+**876 NOT TOUCHED YET** (his «Да» stands): 876-1 writes the store's **v1.8** — each item of `orders` gains `type`, `requires` (its `calls`), `latest { tag, commit, sha256, bytes, at, notes }`; `archive` takes an optional `tag`; the merge without history: a commit of the kept base tree, ours
+over it, theirs over it, `git merge` in a temporary worktree. The store's half — a letter to fractera.ai's agent.
+**LIVE BUT NOT YET SEEN ON HIS OWN WORDS** (kub97, the core of 17:25): `watch-live.mjs`; a secretary run with no `projects brief`/`chat load` (item 8), a time ahead → «set by code» (item 7), the question in the matter's chat, the listeners (item 11, `new-steps/993/993-10.md`). The
+summaries 11-4, 11-5 are written when seen.
+**Defects of ours, queue (loosening a guard is Roma's word — propose):** the boundary guard takes a bare `..` in a file's TEXT for a path — tonight the regular expression `(?<=..)` (`scripts/element-boundary-hook.mjs:76`) and a scratch folder's `../`; the guard of 946 reads a letter's
+prose in a heredoc as a wait loop. `npm run ask-person` has no `help`: any word becomes a card sent to him. A session that hung after a build's return takes no task: `close`, a few seconds, `offer`/`task` again.
+**WHERE I WORK:** the core's root, branch `main`; worktrees `core-signin`, `core-1345`, `custom-993-10-11` (free) under `data/workshop/`. Files of `WEB4-ITEMS/**` are closed to me by any tool. No `sleep` over a few seconds, no wait loop in the foreground.
+**Clues:** a job of ~60 s and more → run_in_background, independent checks side by side (the prebuild in lanes: guards one by one, tests four at a time, a red one again alone — 95 s instead of 280); a letter — by the Write tool into the scratchpad, then a short splice; a path with `[lang]`
+goes whole; no recursive grep from the root — `git grep`; the words guard of the template refuses «block» for a section; before a template's release a dry — it regenerates the tree snapshot: commit, dry again; zsh does not split `$R` with spaces into a command. `npm run check:types` before every
+build and every release: no prebuild runs it. A Telegram word that arrives MID-TURN is awareness — answer it at the task's end, end turns often, never silent for long (3782). A decision that changes an element's work goes to the element first.
 **My own reset:** this letter + `npm run done -- --note`, then `npm run session -- clear --continue`.
 
 ## How Roma and I talk (a standing part of every letter — read it before the first word to him)
