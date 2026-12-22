@@ -10,17 +10,17 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 17:02 UTC/Canary: my own reset at 57 % of the window; «КАРТЫ» ARE PROVEN, ONE CARD OF ROMA RELEASES THEM AND BUILDS THE CORE)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 18:25 UTC/Canary: «КАРТЫ» ARE LIVE IN «РОМА 2», ROMA LOADS HIS FIRST MAP; GEOCHRON BUILDS THE ROAD)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:** маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters
 live in kub97 = «Рома 2». **HIS STANDING WORD, 3607:** «Ты у меня не спрашивай что тебе начать а просто делай и показывай работу …»; the list, 3528: mirrors → the problems → Geochron + mail (994).
 
-**NOW (17:21) — THE RELEASE IS DONE, THE CORE BUILD IS NOT:** he pressed at 17:02; custom v0.3.324 and native v0.1.110 are on GitHub and pinned; the build of 17:04 FELL on a type error of mine (`pair-key` → `whoGives`), the node runs the previous build
-(builtAt 21 Dec). Fixed in b197a0ea7: `check:types` RC=0, the whole prebuild RC=0. THE NEW CARD «Выполнить»: `bash logs/996-build.sh` = the types with the lid open, then the build. **While it waits or runs: commit NOTHING to the core.** The
-subscription 92 % of its 5 hours, the reset 19:50: nothing heavy until then. `npm run ask-person` has no `help`: any word becomes a card sent to him.
-**AFTER THE BUILD** (it stops every agent and brings them back): `/api/health` → a new builtAt · `pair-key?provides=areas` answers (the way of `logs/996/bench-maps/serve.mjs`) · then `npm run template -- offer custom kub97 --dry`, without `--dry` → its
-agent merges → `taken` → my deploy → «Карты» seen live (`npm run eyes -- <its address>/ru/tg/settings --telegram`) → one line to him: open it, load Tenerife. His phone is the first proof that WebGL draws inside Telegram; a phone that cannot shows the
-rows without the picture. Then `offer native s1f03`, and the five questions once more (its instruction is new).
+**NOW (18:25) — «КАРТЫ» ARE LIVE:** the core built 17:25 (the door `provides=areas` → s1f03), kub97 on v0.3.324 (a4bbe8e, builtAt 18:11), Geochron's repair of `find` (cc47bfc, builtAt 18:14); `logs/996/bench-maps/live.mjs` looks at the live screen: 8 of 8.
+**WAITS FOR ROMA (3780):** he loads Tenerife on his phone — the first proof that WebGL draws inside Telegram; a phone that cannot shows only rows → repair. He switched the subscription at 17:50 (3770: «Не пытайся экономить токены …»).
+**RUNS:** Geochron's PART 2, the road (`logs/999/task-part-2.txt`, given 18:17, high, a clean window) → its report → deploy → live look → part 3, the search of an address. ORDER: the agreed plan is road, then search; in 3769 I told Roma the
+other way round — say so in the next message. His three rows on the screen (map of the day · road · address) are a caption, not buttons; he asked if it is time for them (3767), my answer: in turn, after his first map.
+**READY FOR THE NEXT RELEASE:** custom 3a8eb0b («Адехе и окрестности», the GeoNames credit; prebuild and types RC=0) and f385962 (the line on outside models), native 3384f2b (the same line); the core 5608bd03a. His word on the line — 3763, 3765; tried
+live: with it the agent names an outside service and a price, without it neither. `npm run check:types` before every build AND every template release: no prebuild runs it.
 986 is parked: the branch `parked-986` (a stash commit; `git stash apply parked-986` brings back its untracked folder too); the build carries nothing of it.
 
 **«КАРТЫ» — WHAT WAS DONE:** custom 2f010ce + 8f481cf; 28 checks on the real build against the live engine (`logs/996/bench-maps/`: `serve.mjs <worktree> <data>` with ENGINE=none|dead, `shots.mjs <out> <scene>…`, pictures in `shots/`). MapLibre 6's worker
@@ -35,8 +35,6 @@ the one he woke at, a flight day begins in one and ends in the other · another'
 the tick (who uses which), the place (point, name, home/work, WHOSE). His 3743: «Домов может быть два у каждого пользователя верно?» — yes, each their own, as many as they have; a common home is ONE record with the tick «общее для этого Штаба» (3746).
 **OPEN, asked in 3742 and not answered yet:** a place is private by default, the home may be switched to «общее для этого Штаба». Measured live: a second element joins a ready area in 0.1 s with no download, one releases it — the other keeps it; `state`
 shows a neighbour's area as `yours:false`, no name, but to ANY element (a line for Geochron, below). `tg_my_places` has no «whose» (id, name, lat, lon, source, at); ready parts: `lib/projects/my-places.mjs`, `widget-dynamic-tg-place-new`.
-**GEOCHRON'S NEXT TASK is written:** `logs/999/task-part-1b.txt` (✗ «Адехе» → not-found, it knows only the big towns; an island by words comes without its archipelago; `state` shows neighbours' areas to an app of another owner): `npm run task -- s1f03
-"$(cat …)"` on high after 19:50; I told Roma «задачу ему уже написал» (3730). Then part 2, the road — PROMISED in 3706.
 **THE INSTRUCTION OF A SERVICE (999-4):** the elements' source was 59094 bytes against its lock 52585. Raising a lock is Roma's alone (auto mode refused my own raise — right). His answer (the card 5e4db708): «… не понимаю 52 кБ инструкции у элемента Геохрон ? …
 по сути это же набор функций и апи …»; 3748: «Дай ему короткую инструкцию о том что инструкции ему не нужны а если пользователь или агент отстаивает то пусть инструкциями обращается к агенту ядра … запланируй рефакторинг … срочности нет» → a native's text
 35.3 → 17.1 KB with that line, the custom one unchanged byte for byte, the source 52475; the rest — `development-docs/BACKLOG.md`. A new common line is asked «does a service's builder need it?», else it is `@C`.
