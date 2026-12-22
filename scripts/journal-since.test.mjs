@@ -89,5 +89,11 @@ ok(scan(folder(heavy), AT).state === 'took', 'a task behind 7 MB of pictures is 
 ok(scan(folder(heavy.filter((l) => !l.includes('PLAN ONLY'))), AT).state === 'not', 'NEGATIVE: the same pictures with no task are «not»')
 ok(JSON.parse(execFileSync(process.execPath, ['-e', inlineCode(), folder(heavy), String(AT)], { encoding: 'utf8' })).state === 'took', 'the inline program reads back as far')
 
+// 2026-12-22 14:31, s1f03: a task that came mid-turn is handed to the running turn — an attachment, not a prompt
+const handed = (min, prompt) => entry({ type: 'attachment', timestamp: iso(min), attachment: { type: 'queued_command', prompt } })
+ok(scan(folder([assistant(-1), queue(0.1, 'enqueue'), handed(0.12, 'YOUR ROLE, settled'), queue(0.13, 'remove'), assistant(0.5)]), AT).state === 'took', 'a message handed to the running turn is «took»')
+ok(scan(folder([assistant(-1), entry({ type: 'attachment', timestamp: iso(0.1), attachment: { type: 'hook_success' } }), assistant(0.5)]), AT).state === 'not', 'NEGATIVE: another attachment is not a task')
+ok(scan(folder([assistant(-1), handed(0.1, '<task-notification>\n<task-id>b1</task-id>'), assistant(0.5)]), AT).state === 'not', 'NEGATIVE: the end of its own background job is not a task')
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(`===JOURNAL_SINCE_OK=== ${passed} checks: took only from a prompt, a held queue seen, unreadable is unknown, the inline form agrees`)

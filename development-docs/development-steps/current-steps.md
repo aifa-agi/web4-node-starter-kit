@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 14:26 UTC/Canary: the plan gate stands; two plans are being written, no code)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 14:38 UTC/Canary: my own reset at 57 %; two plans are being written; the 5-hour limit 77 %)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
@@ -28,6 +28,10 @@ artifact, nine points, `data/services/kub97/998-artifact/agreed.md`. WHEN A PLAN
 inside; nothing added; the price) → `npm run plan -- assess` → to him ONE screen each: what he opens, presses, gets · what may fail · the price → his «да» → `plan -- approve <id> --said "…"` → `npm run task`. The rollback of Geochron:
 answered «no» (the door serves every map screen; what the plan does not use is cut). **He talks to Geochron himself since 14:16** (t.me/geohron_6efd_bot), 3669: «я сам не очень понимаю что он должен построить» → 3673, in plain words.
 Its bot offered him the withdrawn Google picture at 14:17 — told Geochron in the plan's task to take the question back: CHECK it did. **A decision that changes an element's work goes to the element first.**
+**FALSE ALARMS until the next core build:** `⟦node · not-started⟧` for an element that works — the live bridge reads only the last 4 MB of its journal and does not know a message handed to a running turn (fixed and tested in
+`journal-since.cjs`, 17+ checks, rides in the build). Before resending anything: `npm run session -- tail <id>`. At 14:36 Geochron had the plan's task (14:19) and its role (14:28); the task about its papers was still waiting for its turn's end.
+**THE LIMIT:** 53 % at 14:05 → 77 % at 14:35, reset 18:20 — take and assess the two plans, answer him, keep my own turns few; the big work (876, the listener, the cabin's screens) after the reset.
+
 **B. THE MAIL (3645 «Стой почта пусть живёт внутри личного штаба», 3647 «…достаточно простого MCP и собственного конвейера разбора … Зачем … поднимать лишние сервера»)** — no element «Почта», none was born;
 `task-mail.md` is stale. HE IS RIGHT, read 13:58: Claude's own Gmail connector searches, reads, drafts, sends, replies (support.claude.com/en/articles/10166901); connected once in claude.ai it reaches Claude Code
 by itself, `claude -p` too (code.claude.com/docs/en/mcp; not with CLAUDE_CODE_OAUTH_TOKEN). In the custom template, off until connected: the clock wakes a cheap run → new letters → a matter or the shadow; sending
