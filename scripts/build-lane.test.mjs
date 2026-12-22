@@ -374,7 +374,9 @@ await t('983-6: the person\'s words reach the build that runs — between its st
   assert.deepEqual(relayed.hooks.Stop[0].hooks[0], { type: 'command', timeout: 10, command: '/usr/bin/node', args: ['/n/lib/agent-kit/hook-relay.cjs', 'build-words', 'stop'] })
   const bridge = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
   // 993-5 hole 5: the same expression goes on with a matter's own hooks (matter-answer.cjs) — the build's branch is unchanged
-  assert.match(bridge, /const runHooks = build \? \{ PostToolUse: \[\{ matcher: '\*', hooks: \[hear\('post'\)\] \}\], Stop: \[\{ hooks: \[hear\('stop'\)\] \}\] \}\s*: to \? \{ PreToolUse: \[\{ matcher: 'Bash', hooks: \[held\('pre'\)\] \}\], Stop: \[\{ hooks: \[held\('stop'\)\] \}\] \} : null/)
+  // 993-11-2 (a200425a0): the run's own hooks are `own`; the progress hook of every run (what it does now) joins them, never in their place
+  assert.match(bridge, /const own = build \? \{ PostToolUse: \[\{ matcher: '\*', hooks: \[hear\('post'\)\] \}\], Stop: \[\{ hooks: \[hear\('stop'\)\] \}\] \}\s*: to \? \{ PreToolUse: \[\{ matcher: 'Bash', hooks: \[held\('pre'\)\] \}\], Stop: \[\{ hooks: \[held\('stop'\)\] \}\] \} : null/)
+  assert.match(bridge, /const runHooks = act \? \{ \.\.\.\(own \?\? \{\}\), PreToolUse: \[\.\.\.\(own\?\.PreToolUse \?\? \[\]\), \{ matcher: '\*', hooks: \[act\] \}\] \} : own\n/, 'the progress hook is added beside the run\x27s own')
   assert.match(bridge, /const to = !build && !walled && job\.why !== 'cover' && /, 'negative: never a build, a walled run or a cover')
 })
 
