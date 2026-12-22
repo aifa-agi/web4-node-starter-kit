@@ -47,11 +47,16 @@ live matter run (the bubble) and a build (the card), 390 px → close 11-1…11-
 (`architect/geochron`, 986, NOT mine, + menu icon, i18n, `_list.generated`) would ride into any build — ask Roma before a core build.
 Without it the bubble says «✨ думает…» (no `act`).
 
-**IN WORK (03:50 UTC, after my reset): 993-13** — plan rewritten in full (`new-steps/993/993-13.md`: live matters first — an ORDER,
-not a wall; the hook asks the states, 65 ms). Its TEMPLATE part lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13`
-(node_modules symlinked), so the workshop's main stays clean at f443e6c for Roma's v0.3.322 press; merge into main only after v0.3.322
-is on GitHub, then dry v0.3.323. Its CORE part: `lib/agent-kit/memory/threads.cjs` + `route-hook.cjs` (live at once — the hook runs
-from the core). Probe: `logs/993-13/state-probe.cjs` (kub97: 2 open · 1 waiting · 4 done · 1 cancelled).
+**IN WORK: 993-13** (plan `new-steps/993/993-13.md`: live matters first — an ORDER, not a wall). **Core DONE, committed and on
+workbench: d9c07e6bc** (threads.cjs asks the states, a closed one stays only when clearly nearer OR holding a word no live one holds;
+route-hook candidates carry state/next) — live at once; on kub97 the line carries states, 46–145 ms. **Template: worktree
+`data/workshop/custom-993-13`, branch `w-993-13` = cfae0a2** (overview.mjs + test, find live-first via `nodesOf`, `projects overview
+[--json]`, skill lines, test:projects 16/16 green); the workshop's main stays clean at f443e6c for Roma's v0.3.322 press; after v0.3.322
+is on GitHub: merge w-993-13 into main, `release custom v0.3.323 --dry`, then the worktree is removed (`git worktree remove`).
+**Proofs (for completed-steps/993-13.md):** live probe `logs/993-13/narrow-probe*.log` — set 1: closed twin at the hook 7→0, router
+8→0, right live 8/8, «one» 1→7, past 6/6 (v1 lost 2 → v2 rule); PROOF set 2 (never tuned): router 6→1 (c12 clearly nearer by meaning,
+marked closed), no live lost, past 6/6; states query p50 38–39 ms. Overview on kub97 (`logs/993-13/overview-live.cjs`): 8 = open 2 ·
+waiting 1 · done 4 · cancelled 1, equal to the raw query; 752 ms. Leftovers: empty DB spaces `probe-9124`, `zzzz-none` in the data element.
 **NEXT while he sleeps (silently, no Telegram):** 993-13 → 993-10 items 7, 8 (template) → mocks for 11-4 (the general chat: proposals, the morning review ✅), 11-5 (the core's cards:
 act, broken subscription), 11-6 (media) — 390 px from real markup, sent only after his answer to the release card (one card at a time).
 Then the Mini App lazy loading (3468), his displeasure test (his), Geochron activation + 994.
