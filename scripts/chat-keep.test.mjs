@@ -146,7 +146,7 @@ await t('T-A4b the chat: a fresh came-from wins; 31 minutes old it is ignored; t
   f = LOG('b2'); reset()
   tg(f, 550, 'и ещё')
   writeFileSync(ctx, JSON.stringify({ at: new Date(clock - 31 * 60_000).toISOString(), path: ['Дом'], thread: 'zzzzzzzzzzzz01' }))
-  bash(f, 'npm run projects -- event abcdefghijkl02 said "ещё"'); reply(f, 151, 'Ок.')
+  bash(f, 'npm run -s projects -- event abcdefghijkl02 said "ещё"'); reply(f, 151, 'Ок.')
   run(f); assert.deepEqual(calls().map((c) => arg(c, '--chat')), ['abcdefghijkl02', 'abcdefghijkl02'])
   rmSync(ctx)
   f = LOG('b3'); reset()
