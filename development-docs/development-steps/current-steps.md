@@ -10,27 +10,30 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 14:38 UTC/Canary: my own reset at 57 %; two plans are being written; the 5-hour limit 77 %)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 14:47 UTC/Canary: both plans have come; the instruction of Geochron replaced; the 5-hour limit 93 %)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2».
 **HIS STANDING WORD, 3607:** «Ты у меня не спрашивай что тебе начать а просто делай и показывай работу … сегодня у нас должен быть сильно обновлённый
 проект полностью закончена интеграция Telegram мини приложение, проектов Геохрон …». The list, 3528: mirrors → the problems → Geochron + mail (994).
-**3625 (12:53):** the subscription is his to switch, no moral about it (switched 13:21; the 5-hour limit 60 % at 14:18, reset 18:20; the week 8 %, reset Thu 24 Dec 20:00). **3638 (13:39):** «…не хочу чтобы
-простаивало хоть что-то …» → 3639 → **3641 «Да»**: the mail and the starters' updates (876). Then his own words changed the first — below.
+**3625:** the subscription is his to switch, no moral about it. **THE LIMIT: 93 % at 14:42, reset 18:20** (the week 12 %, reset Thu 24 Dec 20:00): before the reset only short answers.
 
-**HIS WORDS AWAITED (one yes each; nothing is built before it):**
-**A. THE PLAN GATE IS BUILT AND ON (999, core 67c185627, `completed-steps/999.md`), confirmed to him in 3670.** Both agents write «a plan, no code» since 14:21 / 14:23 (`npm run plan`; supervised, 3 cycles each):
-**Geochron** — THE ENGINE ONLY (3675, agreed in 3676: «движок + landing без какого-либо интерфейса … эти экраны работают на стороне личного штаба»): the doors `areas` · the map's picture · `place` · `road`; the seven screens are the CABIN's — a second plan, mine, for
-the custom template, after the engine's (the end of `996-….md`); materials `data/services/s1f03/996-maps/agreed/`. **His papers say the old role — 3677, the checklist of seven points with my checks at the end of `996-….md` (3678):** points 1–3 sent 14:33 (no code), 4–6 are drafts in his `999-role/` →
-to Roma before anything is published; my point 7: the core's side done, the custom template's words ride in v0.3.324; **kub97** — the living
-artifact, nine points, `data/services/kub97/998-artifact/agreed.md`. WHEN A PLAN COMES (⟦node · supervision-done⟧ → `npm run state -- <id>`): assess it myself by the skill's step 3 (possible HERE: an Intel Mac has no ready OSRM; every screen
-inside; nothing added; the price) → `npm run plan -- assess` → to him ONE screen each: what he opens, presses, gets · what may fail · the price → his «да» → `plan -- approve <id> --said "…"` → `npm run task`. The rollback of Geochron:
-answered «no» (the door serves every map screen; what the plan does not use is cut). **He talks to Geochron himself since 14:16** (t.me/geohron_6efd_bot), 3669: «я сам не очень понимаю что он должен построить» → 3673, in plain words.
-Its bot offered him the withdrawn Google picture at 14:17 — told Geochron in the plan's task to take the question back: CHECK it did. **A decision that changes an element's work goes to the element first.**
-**FALSE ALARMS until the next core build:** `⟦node · not-started⟧` for an element that works — the live bridge reads only the last 4 MB of its journal and does not know a message handed to a running turn (fixed and tested in
-`journal-since.cjs`, 17+ checks, rides in the build). Before resending anything: `npm run session -- tail <id>`. At 14:36 Geochron had the plan's task (14:19) and its role (14:28); the task about its papers was still waiting for its turn's end.
-**THE LIMIT:** 53 % at 14:05 → 77 % at 14:35, reset 18:20 — take and assess the two plans, answer him, keep my own turns few; the big work (876, the listener, the cabin's screens) after the reset.
+**A. ROMA'S 3683 — ONE RIGHT INSTRUCTION, never a right line above a wrong one (999-2; answered in the reply after 3684, with the map's picture).** Done: the source of the elements'
+instruction (core 21ed53f2b) — a native is a service behind doors, no product quiz, screens only those its §11 names; the law «One text, never two» for every element; native template
+5c4f791 (the quiz's skill and 13 scripts removed, prebuild RC=0), custom template 69bb73d — both in the workshop, NOT released. §11 of Geochron written by me: `data/services/s1f03/999-role/`
+(`CLAUDE.md` whole, `instruction.seal`, `section-11.md`). Sent 14:44: two copies, `check:instruction`, one commit, stop.
+NEXT, after 18:20: (1) see that commit; (2) the release native v0.1.109 (skill `release-template`; the push to GitHub is his press, a card «Выполнить») → `npm run template -- offer native s1f03`: the
+building laws, the quiz out; (3) then its passport, A2A card, README (a draft for his «да»), `geochron-self`, glossary follow §11; (4) the check: `npm run session -- clear s1f03`, five questions — who are you ·
+who draws the screens · who picks the area · what do you keep of a person · what do you answer to a wish for a setting. (5) The other natives take the new text only after each one's §11 names its screens
+(auth, CONFIG, the marketplace client, the backup screens). Not touched: the core's menu still shows «Product design» to natives (`item-tree.ts`, 456) — `custom: true` with the next core build, tell him.
+**B0. GEOCHRON'S PLAN CAME (its 7ab598a), assessed `partly`:** Tenerife 53 MB, Paris 90; its own road count agrees with OSRM 10 of 10 within 1 %; four doors, seven screens in the cabin; 240 calls, 870 thousand tokens. OWED before his «да»:
+the protocol of 3680 as a table of six calls (sent 14:35, the end of `996-….md`; the plan went out 4 minutes later — check it is inside; I cannot read its folder: ask for a copy into `999-maps/plan.md`) and one check on Linux.
+Then to him ONE screen: opens, presses, gets · what may fail · the price → a card with «да» → `plan -- approve s1f03 --said "…"`. The cabin's half (settings row «Карты», the check, the link, the seven screens) — MY plan for the custom template, after it.
+**B1. KUB97'S PLAN CAME (its f6fdd63), NOT assessed yet:** a living layer over the old artifacts, four parts (the tap's checklist; number, choice, photo; the mini-widget; a frame of another element), part 1 ≈ 140 calls. It waits for his «да», a working OpenAI key and the reset.
+`npm run state -- kub97` has the short form; show it after the maps, as one screen.
+**B2. THE OPENAI KEY IS DEAD** (401, told by kub97 at 14:37, proven by my own transcription at 14:40): the card c3a03486 with the form waits for him. When it closes: transcribe a test, tell kub97.
+**The rule of the plan gate** — `completed-steps/999.md`, skill `supervise-element`. **FALSE ALARMS until the next core build:** `⟦node · not-started⟧` for an element that works (fixed in `journal-since.cjs`, rides in the build): `npm run session -- tail <id>` first.
+**A decision that changes an element's work goes to the element first.** A markdown table with the word «find» after a bar in a Bash heredoc is refused as a scan — use Edit.
 
 **B. THE MAIL (3645 «Стой почта пусть живёт внутри личного штаба», 3647 «…достаточно простого MCP и собственного конвейера разбора … Зачем … поднимать лишние сервера»)** — no element «Почта», none was born;
 `task-mail.md` is stale. HE IS RIGHT, read 13:58: Claude's own Gmail connector searches, reads, drafts, sends, replies (support.claude.com/en/articles/10166901); connected once in claude.ai it reaches Claude Code
