@@ -29,9 +29,9 @@ who draws the screens · who picks the area · what do you keep of a person · w
 **B0. GEOCHRON'S PLAN CAME (its 7ab598a), assessed `partly`:** Tenerife 53 MB, Paris 90; its own road count agrees with OSRM 10 of 10 within 1 %; four doors, seven screens in the cabin; 240 calls, 870 thousand tokens. OWED before his «да»:
 the protocol of 3680 as a table of six calls (sent 14:35, the end of `996-….md`; the plan went out 4 minutes later — check it is inside; I cannot read its folder: ask for a copy into `999-maps/plan.md`) and one check on Linux.
 Then to him ONE screen: opens, presses, gets · what may fail · the price → a card with «да» → `plan -- approve s1f03 --said "…"`. The cabin's half (settings row «Карты», the check, the link, the seven screens) — MY plan for the custom template, after it.
-**B1. KUB97'S PLAN CAME (its f6fdd63), NOT assessed yet:** a living layer over the old artifacts, four parts (the tap's checklist; number, choice, photo; the mini-widget; a frame of another element), part 1 ≈ 140 calls. It waits for his «да», a working OpenAI key and the reset.
+**B1. KUB97'S PLAN CAME (its f6fdd63), NOT assessed yet:** a living layer over the old artifacts, four parts (the tap's checklist; number, choice, photo; the mini-widget; a frame of another element), part 1 ≈ 140 calls. It waits for his «да» and the reset.
 `npm run state -- kub97` has the short form; show it after the maps, as one screen.
-**B2. THE OPENAI KEY IS DEAD** (401, told by kub97 at 14:37, proven by my own transcription at 14:40): the card c3a03486 with the form waits for him. When it closes: transcribe a test, tell kub97.
+**B2. THE OPENAI KEY WORKS AGAIN** (he saved it at 14:42; proven: my transcription and the door `/api/transcribe?item=kub97` → 200). kub97 does not know yet: say it in the same message as his «да» to its plan, never a turn of its own.
 **The rule of the plan gate** — `completed-steps/999.md`, skill `supervise-element`. **FALSE ALARMS until the next core build:** `⟦node · not-started⟧` for an element that works (fixed in `journal-since.cjs`, rides in the build): `npm run session -- tail <id>` first.
 **A decision that changes an element's work goes to the element first.** A markdown table with the word «find» after a bar in a Bash heredoc is refused as a scan — use Edit.
 
