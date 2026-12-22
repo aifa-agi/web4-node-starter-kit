@@ -53,7 +53,8 @@ the card stays the last message.
 (started 10:52:15); kub97's face — a new process 10:51:45 on 2.1.354, `sonnet` medium (Sonnet 5.6 by the changelog; its first answer not
 seen yet). Opus for kub97's face only on his word.
 **His question 3586 (10:53) «Итак что у нас в плане ?»** — answered 3587 with the four-point plan below (screenshots → v0.3.323 card →
-mocks one at a time → Geochron, mail fallback).
+mocks one at a time → Geochron, mail fallback). **3589 (10:58):** maps inside Geochron BEFORE its activation, a new Geochron release with
+the landing section updated — «согласен?» → 3590 yes; step **996** (plan, no code; waits: maps ahead of the mocks or after them).
 **🟢 RELEASED 22 Dec 09:40 — Roma pressed 09642d10:** tag custom v0.3.322 = f443e6c on GitHub, pin **655768c83** in the core (on
 workbench). Night summary sent (Telegram 3578). The release run with his key is his press only — my own run is REFUSED by the
 auto-mode classifier (his `gh auth token` pushing to Fractera's public repo), never around it.
