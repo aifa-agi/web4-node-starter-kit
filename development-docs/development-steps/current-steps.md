@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 03:55 UTC/Canary: 993-13 + 993-10 items 7, 8 coded; v0.3.322 waits Roma)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 04:30 UTC/Canary: mocks 11-4…11-6 made, a defect fixed; v0.3.322 waits Roma)
 
 **🌙 THE NIGHT ORDER, Roma 3571 (2026-12-22 01:54, verbatim):** «Я ухожу спать а ты продолжай все задачи которые мы определили в
 списке и потом я заведомо даю тебе разрешение на все необходимые сборки». NO message storm at night: the summary + ONE card (09642d10)
@@ -33,16 +33,25 @@ went at 03:15 — NOTHING to Telegram until he answers; then ONE summary of the 
 - **993-10 item 7**: core **9a8c403eb** (route-hook `timeOf`: a time AHEAD on the person's wall → attrs `{ at: this machine's clock,
   wall }`; an older template ignores it). Template: `projects hand` sets the next time by code through the shared `nextAt`; the
   executor's task says what code did. Known limit: ONE next slot per matter — a second named time replaces the first.
-- **The template part of all three lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13` = 1a8ce4d** (cfae0a2 993-13 ·
-  fec2e2f item 8 · 96280d7 item 7 · 1a8ce4d «block» → «insert»: the words guard refused «block» for my insert). node_modules symlinked.
-  Prebuild GREEN on 1a8ce4d (`logs/993-13/prebuild-worktree-3.log`, RC=0). The workshop's main stays at f443e6c (Roma's card releases it).
+- **The template part of all three lives in the worktree `data/workshop/custom-993-13`, branch `w-993-13` = 3cac290** (cfae0a2 993-13 ·
+  fec2e2f item 8 · 96280d7 item 7 · 1a8ce4d «block» → «insert»: the words guard refused «block» for my insert · **3cac290 the defect
+  below**). node_modules symlinked. Prebuild GREEN on 1a8ce4d (`logs/993-13/prebuild-worktree-3.log`, RC=0); on 3cac290 —
+  `logs/993-13/prebuild-worktree-4.log` (read its RC line). The workshop's main stays at f443e6c (Roma's card releases it).
+- **Defect found 22 Dec 04:10 (kub97, «Дом» at 390 px), fixed in 3cac290:** «Не напоминать» with no words kept the English «quiet: no
+  reminders until a time is set again» as the matter's step and the Russian row showed it — now `quietWords(lang)`, the old line mapped
+  on the row; next.test 8/8, the new test fails on the old code. Same class, NOT fixed: `setState`'s empty-why fallback «state: <state>».
+- **Mocks 11-4…11-6 made 22 Dec 04:20, NOT sent** (harness `logs/993-11-mock2/mock-993-11-456.mjs`, kub97's real screens, every non-GET
+  cut): `mock-d-proposal.png` (a proposal on top of Projects, «Ждёт вашего решения»), `mock-e1-morning-open.png` / `mock-e2-morning-closed.png`
+  (the morning question kept in its matter's chat over the REAL strip, then its outcome), `mock-f-subscription.png` (the node's stop
+  card, words of stop-line.cjs LINE.ru), `mock-g-media.png` (photo, PDF card, a photo in the REAL field via «+» → «Фото, видео или
+  файл»). Plans `new-steps/993/993-11-4.md`, `-5.md`, `-6.md`. My pick to say to him: no general chat screen in the Mini App.
 
 **WAITS ROMA — the release card 09642d10** (`--run "bash logs/993-11-1-release-v322.sh"`, `--check tag:custom:v0.3.322`): my own run was
 REFUSED by the auto-mode classifier (his `gh auth token` pushing a tag to Fractera's public repo) — never around it. After the tag:
 1. `npm run template -- offer custom kub97` → its builder merges (`tail -1 logs/builds-kub97.jsonl`) → `npm run template -- taken custom
    kub97 v0.3.322` → `node scripts/deploy-elements.mjs kub97` (background) → `serve:status` → `node logs/993-11-1/live-keys.mjs` + eyes
    390 px → close 11-1…11-3 (summaries in completed-steps, plans deleted).
-2. Merge w-993-13 into the workshop main (`git -C data/workshop/fractera-custom-item-starter merge --ff-only w-993-13`), remove the
+2. Merge w-993-13 (3cac290, with the quiet fix) into the workshop main (`git -C data/workshop/fractera-custom-item-starter merge --ff-only w-993-13`), remove the
    worktree (`git -C data/workshop/fractera-custom-item-starter worktree remove ../custom-993-13`), `npm run template -- release custom
    v0.3.323 --dry` (commit a regenerated tree snapshot, dry again) → a release card like 09642d10 for v0.3.323 (his press) → kub97 takes it.
 3. Live proofs, then the summaries: `node logs/993-13/overview-live.cjs kub97` from kub97's own folder code (8 = 2 · 1 · 4 · 1 at 03:40);
@@ -51,11 +60,10 @@ REFUSED by the auto-mode classifier (his `gh auth token` pushing a tag to Fracte
 **Core part of 11-2 is NOT live** until a core build: the core serves d00bbe754 (21 Dec 10:13); the uncommitted Geochron section
 (`architect/geochron`, 986, NOT mine, + menu icon, i18n, `_list.generated`) would ride into any build — ask Roma before a core build.
 
-**NEXT (silently):** the mocks 11-4 (the general chat: a proposal «— уточнить», the morning review with ✅ per matter), 11-5 (the core's
-cards in the matter chat: the person's act «📲 Открыть», the broken subscription 3507), 11-6 (media and voice, 3505) — load
-`interface-design`, `use-primitives`, `use-shadcn` FIRST; the harness `logs/993-11-mock/mock-993-11.mjs` (real markup, 390 px); sent
-only after his answer to the release card, one card at a time. Then the Mini App lazy loading (3468), his displeasure test (his),
-Geochron activation + 994. Item 9 of 993-10 waits item 11 (the next core build).
+**NEXT:** after his answer to the release card (and the rollout above) — the mocks to him ONE at a time, each with its one question:
+D (a proposal on top of Projects; «общего чата в Mini App не делаю — он и есть Telegram»), then E1+E2, then F, then G (G's live check is
+his own act, checklist l27d02ffc step 2). Code of 11-4…11-6 only after his «да» to each. Then the Mini App lazy loading (3467, OFFERED in
+3468 — check his list covers it before starting), his displeasure test (his), Geochron activation + 994. Item 9 of 993-10 waits item 11.
 **Clues:** a foreground command ≥ ~90 s is refused — run_in_background, and the node BLOCKS `sleep`: end the turn, the notification wakes
 you; a `cd` in a compound command may move the session's cwd into the worktree — subshells `( cd … )` only; zsh never splits words
 (`P="node x.mjs"; $P add` silently runs nothing — use a function); the Mac's clock is the person's (WET = UTC+0): `date` before any time
