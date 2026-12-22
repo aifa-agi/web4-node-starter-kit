@@ -33,7 +33,17 @@ It replaces, for the mail, his own 3720 («каждый кусок … свое�
 в каждом кастомным элементе»): the code rides the custom template, off until a mailbox is connected. Facts read 13:50 from the primary sources: a Gmail app password — free,
 needs 2-Step Verification, opens the WHOLE mailbox, revoked with a new Google password, Google itself advises «Sign in with Google» (support.google.com/accounts/answer/185833);
 an OAuth app in «Testing» — its refresh token dies in 7 days, `gmail.send` is a non-restricted scope (developers.google.com); Resend free 3,000 a month, 100 a day, needs a domain's DNS.
-A TALK now: nothing is built before his answer to my one question (whose address the letters leave from).
+**3647 (13:50), verbatim:** «Какой смысл радио научно создавать целое решение, это же платформа для рассылок а средства для уведомлений я почти уверен что там достаточно
+простого MCP и соб твенного конвейера разбора почты это почти нативно необходимый инструмент разве нет? Зачем усложнять запуск проекта и поднимать лишние сервера итак проект с
+стартует почти час». HE IS RIGHT, checked 13:58: Claude's own Gmail connector (support.claude.com/en/articles/10166901) searches, reads, drafts, sends, replies; connected once in claude.ai it
+reaches Claude Code by itself, `claude -p` too (code.claude.com/docs/en/mcp, «Use MCP servers from claude.ai»; not with CLAUDE_CODE_OAUTH_TOKEN). So the app password, Resend and a
+native element fall away. The shape inside the custom template: the clock wakes a cheap run → new letters → into the matter / the shadow; sending only by the person's press — a run
+whose tool list has no send, a second run with the send alone after the press (in auto mode the connector may send without asking). To change: `lib/agent-kit/secretary-launch.cjs:59` starts
+with `--strict-mcp-config` (no connector seen). One Claude account serves every agent of this node → `disableClaudeAiConnectors: true` in every other element and the core. No push from
+the connector: a look costs a Haiku run (< 1 cent). My question to him: his main Gmail or a separate one for the HQ. A TALK: nothing is built before his answer.
+**0-b. GEOCHRON'S SUPERVISION ENDED (13:50, cycle 1 of 1): no new task to it before his word;** its door ac33d84 deploys since 13:59 (`logs/deploy-state.json`), then the report to him with
+`data/services/s1f03/996-maps/mock/maps-section-390.png` and `-1440.png`: his «да» to the picture. My answers wait for that same task: the map as `_tools/place-map` (born in Geochron, moves
+to the core's catalogue at acceptance), `GET /api/place` → `{ search }` yes, MapLibre 5.24.2 yes (GHSA-jrc7-96c5-q579), «Дорога» and «Точность» stop calling own maps working.
 **1. THE RELEASE IS OUT** (13:48, `logs/run-8c856f50.log` RUN_DONE): custom v0.3.323 = 22eac24, native v0.1.108 = 7caf4d7, pins af8e5caeb and 2e710f7df. Offered to kub97 at
 13:49 (80 paths), its builder queued. THEN: `tail -1 logs/builds-kub97.jsonl` → `npm run template -- taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` (background) → live proofs:
 `node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB), `watch-live.mjs` on his next question, `node logs/993-13/overview-live.cjs kub97` (8 = 2 ·
