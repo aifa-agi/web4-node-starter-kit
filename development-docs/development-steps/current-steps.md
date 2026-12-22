@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 11:20 UTC/Canary: round 2 of the cloud waits his «да»; v0.3.323 grows by it)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 11:19 UTC/Canary: round 2 of the cloud waits his «да»; one press for both templates ready)
 
 **Bot:** @Fractera_build_mc47x_bot, chat 9296863226 (Roma). «Герон»/«геохром» = Геохрон, «экран» ↔ «кран». **OUR TERMS ONLY:**
 маршрутизатор · строитель · секретарь · дело · Личный Штаб; his matters live in kub97 = «Рома 2». I run on Opus 5.6 since 10:52.
@@ -25,9 +25,9 @@ mock on his own 11:03 steps sent 3599–3601 with «Так делаем?» — *
 header «Вы находитесь в проекте: …» and always three parts, B the cloud as Telegram's `<pre>` with every step, C one block of buttons in
 the chat — table, files, proofs there. First read how the running core loads `lib/agent-kit/matter-run.cjs` (a restart or a build for B).
 **2. v0.3.323 — the workshop main `data/workshop/fractera-custom-item-starter` = 888369b** (993-13, 993-10 items 7–8, quiet/state words,
-995 lazy screens, the Windows CI, his words before the cloud): types OK, dry GREEN 11:03. **Round 2 rides it** → dry again → fix
-`logs/995-release-v323.sh` (its guard commit and message) → the card `ask-person "…" --run "bash logs/995-release-v323.sh" --check
-tag:custom:v0.3.323`. My own run of a release is REFUSED (his gh key) — never around it. Then kub97: `template offer custom kub97` → its
+995 lazy screens, the Windows CI, his words before the cloud): types OK, dry GREEN 11:03. **Round 2 rides it** → dry again →
+**ONE press for both templates:** `logs/993-11-release-both.sh` (custom v0.3.323 + native v0.1.108, both pins) — set CUSTOM_AT and NATIVE_AT
+to the green heads, then never edit it → the card `ask-person "…" --run "bash logs/993-11-release-both.sh" --check tag:native:v0.1.108`. My own run of a release is REFUSED (his gh key) — never around it. Then kub97: `template offer custom kub97` → its
 builder (`tail -1 logs/builds-kub97.jsonl`) → `template taken custom kub97 v0.3.323` → `node scripts/deploy-elements.mjs kub97` → live:
 `node logs/995-lazy/measure.mjs 24692 /ru/tg /ru` (before: 25 scripts, 873 KB; /tg no shell-kit, /ru keeps it), `watch-live.mjs` on his
 next question (the cloud, one block, his words first), `node logs/993-13/overview-live.cjs kub97` (8 = 2 · 1 · 4 · 1), a secretary run with
@@ -39,8 +39,10 @@ the bot or in that chat (11-6's check); `watch-live.mjs` watches it (log `watch-
 close 11-1 (summary, plan deleted).
 **4. The core today:** **715af64d8** — a matter's answer sent as `npm run -s projects -- reply` was held as unsent, and at 11:05 the code sent
 him a junk «Ответ отправлен в чат дела.» (I had told him no second message went out — corrected 3599); the hook runs from the core's files,
-live. **e16acf0af** — build-lane.test was stale since a200425a0, the prebuild red; the whole prebuild reruns: `logs/993-11-1/core-prebuild2.log`
-(read RC). **A core build** (B's lines, 11-2's act words) must not carry step 986: `architect/geochron/`, the registry entry, menu icon, i18n and
+live. **e16acf0af** — build-lane.test was stale since a200425a0, the prebuild red; the whole prebuild then
+stopped at tools-protocol: the chat tool 1.6.0 needs `components/ui/progress`, the released native v0.1.107 has none → **native v0.1.108**
+(workshop main 7caf4d7: progress + its card, the skill copy committed, the Windows CI, the badge off), dry3 RUNNING
+(`logs/993-11-1/native-v108-dry3.log`, read RC). The 59 checks after it all pass (`logs/993-11-1/tail/`): the core is red only until it. **A core build** (B's lines, 11-2's act words) must not carry step 986: `architect/geochron/`, the registry entry, menu icon, i18n and
 `_list.generated.ts` are Roma's «Геохрон приезжает с каждым сервером», prepared uncommitted 21 Dec 10:14 — maps come first (3589): park
 them on a branch or ask him, never build with them unseen.
 **5. Then** the mocks 11-4…11-6, one message each (`logs/993-11-mock2/messages.md`; code after his «да» to each); 996 maps → Geochron's
