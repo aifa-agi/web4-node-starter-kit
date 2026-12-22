@@ -595,8 +595,14 @@ function runLaunch(element, job, { task = '', ctx = null } = {}) {
   const answerFile = path.join(process.cwd(), 'lib', 'agent-kit', 'matter-answer.cjs')
   const to = !build && !walled && job.why !== 'cover' && existsSync(answerFile) ? require(answerFile).replyOf(job.text, job.chat) : null
   const held = (event) => ({ type: 'command', command: process.execPath, args: [answerFile, element, event, to.tg, to.file], timeout: event === 'stop' ? 90 : 10 })
-  const runHooks = build ? { PostToolUse: [{ matcher: '*', hooks: [hear('post')] }], Stop: [{ hooks: [hear('stop')] }] }
+  const own = build ? { PostToolUse: [{ matcher: '*', hooks: [hear('post')] }], Stop: [{ hooks: [hear('stop')] }] }
     : to ? { PreToolUse: [{ matcher: 'Bash', hooks: [held('pre')] }], Stop: [{ hooks: [held('stop')] }] } : null
+  // 993-11-2 (Roma 3499, the mock 3564–3567): what the run does now — one word of the progress dictionary — for the matter's chat in
+  // Projects (`progress.cjs` run; the run status gives it back); not a cover's run, not behind a server's wall (its user cannot write here)
+  const progressFile = path.join(process.cwd(), 'lib', 'agent-kit', 'progress.cjs')
+  const act = !walled && job.why !== 'cover' && existsSync(progressFile)
+    ? { type: 'command', command: process.execPath, args: [progressFile.replace(/\\/g, '/'), process.cwd().replace(/\\/g, '/'), element, 'run', build ? 'build' : 'matter'], async: true, timeout: 10 } : null
+  const runHooks = act ? { ...(own ?? {}), PreToolUse: [...(own?.PreToolUse ?? []), { matcher: '*', hooks: [act] }] } : own
   const assembled = agentArgs({ service: element, element, mode: 'build', cwd, pass: build ? job.pass : 'main', viaChannel: false, chosen: job.model, effort, bin, args: [], matter: true, runHooks })
   // 971-1: the run knows its own model and effort — the answer it keeps carries them (`lib/agent-kit/run-model.cjs`)
   env = { ...runModel().withRunModel(env, assembled.model, assembled.effortArg), ...(build ? matterRun().BUILD_ENV : matterRun().RUN_ENV), FRACTERA_RUN_ROLE: build ? 'build' : 'matter',
