@@ -37,6 +37,11 @@ ok(hook.planOf({ parts: [{ desk: 'new', title: 'Видео для Instagram' }] 
 ok(hook.planOf({ parts: [{ desk: 'answer', reply: 'Hi' }, { desk: 'build', text: 'a page' }] }, cands).act === 'pass', 'a greeting with a build passes whole to the face')
 ok(hook.planOf(null, cands).act === 'pass', 'no decision passes to the face')
 ok(/Видео для Instagram/.test(hook.readingOf({ parts: [{ desk: 'new', title: 'Видео для Instagram' }] })), 'the face gets the router\'s reading')
+// 993-16 (Roma 3546): the desk «element» passes to the face with the way — an item of «Разработка элементов», a proposal, never a design
+const elementReading = hook.readingOf({ parts: [{ desk: 'element', title: 'Еженедельный анализ конкурентов' }] })
+ok(hook.planOf({ parts: [{ desk: 'element', title: 'Еженедельный анализ конкурентов' }] }, cands).act === 'pass', 'a hand of its own passes to the face')
+ok(/Еженедельный анализ конкурентов/.test(elementReading) && /never design or build it/.test(elementReading) && /projects -- item/.test(elementReading) && /--recommend work/.test(elementReading), 'the face gets the way of desk element')
+ok(!/never design or build it/.test(hook.readingOf({ parts: [{ desk: 'new', title: 'Один пост про кошечек' }] })), 'negative: a new matter gets no element way')
 
 // 993-10 (Roma 3486, 3494): the listeners ride with the hand — a place of THIS message, whether a time was said, displeasure
 const placed = hook.planOf({ parts: [{ desk: 'matter', matter: 'm1', text: 'Купил шуруповёрт.', kind: 'talk', place: '  строительный   магазин ' }], displeased: false }, cands)

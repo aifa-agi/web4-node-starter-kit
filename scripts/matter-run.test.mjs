@@ -229,6 +229,9 @@ await t('970-1 the ledger says where the money went: per model fresh input, cach
   assert.equal('tokens' in old.result, false, 'an older CLI without modelUsage — the record stays as it was')
   const chosen = m.jobOf(call('k9matter', U1, 'words', 'a letter', { model: 'sonnet', kind: 'text', by: 'person' })).job
   assert.equal(chosen.kind, 'text'); assert.equal(chosen.by, 'person')
+  // 993-16: a matter of «Разработка элементов» — the template's runMatter sends kind element, Opus max, by router
+  const designed = m.jobOf(call('k9matter', U1, 'words', 'a design', { model: 'opus', effort: 'max', kind: 'element', by: 'router' })).job
+  assert.equal(designed.kind, 'element'); assert.equal(designed.model, 'opus'); assert.equal(designed.effort, 'max')
   const plain = m.jobOf(call('k9matter', U1, 'words', 'x')).job
   assert.equal(plain.by, 'default', 'no model asked — the element\'s default, said so')
   assert.equal('kind' in plain, false)
