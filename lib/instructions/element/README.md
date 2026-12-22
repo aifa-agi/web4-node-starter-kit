@@ -3,8 +3,10 @@
 One source, `element-instruction.src.md`, gives `CLAUDE.md` to the two templates (custom, native) and to every element of the node (root among them: since 915 it is born from the custom template).
 Sections 1–10 are common and sealed: each repository carries `scripts/check-instruction.mjs` (copied from this folder) and
 `scripts/instruction.seal`, and its `prebuild` refuses a changed common part. Section 11 «This element» is the element's own; section 12
-«Evolution» holds its entries. Line labels of the source pick the variant: `@C` custom · `@N` native · `@Y` the element has `npm run
-need` · `@R` it does not yet · `@T` every element · `@C+Y` both labels at once (a custom element with `npm run need`; step 752).
+«Evolution» holds its entries. Line labels of the source pick the variant: `@C` custom · `@N` native · `@Y` it speaks of `npm run
+need` · `@T` every element · `@C+Y` both labels at once (step 752). A native's text is short on purpose (Roma, 2026-12-22, the card 5e4db708:
+«по сути это же набор функций и апи»): it is read by the agent that BUILDS a service, never by its work — how to talk with a person, ideas,
+the marketplace, checklists are the custom element's; a new common line is asked «does a service's builder need it?», else it is `@C`.
 Skills travel with the instruction from the ONE source of shared skills, `lib/instructions/skills/` (here, in `element/skills`, until
 step 910-1): a folder with its own `SKILL.md` goes to Build skills (`use-marketplace`, step 862-6); a folder without one is a group —
 `skills/<group>/<name>/` goes to `.claude/skills/<group>/skills/<name>/` (`own-service-props-skills/repeated-work-to-scripts`, on in
