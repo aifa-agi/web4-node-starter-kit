@@ -198,3 +198,28 @@ Points 1–3 are no longer Geochron's to write: it replaces the old text word fo
 **Decided by me, said to him:** the check is code, not the agent (no tokens, cannot be forgotten); the agent's skill holds what to do with the three answers. A matter never stops: with
 no area the road is counted in a straight line and marked «примерно». **The principle, his thought, agreed:** check → a link into the settings → the order → the signal «ready» — for any
 engine later. Not in the template today: the row «Карты», a door for the signal, finding a neighbour by `provides` (`/api/node/pair-key` takes an id only).
+
+## The cabin's plan — the screens of «Личный Штаб» (mine, the custom template; written 2026-12-22 15:12, NOT shown to Roma yet, no code before his «да»)
+
+**The goal, his words:** 3675 «все настройки должны приходить через личный штаб без каких-либо других вариантов … именно Личный Штаб определит какие он должен загрузить карты
+каких регионов а также где сейчас находятся пользователь и все то что мы согласовали в экранах»; 3680 «…пожалуйста перейдите в настройку вашего аккаунта и сделайте загрузку».
+
+**Read in the code of the template today (69bb73d):**
+- **A matter's next step has EITHER a time OR a place:** `placeNext` drops its calendar entry, `startLater` turns its place off («a file has one next contact»). The day's map needs both — so a
+  planned step that keeps time, place and duration comes first (`tg_nodes`, `next … --at … --place`), with the reminder by place kept as it is.
+- No map library anywhere (`parts_find`, both `package.json`): MapLibre and PMTiles are new dependencies, loaded only by the open screen (995). The map is one tool of the core's catalogue, `street-map`.
+- Ready and reused: the person's places and their search, the question about a place, the phone's point, the settings table, a message with buttons, `neighbourFetch`, the window «Новое место» (its map is a stub in two spots).
+- The phone never reaches the engine: the picture goes through a door of the cabin behind the Mini App's lock, in pieces (Range), passed on to Geochron with the element's own key.
+- The core owes: a neighbour found by what it gives (`/api/node/pair-key` takes an id only) — a core build.
+
+| Part | He opens, presses, gets | Waits for the engine | Proof |
+|---|---|---|---|
+| 0. Stills, 390 px, the Mini App's own set | seven screens in pictures; «какой район» and «что считает дорогу» are new, the rest were agreed as pictures or live | nothing | his «да» to each; no code before it |
+| 1. «Карты» in the settings | a row beside «Ключи»: writes «Тенерифе», sees the weight, «Загрузить», percent, «Удалить»; asked for a road with no area — an answer with «Загрузить карту» that opens the row with the area filled in; «Карта Тенерифе загружена» comes by itself | part 1 | live on «Рома 2»; NEGATIVE: the engine asleep, off, no room — words and a way, the matter goes on by a straight line, «примерно» |
+| 2. «Новое место» | the real map instead of the stub, a tap gives the point and its address, a search by words | parts 1 and 3 | his phone; NEGATIVE: outside the loaded area |
+| 3. The road | a trip: from · to · minutes on the map; an event with its map; the choice of what counts the road | part 2 | a trip he knows, his own minutes beside ours |
+| 4. The day | all points of today and the road between them, the next one lit; a map inside an artifact with a trip, 16:9 | part 2 | a real day of his; NEGATIVE: a matter with no place is listed, never drawn in a guessed spot |
+
+**May fail, to check first (part 2, before its code):** the map draws with WebGL — inside Telegram on HIS phone it is unproven; a bare page with the map opened from his bot answers it in a minute. Fallback — a still
+picture drawn on this computer. **Not in it:** the plan of the day by itself (step 984), traffic, buses. **The price, ± half:** part 0 ≈ 25 calls, 1 ≈ 100, 2 ≈ 120, 3 ≈ 130, 4 ≈ 120 — about 500 calls, the engine's 260 apart.
+**One question for him:** the tile «Геохрон» in the group «Сегодня» (his 2580) — by 3675 the engine has no screen; my pick: «Карта дня».
