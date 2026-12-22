@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-22 09:45 UTC/Canary: v0.3.322 RELEASED, kub97 taking it; v0.3.323 dry running)
+## Letter to my next session — THE CURRENT ONE (2026-12-22 10:52 UTC/Canary: switching to Opus 5.6; v0.3.322 out, kub97 merging; v0.3.323 dry green)
 
 **🌙 THE NIGHT ORDER, Roma 3571 (2026-12-22 01:54, verbatim):** «Я ухожу спать а ты продолжай все задачи которые мы определили в
 списке и потом я заведомо даю тебе разрешение на все необходимые сборки». NO message storm at night: the summary + ONE card (09642d10)
@@ -49,6 +49,11 @@ the card stays the last message.
 - **Mocks 11-4…11-6 made, NOT sent:** `logs/993-11-mock2/mock-{d-proposal,e1-morning-open,e2-morning-closed,f-subscription,g-media}.png`
   (kub97's real screens, every non-GET cut); plans `new-steps/993/993-11-4.md`, `-5.md`, `-6.md`. My pick: no general chat in the Mini App.
 
+**🔁 10:51 — THE MODEL SWITCH, Roma (card 9f8a576d, verbatim): «Да переключайся и переключи рома 2».** Done: `session model sonnet
+kub97 --effort medium` (its family — Opus for its face only on his word) and `session model opus --continue` for me. **The fresh me
+FIRST:** my binary (`lsof -p <claude pid> | grep versions/`) = 2.1.354 and kub97's face a NEW process (ps lstart after 10:51) on
+2.1.354; a run's real id claude-*-5-6 in `logs/builds-kub97.jsonl` → `npm run ask-person -- done 9f8a576d`; one line to him (Telegram
+3583 told him why I was on 5.5). Then go on below (kub97's builder merges v0.3.322).
 **🟢 RELEASED 22 Dec 09:40 — Roma pressed 09642d10:** tag custom v0.3.322 = f443e6c on GitHub, pin **655768c83** in the core (on
 workbench). Night summary sent (Telegram 3578). The release run with his key is his press only — my own run is REFUSED by the
 auto-mode classifier (his `gh auth token` pushing to Fractera's public repo), never around it.
