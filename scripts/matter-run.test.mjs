@@ -363,5 +363,24 @@ await t('993-11-2: what the run does now — one word of the dictionary from its
   assert.equal(r.status('dqtfc').running, null, 'the run ended — no act at all')
 })
 
+await t('993-11-2 round 2: the status carries the steps Telegram\'s draft of THIS run drew — a lean launch by its own fresh conversation, nothing of another', async () => {
+  const answer = createRequire(import.meta.url)(join(ROOT, 'lib', 'agent-kit', 'matter-answer.cjs'))
+  const quiet = async () => ({ ok: true })
+  const { root, r, runs } = runner({ launch: (element) => ({ ok: true, bin: '/bin/claude', cwd: `/el/${element}`, env: {}, args: [], fresh: true }) })
+  mkdirSync(join(root, 'data', 'services', 'dqtfc', 'channel', 'telegram'), { recursive: true })
+  writeFileSync(join(root, 'data', 'services', 'dqtfc', 'channel', 'telegram', '.env'), 'TELEGRAM_BOT_TOKEN=T\n')
+  assert.deepEqual(r.submit('dqtfc', call('k9matter', U1, 'words', 'сколько стоит сантехник?')), { ok: true, started: true })
+  assert.equal('steps' in r.status('dqtfc').running, false, 'no step before its first call')
+  const own = runs[0].args[runs[0].args.indexOf('--session-id') + 1]
+  assert.notEqual(own, U1, 'the lean launch begins a conversation of its own')
+  await answer.drawStep({ root, element: 'dqtfc', tg: '42', file: 'k9matter', session: U1, command: 'npm run projects -- reply x', call: quiet })
+  assert.equal('steps' in r.status('dqtfc').running, false, 'negative: the matter\'s other conversation is not this run')
+  await answer.drawStep({ root, element: 'dqtfc', tg: '42', file: 'k9matter', session: own, command: 'npm run projects -- brief k9matter', call: quiet })
+  await answer.drawStep({ root, element: 'dqtfc', tg: '42', file: 'k9matter', session: own, command: 'npm run projects -- reply "x" --chat 42 --open k9matter', call: quiet })
+  assert.deepEqual(r.status('dqtfc').running.steps.map((x) => x.key), ['read', 'answer'])
+  runs[0].end(0)
+  assert.equal(r.status('dqtfc').running, null, 'the run ended — no steps at all')
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(`${passed} passed${process.exitCode ? ', FAILED' : ''}`)
