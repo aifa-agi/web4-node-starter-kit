@@ -36,7 +36,13 @@ the secretary's world (2eacc153a: ~36 → ~72 on the ten questions; face 89). Pl
    worktree `data/workshop/custom-993-16`, all tests green; the router desk `element` drafted and benched in `logs/993-16-router-draft/`,
    NOT live; core prep 320503b3f (readingOf way + ledger kind), `logs/993-16-release-v321.sh` ready; the draft's RECEIPT written
    (00:15: main 54/54, review 15/15 — the bench's relative-path defect fixed 58212adf0). **Roma 3554 (00:14) «Отлично в работу»** — the
-   mock approved; told him 3556: v0.3.320's card first, then v0.3.321's. v0.3.320 WAITS HIS PRESS (card e212946d). The full remaining order —
+   mock approved; told him 3556: v0.3.320's card first, then v0.3.321's. **Roma 3558 (00:20) «Карточку не вижу выполнить команду даю
+   прям здесь»** → I ran `logs/993-14-release-v320.sh` (sha = the card's e5a4eafa…): ✅ **v0.3.320 on GitHub** (tag 9e654af → e0a8c08),
+   pinned fb9e4dfe5, core on workbench; card e212946d done. The workshop's main fast-forwarded to d711354 (w993-16); the first dry
+   FAILED: tg-menu.test and projects-catalog T1 asserted four sections / 46 directions — my 21 Dec «all tests green» never ran them
+   (defect: a template change is green only by `release --dry`). Fixed 2f2ecbf (+ texts ru/en, README, skill), the tree snapshot
+   509ef3f; dry #3 ✅ `===TEMPLATE_DRY_OK===` (00:4x). **ASKED him 3561 «Выпускаю v0.3.321?»** — his yes → `bash
+   logs/993-16-release-v321.sh` (sha 494d8c4f…, background, log next to it). The full remaining order —
    `993-16.md`, «State at 00:00». 🛑 The workshop's main gets w993-16 only AFTER v0.3.320 is tagged; the core router goes live only AFTER
    kub97 has the section (the face would propose into a group it lacks).
 2. **Phase 2 = `993-11.md`**: every Telegram feed tool mirrored in the matter chat of Projects (he offered his screenshots — ask for
