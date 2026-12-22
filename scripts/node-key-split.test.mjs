@@ -410,6 +410,26 @@ t('the core\'s door: an element gets the pair key for a custom neighbour, its ow
 // ✗ 2026-12-01 20:17–20:35 (zkya7 → «Веб-поиск Exa» a7v66): the main agent «fixed» a 401 by giving a born native `key: null` — but a born
 // native is installed like a custom element (its own key only, never the node's DATA_SECRET: a bought starter is someone else's code), so it
 // can check nothing but a pair key. The rule stays: a born native is called with the PAIR key; its doors must read pair keys.
+t('996: a neighbour named by what it gives — a part of the project only, never an app of another person, never the caller itself', () => {
+  const { whoGives } = createRequire(import.meta.url)('../lib/node/element-call-key.cjs')
+  const fs = createRequire(import.meta.url)('node:fs')
+  const root = fs.mkdtempSync(`${createRequire(import.meta.url)('node:os').tmpdir()}/gives-`)
+  const write = (services) => { fs.mkdirSync(`${root}/WEB4-ITEMS-REGISTRY`, { recursive: true }); fs.writeFileSync(`${root}/WEB4-ITEMS-REGISTRY/web4-items.json`, JSON.stringify({ services })) }
+  const maps = { id: 'geo1', kind: 'user', app: 'project', port: 24700, provides: ['place', 'areas'] }
+  const strange = { id: 'thief', kind: 'user', app: 'own', port: 24701, provides: ['areas'] }
+  write([strange, maps, { id: 'kub', kind: 'user', app: 'project', port: 24702, provides: ['element-site'] }])
+  assert.equal(whoGives('areas', { root }), 'geo1', 'an app of its own that claims the word is passed over')
+  assert.equal(whoGives('areas', { root, but: 'geo1' }), null, 'never the caller itself')
+  assert.equal(whoGives('roads', { root }), null)
+  for (const bad of ['', 'Areas', '../x', 'a'.repeat(60), null]) assert.equal(whoGives(bad, { root }), null, String(bad))
+  write([maps, { id: 'body', kind: 'core', port: 24703, provides: ['areas'] }])
+  assert.equal(whoGives('areas', { root }), 'body', 'a native of the node\'s body first')
+  write([{ ...maps, port: undefined }])
+  assert.equal(whoGives('areas', { root }), null, 'not installed — no port, no giver')
+  const door = fs.readFileSync(new URL('../app/api/node/pair-key/route.ts', import.meta.url), 'utf8')
+  assert.match(door, /whoGives\(gives, \{ but: callerElement\(caller\) \}\)/)
+  assert.ok(door.indexOf('if (!caller)') < door.indexOf('whoGives(gives'), 'nobody without a key learns who gives what')
+})
 t('891: a native born on the node (kind user) holds only its own key, so it is called with the pair key, like a custom element', () => {
   const r = keyToCall({ element: 'root' }, 'exa', at).body
   assert.equal(pairCallerOf(r.key, elementKeyOf('exa', ENV.DATA_SECRET)), 'root', 'exa reads root from the pair key with its own key')
