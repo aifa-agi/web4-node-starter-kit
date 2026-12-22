@@ -1,6 +1,7 @@
 // Node step 761-16: the main agent's action requests to the person — put, shown open, closed once by «Готово», dropped, refused when bad.
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -19,6 +20,12 @@ t('a request is put and shown open, with its page', () => {
   const a = asks.add(tmp, { text: 'Введите пароль root и нажмите «Проверить сервер»', href: '/ru/architect/hosting/hosting', why: 'пароль вводит только человек' })
   assert.match(a.id, /^[a-f0-9]{8}$/)
   assert.deepEqual(asks.open(tmp).map((x) => x.id), [a.id])
+})
+t('1000: a mistyped verb is no request; what a person is really asked is — in Russian, in English, short', () => {
+  for (const x of ['help', 'status', 'close 7e2fa419', 'done-it 7e2fa419 now']) assert.equal(asks.mistypedVerb(x), true, x)
+  for (const x of ['Нажмите «Обновить»', 'обнови сервер', 'Press Update', 'press the blue Update button at the top', 'npm: введите код']) assert.equal(asks.mistypedVerb(x), false, `negative: ${x}`)
+  const r = spawnSync(process.execPath, [join(ROOT, 'scripts', 'ask-person.mjs'), 'help'], { encoding: 'utf8' })
+  assert.equal(r.status, 1); assert.match(r.stdout, /===ASK_REFUSED=== «help» is no request/)
 })
 t('a hint of what may pop up travels with the request', () => {
   const h = asks.add(tmp, { text: 'Войдите в Telegram Web', href: 'https://web.telegram.org/k/', hint: 'Если Chrome спросит «Открыть приложение Telegram?» — нажмите «Отмена»' })

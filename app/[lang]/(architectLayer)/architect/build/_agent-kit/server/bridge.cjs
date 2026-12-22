@@ -237,7 +237,7 @@ function markUltracode(args) {
  * reaches both. `args` — what came before (a Telegram channel's own flags). A matter's run (`matter`) gets no diary, no progress
  * lines, no pulse and no status line: its talk is its matter's chat, its end is its run's record (`lib/agent-kit/matter-run.cjs`).
  */
-function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = false, ultra = false, chosen = null, effort, bin, args = [], matter = false, runHooks = null }) {
+function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = false, ultra = false, chosen = null, effort, asked = true, bin, args = [], matter = false, runHooks = null }) {
   // 548-7: свои данные службы (`data/services/<id>`) — рабочая папка агента всегда, с ботом и без: изоляция элемента
   // (`scripts/element-isolate.mjs`) закрывает чтение вне рабочих папок, а здесь живут его заказы, журналы и вложения.
   // 🛑 `--add-dir` забирает ВСЕ следующие аргументы как папки: в конце списка он съел бы первое поручение агенту (✗ замерено
@@ -334,6 +334,9 @@ function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = fa
   // 666: ultracode — всегда Opus; усилия — всегда явным флагом, чтобы сессию узла не решали настройки Claude Code человека.
   const model = ultra ? 'opus' : ['opus', 'sonnet', 'haiku'].includes(chosen) ? chosen : typeof modes.launchModel === 'function' ? modes.launchModel(cwd, mode, pass) : null
   if (model) args = [...args, '--model', model]
+  // core step 1000 (Roma 3792: «опус на режим усилия Макс до 25 декабря»): the node's mode of building for some days — a building session on Opus
+  // starts on it when nobody chose its effort (`asked`); a choice, a run of a matter, the working process — as they are.
+  if (!asked && model === 'opus' && mode !== 'work') effort = require(path.join(process.cwd(), 'lib', 'agent-kit', 'build-mode.cjs')).read(process.cwd())?.effort ?? effort
   // 666: только уровень, который знает Claude Code этой машины (`claude --help`); у старого CLI без `--effort` флаг не передаётся —
   // с незнакомым флагом не запустилась бы ни одна сессия. Незнакомый уровень — ближайший ниже из знакомых.
   const levels = claudeEfforts(bin)
@@ -423,7 +426,7 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
   if (!wanted() || session.current(service)) return { ok: false, reason: 'gone' }
   const viaChannel = args.length > 0
   // 968-C1: one assembly of the arguments for the face and a matter's run (`agentArgs`)
-  const assembled = agentArgs({ service, element, mode, cwd, pass, viaChannel, ultra, chosen, effort, bin, args })
+  const assembled = agentArgs({ service, element, mode, cwd, pass, viaChannel, ultra, chosen, effort, asked: ultra || EFFORTS.includes(chosenEffort), bin, args })
   args = assembled.args
   const { model, effortArg } = assembled
   // 971-1: the session knows its own model and effort — every answer it keeps carries them (`lib/agent-kit/run-model.cjs`)

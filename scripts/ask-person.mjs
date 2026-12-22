@@ -125,6 +125,7 @@ if (args[0] === 'list') {
     if (signin && href) throw new Error('--signin builds its own link (the way back to the panel on the domain): drop --href')
     // 893-3 (✗ 2026-12-02 12:08: `ask-person -- --help` put a window titled «--help» in front of Roma): a text that is a flag is refused
     if (/^--?[a-z]/i.test(args.join(' ').trim()) || !args.join(' ').trim()) throw new Error('the text is the request in the person\'s words; usage — the lines at the top of scripts/ask-person.mjs')
+    if (asks.mistypedVerb(args.join(' '))) throw new Error(`«${args.join(' ').trim()}» is no request of a person — the verbs are list, drop <id>, done <id>, again <id> "<why>", checklist, checklist-done`)
     let run = null
     if (runCmd != null) {
       const p = req(join(ROOT, 'lib', 'node', 'person-run.cjs')).parse(ROOT, runCmd)

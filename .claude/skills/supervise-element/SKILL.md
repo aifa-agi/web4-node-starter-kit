@@ -54,6 +54,11 @@ to Roma; fifteen minutes later Geochron's own bot offered him the same picture w
 A task that touches no code — `--no-code "<why>"`. A template's release opens the lock for its own files by itself. An element whose person gave
 it the work directly sends «PLAN: …» by `ask-core`: steps 3–5 are the same.
 
+**The mode of building** (core step 1000; Roma, 2026-12-22: «мы работаем только на модели опус на режим усилия Макс до 25 декабря. Проверяй
+всегда …»): the person names an effort for some days → `npm run session -- build-effort <effort> --until <last day> --said "<their words>"` —
+data of this node that ends by itself, never an edit of a policy; `off` takes it back. Builders and new building sessions on Opus take it; a
+session that lives already — `npm run session -- model opus <id> --effort <effort>`. `npm run where` and `npm run task` name who is below it.
+
 ## One cycle
 
 1. `npm run state -- <id>` — its role, who leads, intake, last commits and `current-step.md`.

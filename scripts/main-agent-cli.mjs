@@ -726,6 +726,17 @@ const journalDir = (folder, id = null) => {
 }
 if (cmd === 'session') {
   const [what, ...withFlags] = rest
+  // core step 1000 (Roma 3792): the node's mode of building for some days, by the person's words — `build-effort max --until <day> --said "…"`
+  if (what === 'build-effort') {
+    const bm = require('../lib/agent-kit/build-mode.cjs')
+    const to = withFlags[0]
+    if (to === 'off') console.log(bm.off(ROOT) ? '===BUILD_EFFORT_OFF=== taken back' : 'there was no mode')
+    else if (to) { const r = bm.set(ROOT, { effort: to, day: flag('--until'), said: flag('--said') }); if (!r.ok) fail(r.reason) }
+    const m = bm.read(ROOT)
+    console.log(m ? `===BUILD_EFFORT=== Opus ${m.effort} through ${m.day} (until ${m.until}) — «${m.said}». A builder's next run and every new building session on Opus take it; a session that lives already — npm run session -- model opus <id> --effort ${m.effort}`
+      : '===BUILD_EFFORT=== no mode holds: a builder works on Opus high, a session on its own effort')
+    process.exit(0)
+  }
   const args = withFlags.filter((a, i) => !a.startsWith('--') && withFlags[i - 1] !== '--turns' && withFlags[i - 1] !== '--effort') // 700-3: `--continue` is a flag, never an element; 708-4: nor the value of --turns
   const models = ['opus', 'sonnet', 'haiku']
   const target = what === 'model' ? args[1] : args[0]
@@ -786,7 +797,7 @@ if (cmd === 'session') {
       : `===SESSION_OK=== ${service}: when this turn ends the session restarts on ${args[0]}${flag('--effort') ? ` (effort ${flag('--effort')})` : ''} and the same conversation goes on (a few seconds; messages wait). ${cont ? 'The node wakes the restarted session with one line — write your Next action in the state record now.' : 'NOBODY wakes it: it waits for the person\'s words. Your own switch mid-task? Run it again with --continue now (it joins this one).'} Answer the person first.`)
     process.exit(0)
   }
-  fail('session context [<id>] | session tail [<id>] [--turns N] | session clear [<id>] [--continue] | session model opus|sonnet|haiku [<id>] [--effort low|medium|high|xhigh|max] [--continue]')
+  fail('session context [<id>] | session tail [<id>] [--turns N] | session clear [<id>] [--continue] | session model opus|sonnet|haiku [<id>] [--effort low|medium|high|xhigh|max] [--continue] | session build-effort [<effort> --until YYYY-MM-DD --said "<the person\'s words>" | off]')
 }
 
 // 620 (владелец 2026-10-30: «нужна команда которая позволит загрузить и использовать ключ OpenAI»): ключ проверяет и пишет дверь
@@ -995,6 +1006,10 @@ if (cmd === 'task') {
   if (b.ok && planOnly) planGate.ask(ROOT, id, said)
   const its = work ? `its worker (${session})` : 'its agent'
   console.log(b.ok ? (b.pending ? `===TASK_OK=== ${id}: asked its person in Telegram to turn ${work ? 'its worker' : 'the agent'} on` : b.already ? `===TASK_OK=== ${id}: queued for the live session ${session} — the node pastes it when its screen is free (its folder question answered for you), and in 3 minutes tells you with ⟦node · not-started⟧ if it did not start (736)` : `===TASK_OK=== ${id}: ${its} woke with the ${work ? 'job' : 'task'}${work ? ' — its «done» wakes you with its report (npm run state)' : ''}`) : `===TASK_FAIL=== ${id}: ${b.reason ?? r.status}${b.freeMb ? ` (free ${b.freeMb} MB, needs ${b.perSessionMb} MB — try later)` : ''}`)
+  // core step 1000 (Roma 3792: «Проверяй всегда …»): the task goes to a session that is not on the node's mode of building — said at once
+  const buildMode = require('../lib/agent-kit/build-mode.cjs')
+  const slow = b.ok && b.already && !work ? buildMode.behind(ROOT, id, { hasBuilder: require('../lib/agent-kit/builder.cjs').knows(itemDir(id)) }) : null
+  if (slow) console.log(`🔴 ${id} works on ${slow.model} ${slow.effort}, below the node's mode of building (npm run session -- build-effort): npm run session -- model opus ${id} --effort ${buildMode.read(ROOT).effort} — its conversation goes on`)
   process.exit(b.ok ? 0 : 1)
 }
 
@@ -1155,6 +1170,14 @@ if (cmd === 'where') {
   for (const l of lims) {
     const w = (x, n) => (x ? `${n} ${x.used} %${x.resetsAt ? ` (сброс ${new Date(x.resetsAt).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })})` : ''}` : null)
     console.log(`Лимит ${l.login === 'node' ? 'подписки узла' : `своей подписки ${l.element}`}: ${[w(l.fiveHour, '5 ч'), w(l.sevenDay, '7 дн')].filter(Boolean).join(' · ')} — замер ${hhmm(l.at)}`)
+  }
+  // core step 1000 (Roma 3792: «Проверяй всегда чтобы все элементы оставались на этом режиме»): the mode of building and who is not on it
+  const buildMode = require('../lib/agent-kit/build-mode.cjs')
+  const held = buildMode.read(ROOT)
+  if (held) {
+    const knows = require('../lib/agent-kit/builder.cjs').knows
+    const late = registry().filter((e) => live.has(e.id)).flatMap((e) => { const b = buildMode.behind(ROOT, e.id, { mode: held, hasBuilder: knows(itemDir(e.id)) }); return b ? [`${e.id} (${b.model} ${b.effort})`] : [] })
+    console.log(`Режим стройки: Opus ${held.effort} до конца ${held.day} — «${firstSentence(held.said, 90)}»${late.length ? `. 🔴 Не на нём: ${late.join(', ')} — npm run session -- model opus <id> --effort ${held.effort}` : '. Живые сессии стройки на нём'}`)
   }
   if (!lims.length) console.log('Лимит подписки: ещё не замерен — его пишет строка состояния сессий узла после обновления (686-2)')
   // 697-3: часы элементов одной строкой — сколько записей и что не сработало за последний час (подробно — npm run clocks).
