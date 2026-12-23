@@ -19,7 +19,7 @@
 //   (k) `check:migrations` refuses a migration without «keeps»; (l) the room: a margin above the free disk → refused, nothing touched.
 // 1.3.46 (✗ fractera.ai, 2026-12-22: an update brought a deleted element back on the port of its successor) — (z) a node whose own commit
 //   holds its list of elements, two of them deleted since: neither comes back, while a new native of Fractera comes and a retired one
-//   leaves; its negative control — the released updater before 1.3.46 (de407ee10, when this checkout has it) brings both back.
+//   leaves; (Z) its negative control — the released updater before 1.3.46 (de407ee10, when this checkout has it) brings both back.
 // 873-3 (the same words of Roma) — an update CUT in the middle, its processes killed at a hang point of the stand-ins (the core build, an
 // element's build, the skills): (o) a power cut (the reader and every app dead too) → the stub's resurrect → the core's start takes it over
 // → the node exactly as before · (p) only the update's processes killed → the build reader opens the lid → the core starts → as before ·
@@ -406,11 +406,12 @@ try {
     const r2 = update(n)
     assert.equal(state(n.dir).state, 'done', `${state(n.dir).reason}${tail(r2)}`)
     assert.deepEqual(listed(n.dir).sort(), ['alpha', 'gamma', 'solo'], tail(r2))
-    const procs = snapshot(n).procs
-    assert.equal(procs['fractera-svc-gamma']?.up, true, 'the new native runs'); assert.equal(procs['fractera-svc-beta'], undefined, 'the retired one is gone')
+    const apps = stub(n.env.PM2_STUB_STATE) // not `snapshot`: the folder of the retired one is gone
+    assert.ok(alive(apps['fractera-svc-gamma']?.pid), 'the new native runs'); assert.equal(apps['fractera-svc-beta'], undefined, 'the retired one is gone')
+    assert.equal(existsSync(join(n.dir, 'WEB4-ITEMS', 'core', 'beta')), false, 'and its folder with it')
     killAll(n.env.PM2_STUB_STATE)
   })
-  await t('(z) negative control: the released updater before 1.3.46 (de407ee10) brings the deleted ones back', async () => {
+  await t('(Z) negative control of (z): the released updater before 1.3.46 (de407ee10) brings the deleted ones back', async () => {
     const old = ['scripts/node-update.mjs', 'lib/deploy/update-registry.cjs'].map((f) => [f, spawnSync('git', ['show', `de407ee10:${f}`], { cwd: REPO, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })])
     if (old.some(([, x]) => x.status !== 0)) { console.log('    (skipped: de407ee10 is not in this checkout — a shallow CI clone; run it where the history is)'); return }
     const at = withSite()
