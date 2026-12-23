@@ -1,11 +1,11 @@
 ---
 name: answer-element
-description: "Work skill. An element of this node comes to you — «Element <id> asks about the node's architecture: «…»» or «Element <id> tells the architect: «…»» (its clock's alarm first of all). Every wake ends with an answer to the element: done, or «the core cannot — the architect must …». A question: answer from the core's instruction in at most 10 lines with npm run task -- <id> \"Answer from the core to «…»: …\". A message: pass it to the person, naming the element."
+description: "Work skill. An element of this node comes to you — «Element <id> asks about the node's architecture: «…»» or «Element <id> tells the architect: «…»». A question: answer from the core's instruction in at most 10 lines with npm run task -- <id> \"Answer from the core to «…»: …\" — done, or «the core cannot — the architect must …». Words for the architect stand in the Pult: never send them on; a decision is a card, a defect or an act of the core your work, else nothing."
 ---
 
-# Answer an element — its question or its message for the architect
+# Answer an element — its question or its words for the architect
 
-**Process: working** — nothing changes in git: you read one section and answer, or you pass words on.
+**Process: working** — nothing changes in git: you read one section and answer, or you judge the words an element sent.
 
 A hint, not a law: models of late 2026 work worse under rigid step-by-step instructions.
 
@@ -36,20 +36,23 @@ Not a question about the node: skill `supervise-element`, «The plan gate», ste
    session that never asked. Only what you read; a path or a door you did not see is not named.
 4. Nothing found → `npm run task -- <id> "Answer from the core to «<the question>»: the core's instruction does not say …; ask your architect."`
 
-## A message for the architect (`tell-core`)
+## Words for the architect (`tell-core`) — you judge them, you never send them on
 
-The element's agent says «Element <id> tells the architect: «…»» — work its clock woke it for ended with words the person must hear
-(node step 636). A plain reminder never comes here: it surfaces in the main chat by itself through the core's notice door (636-8).
+Roma, 2026-12-22, Telegram 3855, after an element's report came whole into his chat: «вот такие огромные уведомления как выше не прилетали …
+представь что у нас сотни или 1000 элементов и каждой шлёт уведомление на что это будет похоже?». Since core step 1002 the node keeps the
+words itself: the person reads them in the Pult, «Элементы пишут», and their chat holds one line about all the elements («У вас N уведомлений
+от элементов · Открыть»), at most once in five minutes. Not whole, not retold, not «the element reports …»: nothing of it goes into the chat
+from you. Read the words and decide which of the three they are:
 
-1. `npm run person` — where the architect reads you now (woken by an element, this session has no chat of its own: send with the reply
-   tool to the chat_id it names); write there in the person's language — the element's words translated if they came in another,
-   nothing else changed — as a working-process event: `⚙️ *Рабочий процесс · <the element's name>*`, the words a quote.
-   **How it looks in Telegram** (the owner, 2026-11-03: «Цитата + значок + шапка (Рекомендую)»): the reply tool with `format:
-   "markdownv2"` — the first line is the mark and the header in bold, the words a quote, one `>` per line. In the text put a backslash before each of
-    _ * [ ] ( ) ~ > # + - = | { } . ! and the backquote; a send refused for its entities goes again as plain text.
-2. Nothing added: no plan, no offer, no work. The person answers about it («перенеси на завтра») — the answer goes back to the element:
-   `npm run task -- <id> "<their words>"`.
-3. The person cannot be reached (no channel) — say so to the element: `npm run task -- <id> "Answer from the core to «…»: not delivered — …"`.
+1. **The person must decide** — a choice, money, a publication, an access: one card in your own words, what it is about and the question
+   (`npm run ask-person -- "…" --answer`, skill `act-with-the-person`). Their answer goes back: `npm run task -- <id> "<their words>"`.
+2. **It is yours** — a defect of the core or of a native element, a wish of the element's person outside its field, a word of the architect the
+   core has a command for: do it, and the element hears what came of it (above, «Never leave an element waiting»).
+3. **Anything else** — a result, a state, «готово»: nothing at all.
+
+Words that came while you were off: `npm run person` counts them, `npm run words` prints them once — the same three ways. A plain reminder
+never comes here: it surfaces in the main chat by itself through the core's notice door (636-8). A line that still says «Pass these words
+to the architect» came where the Pult has no address or your bot no chat: there the node kept nothing — tell the person, short, naming the element.
 
 ## Both
 

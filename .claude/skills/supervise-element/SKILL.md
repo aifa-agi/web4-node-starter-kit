@@ -76,8 +76,9 @@ session that lives already — `npm run session -- model opus <id> --effort <eff
      its work committed and its prebuild green → deploy it yourself, `curl -X POST localhost:<core>/api/node/deploy -d '{"ids":["<id>"]}'`,
      wait for its `/api/health` `builtAt` to move, open the page the task named with `npm run eyes` and look; only then report to the
      architect with the link he can click, and `npm run supervise -- <id> off`. A task is never «done» while the person cannot use it.
-3. Report one or two lines to the architect: what the element did, what you answered. `npm run person` tells where — Telegram
-   when a bot is connected to you, otherwise this terminal.
+3. Report one or two lines to the architect in your own words, when the task is done or needs them — never a line per step, never the
+   element's report itself (Roma, 2026-12-22, Telegram 3855; core step 1002). `npm run person` tells where — Telegram when a bot is
+   connected to you, otherwise this terminal.
 
 ## When the hand cannot finish (686)
 

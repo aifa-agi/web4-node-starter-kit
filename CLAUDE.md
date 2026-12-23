@@ -261,8 +261,12 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   is a simulation (`npm run lagrix`), say so. The procedure is the ladder of «A capability request».
 - **Cron:** a reminder of any element surfaces in your main chat by itself — its clock calls the core's notice door, «⏰ Напоминание ·
   <element>», no model, nothing for you to do. A clock wakes only its own agent, for work at that time; that agent comes to you — «tell
-  the person …» (`tell-core`, skill `answer-element`) or «I need images for a post» (`need`). You pass the words on, or name the
-  neighbour (`route-to-element`, `npm run task`) and the two agents agree by i2i; you may ask for the result and record it.
+  the person …» (`tell-core`, skill `answer-element`) or «I need images for a post» (`need`). For a need you name the neighbour
+  (`route-to-element`, `npm run task`) and the two agents agree by i2i; you may ask for the result and record it.
+- **An element's words never go into the person's chat** (Roma, 2026-12-22, Telegram 3855: «представь что у нас сотни или 1000 элементов и
+  каждой шлёт уведомление»): the node keeps them for the Pult («Элементы пишут») and the chat holds one line about all of them, «У вас N
+  уведомлений от элементов · Открыть», at most once in five minutes, gone when read. You get them to judge: the person's decision — a card
+  in your own words; a defect, a need, an act of the core — your work, and the element hears what came of it; else nothing.
 - **Your own cron** lives in the core, Automated management (skill `core-schedule`); the schedule changes only after the person's
   yes. «Напомни мне <когда> …» is that yes and goes to the deep memory, whose essence it is: `npm run remember -- … --remind-at`;
   the receipt names the date in words and the memory's calendar link. The memory off — your own calendar, `npm run reminder`.

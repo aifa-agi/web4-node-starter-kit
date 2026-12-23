@@ -13,6 +13,8 @@ import claudeAccount from "@/lib/agent-kit/claude-account.cjs"
 import signInBases from "@/lib/auth/sign-in-bases.cjs"
 import { noticeLang, sendNotice } from "@/lib/main-agent-cron/notice"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
+import elementWords from "@/lib/node/element-words.cjs"
+import noticeDigest from "@/lib/node/notice-digest.cjs"
 
 // ПРОБУЖДЕНИЕ АГЕНТА ЭЛЕМЕНТА (шаг 409-1; владелец 2026-10-05: «агент должен уметь запускать собственный терминал»; «примерно
 // 300 МБ свободной памяти на один терминал»). POST `{ service, reason?, text? }` с ключом узла (`X-Node-Key`): сессия `claude`
@@ -65,7 +67,7 @@ export async function POST(req: NextRequest) {
   if (typeof wake !== "function") {
     return NextResponse.json({ ok: false, reason: "agent kits are not mounted in this process" }, { status: 503, headers: HEADERS })
   }
-  const text = typeof body.text === "string" && body.text.trim() ? body.text.slice(0, 8000) : undefined
+  let text = typeof body.text === "string" && body.text.trim() ? body.text.slice(0, 8000) : undefined
   const str = (v: unknown, n: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, n) : undefined)
   // 636 (владелец 2026-11-03: «Нашей архитектуре никто не может взаимодействовать с какими-либо агентами кроме самих агентов»; о вопросе
   // «Запустить агента?» для сработавшего напоминания — «Не спрашивать (Рекомендую)»): `reason: "alarm"` — часы элемента будят СВОЕГО
@@ -74,6 +76,23 @@ export async function POST(req: NextRequest) {
   const alarm = body.reason === "alarm"
   if (alarm && str(body.from, 120) !== service && service !== "build") {
     return NextResponse.json({ ok: false, reason: "an alarm wakes only its own agent (from = service) or the main agent (service build)" }, { status: 403, headers: HEADERS })
+  }
+  // 1002 (Roma, 2026-12-22, Telegram 3855: «вот такие огромные уведомления как выше не прилетали»): an element's words for the architect
+  // (`npm run tell-core`) are kept by code for the Pult's list, the chat hears of all of them by one line; the main agent gets them to judge,
+  // never to send on. It sleeps — nobody is woken and no question of its own is sent: the line leads the person into the Pult, where the
+  // words stand and one press wakes it (`kept`; `pending` — what an element's script of today says of it), and its next session reads them
+  // (`npm run words`). Nowhere to show the line (no bot, no HTTPS address) — as before.
+  if (service === "build" && noticeDigest.ready(process.cwd())) {
+    const root = process.cwd()
+    const from = str(body.from, 120) ?? null
+    const running = resume.readMode(root, "build")?.running === true
+    const said = elementWords.take(root, { from, who: from ? elementName(from, noticeLang(root)) : null, text, running })
+    if (said) {
+      void noticeDigest.poke(root).catch(() => null)
+      console.log(`[agents/wake] build ← words of ${from}, kept as ${said.id}${running ? "" : " (the main agent sleeps)"}`)
+      if (!running) return NextResponse.json({ ok: true, kept: true, pending: true }, { headers: HEADERS })
+      text = said.line
+    }
   }
   // 548-6 (повторная проверка 2026-10-20): элемент, которого узел только что родил по «да» архитектора (`npm run create` главного
   // агента, reason main-agent-create), включается и с согласием на свою папку: бота у новорождённого нет, и вопрос Claude Code о

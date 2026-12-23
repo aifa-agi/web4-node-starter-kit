@@ -32,6 +32,7 @@ import { updateAction } from "@/lib/node/tg-app/update-door"
 import { reportAction } from "@/lib/node/tg-app/report-door"
 import { lagAction } from "@/lib/node/tg-app/lag-door"
 import { snoozeAction, talkAction, talkFileAction } from "@/lib/node/tg-app/notice-door"
+import { wordsAction, wordsSeenAction } from "@/lib/node/tg-app/words-door"
 import cardCancel from "@/lib/node/card-cancel.cjs"
 import { systemAction } from "@/lib/node/tg-app/system-door"
 import elementAdminAsk from "@/lib/node/element-admin-ask.cjs"
@@ -128,6 +129,12 @@ export async function POST(req: NextRequest) {
     // 947-2 (Roma 452): «Понятно» on a repeating signal takes all its messages out of the chat
     if (n?.group?.length) await (noticeRetract as { retract: (r: string, items: unknown[]) => Promise<unknown> }).retract(ROOT, n.group).catch(() => null)
     return n ? NextResponse.json({ ok: true }, { headers: HEADERS }) : no("gone", 410)
+  }
+  // 1002 (Roma 3855): what the elements wrote — the words themselves, asked by the open list alone; «Прочитано всё»
+  if (action === "words") return NextResponse.json(wordsAction(lang), { headers: HEADERS })
+  if (action === "wordsSeen") {
+    const out = wordsSeenAction((body as { upto?: unknown } | null)?.upto)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : no(out.reason, out.status)
   }
   // 967-1 (Roma 1064): «Отложить» on a reminder — it comes back at the chosen minute under its element's name
   if (action === "snooze") {
