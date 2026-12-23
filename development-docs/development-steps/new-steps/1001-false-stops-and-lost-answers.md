@@ -6,7 +6,7 @@ reading of its whole window. Rides in the same core build as 1002; the guard its
 
 | # | What | Where | State |
 |---|---|---|---|
-| 1 | The guard reads an import of a python edit from the files the script names, a Markdown path from its own folder, a folder kept in a variable of the same command, the builder's outputs as the element's own | `scripts/element-boundary-hook.mjs` | DONE bc9ec0bac. 221 real calls of two days through the old and the new guard: 21 false stops gone, all 8 true questions stay; 15 samples, each kind with its control; the old guard fails 5 |
+| 1 | The guard reads an import of a python edit from the files the script names, a Markdown path from its own folder, a folder kept in a variable of the same command, the builder's outputs as the element's own | `scripts/element-boundary-hook.mjs` | DONE bc9ec0bac. 221 real calls of two days through the old and the new guard: 21 rows of false stops gone (16 different calls, the rest are copies in continued conversations), all 8 true questions stay; 15 samples, each kind with its control; the old guard fails 5 |
 | 2 | A card's `--href` without a host opens the element's own site; its panel pages and the core's doors stay | `lib/node/tg-menu.cjs` `elementHref`, the card door | DONE d17f5608f, `tg-app.test.mjs` |
 | 3 | `not-started` told for a task that was taken (finding 1) | `lib/agent-kit/journal-since.cjs` | was already repaired on 2026-12-22 (the window grows to the paste, `queued_command` counts); its third thought - a paste into a running silent turn - is open |
 | 4 | An answer to `ask-core` of a design pass goes back into that pass (finding 3) | the template's `ask-core.mjs` says its pass, the wake door's line begins the command with it | open |
