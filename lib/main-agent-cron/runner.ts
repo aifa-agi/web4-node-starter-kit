@@ -94,6 +94,7 @@ export function startMainAgentCron() {
   started = true
   const floor = (t: number) => t - (t % MINUTE)
   let last = floor(Date.now()) - MINUTE
+  const upSince = new Date() // 1003: the elements' clocks start with this core and go through the minutes a build covered by themselves
   const tick = async () => {
     const now = floor(Date.now())
     const from = Math.max(last + MINUTE, now - (CATCH_UP - 1) * MINUTE)
@@ -111,7 +112,7 @@ export function startMainAgentCron() {
     // через 3 минуты после своего времени, — одно слово человеку дверью уведомлений, с причиной; никого не будит (`all-clocks.cjs`).
     try {
       const root = process.cwd()
-      const said = await allClocks.watchTick(root, new Date(), (n: { from: string; who: string; text: string; loud: boolean }) => sendNotice(root, { kind: "missed", ...n }), String(talkLang.get(root) ?? noticeLang(root)).startsWith("ru") ? "ru" : "en")
+      const said = await allClocks.watchTick(root, new Date(), (n: { from: string; who: string; text: string; loud: boolean }) => sendNotice(root, { kind: "missed", ...n }), String(talkLang.get(root) ?? noticeLang(root)).startsWith("ru") ? "ru" : "en", { upSince })
       if (said.length) console.log(`[clock-watch] ${said.join(" ")}`)
     } catch (e) {
       console.warn(`[clock-watch] ${(e as Error).message}`)
