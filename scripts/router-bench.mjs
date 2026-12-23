@@ -10,11 +10,12 @@
 // 993-4 THE RECEIPT: a whole run of a set (no --only) on a pack and schema that did not change during the run writes that set into
 // lib/instructions/element-v2/router.receipt.json (a failed run removes it); a whole pass on a smaller text lowers the ratchet in
 // locks.json by itself. npm run check:packs refuses a pack whose text is not the one its bench passed on every set of its lock.
-//   node scripts/router-bench.mjs [--model sonnet] [--effort medium] [--top opus] [--top-effort max] [--no-ladder] [--only <id>] [--cases <file>]
+//   node scripts/router-bench.mjs [--model sonnet] [--effort medium] [--top opus] [--top-effort max] [--no-ladder] [--only <id>] [--cases <file>] [--lanes 6]
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
+import { aheadFails, inLanes } from './ahead-fails.mjs'
 import { bytes, sha, text } from './check-packs.mjs'
 const routerRun = createRequire(import.meta.url)('../lib/agent-kit/router-run.cjs')
 
@@ -84,6 +85,8 @@ function grade(c, decision) {
     if (p && has !== want) fails.push(`place of ${k}: ${has ? `«${p.place}»` : 'none'} — ${want ? 'a place was told' : 'no act at a place in this message'}`)
     if (p && has && p.place.trim().split(/\s+/).length > 4) fails.push(`place of ${k} is a sentence, not a kind: «${p.place}»`)
   }
+  // 1009: what the day needs of a time ahead — `spot` the root of the place's word (false: none), `minutes`, `what` — the kinds that are right (false: none)
+  for (const [k, rule] of Object.entries(c.ahead ?? {})) fails.push(...aheadFails(partOf(parts, k), rule).map((x) => `${k}: ${x}`))
   if (typeof c.displeased === 'boolean' && decision.displeased !== c.displeased) fails.push(`displeased ${decision.displeased ?? '—'} ≠ ${c.displeased}`)
   for (const p of parts.filter((x) => x.desk === 'answer' || x.desk === 'ask')) if (!String(p.reply ?? '').trim()) fails.push(`${p.desk} without a reply`)
   if (c.command) { const p = parts.find((x) => x.desk === 'command'); if (p && p.command !== c.command) fails.push(`command ${p.command ?? '—'} ≠ ${c.command}`) }
@@ -99,8 +102,7 @@ function grade(c, decision) {
 /** One headless call of the router's pack — the one start of lib/agent-kit/router-run.cjs (bare: no tools, no MCP, no skills). */
 const decide = (input, model, effort) => routerRun.decide(input, { model, effort, packDir: PACKS })
 const line = (r, f) => `${r.model} ${String(r.start).padStart(5)}+${String(r.tokens.out).padStart(4)} ${(r.ms / 1000).toFixed(1)}s${f.length ? ` ✗ ${f.join('; ')}` : ''}`
-const rows = []
-for (const c of cases) {
+const rows = await inLanes(cases, Number(one('lanes', 6)), async (c) => {
   const input = inputOf(c)
   const first = await decide(input, MODEL, EFFORT)
   const firstFails = first.err ? [`run failed: ${first.err}`] : grade(c, first.decision)
@@ -112,9 +114,10 @@ for (const c of cases) {
     topFails = top.err ? [`run failed: ${top.err}`] : grade(c, top.decision)
   }
   const fails = top ? topFails : firstFails
-  rows.push({ id: c.id, made: c.made ?? 'roma', pass: fails.length === 0, fails, firstPass: firstFails.length === 0, firstFails, sure: first.decision?.sure ?? null, first, top })
+  const row = { id: c.id, made: c.made ?? 'roma', pass: fails.length === 0, fails, firstPass: firstFails.length === 0, firstFails, sure: first.decision?.sure ?? null, first, top }
   console.log(`${fails.length ? '✗' : '✓'} ${c.id.padEnd(18)} ${unsure ? '?' : ' '} ${line(first, firstFails)}${top ? ` → ${line(top, topFails)}` : ''}`)
-}
+  return row
+})
 
 const avg = (xs) => (xs.length ? Math.round(xs.reduce((a, x) => a + x, 0) / xs.length) : null)
 const total = (calls) => ({ start: calls.reduce((a, r) => a + r.start, 0), out: calls.reduce((a, r) => a + r.tokens.out, 0) })

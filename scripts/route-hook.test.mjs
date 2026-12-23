@@ -152,6 +152,16 @@ try {
   ok(hook.planOf({ parts: [{ desk: 'matter', matter: 'm1', text: 'Купил вчера', kind: 'talk', when: '2026-12-21 18:00' }] }, cands, clock).hands[0].attrs === null, 'negative: a past time alone is no attribute at all')
   ok(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(hook.clockOf(base, 'el1').wall), 'no zone kept — the machine\'s own wall')
 
+  // 1009: beside a time ahead — where it will be, how long, what kind of activity: by them the element asks the node's map
+  const boat = { desk: 'matter', matter: 'm1', text: 'Завтра в 12 катер в Лос-Гигантесе', kind: 'talk', when: '2026-12-23 12:00', spot: ' «Лос-Гигантес» ', minutes: 150, what: 'event' }
+  ok(JSON.stringify(hook.planOf({ parts: [boat] }, cands, clock).hands[0].attrs) === '{"at":"2026-12-23 12:00","wall":"2026-12-23 12:00","spot":"Лос-Гигантес","minutes":150,"what":"event"}', 'where it will be, how long and what kind ride with the time')
+  ok(hook.aheadOf({ when: '2026-12-23 09:00', until: '2026-12-23 11:00' }).minutes === 120, '«с 9 до 11» is two hours')
+  ok(JSON.stringify(hook.aheadOf({ when: '2026-12-23', until: '2026-12-25', minutes: 0, what: 'DROP TABLE', spot: '' })) === '{}', 'negative: days, no minutes, a broken kind and no place — nothing invented')
+  ok(hook.planOf({ parts: [{ ...boat, when: '2026-12-21 12:00' }] }, cands, clock).hands[0].attrs === null, 'negative: a time behind carries none of them')
+  const line = hook.readingOf({ parts: [{ desk: 'new', title: 'Катер', text: 'Катер', when: '2026-12-23 12:00', spot: 'Лос-Гигантес', what: 'event' }] })
+  ok(line.includes('new «Катер» when 2026-12-23 12:00 --place "Лос-Гигантес" --what event'), 'the face gets them as the flags of its own command')
+  ok(!hook.readingOf({ parts: [{ desk: 'new', title: 'Катер', text: 'Катер', spot: 'Лос-Гигантес', what: 'event' }] }).includes('--place'), 'negative: no time — no flags')
+
   const h = modes.routeHooks('el1')
   ok(h === null, 'modes reads the switch of the core it runs in, not a scratch node (negative control for the next line)')
 } finally {

@@ -6,7 +6,7 @@
       "schema": "router.schema.json",
       "receipt": "router.receipt.json",
       "sets": {
-        "cases.json": 54,
+        "cases.json": 64,
         "cases-review.json": 15
       },
       "ratchet": [
@@ -54,13 +54,22 @@
       "schema": "listener.schema.json",
       "receipt": "listener.receipt.json",
       "sets": {
-        "listener.cases.json": 23
+        "listener.cases.json": 29
       },
       "ratchet": [
         {
           "at": "2026-12-22",
           "bytes": 1301,
           "why": "the start: the ears of a matter's own chat, benched on the fast model (993-10 item 11)"
+        },
+        {
+          "at": "2026-12-23",
+          "bytes": 1736,
+          "why": "a time ahead is heard with where it will be, how long it takes and its kind of activity: the day is asked of the node's map by them (core step 1009)",
+          "raise": {
+            "by": "Roma, Telegram 4067, 4069",
+            "words": "могу ли я быть уверенным что при планировании ты в полной мере используешь взаимодействия с Геохрон? … переходи к полноценному завершению полного цикла планирования"
+          }
         }
       ]
     }
@@ -122,6 +131,16 @@
           "bytes": 4225,
           "history": 0,
           "why": "the world on one page read on demand (the element's own-service-props-detection/world.md): the map sends a question about itself, its memory, the node or Fractera there; a lacking hand ALWAYS goes to need, never an outside app; a key only in its secure form; step 5 shorter, its proofs kept (probe: 16/16 asked, 0/16 false); the ten questions ~36 → ~72"
+        },
+        {
+          "at": "2026-12-23",
+          "bytes": 4517,
+          "history": 0,
+          "why": "the next contact carries where it will be, how long and its kind: by them the node asks its engine of time and place, and code says when to leave or what does not fit (core step 1009)",
+          "raise": {
+            "by": "Roma, Telegram 4067, 4069",
+            "words": "могу ли я быть уверенным что при планировании ты в полной мере используешь взаимодействия с Геохрон? … переходи к полноценному завершению полного цикла планирования"
+          }
         }
       ]
     },

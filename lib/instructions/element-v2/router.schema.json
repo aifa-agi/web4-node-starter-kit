@@ -59,6 +59,10 @@
             ],
             "description": "only for desk matter"
           },
+          "place": {
+            "type": "string",
+            "description": "only for desk matter: the part tells that the person bought, picked up, did or visited something — it has already happened, in THIS message, never in the last lines. The kind of place where that is done, in two or three words of their language, also when the words do not name it («купил шуруповёрт» — «строительный магазин», «заправился» — «заправка»); otherwise leave it out"
+          },
           "when": {
             "type": "string",
             "description": "the start the part names: YYYY-MM-DD HH:MM, or YYYY-MM-DD with no hour"
@@ -67,9 +71,45 @@
             "type": "string",
             "description": "the end the part names, in the same form"
           },
-          "place": {
+          "spot": {
             "type": "string",
-            "description": "only for desk matter: the part says the person bought, picked up, did or visited something somewhere — in THIS message, never in the last lines — the kind of that place in two or three words of their language («строительный магазин», «заправка»); otherwise leave it out"
+            "description": "only beside a when that is still ahead: where it WILL be — the place this message names, by its name or its kind, in the base form of their language («Лос-Гигантес», «Леруа», «аэропорт», «стоматолог», «дом»); none named — leave it out"
+          },
+          "minutes": {
+            "type": "integer",
+            "description": "only beside when: how long it takes, in minutes, when this message says so («на два часа» — 120, «полчаса» — 30); otherwise leave it out"
+          },
+          "what": {
+            "type": "string",
+            "enum": [
+              "call",
+              "video-call",
+              "meeting",
+              "visit",
+              "company",
+              "lesson",
+              "children",
+              "errand",
+              "fetch",
+              "event",
+              "sport",
+              "desk",
+              "mail",
+              "read",
+              "listen",
+              "music",
+              "watch",
+              "meal",
+              "rest",
+              "hands",
+              "wait",
+              "runs",
+              "walk",
+              "drive",
+              "cycle",
+              "ride"
+            ],
+            "description": "only beside when: what the person will be doing then. call, video-call — a talk by phone, by video; meeting — a talk in person; visit — a doctor, a bank, a haircut; company — a dinner, lunch or coffee with somebody; meal — eating alone; errand — a shop, a parcel, papers; event — a concert, a film, a boat trip, a party; hands — a repair, cooking, cleaning; desk — writing, planning, a search; mail — answering messages; fetch — to meet or bring somebody; wait — be there for a master or a courier who comes; runs — it goes without them; children — with a child; lesson — they learn or teach. None fits for sure — leave it out"
           },
           "title": {
             "type": "string",
