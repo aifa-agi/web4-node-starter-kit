@@ -279,6 +279,25 @@ await test('981-3: one press on an account card answers every agent of that logi
   rmSync(r, { recursive: true, force: true })
 })
 
+// ✗ fractera.ai 2026-12-22, 21:54:39 → 21:55:40: the answer was kept only after Telegram had closed the card, and Claude Code's second screen
+// («Continue this session as B?») had been looked at by then — a second, unreadable card a minute later, nine minutes of an agent standing
+await test('1001-5: the press on an account card is kept before it reaches the terminal, so the second screen finds it — another account does not', async () => {
+  const r = root()
+  const a = await tq.ask(r, 'build', { kind: 'account', from: 'first@gmail.com', to: 'second@gmail.com', options: [] })
+  assert.equal(move.consentTo(r, 'build', 'second@gmail.com'), false, 'a card shown is not yet an answer')
+  const seen = []
+  globalThis.__web4AnswerQuestion = async (key) => { seen.push([move.consentTo(r, key, 'second@gmail.com'), move.consentTo(r, key, 'third@gmail.com')]); return { ok: true } }
+  assert.deepEqual(await tq.answer(r, a.id, 0), { ok: true })
+  assert.deepEqual(seen, [[true, false]], 'kept at the moment of the press, for that account alone')
+  delete globalThis.__web4AnswerQuestion
+  rmSync(r, { recursive: true, force: true })
+})
+await test('1001-5: the frame of a dialog never eats the words of a card', () => {
+  const q = dialog.otherQuestion(['▔'.repeat(120), '▏' + AGAIN[0], ...AGAIN.slice(1)])
+  assert.match(q.words, /^Continue this session as second@gmail\.com\? Continuing this conversation/)
+  assert.deepEqual(q.options.map((o) => o.text), ['Continue', 'Go Back'])
+})
+
 // ✗ 2026-12-16 13:42:23: the kept answer met a dialog still being drawn («no-option») — a card flew, the node answered it 6 s later
 await test('981-4: with the person\'s answer kept, a failed press is tried again before any card', () => {
   const src = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
