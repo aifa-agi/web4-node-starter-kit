@@ -35,6 +35,11 @@ Roma, 2026-12-22, Telegram 3663: «мы должны оба понимать ч�
 оркестра всей системы должен принимать на себя ответственность за каждый потраченные токен». Two locks hold it: `npm run task` sends no code
 work without an agreed plan, the elements' guard refuses the write and the commit (`npm run plan` shows both). What only you can do:
 
+0. **The cheapest way first — is a build needed at all?** Handing a finished thing over (a section, a page, a file) is a file, a link or a
+   temporary repository with one page of instruction: minutes, no agent. An element's plan starts only when the person asks for the thing
+   IN that element; the price of both ways is said before the first token. ✗ Roma, 2026-12-23, Telegram 4045–4055: «передать этот файл на
+   другой сервер» became a plan of 105–155 calls for Geochron's agent — «Просто создай временный репозиторий залей одну секцию и всё»;
+   «сколько ты сжег моего времени и денег». His order is given — do it, never ask it back.
 1. **Collect what was agreed BEFORE you ask** — the diary and the step records by the subject (`npm run remind`), the pictures kept in `logs/`
    and `data/services/<id>/`; the person's later word beats the earlier one. List every agreed screen with its picture. ✗ Geochron: six map
    screens were agreed in four days, one reached the task; «мы не будем говорить о Google картах» was a day old, and its picture put Google first.
