@@ -667,6 +667,7 @@ const matter = {
   submit: (element, body) => matterRunner().submit(element, body),
   status: (element) => matterRunner().status(element),
   restart: (element) => matterRunner().restart(element),
+  renewed: (element) => matterRunner().renewed(element),
 }
 
 // ── THE BUILDER BESIDE THE CHAT (983) ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -722,6 +723,7 @@ const build = {
   /** The node's check and landing of the build that runs now — nobody names another one. */
   merge: (element) => { const run = buildRunner().status(element).running; return run?.phase === 'running' ? buildChecks().merge(element, run.chat) : { ok: false, reason: 'no-build-runs' } },
   restart: (element) => buildRunner().restart(element),
+  renewed: (element) => buildRunner().renewed(element),
 }
 
 // ── ПРОХОДЫ: ОЧЕРЕДЬ ВМЕСТО УБИЙСТВА ЖИВОЙ СЕССИИ (590-5) ─────────────────────────────────────────────────────────────────────────
@@ -1496,17 +1498,17 @@ async function onDeaf(s, element, why) {
 }
 
 /** 944-5: after a proven sign-in — the live sessions on that login, each in its same conversation once its turn ends (a turn is never
- *  cut, and an agent busy for an hour never holds the others on the old account). */
-async function reviveLogin(login) {
-  const stop = require(path.join(process.cwd(), 'lib', 'agent-kit', 'claude-stop.cjs'))
-  await Promise.all(stop.liveOn(process.cwd(), login, (x) => session.current(x)).map(async (id) => {
-    const s = session.current(id)
-    if (!s) return
-    const idle = await whenIdle(s, { maxMs: 6 * 60 * 60_000 })
-    if (!idle || session.current(id) !== s) return console.log(`[claude] ${id}: not restarted after the sign-in — ${idle ? 'another session took its place' : 'its screen never went quiet'}`)
-    const r = await restartSame(s, id, 'claude-signed-in').catch(() => null)
-    console.log(`[claude] ${id}: ${r?.ok ? 'restarted on the new sign-in, the same conversation' : `did not restart on the new sign-in (${r?.reason ?? 'error'})`}`)
-  }))
+ *  cut, and an agent busy for an hour never holds the others on the old account). 1007: one the limit had cut goes on by itself — the rule
+ *  is `lib/agent-kit/renewed.cjs`, these are its hands; `all: false` — only the cut ones (a /login in a terminal, a raised plan). */
+const renewedRule = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'renewed.cjs'))
+function reviveLogin(login, { by = null, all = false } = {}) {
+  const live = require(path.join(process.cwd(), 'lib', 'agent-kit', 'claude-stop.cjs')).liveOn(process.cwd(), login, (x) => session.current(x))
+  return renewedRule().revive(process.cwd(), live, {
+    current: (id) => session.current(id),
+    idle: (s) => whenIdle(s, { maxMs: 6 * 60 * 60_000 }),
+    restart: (s, id) => restartSame(s, id, 'claude-signed-in'),
+    say: (id, text) => wake(id, { text, confirmed: true, continueLast: true }),
+  }, { by, all })
 }
 
 /** 781-3: the same conversation, the same model, effort, pass and ultracode — a new process, so a new plugin. */
@@ -2055,7 +2057,9 @@ async function claudeLogin(service, { do: what, code } = {}) {
           return 'same'
         }
         st.clear(process.cwd(), login)
-        void reviveLogin(login).catch((e) => console.log(`[claude] after the sign-in: ${e?.message ?? e}`))
+        // 1007: the old account's numbers hold nobody back now; the builds and matters they held go on too (`mount.cjs`, each in its own runner)
+        renewedRule().forget(process.cwd(), login, email)
+        void Promise.resolve((globalThis.__web4LimitRenewed ?? reviveLogin)(login, { all: true })).catch((e) => console.log(`[claude] after the sign-in: ${e?.message ?? e}`))
       },
     })
   }
@@ -2066,4 +2070,4 @@ async function claudeLogin(service, { do: what, code } = {}) {
   return { ok: false, reason: 'bad-action' }
 }
 
-module.exports = { onConnection, spawnAgent, wake, matter, build, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, finishRule, shellPath, shellEnv, ptyLoadError: () => ptyLoadError, hasPty: () => pty !== null }
+module.exports = { onConnection, spawnAgent, wake, matter, build, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, reviveLogin, finishRule, shellPath, shellEnv, ptyLoadError: () => ptyLoadError, hasPty: () => pty !== null }

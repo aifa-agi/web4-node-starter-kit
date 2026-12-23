@@ -150,8 +150,10 @@ await test('the card\'s WINDOW draws the option buttons before the standard form
 await test('a proven sign-in restarts the live sessions whether the account stood or not', () => {
   const src = readFileSync(join(ROOT, 'app', '[lang]', '(architectLayer)', 'architect', 'kits', '_agent-kit', 'core', 'server', 'bridge.cjs'), 'utf8')
   const at = src.indexOf('onSignedIn: (svc, email) => {')
-  const body = src.slice(at, src.indexOf('void reviveLogin(login)', at) + 24)
-  assert.match(body, /\n\s*void reviveLogin\(login\)/)
+  // 1007: the restart goes with the builds and matters the old limit held (`mount.cjs`), and without a mount — the sessions alone
+  const call = 'void Promise.resolve((globalThis.__web4LimitRenewed ?? reviveLogin)(login, { all: true }))'
+  const body = src.slice(at, src.indexOf(call, at) + call.length)
+  assert.ok(src.indexOf(call, at) > at && /\n\s*void Promise\.resolve\(\(globalThis/.test(body))
   assert.doesNotMatch(body, /if \(st\.clear/)
   assert.match(body, /\['ok', 'limit'\]\.includes\([\s\S]*moves\(\)\.sameAccount[\s\S]*return 'same'[\s\S]*st\.clear/, 'the same account keeps its stop and restarts nobody')
 })

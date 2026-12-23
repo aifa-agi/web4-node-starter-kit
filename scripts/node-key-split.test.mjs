@@ -230,7 +230,8 @@ t('847 every core door the custom template calls with its own key passes the gat
     const text = readFileSync(join(W, f), 'utf8')
     if (!/x-node-key|x-element-key/i.test(text)) continue
     // 951-4: every base a keyed file writes before the path — `${core}`, `${url}`, `${at}` (✗ my-keys and my-build were `${url}`, unseen)
-    for (const m of text.matchAll(/\$\{(?:core|url|at)\}(\/api\/[a-z0-9/_-]+)/gi)) if (!passes(m[1].replace(/\/+$/, ''))) lost.push(`${f}: ${m[1]}`)
+    // 1007: a path that ends in a variable (`/api/agents/${lane}`, the day's agents at work) is a family — some door of the list begins with it
+    for (const m of text.matchAll(/\$\{(?:core|url|at)\}(\/api\/[a-z0-9/_-]+)(\$\{)?/gi)) if (!passes(m[1].replace(/\/+$/, '')) && !(m[2] && ELEMENT_DOORS.some((d) => d.startsWith(m[1])))) lost.push(`${f}: ${m[1]}`)
   }
   assert.deepEqual(lost, [])
 })
