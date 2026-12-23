@@ -12,7 +12,9 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 ## Letter to my next session — THE CURRENT ONE (2026-12-23 15:25 Canary: my own reset at the end of 1006-6; Roma is awake and answers in minutes, last read 4013, last sent 4015–4017)
 
-**NEXT ACTION.** Two answers of his are awaited: the press of card c1d697a4 (the release v0.3.329) and his word on the still with the city behind the phone (4015). When one comes — it goes first. Until then: **STEP 1007** (a renewed account wakes everybody), nothing heavy beside it. No greeting: one line that you are here only if he writes.
+**NEXT ACTION.** 1007-1 is committed. NOW the two messages of the chat that came meanwhile and are NOT answered yet:
+4020 (15:20): «Вот теперь это выглядит просто восхитительно. Скажи когда ты пришлёшь мне кнопку снова и я залью все на сервер мне нужна инструкция в формате Markdown для моего агента на сервере Fractera я хочу чтобы он Питу секцию целиком себе забрал и поставил на главную страницу в том числе. Как он это может сделать»
+4021 (15:22): «И опять сейчас не понимаю ты ждёшь от меня действий или я пока тебе не нужен?»
 
 **WHERE THIS SESSION STANDS:** look at `pwd` first — an environment update moves the working folder between the core's root and the template's worktree `data/workshop/custom-993-10-11`. The core's commands by absolute paths (`npm --prefix <root> run …`, `git -C <root>`), the template's by `git -C <worktree>`.
 
@@ -36,7 +38,7 @@ screens, the phone tilted, with a glare, swaying under the mouse. 4009 (15:08): 
   NEXT: his «да» to the still with the city → the whole film (`film.mjs <out> x.mp4 0 53.2`) → a task to s1f03's agent with the page as its source (plan-only first, `npm run plan`), the section after «Проживём один день…» (gt100).
 
 **STEP 1004, the day theme only:** 1004-1 is in the custom template's main (5fbb6035; all lanes green, 0 of 11 screens dark, yesterday's 8 of 9). OWED: 1004-2 — the native template, 1004-3 — the core (`components/shell/` is ONE source: the core's copy and both templates' become the same files, `shell-toggles` on `Tooltip`/`Popover`; `useTheme`, `ThemeInit`, `ThemeToggle` are gone).
-**STEP 1007 — a renewed account wakes everybody** (`new-steps/1007-…md`, the cause and the shape are there; I told him in 3966 that I am repairing it): after 1006-4 or in a pause; rides in the core build 1.3.47.
+**STEP 1007 — a renewed account wakes everybody** (`new-steps/1007-…md`): BUILT 23 Dec 15:30, `lib/agent-kit/renewed.cjs`, the door `/api/node/limit-renewed`, `npm run test:renewed` 12/12; rides in the core build 1.3.47 (his «да» first), its live proof — the next change of an account. The status line half is live already (it runs from the folder), the core half is not.
 **STEP 1008 — «Развернуть» inside Telegram** (`new-steps/1008-…md`, his file 3965): right after «План» and «Дела», told him so; 3967 agrees with the order.
 Our old talk by date: `python3 logs/996/talk.py 2026-12-18T12:20 2026-12-18T15:30 1300`.
 **STEP 1005 — for later, after 1006** (his 3955, answered in 3957): an element's reminder joins the one card «Уведомления от элементов: активных 5, последнее 14 секунд назад», and only the architect's elements speak in the core's chat. 1002 is closed.
