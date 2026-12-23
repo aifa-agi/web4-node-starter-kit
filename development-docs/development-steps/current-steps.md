@@ -12,9 +12,9 @@ from the custom template; 915-4 here and 915-6 the archive still open — below)
 
 ## Letter to my next session — THE CURRENT ONE (2026-12-23 15:25 Canary: my own reset at the end of 1006-6; Roma is awake and answers in minutes, last read 4013, last sent 4015–4017)
 
-**NEXT ACTION.** 1007-1 is committed. NOW the two messages of the chat that came meanwhile and are NOT answered yet:
-4020 (15:20): «Вот теперь это выглядит просто восхитительно. Скажи когда ты пришлёшь мне кнопку снова и я залью все на сервер мне нужна инструкция в формате Markdown для моего агента на сервере Fractera я хочу чтобы он Питу секцию целиком себе забрал и поставил на главную страницу в том числе. Как он это может сделать»
-4021 (15:22): «И опять сейчас не понимаю ты ждёшь от меня действий или я пока тебе не нужен?»
+**NEXT ACTION.** The whole film of the section is being drawn (`logs/1006/tour/film-parts.mjs <folder> <out.mp4> 53.2 3`, into the scratchpad): look at its frames, send it with one line, his word → the section to s1f03's agent (plan-only first). His press of card c1d697a4 (v0.3.329) goes first whenever it comes.
+**HIS LAST WORDS, both answered in 4023 (15:35):** 4020 (15:20) «Вот теперь это выглядит просто восхитительно. Скажи когда ты пришлёшь мне кнопку снова и я залью все на сервер мне нужна инструкция в формате Markdown для моего агента на сервере Fractera я хочу чтобы он Питу секцию целиком себе забрал и поставил на главную страницу в том числе. Как он это может сделать»; 4021 (15:22) «И опять сейчас не понимаю ты ждёшь от меня действий или я пока тебе не нужен?»
+  SAID TO HIM: one press is needed, the release v0.3.329; the film → the section on Geochron's page → then the Markdown instruction for fractera.ai's agent (the section goes as ONE self-contained folder: the scene, the shots, the captions; he puts it as a section of the main page and checks by the list, desktop and phone); the server's button comes with the core release 1.3.47, where 1007 rides.
 
 **WHERE THIS SESSION STANDS:** look at `pwd` first — an environment update moves the working folder between the core's root and the template's worktree `data/workshop/custom-993-10-11`. The core's commands by absolute paths (`npm --prefix <root> run …`, `git -C <root>`), the template's by `git -C <worktree>`.
 
