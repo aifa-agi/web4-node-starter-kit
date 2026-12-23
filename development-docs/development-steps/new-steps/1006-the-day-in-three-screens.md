@@ -14,7 +14,7 @@ in a matter's chat. OUT before a release: `tg/day-mock/`, `DAY_STILL`/`WORDS_STI
 itself, done, tone, place?, chat), `timeless` — of this day with no time, `planned` — the days of the month that hold something. No model. Sources: the
 next steps of open matters, the calendar's entries, what is done today, an agent's run going on now (`itself`).
 
-## Substeps (each: its proof named, one negative)
+## Substeps (each: its proof named, one negative) — 1 DONE 7d4bdd3a · 2 DONE 1ef95a83 (its bench owed) · 3 is next; branch `w-1006-day`
 1. **A next step with a time AND a place AND its minutes** — today it is one or the other: the store, `npm run projects -- next … --at … --place … --minutes …`
    (none → 30, said as assumed), the reminder by place beside the one by time, the secretary's words and the skills. *Neg.:* a step with only a time works as
    before; a place not yet his is asked, never assumed.
