@@ -160,6 +160,7 @@ try {
   ok(hook.planOf({ parts: [{ ...boat, when: '2026-12-21 12:00' }] }, cands, clock).hands[0].attrs === null, 'negative: a time behind carries none of them')
   const line = hook.readingOf({ parts: [{ desk: 'new', title: 'Катер', text: 'Катер', when: '2026-12-23 12:00', spot: 'Лос-Гигантес', what: 'event' }] })
   ok(line.includes('new «Катер» when 2026-12-23 12:00 --place "Лос-Гигантес" --what event'), 'the face gets them as the flags of its own command')
+  ok(/a file at once, never a proposal — `npm run projects -- add/.test(line) && !/a file at once/.test(hook.readingOf({ parts: [{ desk: 'new', title: 'Подарок', text: 'Выбрать подарок' }] })), 'a new matter with its hour is set at once; one without an hour stays a proposal')
   ok(!hook.readingOf({ parts: [{ desk: 'new', title: 'Катер', text: 'Катер', spot: 'Лос-Гигантес', what: 'event' }] }).includes('--place'), 'negative: no time — no flags')
 
   const h = modes.routeHooks('el1')
