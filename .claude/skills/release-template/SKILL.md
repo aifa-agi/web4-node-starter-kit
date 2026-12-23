@@ -21,7 +21,8 @@ and wait for the owner's «yes» before the first commit.
    snapshot, a map) — regenerate and commit too: a release stops when its own prebuild changes a file.
 2a. 910-1: the shared skills come from their one source (`lib/instructions/skills`) — `npm run instruction:element -- templates`, then
    `npm run check:skill-classes -- --strict`: every template skill classed and no copy behind its source, before the tag.
-3. `npm run template -- release <kind> <vX.Y.Z> --dry` — every prebuild guard one by one; then the same without `--dry` with
+3. `npm run template -- release <kind> <vX.Y.Z> --dry` — every prebuild guard one by one, to the release's last step; no other check stands in for it, and a
+   card with this release refuses to be put until it is green on this very commit (✗ 2026-12-23, v0.3.329: skipped, the owner's press lost). Then the same without `--dry` with
    `--message "<what changed>"`: annotated tag, `main` and the tag to GitHub with the node's token.
 4. `npm run template -- pin <kind> <vX.Y.Z>` — the core's pin, one file in one commit through its own index; then `git push origin
    main:workbench`. The fork's `main` moves only with a release: Fractera's `main` first, then the same commit (`.githooks/pre-push`).

@@ -130,6 +130,8 @@ if (args[0] === 'list') {
     if (runCmd != null) {
       const p = req(join(ROOT, 'lib', 'node', 'person-run.cjs')).parse(ROOT, runCmd)
       if (!p.ok) throw new Error(`--run: ${p.reason}`)
+      const undry = req(join(ROOT, 'lib', 'node', 'person-run.cjs')).undry(ROOT, p.run)
+      if (undry) throw new Error(`--run: ${undry}`)
       run = p.run
     }
     if (checklist != null && stepN == null) throw new Error('--checklist <id> goes with --step <n>: the card of that step')

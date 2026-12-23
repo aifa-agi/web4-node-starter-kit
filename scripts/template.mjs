@@ -185,7 +185,10 @@ if (cmd === 'release') {
   if (broke) fail('FAIL', `guard ${broke}`)
   // 950-7: the starting tree's snapshot is made from the very commit that gets the tag — a moved file left in it is a TREE_DEBT in
   // every element that takes the release (✗ custom v0.3.288: four tg/_components files moved in 950-3, root's agent found the debt).
-  if (existsSync(join(shop, 'scripts', 'tree-manifest.mjs'))) execFileSync(process.execPath, ['scripts/tree-manifest.mjs'], { cwd: shop, stdio: 'ignore', windowsHide: true })
+  // A snapshot committed under this tag's own name keeps that name — ✗ 2026-12-23, custom v0.3.329: «v0.3.329» was written again as «after v0.3.328»,
+  // one line, and the release stopped on the owner's press with every guard green.
+  const treeLabel = readJson(join(shop, '.claude', 'skills', 'build-skills', 'skills', 'use-element-tree', 'tree-manifest.json'), {}).after === version ? [version] : []
+  if (existsSync(join(shop, 'scripts', 'tree-manifest.mjs'))) execFileSync(process.execPath, ['scripts/tree-manifest.mjs', ...treeLabel], { cwd: shop, stdio: 'ignore', windowsHide: true })
   // A generating step of prebuild (a tree snapshot, a map) that changed a file means the commit is stale: the tag would not be what was checked.
   const after = uncommitted()
   if (after.length) fail('FAIL', `prebuild changed files — commit them and release again: ${after.join(', ')}`)
@@ -196,7 +199,12 @@ if (cmd === 'release') {
   console.log(`release ${kind} ${version}: ${tests.length} test(s) again with the clock 3 days ahead`)
   const late = runGuards(shop, tests, { SHIFT_DAYS: '3', NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --import "${shiftFile}"`.trim() })
   if (late) fail('FAIL', `with the clock 3 days ahead — a test depends on the day it runs: ${late}`)
-  if (DRY) { console.log(`===TEMPLATE_DRY_OK=== ${kind} ${version}: every guard is green; nothing tagged or pushed`); process.exit(0) }
+  if (DRY) {
+    // the mark a release card asks for (`lib/node/person-run.cjs` undry): this version went dry to its end on this very commit
+    writeFileSync(join(ROOT, 'data', 'workshop', `.dry-${kind}.json`), JSON.stringify({ version, head: git(shop, ['rev-parse', 'HEAD']), shop, at: new Date().toISOString() }) + '\n')
+    console.log(`===TEMPLATE_DRY_OK=== ${kind} ${version}: every guard is green; nothing tagged or pushed`)
+    process.exit(0)
+  }
   git(shop, ['tag', '-a', version, '-m', `${version}: ${flag('--message') ?? 'template release'}`])
   push(shop, pin.repo, version)
   console.log(`===TEMPLATE_RELEASED=== ${kind} ${version} ${git(shop, ['rev-parse', '--short', 'HEAD'])} — pin it: npm run template -- pin ${kind} ${version}`)

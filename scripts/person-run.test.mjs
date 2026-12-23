@@ -1,6 +1,7 @@
 // Node step 893-4: «Выполнить» from the phone — only the main agent's card, only `bash logs/<file>.sh [plain args]`, its fingerprint
 // fixed at the card's birth, no sudo; the run is detached and its exit code lands in its log.
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -61,6 +62,18 @@ await t('a failing script reports its exit code', async () => {
 const ended = (a, seen = () => {}) => new Promise((ok, no) => {
   const late = setTimeout(() => no(new Error('no word of the end in 5 s')), 5000)
   assert.deepEqual(run.start(tmp, a, undefined, (s) => { seen(s); clearTimeout(late); ok(s) }), { ok: true })
+})
+// ✗ 2026-12-23, custom v0.3.329 (the press of Roma lost): every guard green, the release stopped on one line of a generated file
+await t('a release rides in a card only when it went dry to its end on this same commit (negative: never, another version, a commit after it)', () => {
+  const shop = join(tmp, 'data', 'workshop', 'starter'), git = (...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: shop, encoding: 'utf8' }).trim()
+  mkdirSync(shop, { recursive: true }); git('init', '-q'); git('commit', '-q', '--allow-empty', '-m', 'one')
+  writeFileSync(join(tmp, 'logs', 'release.sh'), '#!/bin/bash\nnpm run -s template -- release custom v0.3.329 --message "x"\n')
+  const card = run.parse(tmp, 'bash logs/release.sh').run, mark = (o) => writeFileSync(join(tmp, 'data', 'workshop', '.dry-custom.json'), JSON.stringify({ version: 'v0.3.329', head: git('rev-parse', 'HEAD'), shop, ...o }))
+  assert.match(run.undry(tmp, card), /release custom v0\.3\.329 --dry/)
+  mark({ version: 'v0.3.328' }); assert.match(run.undry(tmp, card), /has not gone dry/)
+  mark({}); assert.equal(run.undry(tmp, card), null)
+  git('commit', '-q', '--allow-empty', '-m', 'two'); assert.match(run.undry(tmp, card), /has not gone dry/)
+  assert.equal(run.undry(tmp, run.parse(tmp, 'bash logs/ok.sh').run), null, 'a script with no release')
 })
 await t('the end of a script is said by the node: once, with its exit code; the card is claimed and the words name the log', async () => {
   writeFileSync(join(tmp, 'logs', 'good.sh'), '#!/bin/bash\necho done\n')
