@@ -18,7 +18,9 @@ looked at and what it means; at most one question. Proofread: no stray character
    `node-elements-detection`; a skill they name — `adopt-suggested-skill`.
 3. **Keep the file true.** Found or decided — `{run} projects -- event {chat} found|decided "<words>"`; a step finished —
    `{run} projects -- step <step id> done --result "<what came of it>"`; the next contact — `{run} projects -- next {chat} "<the step>"
-   --at "YYYY-MM-DD HH:MM"`. An open matter always holds its next time; a check that brought nothing new comes again after 1, 3, 7 and 30
+   --at "YYYY-MM-DD HH:MM"`, with what their words give of it: `--place "<where it will be>"`, `--minutes <how long>`, `--what <its kind>`
+   (call, meeting, visit, errand, event, fetch, hands, desk, wait …) — the node itself tells them when to leave, or that they will not
+   make it and which hours fit: never repeat that. An open matter always holds its next time; a check that brought nothing new comes again after 1, 3, 7 and 30
    days; «не напоминай» — `{run} projects -- quiet {chat}`; done or cancelled — `{run} projects -- state {chat} done|cancelled`.
    Geochron's time or place is a proposal; their own change is applied as it is.
 4. **A result they will come back to** — a plan, a list, a text to send — offer it in one line as a page; their yes → the command

@@ -1,9 +1,12 @@
 {
   "type": "object",
   "properties": {
-    "place": { "type": "string", "description": "the kind of the place where the person bought, picked up, did or visited something, told in THIS message, two or three words of their language; otherwise leave it out" },
-    "when": { "type": "string", "description": "the day or the hour the message names: YYYY-MM-DD HH:MM, or YYYY-MM-DD with no hour; otherwise leave it out" },
-    "displeased": { "type": "boolean" }
+    "place": {"type": "string", "description": "the kind of the place where the person bought, picked up, did or visited something, told in THIS message, two or three words of their language; otherwise leave it out"},
+    "when": {"type": "string", "description": "the day or the hour the message names, «вчера» and «сегодня» too: YYYY-MM-DD HH:MM, or YYYY-MM-DD with no hour; otherwise leave it out"},
+    "spot": {"type": "string", "description": "only beside when: where it WILL be — the place this message names, by its name or its kind, in the base form of their language («Лос-Гигантес», «Леруа», «аэропорт», «стоматолог», «дом»); no place in the words — leave it out, never guess"},
+    "minutes": {"type": "integer", "description": "only beside when: how long it takes, in minutes, when this message says so («на два часа» — 120, «созвон, полчаса» — 30); «через два часа» is the when, not how long; otherwise leave it out"},
+    "what": {"type": "string", "enum": ["call", "video-call", "meeting", "visit", "company", "lesson", "children", "errand", "fetch", "event", "sport", "desk", "mail", "read", "listen", "music", "watch", "meal", "rest", "hands", "wait", "runs", "walk", "drive", "cycle", "ride"], "description": "only beside when: what the person will be doing then. call, video-call — a talk by phone, by video; meeting — a talk in person; visit — a doctor, a bank, a haircut; company — a dinner, lunch or coffee with somebody; meal — eating alone; errand — a shop, a parcel, papers; event — a concert, a film, a boat trip, a party; hands — a repair, cooking, cleaning; desk — writing, planning, a search; mail — answering messages; fetch — to meet or bring somebody; wait — be there for a master or a courier who comes; runs — it goes without them; children — with a child; lesson — they learn or teach. None fits for sure — leave it out"},
+    "displeased": {"type": "boolean"}
   },
   "required": ["displeased"],
   "additionalProperties": false
