@@ -24,3 +24,21 @@ skill writes both halves.
 4. **Stills and `eyes`:** light only; `--dark` of `eyes` stays for a design skill's own check, never for a picture to him.
 
 **Not touched:** an element's own design pass (its tokens keep both halves); Telegram's own frame around the Mini App.
+
+## Found in the custom template (2026-12-23, read whole; the core has the same two files)
+- `components/shell/shell-init.tsx` — the script before the first paint: cookie `fractera-theme` → else `NEXT_PUBLIC_DEFAULT_THEME ?? "dark"` (the
+  template's default is DARK, the core's is light) → `system`. Decision: `ThemeInit` only takes `.dark` off; no cookie, no env, no media query.
+- `components/shell/theme-provider.client.tsx` — modes `system|light|dark`, `cycleTheme`. Decision: `useTheme()` answers `light`; at mount
+  `lightOnly()` (`lib/tg-light-only.mjs`, a MutationObserver that keeps `.dark` off <html>) — once for every page, not in a matter's screen only.
+- `components/shell/shell-toggles.client.tsx` — `ThemeToggle`, drawn by `project-footer.tsx`. Decision: gone. `themeToggle` of PLATFORM-CONFIG
+  (`schema.json`, `defaults.json`, `config/platform-config.*`, `lib/shell/site-shell-data.ts`) stays readable — the core's CONFIG sends it — and
+  draws nothing; its row leaves the settings editor (`admin/_components/site-settings-editors/editor-words.i18n.ts`).
+- `components/tg/tg-bridge.client.tsx` `applyTheme` — Telegram's colours by their background's luminance. Decision: a dark set is not applied at
+  all (no `data-tg-theme`, no `--tg-theme-*`), the Mini App's own light tokens stand; a light set is applied as today.
+- `styles/globals.css` 1172–1260 — the dark rules of `[data-tg-app]` become unreachable: deleted, with the `:not(:has([data-tg-file]))` cuts they
+  needed; `:root { color-scheme: light }`. `components/maps/street-map.client.tsx:76` reads the same marks — light by itself.
+- `app/[lang]/layout.tsx:75` — `themeColor` for light only, `colorScheme: "light"` in `viewport`. `lib/auth/temporary-address.page.ts:35` — its dark
+  media rule goes.
+- `scripts/check-tg-light.mjs` — from «a matter's screen» to «every screen»: no rule of globals.css gives a dark look to `[data-tg-app]`, nothing in
+  `components/shell` or `components/tg` adds `.dark`, the provider calls `lightOnly()`; `--spoil` keeps a breach for each.
+- `useTheme` is read nowhere else in the template (grep of 2026-12-23).
