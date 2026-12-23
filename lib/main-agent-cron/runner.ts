@@ -6,6 +6,7 @@ import { noticeWords } from "./notice.i18n"
 import calendarWake from "@/lib/web4-items/calendar-wake.cjs"
 import allClocks from "@/lib/web4-items/all-clocks.cjs"
 import talkLang from "@/lib/main-agent/talk-lang.cjs"
+import noticeDigest from "@/lib/node/notice-digest.cjs"
 
 // ЧАСЫ «АВТОМАТИЗИРОВАННОГО УПРАВЛЕНИЯ» ГЛАВНОГО АГЕНТА (узел, шаг 558-3). Слово владельца 2026-10-21: «в Аргенти это будет
 // автоматизированное управление агентами или приложениями позволяет запускать агентов по определённому расписанию»; план 558 —
@@ -110,10 +111,18 @@ export function startMainAgentCron() {
     // через 3 минуты после своего времени, — одно слово человеку дверью уведомлений, с причиной; никого не будит (`all-clocks.cjs`).
     try {
       const root = process.cwd()
-      const said = await allClocks.watchTick(root, new Date(), (n: { from: string; who: string; text: string }) => sendNotice(root, { kind: "missed", ...n }), String(talkLang.get(root) ?? noticeLang(root)).startsWith("ru") ? "ru" : "en")
+      const said = await allClocks.watchTick(root, new Date(), (n: { from: string; who: string; text: string; loud: boolean }) => sendNotice(root, { kind: "missed", ...n }), String(talkLang.get(root) ?? noticeLang(root)).startsWith("ru") ? "ru" : "en")
       if (said.length) console.log(`[clock-watch] ${said.join(" ")}`)
     } catch (e) {
       console.warn(`[clock-watch] ${(e as Error).message}`)
+    }
+    // 1002 (Roma 3855: «отправлять исчезающую надпись один раз в несколько минут»): the one line about the elements' words — sent when its
+    // five minutes have passed, taken away when read or a day old; nothing new — one small file read, no network
+    try {
+      const did = await noticeDigest.poke(process.cwd())
+      if (did === "sent" || did === "left" || did === "silent") console.log(`[notice-digest] ${did}`)
+    } catch (e) {
+      console.warn(`[notice-digest] ${(e as Error).message}`)
     }
   }
   const first = setTimeout(() => {

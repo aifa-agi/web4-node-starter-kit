@@ -8,6 +8,7 @@ import { elementName } from "@/lib/web4-items/dashboard-rows"
 import asks from "@/lib/node/person-asks.cjs"
 import personLists from "@/lib/node/person-lists.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
+import tgMenu from "@/lib/node/tg-menu.cjs"
 import { closeAsk, knownElement as known, saveSecret, type Ask, type Saved } from "@/lib/node/person-secret-save"
 import mainChannel from "@/lib/node/main-channel.cjs"
 import startCards from "@/lib/node/start-cards.cjs"
@@ -153,7 +154,8 @@ async function fromElement(req: NextRequest, caller: Caller) {
     }
     // 901-5 (Roma 3152: «не только для узла но и для кастомного элемента и нативного»): an element's card may take the person's answer —
     // text, voice, files; the files lie in ITS data (data/services/<id>/person-files), which its agent reads
-    const a = asks.add(ROOT, { text: body.text, href: str(body.href), why: str(body.why), hint: str(body.hint), copy: str(body.copyText) ?? str(body.copy), literal: str(body.copyText) != null, by: from, secret, answer: body.answer === true && !secret, checklist: str(body.checklistId), step: typeof body.step === "number" || typeof body.step === "string" ? body.step : null }) as Ask & { answer?: boolean }
+    // 1001: its `--href` without a host is a page of its own site, not of the core
+    const a = asks.add(ROOT, { text: body.text, href: tgMenu.elementHref(ROOT, from, str(body.href) ?? null), why: str(body.why), hint: str(body.hint), copy: str(body.copyText) ?? str(body.copy), literal: str(body.copyText) != null, by: from, secret, answer: body.answer === true && !secret, checklist: str(body.checklistId), step: typeof body.step === "number" || typeof body.step === "string" ? body.step : null }) as Ask & { answer?: boolean }
     const t = await asksTg.announce(ROOT, a, elementName(from, "ru"))
     if (t.sent) asks.setTg(ROOT, a.id, { via: t.via, sent: t.sent })
     // 945-2: one card at a time — the agent hears whether the person sees it now or which card stands before it

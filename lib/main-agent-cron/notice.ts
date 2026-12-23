@@ -8,6 +8,7 @@ import tgMenu from "@/lib/node/tg-menu.cjs"
 import follow from "@/lib/agent-kit/reminder-follow.cjs"
 import noticeDone from "@/lib/node/notice-done.cjs"
 import noticeOwn from "@/lib/node/notice-own.cjs"
+import noticeDigest from "@/lib/node/notice-digest.cjs"
 
 // УВЕДОМЛЕНИЕ В ГЛАВНЫЙ ЧАТ — ДОГОВОРЁННЫЙ API ВСЕХ ЭЛЕМЕНТОВ (узел, шаг 636-8).
 // 🎯 Владелец 2026-11-03: «события крон должны приходить не затрагивая искусственный интеллект независимо от происходящих процессов оно
@@ -20,6 +21,9 @@ import noticeOwn from "@/lib/node/notice-own.cjs"
 // размышлений 🧠. Цвет фона на сообщение Telegram не задаёт (Bot API, «Formatting options», прочитано 2026-11-03): род различают значок
 // и шапка. Журнал — `data/node/notices.jsonl`, без самих слов; 893-2: слова — `data/node/notices.json` (`lib/node/notices.cjs`), для
 // карусели «Уведомления» Пульта до «Понятно».
+// 1002 (Roma, 2026-12-22, Telegram 3855: «представь что у нас сотни или 1000 элементов и каждой шлёт уведомление»): what a clock says of an
+// agent's WORK (`work`, `missed`) sends no message of its own — it is kept for the Pult's list and the chat hears of all of it by one line
+// (`lib/node/notice-digest.cjs`). `loud` — a missed entry that was a reminder to the person: it comes whole, as every reminder does.
 
 const MAX = 1500
 const tgDir = (root: string) => join(root, "data", "services", "build", "channel", "telegram")
@@ -59,13 +63,15 @@ type OwnKit = {
 }
 
 /** Отправить уведомление в главный чат. `who` — имя агента на языке человека (дверь берёт его из дерева ядра). 989-9: `own` — the element
- *  asks the core to deliver its own-chat copy (it wins over `ownBot: false`); the answer counts those copies in `own`. */
-export async function sendNotice(root: string, n: { kind: NoticeKind; from: string; who: string; text: string; ownBot?: boolean; own?: Own | null }): Promise<{ ok: boolean; sent: number; own?: number; id?: string; detail: string }> {
+ *  asks the core to deliver its own-chat copy (it wins over `ownBot: false`); the answer counts those copies in `own`. 1002: `loud` — a
+ *  quiet kind that must come whole all the same. */
+export async function sendNotice(root: string, n: { kind: NoticeKind; from: string; who: string; text: string; ownBot?: boolean; own?: Own | null; loud?: boolean }): Promise<{ ok: boolean; sent: number; own?: number; id?: string; detail: string }> {
   const text = n.text.trim()
   if (!text) return { ok: false, sent: 0, detail: "no text" }
   // 893-2 (Roma 2864): the words stay for the Pult's «Уведомления» until «Понятно» — kept before sending, a failed send included
-  let kept: { id: string; replaced?: unknown[] } | null = null
-  try { kept = notices.add(root, { kind: n.kind, from: n.from, who: n.who, text, files: n.own?.files ?? null, ask: n.own?.ask === true }) as { id: string; replaced?: unknown[] } | null } catch { /* the carousel is not a condition of sending */ }
+  let kept: { id: string; replaced?: unknown[]; quiet?: boolean } | null = null
+  const quiet = notices.QUIET.has(n.kind) && n.loud !== true && noticeDigest.ready(root)
+  try { kept = notices.add(root, { kind: n.kind, from: n.from, who: n.who, text, files: n.own?.files ?? null, ask: n.own?.ask === true, quiet }) as { id: string; replaced?: unknown[]; quiet?: boolean } | null } catch { /* the carousel is not a condition of sending */ }
   let token = ""
   let chats: string[] = []
   try { token = (readFileSync(join(tgDir(root), ".env"), "utf8").match(/^TELEGRAM_BOT_TOKEN=(.+)$/m)?.[1] ?? "").trim() } catch { /* бот не подключён */ }
@@ -77,6 +83,13 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
   const html = noticeHtml(n.kind, n.who, text, noticeLang(root))
   // 893-6 (Roma 2864, 2874: «Fractera: открыть, проверить»): the push leads into this notice's window in the Pult — a web_app button
   const lang = noticeLang(root)
+  // 1002: kept for the Pult's list — the element's own chat still hears of its own work, the main chat gets the one line of all elements
+  if (kept?.quiet) {
+    const own = n.from !== "build" && n.ownBot !== false ? await toOwnBot(root, n.from, html, kept.id, lang, n.kind, text, []) : 0
+    void noticeDigest.poke(root).catch(() => null)
+    journal(root, { from: n.from, kind: n.kind, ok: true, quiet: true, ...(own ? { own } : {}) })
+    return { ok: true, sent: 0, own, id: kept.id, detail: `kept for the Pult's list${own ? `, sent to ${own} chat(s) of the element's own bot` : ""}` }
+  }
   const open = kept ? ((asksTg as { pultOpenUrl: (r: string, l: string, k: string, id: string) => string | null }).pultOpenUrl(root, lang, "notice", kept.id)) : null
   const markup = open ? { reply_markup: { inline_keyboard: [[{ text: lang === "ru" ? "📲 Открыть" : "📲 Open", web_app: { url: open } }]] } } : {}
   let sent = 0

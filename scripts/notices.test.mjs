@@ -58,9 +58,37 @@ await t('933-fix: «Понятно» on a grouped card closes every open card of
   assert.ok(n.open(tmp).some((x) => x.kind === 'battery' && x.from === 'k9u76'), 'another element\'s group is not closed')
 })
 await t('only the last 50 are kept', () => {
-  for (let i = 0; i < 60; i++) n.add(tmp, { kind: 'work', from: 'k9u76', text: `n${i}` })
+  for (let i = 0; i < 60; i++) n.add(tmp, { kind: 'reminder', from: 'k9u76', text: `n${i}` })
   assert.equal(n.read(tmp).length, 50)
   assert.equal(n.open(tmp)[0].text, 'n59')
+})
+
+// 1002 (Roma 3855): what the elements say of their work — a room of its own, read as a list, closed by one press
+await t('1002: 700 words of ten elements leave every open reminder where it is and stop at the 500 of their own room', () => {
+  const before = n.open(tmp).map((x) => x.id)
+  for (let i = 0; i < 700; i++) n.add(tmp, { kind: 'words', from: `el${i % 10}`, who: `Элемент ${i % 10}`, text: `слова ${i}` })
+  assert.deepEqual(n.open(tmp).filter((x) => !x.quiet).map((x) => x.id), before, 'not one reminder was pushed out')
+  assert.equal(n.quietOpen(tmp).length, n.KEEP_QUIET)
+  assert.equal(n.quietOpen(tmp)[0].text, 'слова 699')
+  assert.ok(n.quietOpen(tmp).every((x) => x.kind === 'words'))
+})
+await t('1002: the clock\'s words are quiet only when their sender says so (negative: a reminder never is, an old entry has no mark)', () => {
+  assert.equal(n.add(tmp, { kind: 'work', from: 'el1', text: 'сводка готова', quiet: true }).quiet, true)
+  assert.equal(n.add(tmp, { kind: 'missed', from: 'el1', text: 'напоминание не пришло' }).quiet, undefined)
+  assert.equal(n.add(tmp, { kind: 'reminder', from: 'el1', text: 'Позвонить', quiet: true }).quiet, undefined)
+  assert.equal(n.add(tmp, { kind: 'battery', from: 'el1', text: '9 %', quiet: true }).quiet, undefined)
+})
+await t('1002: «Прочитано всё» marks what the list showed; what came after it stays (negative: a moment that is no date marks nothing)', async () => {
+  const upto = n.quietOpen(tmp)[0].at
+  await new Promise((r) => setTimeout(r, 5))
+  const later = n.add(tmp, { kind: 'words', from: 'el3', text: 'уже после' })
+  const loud = n.open(tmp).filter((x) => !x.quiet).length
+  assert.equal(n.seenQuiet(tmp, 'вчера'), 0)
+  assert.equal(n.seenQuiet(tmp, undefined), 0)
+  assert.equal(n.seenQuiet(tmp, upto), n.KEEP_QUIET - 1, 'the whole list but the one that came after')
+  assert.deepEqual(n.quietOpen(tmp).map((x) => x.id), [later.id])
+  assert.equal(n.open(tmp).filter((x) => !x.quiet).length, loud, 'no reminder was closed by it')
+  assert.equal(n.seenQuiet(tmp, upto), 0, 'a second press finds nothing')
 })
 
 // 967-1 (Roma, Telegram 1064): a reminder's card — «Отложить» with six times, «Выполнено», its words without a bare address

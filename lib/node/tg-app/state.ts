@@ -11,6 +11,7 @@ import asks from "@/lib/node/person-asks.cjs"
 import ownCards from "@/lib/node/own-cards.cjs"
 import personLists from "@/lib/node/person-lists.cjs"
 import noticesStore from "@/lib/node/notices.cjs"
+import elementWords from "@/lib/node/element-words.cjs"
 import personRun from "@/lib/node/person-run.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import mainChannel from "@/lib/node/main-channel.cjs"
@@ -62,6 +63,9 @@ const optionLabels = (a: unknown): string[] | null => {
 export type TgChecklist = { id: string; title: string; step: number; of: number; steps: { text: string; done: boolean }[] }
 /** 893-5: a notice the core's bot said, waiting for «Понятно» (`lib/node/notices.cjs`). */
 export type TgNotice = { id: string; at: string; from: string; who: string | null; kind: string; text: string }
+/** 1002 (Roma 3855): what the elements wrote and the person has not read — only how many and from whom; the words are asked when the window
+ *  opens (`words-door.ts`): the state is polled, a thousand messages in it would be read again and again. */
+export type TgWords = { n: number; els: number; names: string[]; at: string }
 /**
  * The agent of an element or of the core (the owner, 2026-11-17: «на какой модели и с каким усилием работает главный агент … внутри каждого
  * элемента … аккаунт, модель, усилия … агент программирует, агент ожидает, агент спит … кнопка серая или активная собственный Telegram бот»).
@@ -98,7 +102,7 @@ export type TgNode = { name: string | null; place: "home" | "server" | "unknown"
  *  node's update — the same record the terminal's watcher reads (`data/node/node-update.json`, a dead pid is no update). */
 export type TgUpdate = { running: boolean; stage: string | null; since: string | null }
 export type TgLag = { id: string; name: string; base: string; target: string; merging: boolean; born?: boolean; card?: string; kind?: string }
-export type TgState = { update: TgUpdate | null; release: TgRelease | null; lagging: TgLag[]; system: TgSystem | null; node: TgNode; context: TgContext | null; builds: TgBuilds; asks: TgAsk[]; notices: TgNotice[]; main: TgAgent & { channel: TgChannel; autostart: boolean | null }; elements: TgElement[]; limits: TgLimit[]; at: string }
+export type TgState = { update: TgUpdate | null; release: TgRelease | null; lagging: TgLag[]; system: TgSystem | null; node: TgNode; context: TgContext | null; builds: TgBuilds; asks: TgAsk[]; notices: TgNotice[]; words: TgWords | null; main: TgAgent & { channel: TgChannel; autostart: boolean | null }; elements: TgElement[]; limits: TgLimit[]; at: string }
 
 const readJson = <T>(file: string, fallback: T): T => {
   try { return JSON.parse(readFileSync(file, "utf8")) as T } catch { return fallback }
@@ -217,7 +221,8 @@ export function ownAgentOf(id: string, lang: Lang = "en", { questions: withQuest
   }))
   // 893-9 (Roma 2880: «задача не может быть оценена как завершенное если она не имеет те же самые инструменты для кастомных элементов»):
   // the element's own notices for its second carousel
-  const own = (noticesStore.open(ROOT) as TgNotice[]).filter((n) => n.from === id).map(({ id: nid, at, from, who, kind, text }) => ({ id: nid, at, from, who, kind, text }))
+  // 1002: its words to the architect are not its own person's notices — they stand in the Pult alone
+  const own = (noticesStore.open(ROOT) as TgNotice[]).filter((n) => n.from === id && n.kind !== "words").map(({ id: nid, at, from, who, kind, text }) => ({ id: nid, at, from, who, kind, text }))
   // 962-3 (Roma 974, mocks 986–988): a born element behind its template — the core's card «Обновить» / «Пропустить на сутки» stands
   // first in its own «Ждёт вас»; it comes from the core, so an element that is behind sees it without new code of its own
   const update = bornCard(id, lang) as TgOwnAsk | null
@@ -436,6 +441,12 @@ function nodeOf(lang: Lang): TgNode {
   return { name, place: readPlace().kind, web }
 }
 
+/** 1002: an element's name of today; one that is gone keeps the name it wrote under. */
+export function writerName(id: string, who: string | null, lang: Lang): string {
+  const now = elementName(id, lang)
+  return now === id && who ? who : now
+}
+
 export async function tgState(lang: Lang): Promise<TgState> {
   // 945-4 (Roma 140, 239): one card per asker — the queue's shown ones in «Ждёт подтверждения», the rest only for a window by id
   const q = asks.queue(ROOT) as { shown: { id: string; by?: string; checklist?: string }[]; waiting: { id: string; by?: string; checklist?: string }[] }
@@ -465,12 +476,14 @@ export async function tgState(lang: Lang): Promise<TgState> {
       more: lastOf.get(a.by ?? "build") === a.id ? behind(a.by ?? "build", (a as { checklist?: string }).checklist ?? null) : 0,
       queued: !shownIds.has(a.id),
     }))
-  const notices = (noticesStore.open(ROOT) as TgNotice[]).map(({ id, at, from, who, kind, text }) => ({ id, at, from, who, kind, text }))
+  // 1002 (Roma 3855): the quiet ones are the list «Элементы пишут», never the carousel
+  const notices = (noticesStore.open(ROOT) as (TgNotice & { quiet?: boolean })[]).filter((n) => n.quiet !== true).map(({ id, at, from, who, kind, text }) => ({ id, at, from, who, kind, text }))
+  const words = elementWords.glance(ROOT, (id, who) => writerName(id, who, lang)) as TgWords | null
   const builds = buildsOf()
   // 781-4: the main agent's card carries its channel — «спит — Разбудить», «не слышит — Переподключить» (`lib/node/main-channel.cjs`).
   const c = contextWindow.read(ROOT) as (TgContext & { session: string }) | null
   const context: TgContext | null = c ? { used: c.used, window: c.window, percent: c.percent, model: c.model, at: c.at } : null
   // 818 (the owner, Telegram 352: «почему пульт врёт?»): the main agent's card counts its live session too, never the record alone.
   const mainLive = ((sessions() as { service: string; running?: boolean }[]) ?? []).some((s) => s.service === "build" && s.running)
-  return { update: updateOf(), release: await pultRelease(lang), lagging: laggingNow() as TgLag[], system: await pultSystem(lang), node: nodeOf(lang), context, builds, asks: waiting, notices, main: { ...agentOf("build", mainLive), channel: mainChannel.health(ROOT, "build") as TgChannel, autostart: autostart.state().on as boolean | null }, elements: elementsOf(lang, builds, await processes()), limits: limitsOf(), at: new Date().toISOString() }
+  return { update: updateOf(), release: await pultRelease(lang), lagging: laggingNow() as TgLag[], system: await pultSystem(lang), node: nodeOf(lang), context, builds, asks: waiting, notices, words, main: { ...agentOf("build", mainLive), channel: mainChannel.health(ROOT, "build") as TgChannel, autostart: autostart.state().on as boolean | null }, elements: elementsOf(lang, builds, await processes()), limits: limitsOf(), at: new Date().toISOString() }
 }

@@ -580,6 +580,8 @@ if (cmd === 'person') {
     const fac = await require(join(ROOT, 'lib', 'node', 'bot-factory-ask.cjs')).check(ROOT)
     if (!fac.ready && fac.dead) console.log(`The bot factory is DEAD — @${fac.dead.username} (${fac.dead.why}) since ${fac.dead.at}; its card waits for the architect`)
   } catch { /* no network — said by the Pult when it opens */ }
+  // 1002 (Roma 3855): words of the elements that came while this agent was off — the count alone
+  try { const w = require(join(ROOT, 'lib', 'node', 'element-words.cjs')).unheard(ROOT).length; if (w) console.log(`Your elements said ${w} thing${w === 1 ? '' : 's'} while you were off: npm run words — judge them, never send them on (skill answer-element); the person has them in the Pult.`) } catch { /* no words kept yet */ }
   // 902-4 (Roma 3118): a new Fractera release in the node's fork — one line, once per release, silent while the person's refusal holds
   try { const u = require(join(ROOT, 'lib', 'node', 'update-notice.cjs')); const l = u.lineFor(u.check(ROOT), String(p?.lang ?? LANG).startsWith('ru') ? 'ru' : 'en'); if (l) console.log(l) } catch { /* no network — next session */ }
   // 902-2 (Roma 3120): the person's time zone — its card waits until it is said
@@ -1052,6 +1054,19 @@ if (cmd === 'review') {
     ? `===REVIEW_OK=== ${e.id}: ${b.pending ? 'asked its person in Telegram to turn the agent on' : b.already ? 'pasted into its live session' : 'its agent woke with the review'} · its last session: ${cost}. Its proposals come back to you (npm run state -- ${e.id}, «Report to you»): pass them to the person and bring the answer back with npm run task.`
     : `===REVIEW_FAIL=== ${e.id}: ${b.reason ?? r.status}`)
   process.exit(b.ok ? 0 : 1)
+}
+
+// 1002 (Roma 3855): the elements' words that came while the main agent was off, printed once and short — the newest 30; the person has all of
+// them in the Pult already («Элементы пишут»), so nothing here is for sending on (skill answer-element).
+if (cmd === 'words') {
+  const W = require(join(ROOT, 'lib', 'node', 'element-words.cjs'))
+  const list = W.unheard(ROOT)
+  if (!list.length) { console.log('===WORDS_NONE=== no element spoke while you were off'); process.exit(0) }
+  if (list.length > 30) console.log(`(${list.length - 30} older ones stand in the Pult)`)
+  for (const n of list.slice(-30)) console.log(`${n.at.slice(0, 16)}Z · ${n.who ?? n.from} (${n.from}): «${n.text.length > 500 ? `${n.text.slice(0, 500)}…` : n.text}»`)
+  W.heard(ROOT, list.at(-1).at)
+  console.log(`===WORDS_OK=== ${list.length} — judge them, never send them on (skill answer-element)`)
+  process.exit(0)
 }
 
 // 589-2: запросы возможности (`lib/web4-items/needs.mjs`, навык handle-need). Список — не больше пяти открытых: стоимость пробуждения

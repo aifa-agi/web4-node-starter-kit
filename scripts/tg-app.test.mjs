@@ -154,6 +154,18 @@ await t('778, 824: an element bot opens the element\'s Mini App (<its HTTPS addr
   assert.equal(r4.state, 'not-an-element')
 })
 
+await t('1001: a card\'s link an element gives without a host opens its own site; its panel pages, the core\'s doors and a full address stay (negative: no address of its own — as it came)', () => {
+  const root = mkdtempSync(join(tmpdir(), 'tg-app-1001-'))
+  const at = (p, text) => { mkdirSync(dirname(join(root, p)), { recursive: true }); writeFileSync(join(root, p), text) }
+  const dirOf = (id) => join(root, 'items', id)
+  assert.equal(menu.elementHref(root, 'el1001', '/ru/tg/projects/a', dirOf), '/ru/tg/projects/a')
+  at('logs/domain.json', JSON.stringify({ zone: 'example.com', hostname: 'example.com', architectHostname: 'architect.example.com', authRouted: true }))
+  at('data/services/el1001/address.json', JSON.stringify({ address: 'shtab' }))
+  assert.equal(menu.elementHref(root, 'el1001', '/ru/tg/projects/a?b=1', dirOf), 'https://shtab.example.com/ru/tg/projects/a?b=1')
+  assert.equal(menu.elementHref(root, 'el1001', '/tg', dirOf), 'https://shtab.example.com/tg')
+  for (const same of ['/ru/shtab/terminal', '/en/el1001/terminal', '/architect/build', '/ru/architect', '/api/node/x', 'https://github.com/x', '//evil.example/x', undefined, null]) assert.equal(menu.elementHref(root, 'el1001', same, dirOf), same)
+  assert.equal(menu.elementHref(root, 'build', '/ru/passport', dirOf), '/ru/passport', 'the core\'s own cards keep the panel\'s pages')
+})
 await t('829-2: on the node\'s own domain an element\'s «Приложение» is <its address>.<zone>/tg from the node\'s record, with no PROJECT_SITE_URL in the element (the custom template declares none); negative: no domain record and no variable — the default menu', async () => {
   const el = 'el829'
   const root = mkdtempSync(join(tmpdir(), 'tg-app-829-'))

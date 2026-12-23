@@ -49,8 +49,10 @@ const FOREIGN_INSIDE_OWN = [`${HOME}/.claude/projects`]
 // 996 (2026-12-22): Claude Code keeps an output over its limit in a file — `~/.claude/projects/<this folder>/<conversation>/tool-results/<name>` — and
 // tells the agent to read it there: the element's own words, yet every read asked the main agent (✗ s1f03 11:36 and 11:40, minutes each; the same
 // call was allowed on 2026-11-30 and 2026-12-18). Only that folder of THIS element: never a journal (`*.jsonl`), never a neighbour's.
-const OWN_RESULTS = DIR ? `${HOME}/.claude/projects/${DIR.replace(/[^a-z0-9]/g, '-')}/` : ''
-const ownResult = (p) => Boolean(OWN_RESULTS) && p.startsWith(OWN_RESULTS) && /^[0-9a-f-]{36}\/tool-results\/[a-z0-9_-]+\.(txt|json)$/.test(p.slice(OWN_RESULTS.length))
+// 1001 (✗ 22–23 December: eight questions about the builder's own outputs, each held it up to eight minutes): the builder works in the element's
+// own copy `.builder`, so Claude Code keeps its outputs in that folder's project — the same element, the same rule.
+const OWN_RESULTS = DIR ? [DIR, `${DIR}/.builder`].map((d) => `${HOME}/.claude/projects/${d.replace(/[^a-z0-9]/g, '-')}/`) : []
+const ownResult = (p) => OWN_RESULTS.some((b) => p.startsWith(b) && /^[0-9a-f-]{36}\/tool-results\/[a-z0-9_-]+\.(txt|json)$/.test(p.slice(b.length)))
 
 const under = (p, base) => p === base || p.startsWith(`${base}/`)
 function outside(p) {
@@ -95,7 +97,21 @@ function fileTextPaths(text, file, cwd) {
   for (const re of FILE_RELATIVE) {
     t = t.replace(re, (...a) => { out.push(norm(resolve(base, a.at(-1).spec))); return ' '.repeat(a[0].length) })
   }
-  return [...out, ...pathsIn(t, cwd)]
+  // 1001 (✗ 2026-12-22 23:09: «../steps-done/999-a.md» named in a report's prose was counted from the session's folder): nothing opens the paths
+  // of a Markdown text, a reader counts them from the file they stand in — so does the guard; one that leaves the element from there still asks.
+  return [...out, ...pathsIn(t, /\.mdx?$/i.test(norm(file)) ? base : cwd)]
+}
+
+// 1001 (fractera.ai's finding 5, 2026-12-22; twelve such questions in two days): an edit by `python3 - <<'E'` carries the lines of a program's file —
+// `from '../../_libs/iso'`, `import('../a')`, `require('../a')` — and Python opens none of them: they are counted from the files the same script
+// names (`p='lib/a.mjs'`, `open('lib/a.mjs')`). One of them puts the import inside the element — it is that file's import; none does, or none
+// is named — read as before, from the command's folder. What Python itself opens (`open('../../x')`) is never an import.
+const NAMED_FILE = /(['"])((?:[\w@()[\].-]+\/)*[\w@()[\].-]+\.(?:[cm]?[jt]sx?|mdx?|json|css))\1/g
+function pythonTextPaths(text, cwd) {
+  let t = String(text ?? '')
+  const bases = [...new Set([...t.matchAll(NAMED_FILE)].map((m) => m[2]).filter((f) => !f.startsWith('.')).map((f) => dirname(resolve(cwd || DIR, norm(f)))))]
+  if (bases.length) for (const re of FILE_RELATIVE) t = t.replace(re, (...a) => (bases.some((b) => under(norm(resolve(b, a.at(-1).spec)), DIR)) ? ' '.repeat(a[0].length) : a[0]))
+  return pathsIn(t, cwd)
 }
 
 // Команда оболочки и тела её heredoc. Тело — текст файла, только если звено конвейера с heredoc — `cat > <файл>` (`>>`) или
@@ -138,17 +154,21 @@ function fileOf(line, at) {
 const HOME_RAW = homedir().replace(/\\/g, '/')
 const WORDS = /(?:[^\s"']+|"[^"]*"|'[^']*')+/g
 
+const known = (s, vars) => s.replace(/\$(?:\{(\w+)\}|(\w+))/g, (all, a, b) => (Object.hasOwn(vars, a ?? b) ? vars[a ?? b] : all))
 function applyCd(text, st) {
   const words = String(text).trim().match(WORDS) ?? []
   let k = 0
   while (k < words.length && /^[A-Za-z_]\w*=/.test(words[k])) k++
+  // 1001 (✗ 2026-12-22, s1f03: `S=<scratchpad>; cd $S/src && cat ../bin` — `..` was counted from the session's folder): assignments that stand alone
+  // are the shell's own variables from here on; a value with a substitution or a mask of its own is unknown, as before.
+  if (k === words.length) for (const w of words) { const [, name, raw] = /^([A-Za-z_]\w*)=([^]*)$/.exec(w); const v = known(unquote(raw), st.vars); if (/[$`*?]/.test(v)) delete st.vars[name]; else st.vars[name] = v }
   if (words[k] === 'builtin' || words[k] === 'command') k++
   const prog = words[k]
   if (prog === 'popd') { if (st.dirs.length) { st.old = st.cwd; st.cwd = st.dirs.pop() } return }
   if (prog !== 'cd' && prog !== 'pushd') return
   const args = words.slice(k + 1).filter((a) => a !== '--' && !/^-[LPe@]+$/.test(a))
   const before = st.cwd
-  const t = args[0] === undefined ? '~' : unquote(args[0])
+  const t = args[0] === undefined ? '~' : known(unquote(args[0]), st.vars)
   if (t === '-') { if (st.old) st.cwd = st.old } else if (/[$`*?]/.test(t)) return
   else {
     st.cwd = resolve(st.cwd, t.replace(/^~(?=$|\/)/, HOME_RAW))
@@ -180,14 +200,14 @@ function scanLine(line, st) {
     }
     if (c === '(' || (c === '$' && line[i + 1] === '(') || c === '`') {
       const closing = c === '`' && st.stack.length && st.stack.at(-1).tick
-      if (closing) { close(i, i + 1); st.cwd = st.stack.pop().cwd; continue }
+      if (closing) { close(i, i + 1); Object.assign(st, st.stack.pop().outer); continue }
       const at = c === '$' ? i + 2 : i + 1
       close(i, at)
-      st.stack.push({ cwd: st.cwd, tick: c === '`' })
+      st.stack.push({ outer: { cwd: st.cwd, vars: { ...st.vars } }, tick: c === '`' })
       if (c === '$') i++
       continue
     }
-    if (c === ')') { close(i, i + 1); if (st.stack.length) st.cwd = st.stack.pop().cwd; continue }
+    if (c === ')') { close(i, i + 1); if (st.stack.length) Object.assign(st, st.stack.pop().outer); continue }
     if (c === ';') { close(i, i + 1); continue }
     if ((c === '&' || c === '|') && line[i + 1] === c) { close(i, i + 2); i++; continue }
     if (c === '|') { close(i, line[i + 1] === '&' ? i + 2 : i + 1); if (line[i + 1] === '&') i++; continue }
@@ -198,7 +218,7 @@ function scanLine(line, st) {
 }
 
 function shellParts(command, cwd0) {
-  const st = { cwd: cwd0, old: null, dirs: [], stack: [], found: [] }
+  const st = { cwd: cwd0, old: null, dirs: [], stack: [], found: [], vars: {} }
   const head = []
   const files = []
   const pending = []
@@ -208,14 +228,14 @@ function shellParts(command, cwd0) {
       if ((cur.dash ? line.replace(/^\t+/, '') : line).replace(/\r$/, '') !== cur.word) { cur.body.push(line); continue }
       pending.shift()
       if (cur.file) files.push({ text: cur.body.join('\n'), file: cur.file, cwd: cur.cwd })
-      else head.push({ text: cur.body.join('\n'), cwd: cur.cwd })
+      else head.push({ text: cur.body.join('\n'), cwd: cur.cwd, python: cur.python })
       continue
     }
     const segs = scanLine(line, st)
     for (const sg of segs) head.push({ text: line.slice(sg.start, sg.end), cwd: sg.cwd })
     for (const m of line.matchAll(HEREDOC)) {
       const sg = segs.find((s) => m.index >= s.start && m.index < s.end) ?? segs.at(-1)
-      pending.push({ word: unquote(m.groups.raw), dash: m.groups.dash === '-', file: fileOf(line, m.index), body: [], cwd: sg ? sg.cwd : st.cwd })
+      pending.push({ word: unquote(m.groups.raw), dash: m.groups.dash === '-', file: fileOf(line, m.index), body: [], cwd: sg ? sg.cwd : st.cwd, python: sg ? /^\s*(?:[A-Za-z_]\w*=\S*\s+)*(?:\S*\/)?python3?(?:\s+-[A-Za-z]+)*(?:\s+-)?\s*<</.test(line.slice(sg.start, sg.end)) : false })
     }
   }
   for (const cur of pending) head.push({ text: cur.body.join('\n'), cwd: cur.cwd })
@@ -233,7 +253,7 @@ if (event === 'PermissionRequest' && (tool === 'AskUserQuestion' || tool === 'Ex
 const found = []
 if (tool === 'Bash') {
   const { head, files, found: homes } = shellParts(ti.command, cwd)
-  found.push(...head.flatMap((h) => pathsIn(h.text, h.cwd)), ...files.flatMap((f) => fileTextPaths(f.text, f.file, f.cwd)), ...homes.map(norm))
+  found.push(...head.flatMap((h) => (h.python ? pythonTextPaths : pathsIn)(h.text, h.cwd)), ...files.flatMap((f) => fileTextPaths(f.text, f.file, f.cwd)), ...homes.map(norm))
 } else if (tool === 'PowerShell') {
   found.push(...pathsIn(ti.command, cwd))
 } else {

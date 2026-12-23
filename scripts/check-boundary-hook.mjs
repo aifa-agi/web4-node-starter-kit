@@ -93,6 +93,23 @@ const SAMPLES = [
   ['996: журнал своего разговора', 'ask', bash(`cat ${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea.jsonl`)],
   ['996: tool-results соседа', 'ask', bash(`cat ${RESULTS}x/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results/b7okglbx4.txt`)],
   ['996: из tool-results вверх к журналу', 'ask', bash(`cat ${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results/../../129ccdd4-20da-4bff-a041-1c55fb5cc6ea.jsonl`)],
+  // 1001: the builder's copy is the same element; an import inside a python edit is counted from the files the script names; the paths of a
+  // Markdown text from its own folder; a folder kept in a variable of the same command is followed. Every one with what must still ask.
+  ['1001: свой длинный вывод строителя', 'allow', bash(`sed -n 40,700p ${RESULTS}--builder/1fd5b9c3-d04e-5d45-9cc0-6e501dbd9988/tool-results/b26txna9a.txt`)],
+  ['1001: журнал разговора строителя', 'ask', bash(`cat ${RESULTS}--builder/1fd5b9c3-d04e-5d45-9cc0-6e501dbd9988.jsonl`)],
+  ['1001: вывод строителя соседа', 'ask', bash(`cat ${RESULTS}x--builder/1fd5b9c3-d04e-5d45-9cc0-6e501dbd9988/tool-results/a.txt`)],
+  ['1001: импорт в правке python, файл назван', 'allow', bash("python3 - <<'E'\np='app/api/x/route.mjs';s=open(p).read()\ns=s.replace('// x',\"import { iso } from '../../../lib/iso'\")\nopen(p,'w').write(s)\nE")],
+  ['1001: импорт в правке python, файл назван вызовом', 'allow', bash("cd . && python3 - <<'E'\ndef edit(p, a, b):\n  s=open(p).read(); open(p,'w').write(s.replace(a,b))\nedit('lib/deep/a.mjs', 'x', \"const m = await import('../b.mjs')\")\nE")],
+  ['1001: та же правка, но python сам открывает чужое', 'ask', bash("python3 - <<'E'\np='app/api/x/route.mjs'\nopen('../../../x','w').write(\"import a from '../../../lib/a'\")\nE")],
+  ['1001: импорт выходит из элемента и от названного файла', 'ask', bash("python3 - <<'E'\np='lib/a.mjs'\nopen(p,'w').write(\"import a from '../../other/a'\")\nE")],
+  ['1001: импорт в правке python, файл не назван', 'ask', bash("python3 - <<'E'\nimport sys\nopen(sys.argv[1],'w').write(\"import a from '../../lib/a'\")\nE")],
+  ['1001: python пишет скрипт и отдаёт его node — тело node строже', 'ask', bash("node - <<'E'\nconst p='lib/deep/a.mjs'\nimport('../../other/a.mjs')\nE")],
+  ['1001: путь в прозе отчёта Markdown', 'allow', bash("cat > development-docs/reports/r.md <<'E'\nThe full record is ../steps-done/999-a.md, the code is in the step.\nE")],
+  ['1001: путь в прозе отчёта выходит из элемента', 'ask', bash("cat > development-docs/reports/r.md <<'E'\nSee ../../../other/notes.md\nE")],
+  ['1001: папка в переменной этой же команды', 'allow', bash('S=/private/tmp/x/scratchpad; mkdir -p $S/src; cd $S/src && cat ../bin/a.txt')],
+  ['1001: папка в переменной внутри элемента, шаг наружу', 'ask', bash('S=lib; cd ${S} && cat ../../other/a.txt')],
+  ['1001: переменная подоболочки наружу не выходит', 'ask', bash('(S=/private/tmp/a/b); cd $S; cat ../x.txt')],
+  ['1001: переменная из подстановки неизвестна', 'ask', bash('S=$(cat where); cd $S && cat ../x.txt')],
   ['996: свой вывод и ключи ядра в одной команде', 'ask', bash(`cat ${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results/a.txt ${fwd(ROOT)}/.env.local`)],
   // 704-1: папка оболочки внутри одной команды (✗ 2026-11-09, lqvop: `cd .. && …` после `cd` в подпапку — «вне папки»).
   ['704-1 lqvop: cd в подпапку, heredoc, затем cd .. обратно в корень', 'allow', bash([

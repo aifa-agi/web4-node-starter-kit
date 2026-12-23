@@ -29,7 +29,7 @@ await t('a newer battery notice replaces the older ones — their messages leave
   const b = notices.add(root, { kind: 'battery', from: 'build', text: 'заряд 10 %' }); notices.setMsg(root, b.id, 'build', '11', 502)
   assert.deepEqual(b.replaced.map((x) => x.id), [a.id])
   calls.length = 0
-  assert.deepEqual(await retract(root, b.replaced, { fetchFn }), { deleted: 1, unbuttoned: 0, failed: 0 })
+  assert.deepEqual(await retract(root, b.replaced, { fetchFn }), { deleted: 1, unbuttoned: 0, failed: 0, silent: 0 })
   assert.deepEqual(calls, [{ method: 'deleteMessage', id: 501 }])
 })
 await t('«Понятно» takes the open group out; a message older than 48 hours loses its button instead', async () => {
@@ -38,7 +38,7 @@ await t('«Понятно» takes the open group out; a message older than 48 ho
   const n = notices.seen(root, c.id)
   assert.deepEqual(n.group.map((x) => x.id), [c.id], 'the open one — the replaced ones were taken out when replaced')
   calls.length = 0
-  assert.deepEqual(await retract(root, n.group, { fetchFn }), { deleted: 0, unbuttoned: 1, failed: 0 })
+  assert.deepEqual(await retract(root, n.group, { fetchFn }), { deleted: 0, unbuttoned: 1, failed: 0, silent: 0 })
   assert.deepEqual(calls.map((x) => x.method), ['deleteMessage', 'editMessageReplyMarkup'])
 })
 await t('negatives: a reminder replaces nothing and its «Понятно» retracts nothing', async () => {
