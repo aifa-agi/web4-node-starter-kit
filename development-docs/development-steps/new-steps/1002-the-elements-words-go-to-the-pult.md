@@ -26,3 +26,14 @@ load (one per element already, 933-fix); a bot that died.
 
 **Where:** the worktree `data/workshop/core-signin`, branch `new-step-1002-words-to-the-pult`, on top of `main`. It rides in the NEXT core build,
 never in the press of 1.3.46.
+
+## Where it stands (2026-12-23 00:50)
+
+- **Substep 3, the screen: drawn in the REAL page, sent to him 00:49** (stills `logs/1002/v2/`, the script `logs/1002/still.mjs <out>` — it answers the Pult's door with a sample). Code: branch `new-step-1002-words-to-the-pult`,
+  WIP 62090f28a — `words-window.cjs` (`wordsRow`, `wordsWin`, «Элементы пишут»), wired in `page.cjs` and `page-window.cjs` (`win.kind === 'words'`, the address `?open=words:all`). Still to build for it: `words` in `state.ts` (every open notice of a
+  quiet kind: id, at, from, who, text — and those kinds leave `notices`, the carousel), the action `wordsSeen {upto}` in `app/api/node/tg-app/route.ts` (marks all up to that moment, never one that came after; takes the Telegram line away), an element's own Mini App keeps its `notices` as they are.
+- **Substep 1, as decided:** `notices.cjs` gets the kind `words`; `QUIET = words · work · missed`; KEEP counted per group — 50 for the rest as today, 500 for the quiet ones. Written at the wake door (`app/api/agents/wake/route.ts`: `service === "build"` and `from` an element, the reason of `tell-core` — read the
+  script `tell-core` in the template for the exact body; an alarm for its own agent is not words). The name — `elementName(id, lang)`. The line to me stays as today: I judge it, I do not relay it.
+- **Substep 2, as decided:** `lib/node/notice-digest.cjs` — `poke(root)` after every quiet notice and once a minute from the core's own clock (`lib/main-agent-cron`): something new since the last line AND five minutes passed → send one line with `web_app` «📲 Открыть» (`pultOpenUrl(root, lang, 'words', 'all')`), delete the
+  previous one; nothing unread → delete the line. State `data/node/notice-digest.json` { at, count, msgs }. Send and delete — the way of `notice.ts` / `notice-retract.cjs`. `sendNotice` for `work` and `missed` goes to `poke` instead of its own message.
+- **Substep 4:** `answer-element`, `supervise-element`, `NODE-LINES.md` (`tell-core`, `supervision-done`, `report`): never the words whole; a decision → a card; the rest he reads in the Pult.
