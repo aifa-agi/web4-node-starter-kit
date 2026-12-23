@@ -20,7 +20,7 @@ live in kub97 = «Рома 2». **HIS STANDING WORDS:** 3607 «Ты у меня 
 **⚠ THE SUBSCRIPTION:** changed by him at 14:41 (reset 19:40; 42 % at 15:06, the week 40 %, its reset 25 Dec 11:00). It fills by 1–3 % a minute when two of us work: kub97's builder goes first, I make few and small calls, few big pictures. AFTER A CHANGE NOBODY WAKES BY ITSELF until 1007 is live:
 `npm run where`, then `node logs/1007/builder-again.mjs kub97` (its own door, no force; done 14:41, it works).
 
-**WHO WORKS NOW:** kub97's BUILDER — build my04onb2254b302b, Opus max: takes v0.3.328 on top of b51b8a7. After its report (the prebuild green): `npm run template -- taken custom kub97 v0.3.328`; then give it v0.3.329 (once released) before the deploy, so all three screens ride in
+**WHO WORKS NOW:** nobody builds. kub97 TOOK v0.3.328 at 15:07 (249f644 the template, 070012b its living checklist; marked with `template -- taken`), NOT deployed. The next: v0.3.329 (once released) to its builder before the deploy, so all three screens ride in
 **ONE deploy, only with Roma's «разверни»** (with part 2 of the living artifact and the day theme). Its GitHub token (…L26b) ends 2026-12-24: a card with the secure form when no other card waits. s1f03 — part 1 of the day is LIVE; part 2 («what goes together») waits for his «дальше»; owes `describe:publish`.
 
 **⚡ THE RELEASE v0.3.329 WAITS FOR ONE PRESS** — card c1d697a4 (15:10), `logs/release-custom-0329.sh`, the template 1a61a00b (main of the clone; the branch `w-1006-day` is the same). After his press: read the log line RUN_DONE, `git ls-remote` the tag, `npm run ask-person -- done c1d697a4`, the CI on Windows (it was red by `maps.test.mjs`, mended).
