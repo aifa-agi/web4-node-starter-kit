@@ -10,7 +10,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 **Done before 6 Dec (history in git, commit 37ad9cbf and later):** 910 (one session, the release 1.3.20–1.3.23), 912, 914, 915 (root born
 from the custom template; 915-4 here and 915-6 the archive still open — below). **913** queued (material the person sends → our own skill).
 
-## Letter to my next session — THE CURRENT ONE (2026-12-23 16:55 Canary: my own reset by his word 4069; he waits for a RESULT, last read 4069, last sent 4070)
+## Letter to my next session — THE CURRENT ONE (2026-12-23 16:55 Canary: my own reset by his word 4069; he waits for a RESULT, last read 4071, last sent 4072)
 
 **FIRST ACT, before anything: `npm run session -- model opus --effort max --continue` and end the turn** (his 4069 «Переведи себя на максимальный режим размышления» — me alone; the elements and builders stay on high, 4037). Already on max (`data/services/build/session*.json`) → go on.
 **THEN STEP 1009** — `new-steps/1009-the-full-cycle-of-planning-by-itself.md`, his words and the five lines. At once and in parallel: (a) line 2 to s1f03: `npm run plan -- assess s1f03 …` with `data/services/s1f03/984/plan-of-the-day.md`, `approve --said "переходи к полноценному завершению полного цикла планирования"` (4069), the task for part 2 in a clean window, then part 3; (b) line 1 in the custom template, by me, in the worktree `custom-993-10-11`. Skill `supervise-element` first. No greeting; the first message to him is a finished part.
