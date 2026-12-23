@@ -9,6 +9,9 @@
 //   [--report <file name>]   877-3: a creator report waiting in data/node/creator-reports — «Открыть» shows it, «Отправить» / «Не отправлять»
 //   [--check claude:<id>]   833-6: «Готово» closes the window only when that element's own Claude account is signed in
 //   [--check delete:<id>]   903-2: the window deletes the element inside Telegram by its typed name (never --href to the danger zone)
+//   [--check deploy:<id> [--line "<what changes for a visitor>"]…]   1008-1: the window deploys the element inside Telegram on the person's press
+//                                       (never --href to its deployments page): up to five lines in the person's language — what a visitor
+//                                       will see; the commit is fixed now, a newer one is shown before the press; its end wakes you
 //   [--check tag:<custom|native>:<vX.Y.Z>]   893-3: a release card — the node closes it itself when the tag is on GitHub
 //   [--run "bash logs/<file>.sh [args]"]   893-4: «Выполнить» in the Telegram Pult — the node runs exactly this script on the person's press
 //                (its text shown, its sha256 fixed now; no sudo); the command is also the card's copy for the terminal
@@ -93,6 +96,9 @@ if (args[0] === 'list') {
   const answer = has('--answer')
   // 833-6: `--check claude:<id>` — «Готово» closes it only when that element's own Claude account is signed in
   const check = flag('--check')
+  // 1008-1: what changes for a visitor — the lines of a deploy card
+  const lines = []
+  for (let v = flag('--line'); v != null; v = flag('--line')) lines.push(v)
   const runCmd = flag('--run')
   const href = flag('--href')
   const why = flag('--why')
@@ -134,13 +140,27 @@ if (args[0] === 'list') {
       if (undry) throw new Error(`--run: ${undry}`)
       run = p.run
     }
+    // 1008-1: the facts of what would go live, fixed at this moment; one card per element — an older one that nobody pressed gives way
+    let deploy = null
+    if (check?.startsWith('deploy:')) {
+      const card = req(join(ROOT, 'lib', 'deploy', 'deploy-card.cjs'))
+      const id = check.slice('deploy:'.length)
+      const f = card.facts(ROOT, id, { lines })
+      const no = card.refusal(f, id)
+      if (no) throw new Error(`--check deploy: ${no}`)
+      for (const old of asks.open(ROOT).filter((x) => x.check === check)) {
+        if (['running', 'queued'].includes(old.deployRun?.state)) throw new Error(`--check deploy: the card ${old.id} is already deploying «${f.name}» — wait for its end, it wakes you`)
+        asks.drop(ROOT, old.id)
+      }
+      deploy = f
+    } else if (lines.length) throw new Error('--line goes with --check deploy:<id>')
     if (checklist != null && stepN == null) throw new Error('--checklist <id> goes with --step <n>: the card of that step')
-    const a = asks.add(ROOT, { text: args.join(' '), href, why, hint, copy: copy ?? (run ? run.cmd : null), literal: copyText != null, report, secret, signin, action, check, run, answer, checklist, step: stepN, after })
+    const a = asks.add(ROOT, { text: args.join(' '), href, why, hint, copy: copy ?? (run ? run.cmd : null), literal: copyText != null, report, secret, signin, action, check, run, answer, checklist, step: stepN, after, deploy })
     const t = await tg.announce(ROOT, a)
     if (t.sent) asks.setTg(ROOT, a.id, { via: t.via, sent: t.sent })
     const how = a.secret?.kind === 'openai' ? ' The person types the key in the window or in the Telegram form (never in a chat); OpenAI checks it live, saving wakes you (person-done).' : a.secret?.kind === 'github' ? ' The person types the key in the window or in the Telegram form (never in a chat); GitHub checks it first, a key that may write to Fractera\'s own repository never becomes the node\'s key; saving wakes you with the login and the write right (person-done).' : a.secret ? ' The person types the password in the window\'s masked field (never in a chat); their browser opens the visit, and «Сохранить» wakes you (person-done).' : ''
     // 893: a card opens its window; only a checked success closes it
-    const closes = a.secret || a.action || a.market || a.check ? 'it closes by its own check' : `their «Я выполнил — проверить» only claims it and wakes you (person-done): check by effect, then npm run ask-person -- done ${a.id} or again ${a.id} "<what is wrong>"`
+    const closes = a.deploy ? `its «Развернуть» puts ${a.deploy.commit.slice(0, 7)} live (${a.deploy.count ?? '?'} commits${a.deploy.dirty ? `, ⚠ ${a.deploy.dirty} UNSAVED files go too — better commit them first` : ''}), you are woken with the end; never call the deploy door yourself` : a.secret || a.action || a.market || a.check ? 'it closes by its own check' : `their «Я выполнил — проверить» only claims it and wakes you (person-done): check by effect, then npm run ask-person -- done ${a.id} or again ${a.id} "<what is wrong>"`
     // 945-2 (Roma 140: «один ответ одна задача с кнопкой»): one card per asker — say only the first task; this one comes after it
     const q = asks.queue(ROOT, { by: 'build' })
     if (!q.shown.some((x) => x.id === a.id)) {

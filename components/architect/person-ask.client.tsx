@@ -101,6 +101,7 @@ export function PersonAsk({ url, ui, lang, dialogUi, band }: { url: string; ui: 
       // 881-3: a payer's window stays until the store says paid — the core asked it, nobody was woken
       if (d?.reason === "not-paid") { toast.error(ui.notPaid); return }
       // 893-3: a tag check — the node did not see the release's tag yet; the card stays
+      if (d?.reason === "not-deployed") { toast.error(ui.notDeployed); return }
       if (d?.reason === "tag-missing") { toast.error(ui.tagMissing); return }
       if (d?.reason === "no-bot-yet") { toast.error(ui.noBotYet); return }
       // 899-3: a start card stays until its action is done

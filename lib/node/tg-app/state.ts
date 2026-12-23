@@ -465,7 +465,7 @@ export async function tgState(lang: Lang): Promise<TgState> {
       bot: typeof a.check === "string" && a.check.startsWith("bot:") ? { id: a.check.slice(4), name: elementName(a.check.slice(4), lang) } : null,
       // 894-1: the factory card's window is the factory's setup
       factory: a.check === "factory",
-      href: a.href ?? null, check: a.check ?? null, market: !!a.market, report: !!a.report, claimedAt: a.claimedAt ?? null, again: a.again ?? null,
+      href: a.href ?? null, check: a.check ?? null, deploying: (a as { deployRun?: { state: string } }).deployRun?.state ?? null, market: !!a.market, report: !!a.report, claimedAt: a.claimedAt ?? null, again: a.again ?? null,
       // 901-2: an answer card — the window shows a text field (with the last answer)
       answer: a.answer === true, reply: a.answer === true ? a.reply ?? null : null,
       // 901-5: the attached files, names only

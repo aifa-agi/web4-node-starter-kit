@@ -27,6 +27,7 @@ import { inviteAction, invitePrint, setInvite } from "@/lib/node/tg-app/invite-d
 import { elementAction, elementHtml, elementIdOk } from "@/lib/node/tg-app/element-door"
 import { claudeLoginAction } from "@/lib/node/tg-app/claude-login-door"
 import { deleteAction } from "@/lib/node/tg-app/delete-door"
+import { deployAction } from "@/lib/node/tg-app/deploy-door"
 import { resetAction } from "@/lib/node/tg-app/reset-door"
 import { updateAction } from "@/lib/node/tg-app/update-door"
 import { reportAction } from "@/lib/node/tg-app/report-door"
@@ -317,6 +318,19 @@ export async function POST(req: NextRequest) {
   if (action === "delete") {
     const b = body as { do?: unknown; confirm?: unknown; sheet?: unknown; sure?: unknown } | null
     const out = await deleteAction(ROOT, id, b?.do, b)
+    return out.ok ? NextResponse.json(out, { headers: HEADERS }) : NextResponse.json(out, { status: out.status, headers: HEADERS })
+  }
+  // 1008-1 (Roma 1444): an element's new version put live inside Telegram by the person's press; the press itself — a launch of an hour
+  if (action === "deploy") {
+    const b = body as { do?: unknown; print?: unknown; reply?: unknown } | null
+    if (b?.do === "go") {
+      const fresh = webapp.check(typeof body?.initData === "string" ? body.initData : "", bot.token, { allow: bot.chats, maxAgeS: 3600 })
+      if (!fresh.ok) {
+        console.log(`[node/tg-app] deploy card ${id} refused — ${fresh.reason}`)
+        return no(fresh.reason ?? "stale", 401)
+      }
+    }
+    const out = await deployAction(ROOT, id, b?.do, b, `telegram:${signed.user}`)
     return out.ok ? NextResponse.json(out, { headers: HEADERS }) : NextResponse.json(out, { status: out.status, headers: HEADERS })
   }
   if (action === "bot") {

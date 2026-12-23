@@ -66,7 +66,8 @@ export async function GET(req: NextRequest) {
     // 902-2: the zone card — the window fills in the device's zone
     zone: check === "zone",
     // 761-16e: a request without a page opens the asking element's page («Открыть» in the beacon), the main agent's — none
-    id, text, href: href ?? (by && by !== "build" ? `/${lang}/${by}` : null), why, hint: hint ?? null, copy: copy ?? null, at, by: by ?? "build", byName: by && by !== "build" ? elementName(by, lang) : null,
+    // 1008-1: a deploy card in the panel leads to that element's deployments page — the panel's own «Развернуть»
+    id, text, href: href ?? (check?.startsWith("deploy:") ? `/${lang}/${check.slice(7)}/build/deployments` : by && by !== "build" ? `/${lang}/${by}` : null), why, hint: hint ?? null, copy: copy ?? null, at, by: by ?? "build", byName: by && by !== "build" ? elementName(by, lang) : null,
     // 899-2: the factory card takes its token here too — the same save as the Pult's window (one field, «Сохранить»)
     // 929: an element's OpenAI key names that element by its name in the window
     secret: secret ? { ...secret, ...((secret.kind === "openai" || secret.kind === "github") && secret.element ? { elementName: elementName(secret.element, lang) } : {}) } : (check === "factory" ? { kind: "bot-factory", where: "https://t.me/BotFather?text=%2Fnewbot" } : null),

@@ -17,6 +17,7 @@ import { payerDone } from "@/lib/web4-items/market-purchase.mjs"
 import botFactory from "@/lib/node/bot-factory.cjs"
 import startCards from "@/lib/node/start-cards.cjs"
 import zone from "@/lib/node/person-zone.cjs"
+import deployCard from "@/lib/deploy/deploy-card.cjs"
 import claudeCli from "@/app/[lang]/(architectLayer)/architect/[item]/_agent-kit/server/claude-cli.cjs"
 import invites from "@/lib/node/invites.cjs"
 import githubKey from "@/lib/node/github-key-verdict.cjs"
@@ -184,6 +185,11 @@ export async function closeAsk(id: string, { saved = null, via = "window" }: { s
   }
   // 944-7: a question in an agent's terminal closes only by a press on one of its options (terminal-question.cjs answer)
   if (typeof waiting?.check === "string" && waiting.check.startsWith("term:")) return { notYet: "choose-option" as const }
+  // 1008-1: a deploy card closes only by its effect — the element serves that commit (its press is the window's «Развернуть», not «Готово»)
+  if (typeof waiting?.check === "string" && waiting.check.startsWith("deploy:") && !deployCard.isLive(ROOT, waiting)) {
+    console.log(`[node/person-asks] ${id} (${via}) not yet — ${waiting.check} is not live`)
+    return { notYet: "not-deployed" as const }
+  }
   // 893-3: a release card — the node itself looks for the template's tag on GitHub; no tag → the card stays, said in words
   // 893-10: a bot card — closes only when the element's bot has its token and an admitted chat
   const botOf = typeof waiting?.check === "string" && waiting.check.startsWith("bot:") ? waiting.check.slice(4) : null

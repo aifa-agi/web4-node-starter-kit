@@ -24,6 +24,10 @@ const liveLog = createRequire(import.meta.url)('../lib/deploy/live-log.cjs')
 const tgMenu = createRequire(import.meta.url)('../lib/node/tg-menu.cjs')
 // 642-4: причина отказа простыми словами; проходящая (память, сеть) — один повтор, названный до него.
 const { causeOf } = createRequire(import.meta.url)('../lib/deploy/build-failure.cjs')
+// 1008-1: the deploy cards of the Pult — an end closes them by effect and wakes who asked; a press that waited for this one starts next
+const deployCard = createRequire(import.meta.url)('../lib/deploy/deploy-card.cjs')
+const CARD = /^[a-f0-9]{8}$/.test(process.env.FRACTERA_DEPLOY_CARD ?? '') ? process.env.FRACTERA_DEPLOY_CARD : null
+let toldMain = false
 const RETRY_PAUSE_MS = Number(process.env.FRACTERA_RETRY_PAUSE_MS) || 20_000
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -113,7 +117,7 @@ for (const id of ids) {
   try {
     version = (JSON.parse(readFileSync(join(ROOT, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), 'utf8')).services || []).find((s) => s.id === id)?.version ?? null
   } catch { /* реестр не прочитан — версия неизвестна */ }
-  appendFileSync(join(ROOT, 'logs', 'deploy-history.jsonl'), JSON.stringify({ id, version, ok, at: new Date().toISOString() }) + '\n')
+  appendFileSync(join(ROOT, 'logs', 'deploy-history.jsonl'), JSON.stringify({ id, version, ok, at: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), ...(CARD ? { card: CARD, commit: deployCard.find(ROOT, CARD)?.deployRun?.commit?.slice(0, 7) ?? null, by: deployCard.find(ROOT, CARD)?.deployRun?.by ?? null } : {}) }) + '\n')
   // 344-3: развёрнутая версия уходит и в копию публичных страниц в Cloudflare (только у элемента со своим доменом).
   // 576-1: установщик уже снял её с прогрева новой сборки; второй раз — только если его копия не удалась.
   if (ok && !copiedSince(id, t0)) startStaticCopy(ROOT, id)
@@ -123,6 +127,17 @@ for (const id of ids) {
   if (ok) {
     const m = await tgMenu.refreshElement(ROOT, id).catch((e) => ({ ok: false, state: 'error', why: e instanceof Error ? e.message : String(e) }))
     if (m.state !== 'no-bot' && m.state !== 'not-an-element') appendFileSync(live, `Кнопка бота: ${m.state === 'mini-app' ? `«Приложение» → ${m.url}` : 'обычное меню — у элемента нет HTTPS-адреса или своего приложения'}${m.ok ? '' : ` (Telegram не принял: ${m.why})`}\n`)
+  }
+}
+// 1008-1: whom the cards name — after the last element, with the deployment's lock still held while the site is asked
+for (const r of state.results.filter((x) => known.some((s) => s.id === x.id))) {
+  const told = await deployCard.settle(ROOT, r.id, { ok: r.ok, seconds: r.seconds, cause: r.cause ?? (r.ok ? null : { kind: 'unknown', detail: String(r.note ?? '').slice(0, 160) }), previousUp: r.previousUp ?? null }).catch((e) => { appendFileSync(LOG, `deploy card: ${e?.stack ?? e}\n`); return [] })
+  for (const x of told) {
+    const lead = x.by === 'build' ? '' : 'Working process: '
+    const head = createRequire(import.meta.url)('../lib/agent-kit/node-line.cjs').head(x.ok ? 'deployed' : 'deploy-failed', x.by)
+    const why = await createRequire(import.meta.url)('../lib/deploy/agent-return.cjs').wakeMainByNode(ROOT, `${lead}${head}${x.text}`, x.by)
+    if (!why && x.by === 'build') toldMain = true
+    appendFileSync(LOG, `deploy card ${x.card}: ${x.ok ? 'closed, live' : 'failed'} → ${x.by}: ${why ?? 'woken'}\n`)
   }
 }
 // 829-2: the main bot's «Пульт» follows the node's own address too (✗ 2026-11-21: after the domain moved to throughsongs.com at 16:17 it
@@ -142,9 +157,11 @@ if (state.results.some((r) => r.ok)) {
 // 460-3: хоть один отказ — код выхода 1 (вызывающий — дверь или человек в терминале — видит провал, а не «готово»).
 if (state.results.some((r) => !r.ok)) process.exitCode = 1
 // 946-4 (fractera.ai 2026-12-10: «конец выкладки приходится высматривать опросом»): started by the main agent — its end wakes it
-if (process.env.FRACTERA_DEPLOY_BY === 'build') {
+if (process.env.FRACTERA_DEPLOY_BY === 'build' && !toldMain) {
   const req = createRequire(import.meta.url)
   const nodeLine = req('../lib/agent-kit/node-line.cjs')
   const said = state.results.map((r) => `${r.id} ${r.ok ? 'deployed' : `failed: ${String(r.note ?? 'see logs/deploy-live.log').slice(0, 160)}`}`).join('; ')
   await req('../lib/deploy/agent-return.cjs').wakeMainByNode(ROOT, `${nodeLine.head('deploy', 'build')}Node: the deployment you started has ended — ${said || 'nothing ran'}. Look at it (npm run eyes) before you report.`).catch(() => null)
 }
+// 1008-1: a press in the Pult that waited for this deployment starts now (its version unchanged, the press not older than an hour)
+try { deployCard.startNext(ROOT) } catch (e) { appendFileSync(LOG, `deploy card: the next one did not start — ${e?.stack ?? e}\n`) }
