@@ -33,6 +33,10 @@ ok(/^⟦node · update-stopped · build · \d\d:\d\d⟧ Node: the node update en
 answer = { ok: false, reason: 'refused-by-test' }
 const r2 = await afterUpdateStopped(root, 'refused', 'x', () => {})
 ok(r2.woke === false && r2.reason === 'refused-by-test', 'negative control: a refusing core is reported, not hidden')
+answer = { ok: true }
+const before = seen.length
+const r3 = await afterUpdateStopped(root, 'done', 'узел уже на версии форка — обновлять нечего', () => {})
+ok(r3.woke === false && r3.reason === 'nothing-new' && seen.length === before, '1003: nothing new to take — nobody is woken and nothing is ordered')
 srv.close()
 console.log(bad ? `===UPDATE_WAKE_FAILED=== ${bad}` : '===UPDATE_WAKE_OK=== the update that stops before the build wakes the main agent')
 process.exit(bad ? 1 : 0)
