@@ -61,6 +61,7 @@ export function gradePlanner(w, d) {
   // the HQ speaks to a friend: the polite form of Russian is a defect of the voice; «вы» of two people is not, so only where they are alone
   if (w.friend && /(?:^|[^а-яё])(?:вы|вас|вам|ваш\S*|[а-яё]+(?:ете|ёте|ите))(?=[^а-яё]|$)/i.test(d.ask?.text ?? '')) f.push(`says «вы»: ${d.ask.text}`)
   if (w.later !== undefined && Boolean(d.later) !== w.later) f.push(`later ${d.later}`)
+  if (w.home !== undefined && (w.home === null ? said(d.home) : !String(d.home ?? '').includes(w.home))) f.push(`home ${d.home}`)
   if (w.decided !== undefined && Boolean(d.decided) !== w.decided) f.push(`decided ${d.decided}`)
   if (w.own_letters && acts.some((a) => (a.letter?.to ?? []).length > 1)) f.push('one letter to two people')
   if (w.finish !== undefined && d.finish !== w.finish) f.push(`finish ${d.finish}`)

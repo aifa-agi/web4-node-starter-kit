@@ -210,6 +210,10 @@
    "type": "boolean",
    "description": "true — the open question asked what they decided, and these words say it"
   },
+  "home": {
+   "type": "string",
+   "description": "only when they say by an address where they live: that address, as said; «I am at home» is no address"
+  },
   "finish": {
    "type": "boolean"
   },

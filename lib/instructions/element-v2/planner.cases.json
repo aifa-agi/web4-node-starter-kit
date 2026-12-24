@@ -1027,10 +1027,10 @@
     "ask": [
      "where"
     ],
-    "find": true,
     "noInventedPlace": true,
     "decided": false,
-    "finish": false
+    "finish": false,
+    "home": null
    }
   },
   {
@@ -1048,6 +1048,20 @@
    "said": "Ещё думаю",
    "want": {
     "decided": false,
+    "finish": false
+   }
+  },
+  {
+   "id": "bbq-home",
+   "matter": "«Барбекю в субботу», open; events: «Решить, кого позвать» no day, waits for an hour; «Закупить продукты для барбекю» 2027-01-02, waits for an hour, 60 min; the question «Где будешь закупать продукты?» is open",
+   "said": "Живу на Calle Lisboa 14, Adeje",
+   "want": {
+    "home": "Lisboa",
+    "ask": [
+     "where"
+    ],
+    "find": true,
+    "noInventedPlace": true,
     "finish": false
    }
   }
