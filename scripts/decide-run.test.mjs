@@ -1,0 +1,49 @@
+// Core step 1011-3 — one thought for an element's engine (`lib/agent-kit/decide-run.cjs`, the door /api/agents/decide): a pack by its name, the account's limit first, no words in the journal.
+import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+const req = createRequire(import.meta.url), { createDecider, PACKS, AT_ONCE, logFile } = req('../lib/agent-kit/decide-run.cjs'), { argsOf, bareOk } = req('../lib/agent-kit/router-run.cjs')
+let passed = 0
+const t = async (name, fn) => { try { await fn(); passed++; console.log(`  ✓ ${name}`) } catch (e) { process.exitCode = 1; console.log(`  ✗ ${name}\n    ${e.message}`) } }
+const root = mkdtempSync(join(tmpdir(), 'decide-')), NOW = Date.parse('2026-12-24T12:00:00Z'), LATER = '2026-12-24T20:00:00.000Z'
+const make = (answer, over = {}) => { const calls = []; return { calls, think: createDecider({ root, now: () => NOW, launch: () => ({ ok: true, env: { CLAUDE_CONFIG_DIR: '/own' }, bin: '/bin/claude' }), decide: async (input, o) => { calls.push({ input, o }); return typeof answer === 'function' ? answer() : { model: o.model, ms: 9, usd: 0.01, tokens: { out: 5 }, err: null, decision: null, ...answer } }, ...over }) } }
+
+await t('the core chooses the model by the pack; the call is bare, on the element\'s own account', async () => {
+  for (const [pack, how] of Object.entries(PACKS)) {
+    const w = make({ decision: { a: 1 } }), r = await w.think('k9', { pack, input: 'секретные слова', model: 'opus' })
+    assert.deepEqual([r.ok, r.decision, w.calls[0].o.model, w.calls[0].o.effort, w.calls[0].o.pack, w.calls[0].o.env.CLAUDE_CONFIG_DIR, w.calls[0].o.bin], [true, { a: 1 }, how.model, how.effort, pack, '/own', '/bin/claude'])
+    assert.ok(bareOk(argsOf('x', how.model, how.effort, { pack })))
+  }
+  assert.ok(!readFileSync(logFile(root, 'k9'), 'utf8').includes('секретные'), 'the journal has no words of the person')
+})
+await t('a name that is no pack, an empty or a huge input — refused before any call', async () => {
+  const w = make({ decision: {} })
+  for (const body of [{ pack: 'router', input: 'x' }, { pack: '../x', input: 'x' }, { pack: 'constructor', input: 'x' }, { pack: 'planner', input: ' ' }, { pack: 'planner', input: 'x'.repeat(20_001) }, undefined]) assert.equal((await w.think('k9', body)).ok, false)
+  assert.equal(w.calls.length, 0)
+})
+await t('the limit: weighed before the call; met on the way — until when it is renewed; a plain failure is no limit', async () => {
+  const full = { sevenDay: { used: 99, resetsAt: LATER } }, w = make({ decision: {} }, { limits: () => full })
+  assert.deepEqual(await w.think('k9', { pack: 'planner', input: 'x' }), { ok: false, reason: 'limit', until: Date.parse(LATER) })
+  assert.equal(w.calls.length, 0)
+  const near = { sevenDay: { used: 97, resetsAt: LATER } }, met = make({ said: 'You\'ve hit your weekly limit · resets 8pm' }, { limits: () => near })
+  assert.deepEqual(await met.think('k9', { pack: 'planner', input: 'x' }), { ok: false, reason: 'limit', until: Date.parse(LATER) })
+  assert.equal((await make({ said: 'You\'ve hit your limit' }).think('k9', { pack: 'planner', input: 'x' })).until, NOW + 30 * 60_000)
+  assert.equal((await make({ err: 'Command failed' }).think('k9', { pack: 'planner', input: 'x' })).reason, 'failed')
+})
+await t('at most three at once for one element, another element is not held; a call that threw gives its place back', async () => {
+  const go = [], w = make(() => new Promise((r) => go.push(r))), all = Array.from({ length: AT_ONCE }, () => w.think('k9', { pack: 'reader', input: 'x' }))
+  assert.equal((await w.think('k9', { pack: 'reader', input: 'x' })).reason, 'busy')
+  const other = w.think('k8', { pack: 'reader', input: 'x' })
+  for (const r of go) r({ model: 'haiku', ms: 1, decision: { ok: 1 }, tokens: {} })
+  assert.deepEqual((await Promise.all([...all, other])).map((r) => r.ok), [true, true, true, true])
+  const bad = make(() => { throw new Error('boom') })
+  for (let i = 0; i < 5; i++) await assert.rejects(bad.think('k9', { pack: 'reader', input: 'x' }), /boom/)
+})
+await t('no account, a wall — the launch\'s own word comes back, nothing is called', async () => {
+  const w = make({ decision: {} }, { launch: () => ({ ok: false, reason: 'walled' }) })
+  assert.deepEqual([(await w.think('k9', { pack: 'planner', input: 'x' })).reason, w.calls.length], ['walled', 0])
+})
+rmSync(root, { recursive: true, force: true })
+console.log(`${passed} passed`)

@@ -1,0 +1,16 @@
+{
+  "_": "Written only by scripts/engine-bench.mjs (1011-3): the texts its bench ran on and every set that passed whole on them; «first» — how many passed with no second try.",
+  "pack": "reader.md",
+  "hash": "0ad901de44c782aa93d707f63127bccd3e2309a10e9f5954b8eeff757193d94b",
+  "schema": "cacedbc9e16010d533a33cabb8f4c871ca4aae80d943a51d0c984d882fca09f5",
+  "sets": {
+    "reader.cases.json": {
+      "at": "2026-12-24T10:45:00.993Z",
+      "cases": 10,
+      "passed": 10,
+      "first": 9,
+      "casesHash": "60760255dd0b8c99281ddb47293931d9b0e4f43e094d5e0bb3c9c00626e17282",
+      "model": "haiku medium"
+    }
+  }
+}

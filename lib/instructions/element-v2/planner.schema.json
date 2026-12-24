@@ -1,0 +1,189 @@
+{
+ "type": "object",
+ "properties": {
+  "title": {
+   "type": "string",
+   "description": "the matter's short title, only when it is new"
+  },
+  "events": {
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string",
+      "enum": [
+       "call",
+       "meeting",
+       "visit",
+       "errand",
+       "event",
+       "hands",
+       "desk",
+       "mail",
+       "wait",
+       "fetch",
+       "runs",
+       "meal",
+       "sport",
+       "rest"
+      ],
+      "description": "what the person does then; runs — it goes without them"
+     },
+     "day": {
+      "type": "string",
+      "description": "YYYY-MM-DD, only a day that was said or follows from what was said"
+     },
+     "at": {
+      "type": "string",
+      "description": "HH:MM, only an hour that was said"
+     },
+     "not_before": {
+      "type": "string",
+      "description": "HH:MM"
+     },
+     "not_after": {
+      "type": "string",
+      "description": "HH:MM"
+     },
+     "minutes": {
+      "type": "integer",
+      "description": "how long, an honest usual estimate; 0 — a reminder"
+     },
+     "place": {
+      "type": "string",
+      "description": "only a place that was said"
+     },
+     "action": {
+      "type": "object",
+      "properties": {
+       "goal": {
+        "type": "string"
+       },
+       "tool": {
+        "type": "string",
+        "enum": [
+         "person",
+         "mail",
+         "browser",
+         "secretary",
+         "builder"
+        ]
+       },
+       "gives": {
+        "type": "string",
+        "enum": [
+         "artifact",
+         "branches",
+         "answer",
+         "none"
+        ]
+       },
+       "letter": {
+        "type": "object",
+        "properties": {
+         "to": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "subject": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "meaning": {
+          "type": "string",
+          "description": "the same letter in the person's own language, one or two short sentences: they read it before it goes"
+         }
+        },
+        "required": [
+         "to",
+         "subject",
+         "text",
+         "meaning"
+        ]
+       },
+       "search": {
+        "type": "object",
+        "properties": {
+         "what": {
+          "type": "string"
+         },
+         "how_many": {
+          "type": "integer"
+         },
+         "must": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "what"
+        ]
+       }
+      },
+      "required": [
+       "goal",
+       "tool",
+       "gives"
+      ]
+     }
+    },
+    "required": [
+     "title",
+     "what"
+    ]
+   }
+  },
+  "ask": {
+   "type": "object",
+   "properties": {
+    "about": {
+     "type": "string",
+     "enum": [
+      "where",
+      "when",
+      "whom",
+      "which",
+      "what"
+     ]
+    },
+    "text": {
+     "type": "string"
+    },
+    "options": {
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "about",
+    "text"
+   ]
+  },
+  "finish": {
+   "type": "boolean"
+  },
+  "sure": {
+   "type": "boolean",
+   "description": "false when two readings are possible"
+  }
+ },
+ "required": [
+  "events",
+  "finish",
+  "sure"
+ ]
+}

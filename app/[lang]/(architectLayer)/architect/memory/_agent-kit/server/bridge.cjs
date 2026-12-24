@@ -566,6 +566,22 @@ async function spawnAgent(service, notice = () => {}, wanted = () => true, first
 const matterRun = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'matter-run.cjs'))
 const runModel = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'run-model.cjs'))
 const builder = () => require(path.join(process.cwd(), 'lib', 'agent-kit', 'builder.cjs'))
+/** Whose Claude account a run of this element spends: its own login when it has one (a walled element and an app of its own — only that), else the node's.
+ *  `folders` — what that login must trust. → { ok, env, bin, walled } | { ok: false, reason } */
+function accountEnv(element, dir, folders) {
+  let env = shellEnv(shellPath())
+  const walled = walledSession().walledAt(process.cwd(), dir)
+  const only = walled || ownAppOf(element)
+  let ownHome = ownClaudeDir(element)
+  if (only && !ownHome && ownAccountRule().ensureOwnHome(process.cwd(), element).ok) ownHome = ownClaudeDir(element)
+  if (only && !ownHome) return { ok: false, reason: 'no-account' }
+  if (ownHome) {
+    env = { ...env, CLAUDE_CONFIG_DIR: ownHome }
+    if (folders) telegram.markOwnHome(element, ownHome, folders)
+  }
+  const bin = resolveBin('claude', env.PATH || env.Path)
+  return bin ? { ok: true, env, bin, walled } : { ok: false, reason: 'no-claude' }
+}
 // 983-4 (Roma, 2026-12-17, Telegram 2005: «минимум стройка + чат + 1 дело должны идти параллельно»): the same launch starts a BUILD — in the
 // element's copy of its code (`ctx`, made by `buildPlace`), with the builder's laws, its own unit, its port and its pass.
 function runLaunch(element, job, { task = '', ctx = null } = {}) {
@@ -577,17 +593,10 @@ function runLaunch(element, job, { task = '', ctx = null } = {}) {
   if (!cwd || !modes.hasGroups(cwd)) return { ok: false, reason: 'not-a-template-element' }
   const freeMb = availableMb()
   if (freeMb < perSessionMb()) return { ok: false, reason: 'memory', freeMb }
-  let env = shellEnv(shellPath())
-  const walled = walledSession().walledAt(process.cwd(), dir)
-  let ownHome = ownClaudeDir(element)
-  if ((walled || ownAppOf(element)) && !ownHome && ownAccountRule().ensureOwnHome(process.cwd(), element).ok) ownHome = ownClaudeDir(element)
-  if ((walled || ownAppOf(element)) && !ownHome) return { ok: false, reason: 'no-account' }
-  if (ownHome) {
-    env = { ...env, CLAUDE_CONFIG_DIR: ownHome }
-    telegram.markOwnHome(element, ownHome, [cwd, path.join(process.cwd(), 'data', 'services', element)])
-  }
-  const bin = resolveBin('claude', env.PATH || env.Path)
-  if (!bin) return { ok: false, reason: 'no-claude' }
+  const account = accountEnv(element, dir, [cwd, path.join(process.cwd(), 'data', 'services', element)])
+  if (!account.ok) return account
+  const { walled, bin } = account
+  let env = account.env
   const ownEffort = typeof modes.launchEffort === 'function' ? modes.launchEffort(cwd) : null
   const effort = EFFORTS.includes(job.effort) ? job.effort : (ownEffort ?? DEFAULT_EFFORT)
   // 983-6: a build hears the person's words between its steps — after a tool call, or holding its end (`lib/agent-kit/build-words.cjs`)
@@ -643,6 +652,8 @@ function runLaunch(element, job, { task = '', ctx = null } = {}) {
 // this file share one process and one memory: the list is the process's own.
 const runsWaiting = globalThis.__web4RunsWaiting ??= new Set()
 function runFreed() { setImmediate(() => { for (const freed of runsWaiting) try { freed() } catch (err) { console.error(`[agents] a waiting run: ${err instanceof Error ? err.message : err}`) } }) }
+/** The last measured limits of the account this element runs on — its own login or the node's (`limits.cjs`). */
+const limitsOf = (element) => { try { return JSON.parse(readFileSync(path.join(process.cwd(), 'data', 'node', 'limits', `${ownClaudeDir(element) ? `own-${element}` : 'node'}.json`), 'utf8')) } catch { return null } }
 /** A lane of the node's runs — one runner per process; a run's transcript is looked for in the element's own Claude home, by its folder. */
 function laneRunner(lane, hands = {}) {
   const runner = matterRun().createRunner({
@@ -653,9 +664,7 @@ function laneRunner(lane, hands = {}) {
     spawn: (cmd, args, { terminal, ...opts }) => (terminal ? matterRun().terminalChild(pty, cmd, args, opts) : require('node:child_process').spawn(cmd, args, opts)),
     transcript: (element, job) => Boolean(resume.conversationFile(lane === 'build' ? builder().copyOf(serviceDir(element) ?? '') : serviceDir(element), job.session, ownClaudeDir(element))),
     // 971-4: a cover's model by the weekly remainder of the account this element runs on — its own login or the node's (`limits.cjs`)
-    limits: (element) => {
-      try { return JSON.parse(readFileSync(path.join(process.cwd(), 'data', 'node', 'limits', `${ownClaudeDir(element) ? `own-${element}` : 'node'}.json`), 'utf8')) } catch { return null }
-    },
+    limits: limitsOf,
     ...hands,
   })
   runsWaiting.add(runner.freed)
@@ -669,6 +678,21 @@ const matter = {
   restart: (element) => matterRunner().restart(element),
   renewed: (element) => matterRunner().renewed(element),
 }
+
+// 1011-3: one thought for the engine of this element's matters — a bare call beside the runs, never in their slot (`lib/agent-kit/decide-run.cjs`)
+let thinker = null
+const decide = (element, body) => (thinker ??= require(path.join(process.cwd(), 'lib', 'agent-kit', 'decide-run.cjs')).createDecider({
+  root: process.cwd(),
+  limits: limitsOf,
+  launch: (id) => {
+    const dir = serviceDir(id)
+    if (id === MAIN_AGENT || !dir) return { ok: false, reason: 'no-agent-dir' }
+    if (availableMb() < perSessionMb()) return { ok: false, reason: 'memory' }
+    const account = accountEnv(id, dir, null)
+    // behind a server's wall the login is the element's own 0600 file: it thinks by a run of its executor
+    return account.ok && account.walled ? { ok: false, reason: 'walled' } : account
+  },
+}))(element, body)
 
 // ── THE BUILDER BESIDE THE CHAT (983) ─────────────────────────────────────────────────────────────────────────────────────────────────
 // One build per element, in a copy of its code inside its own folder (`builder-copy.mjs`); the node checks the copy and merges it
@@ -2070,4 +2094,4 @@ async function claudeLogin(service, { do: what, code } = {}) {
   return { ok: false, reason: 'bad-action' }
 }
 
-module.exports = { onConnection, spawnAgent, wake, matter, build, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, reviveLogin, finishRule, shellPath, shellEnv, ptyLoadError: () => ptyLoadError, hasPty: () => pty !== null }
+module.exports = { onConnection, spawnAgent, wake, matter, build, decide, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, reviveLogin, finishRule, shellPath, shellEnv, ptyLoadError: () => ptyLoadError, hasPty: () => pty !== null }

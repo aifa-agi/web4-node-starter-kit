@@ -72,6 +72,36 @@
           }
         }
       ]
+    },
+    "planner.md": {
+      "ceiling": 2816,
+      "schema": "planner.schema.json",
+      "receipt": "planner.receipt.json",
+      "sets": {
+        "planner.cases.json": 40
+      },
+      "ratchet": [
+        {
+          "at": "2026-12-24",
+          "bytes": 2315,
+          "why": "the start of the lock: the pack of a matter's engine as benched (step 1011, part 3)"
+        }
+      ]
+    },
+    "reader.md": {
+      "ceiling": 1280,
+      "schema": "reader.schema.json",
+      "receipt": "reader.receipt.json",
+      "sets": {
+        "reader.cases.json": 10
+      },
+      "ratchet": [
+        {
+          "at": "2026-12-24",
+          "bytes": 822,
+          "why": "the start of the lock: the pack of a matter's engine as benched (step 1011, part 3)"
+        }
+      ]
     }
   },
   "_texts": "993-8 (Roma 3411: «чтобы теперь инструкции не раздавались»): every other text a model reads at a start, held without a bench — a ceiling, a ratchet of bytes and of history lines (dates, message and step numbers, the owner's name, tombstones); both only go down, a step up is a raise with the decider's words. Paths from the core's root.",

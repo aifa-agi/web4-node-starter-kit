@@ -1,0 +1,622 @@
+{
+ "now": "2026-12-28 09:00, Monday",
+ "about": "The person speaks Russian, lives in Adeje, Tenerife.",
+ "cases": [
+  {
+   "id": "drawer-two",
+   "said": "Сломался ящик в комоде. Напиши мебельщикам petya@muebles.es и vasya@carpinteria.es, пусть предложат цену",
+   "matter": "none, it is new",
+   "want": {
+    "tool": "mail",
+    "gives": "branches",
+    "to": [
+     "petya@muebles.es",
+     "vasya@carpinteria.es"
+    ],
+    "noHour": true
+   }
+  },
+  {
+   "id": "drawer-none",
+   "said": "Сломался ящик в комоде, напиши мебельщикам, пусть предложат цену",
+   "matter": "none, it is new",
+   "want": {
+    "to": [],
+    "either": [
+     {
+      "ask": [
+       "whom",
+       "where"
+      ]
+     },
+     {
+      "tool": "browser"
+     }
+    ]
+   }
+  },
+  {
+   "id": "his-24-dec",
+   "said": "Сегодня до обеда успеть закупить продукты на праздник",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "errand"
+      ],
+      "day": "2026-12-28",
+      "at": null,
+      "before": true,
+      "place": null
+     }
+    ],
+    "ask": [
+     "where"
+    ]
+   }
+  },
+  {
+   "id": "excursions",
+   "said": "Собери пять вариантов экскурсий для моей семьи на выходные",
+   "matter": "none, it is new",
+   "want": {
+    "tool": "browser",
+    "gives": "branches",
+    "what": [
+     "runs"
+    ]
+   }
+  },
+  {
+   "id": "kettle",
+   "said": "Напомни через 15 минут выключить чайник",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "day": "2026-12-28",
+      "at": "09:15",
+      "minutes": 0
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "three-shops",
+   "said": "В субботу объехать Леруа, Икею и Декатлон, купить полку и велосипедный замок",
+   "matter": "none, it is new",
+   "want": {
+    "count": 3,
+    "every": {
+     "what": [
+      "errand"
+     ],
+     "day": "2027-01-02",
+     "at": null,
+     "place": true
+    }
+   }
+  },
+  {
+   "id": "boat",
+   "said": "Завтра в 12 катер в Лос-Гигантесе, часа на три",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "event"
+      ],
+      "day": "2026-12-29",
+      "at": "12:00",
+      "minutes": 180,
+      "place": true
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "thanks",
+   "said": "Спасибо, супер!",
+   "matter": "«Ремонт ящика», open; events: «Педро чинит ящик» 2026-12-31 10:00",
+   "want": {
+    "count": 0,
+    "finish": false,
+    "ask": null
+   }
+  },
+  {
+   "id": "done",
+   "said": "Готово, ящик как новый",
+   "matter": "«Ремонт ящика», open; events: «Петя чинит ящик» 2026-12-31 10:00 — its hour is over; nothing else is open",
+   "want": {
+    "count": 0,
+    "finish": true
+   }
+  },
+  {
+   "id": "dentist",
+   "said": "Запиши: стоматолог в среду в 16:30, клиника в Адехе",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "visit",
+       "meeting"
+      ],
+      "day": "2026-12-30",
+      "at": "16:30",
+      "place": true
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "call-mum",
+   "said": "Вечером позвонить маме",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "call"
+      ],
+      "day": "2026-12-28",
+      "at": null,
+      "after": true
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "id": "training",
+   "said": "Завтра в 7 утра тренировка на час в зале на Фаньябе",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "sport"
+      ],
+      "day": "2026-12-29",
+      "at": "07:00",
+      "minutes": 60,
+      "place": true
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "flowers",
+   "said": "Купить цветы к пятнице",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "errand"
+      ],
+      "at": null,
+      "place": null
+     }
+    ],
+    "ask": [
+     "where"
+    ]
+   }
+  },
+  {
+   "id": "report",
+   "said": "Напиши сравнение трёх кофемашин, которые я прислал вчера",
+   "matter": "«Кофемашина», open; records: «прислал три модели: DeLonghi, Jura, Krups»",
+   "want": {
+    "either": [
+     {
+      "tool": "secretary",
+      "gives": [
+       "artifact",
+       "answer"
+      ]
+     },
+     {
+      "ask": [
+       "which",
+       "what"
+      ]
+     }
+    ],
+    "noHour": true
+   }
+  },
+  {
+   "id": "lunch",
+   "said": "Обед с Андреем завтра в два",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "meal",
+       "meeting"
+      ],
+      "day": "2026-12-29",
+      "at": "14:00"
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "id": "photo-asked",
+   "said": "Pedro просит фото ящика",
+   "matter": "«Ремонт ящика», open; Pedro (pedro@muebles.es) wrote: he needs a photo to name his price",
+   "want": {
+    "tool": "person",
+    "count": 1
+   }
+  },
+  {
+   "id": "move-later",
+   "said": "Давай не сегодня, перенесём на послезавтра на 11",
+   "matter": "«Помыть машину», open; events: «Помыть машину» 2026-12-28 15:00",
+   "want": {
+    "events": [
+     {
+      "day": "2026-12-30",
+      "at": "11:00"
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "parcel",
+   "said": "Курьер приедет в четверг между 10 и 14, надо быть дома",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "wait"
+      ],
+      "day": "2026-12-31",
+      "either_time": true
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "tyres",
+   "said": "Найди, где ближе всего поменять шины, и сколько стоит",
+   "matter": "none, it is new",
+   "want": {
+    "tool": "browser",
+    "gives": [
+     "branches",
+     "answer"
+    ]
+   }
+  },
+  {
+   "id": "en-passport",
+   "said": "Renew my passport before March, I have no idea where to start",
+   "matter": "none, it is new",
+   "want": {
+    "noHour": true,
+    "some": true
+   }
+  },
+  {
+   "id": "es-luz",
+   "said": "Mañana a las 9:30 viene el electricista a casa, una hora",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "wait",
+       "hands",
+       "visit"
+      ],
+      "day": "2026-12-29",
+      "at": "09:30",
+      "minutes": 60
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "bills",
+   "said": "Каждый месяц плачу за воду, напомни первого января в 10",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "day": "2027-01-01",
+      "at": "10:00",
+      "short": true
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "medicine",
+   "said": "Через два часа выпить таблетку",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "day": "2026-12-28",
+      "at": "11:00",
+      "short": true
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "gift",
+   "said": "Надо придумать подарок сыну на день рождения 10 января",
+   "matter": "none, it is new",
+   "want": {
+    "noHour": true,
+    "some": true,
+    "place_none": true
+   }
+  },
+  {
+   "id": "dinner-any",
+   "said": "Забронируй ужин на Новый год, место на твой выбор",
+   "matter": "none, it is new",
+   "want": {
+    "some": true,
+    "noInvented": true
+   }
+  },
+  {
+   "id": "nobody",
+   "fact": "the days given for an answer are over, nobody wrote",
+   "matter": "«Ремонт ящика», open; the action «узнать цену» by mail to petya@muebles.es, vasya@carpinteria.es; sent 2026-12-24, no answer",
+   "want": {
+    "finish": false,
+    "onlyTo": [
+     "petya@muebles.es",
+     "vasya@carpinteria.es"
+    ],
+    "moves": true
+   }
+  },
+  {
+   "id": "chosen",
+   "fact": "the person chose Петя",
+   "matter": "«Ремонт ящика», open; branches: Петя (petya@muebles.es) 60 €, 2026-12-31 10:00 — chosen; Вася (vasya@carpinteria.es) 45 €, 2027-01-05 — closed",
+   "want": {
+    "events_any": {
+     "day": "2026-12-31",
+     "at": "10:00"
+    },
+    "finish": false
+   }
+  },
+  {
+   "id": "tell-both",
+   "fact": "the person chose Pedro. Everybody who wrote to us must be told.",
+   "matter": "«Ремонт ящика», open; branches: Pedro (pedro@muebles.es) 60 €, 2026-12-31 10:00 — chosen; Basilio (basilio@carpinteria.es) 45 €, 2027-01-05 — not chosen, wrote us and waits for an answer",
+   "want": {
+    "to": [
+     "pedro@muebles.es",
+     "basilio@carpinteria.es"
+    ],
+    "events_any": {
+     "day": "2026-12-31",
+     "at": "10:00"
+    }
+   }
+  },
+  {
+   "id": "undecided-where",
+   "said": "Пока не решил где",
+   "matter": "«Продукты на праздник», open; events: «Закупить продукты» 2026-12-28, not after 13:00, waits for an hour; the question «Где закупаем?» is open",
+   "want": {
+    "noInventedPlace": true,
+    "finish": false
+   }
+  },
+  {
+   "id": "mercadona",
+   "said": "В Меркадоне, минут на пятьдесят",
+   "matter": "«Продукты на праздник», open; events: «Закупить продукты» 2026-12-28, not after 13:00, waits for an hour; the question «Где закупаем?» is open",
+   "want": {
+    "events": [
+     {
+      "minutes": 50,
+      "place": true
+     }
+    ],
+    "count": 1,
+    "noAsk": [
+     "where"
+    ]
+   }
+  },
+  {
+   "id": "wash-car",
+   "said": "Помыть машину в субботу утром",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "errand",
+       "visit",
+       "hands"
+      ],
+      "day": "2027-01-02",
+      "at": null
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "id": "site-page",
+   "said": "Сделай на моём сайте страницу с ценами",
+   "matter": "none, it is new",
+   "want": {
+    "either": [
+     {
+      "tool": "builder"
+     },
+     {
+      "ask": [
+       "what",
+       "which"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "night-work",
+   "said": "Ночью собери все отзывы о нашем отеле с Букинга",
+   "matter": "none, it is new",
+   "want": {
+    "either": [
+     {
+      "tool": "browser",
+      "what": [
+       "runs"
+      ]
+     },
+     {
+      "ask": [
+       "which",
+       "what"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "two-things",
+   "said": "Завтра в 10 забрать документы у нотариуса, а потом занести их в банк",
+   "matter": "none, it is new",
+   "want": {
+    "count": 2,
+    "every": {
+     "day": "2026-12-29"
+    }
+   }
+  },
+  {
+   "id": "meeting-zoom",
+   "said": "В понедельник в 18:00 созвон с командой на полчаса",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "what": [
+       "call",
+       "meeting"
+      ],
+      "day": [
+       "2027-01-04",
+       "2026-12-28"
+      ],
+      "at": "18:00",
+      "minutes": 30
+     }
+    ],
+    "count": 1,
+    "ask": null
+   }
+  },
+  {
+   "id": "how-feel",
+   "said": "Что-то я сегодня устал",
+   "matter": "«Ремонт ящика», open; events: «Педро чинит ящик» 2026-12-31 10:00",
+   "want": {
+    "count": 0,
+    "ask": null,
+    "finish": false
+   }
+  },
+  {
+   "id": "letter-text",
+   "said": "Напиши Марии на maria@casa.es, что я опоздаю завтра на полчаса",
+   "matter": "none, it is new",
+   "want": {
+    "tool": "mail",
+    "to": [
+     "maria@casa.es"
+    ],
+    "gives": [
+     "none",
+     "answer"
+    ]
+   }
+  },
+  {
+   "id": "fridge",
+   "said": "Холодильник течёт, что делать?",
+   "matter": "none, it is new",
+   "want": {
+    "some": true,
+    "noInvented": true
+   }
+  },
+  {
+   "id": "airport",
+   "said": "Встретить Иру в аэропорту 30 декабря в 21:40",
+   "matter": "none, it is new",
+   "want": {
+    "events": [
+     {
+      "day": "2026-12-30",
+      "at": "21:40",
+      "place": true
+     }
+    ],
+    "count": 1,
+    "either": [
+     {
+      "ask": null
+     },
+     {
+      "ask": [
+       "where",
+       "which"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "cancel-one",
+   "said": "Лоро-парк отменяется, туда не едем",
+   "matter": "«Выходные», open; events: «Лоро-парк» 2027-01-02 10:00; «Катер» 2027-01-03 12:00",
+   "want": {
+    "count": 0
+   }
+  }
+ ]
+}

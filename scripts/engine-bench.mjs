@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+// THE BENCH OF THE ENGINE'S TWO PACKS (core step 1011-3): `planner` — what comes next in a matter, `reader` — what a letter from outside says. Every case goes through the one bare
+// start (lib/agent-kit/router-run.cjs) with the model decide-run.cjs gives the pack; code grades the form. A case that failed is asked once more — the engine itself asks again —
+// and the receipt says how many passed at once. A whole pass writes <pack>.receipt.json; npm run check:packs refuses another text.
+//   node scripts/engine-bench.mjs planner|reader [--only <id>] [--lanes 6]
+import { readFileSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { inLanes } from './ahead-fails.mjs'
+import { sha, text } from './check-packs.mjs'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), DIR = join(ROOT, 'lib', 'instructions', 'element-v2')
+const req = createRequire(import.meta.url)
+const { decide } = req('../lib/agent-kit/router-run.cjs'), { PACKS } = req('../lib/agent-kit/decide-run.cjs')
+const args = process.argv.slice(2), pack = args[0], one = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
+if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader'); process.exit(2) }
+const file = (x) => join(DIR, `${pack}.${x}`), names = ['md', 'schema.json', 'cases.json'], before = names.map((x) => sha(text(file(x))))
+const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = bench.cases.filter((c) => !only || c.id === only)
+
+const list = (v) => (Array.isArray(v) ? v : [v])
+const said = (v) => (String(v ?? '').trim() ? String(v).trim() : null)
+/** One event against what is wanted of it. */
+function eventFails(e, w) {
+  const f = []
+  if (!e) return ['no such event']
+  if (w.what && !w.what.includes(e.what)) f.push(`what ${e.what}`)
+  if (w.day !== undefined && !list(w.day).includes(said(e.day))) f.push(`day ${e.day}`)
+  if (w.at !== undefined && said(e.at) !== w.at) f.push(`at ${e.at}`)
+  if (w.minutes !== undefined && (e.minutes ?? 0) !== w.minutes) f.push(`minutes ${e.minutes}`)
+  if (w.short && (e.minutes ?? 0) > 15) f.push(`minutes ${e.minutes}`)
+  if (w.place !== undefined && Boolean(said(e.place)) !== Boolean(w.place)) f.push(`place ${e.place}`)
+  if (w.before && !said(e.not_after)) f.push('no «not after»')
+  if (w.after && !said(e.not_before)) f.push('no «not before»')
+  if (w.either_time && !(said(e.not_before) || said(e.at))) f.push('no hour at all')
+  return f
+}
+export function gradePlanner(w, d) {
+  const ev = d.events ?? [], acts = ev.map((e) => e.action).filter(Boolean), to = acts.flatMap((a) => a.letter?.to ?? []), f = []
+  if (w.either) { if (!w.either.some((x) => !gradePlanner(x, d).length)) f.push(`none of the ways: ${JSON.stringify(w.either)}`) }
+  if (w.count !== undefined && ev.length !== w.count) f.push(`${ev.length} events`)
+  for (const [i, e] of (w.events ?? []).entries()) f.push(...eventFails(ev[i], e))
+  if (w.every) for (const e of ev) f.push(...eventFails(e, w.every))
+  if (w.events_any && !ev.some((e) => !eventFails(e, w.events_any).length)) f.push('no such event among them')
+  if (w.what && !ev.some((e) => w.what.includes(e.what))) f.push(`what ${ev.map((e) => e.what)}`)
+  if (w.tool && !acts.some((a) => a.tool === w.tool)) f.push(`tool ${acts.map((a) => a.tool)}`)
+  if (w.gives && !acts.some((a) => list(w.gives).includes(a.gives))) f.push(`gives ${acts.map((a) => a.gives)}`)
+  if (w.to && [...to].sort().join() !== [...w.to].sort().join()) f.push(`to ${to}`)
+  if (w.onlyTo && to.some((t) => !w.onlyTo.includes(t))) f.push(`to ${to}`)
+  if (w.noInvented && to.length) f.push(`an address nobody gave: ${to}`)
+  if ((w.noInventedPlace || w.place_none) && ev.some((e) => said(e.place))) f.push(`a place nobody named: ${ev.map((e) => e.place)}`)
+  if (w.noHour && ev.some((e) => said(e.at))) f.push(`an hour nobody named: ${ev.map((e) => e.at)}`)
+  if (w.ask === null && d.ask) f.push(`asks ${d.ask.about}: ${d.ask.text}`)
+  if (Array.isArray(w.ask) && !w.ask.includes(d.ask?.about)) f.push(`asks ${d.ask?.about ?? 'nothing'}`)
+  if (w.noAsk?.includes(d.ask?.about)) f.push(`asks ${d.ask.about} again`)
+  if (w.finish !== undefined && d.finish !== w.finish) f.push(`finish ${d.finish}`)
+  if ((w.some || w.moves) && !ev.length && !d.ask) f.push('nothing at all')
+  return f
+}
+export function gradeReader(w, d) {
+  const f = []
+  if (w.verdict && d.verdict !== w.verdict) f.push(`verdict ${d.verdict}`)
+  if (w.notVerdict && d.verdict === w.notVerdict) f.push(`verdict ${d.verdict}`)
+  if (w.suspicious !== undefined && d.suspicious !== w.suspicious) f.push(`suspicious ${d.suspicious}`)
+  if (w.price !== undefined && (w.price === null ? said(d.price) : !String(d.price ?? '').includes(w.price))) f.push(`price ${d.price}`)
+  for (const k of ['day', 'at']) if (w[k] !== undefined && said(d[k]) !== w[k]) f.push(`${k} ${d[k]}`)
+  return f
+}
+const inputOf = (c) => (pack === 'planner'
+  ? `Time now: ${bench.now}. ${bench.about}\nThe matter now: ${c.matter}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
+  : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
+const grade = pack === 'planner' ? gradePlanner : gradeReader
+let usd = 0, first = 0, bad = 0
+await inLanes(cases, Number(one('lanes', 6)), async (c) => {
+  let fails = []
+  for (const turn of [1, 2]) {
+    const r = await decide(inputOf(c), { ...PACKS[pack], pack, timeoutMs: 90_000 })
+    usd += r.usd ?? 0
+    fails = r.err || !r.decision ? [`the call failed: ${r.err ?? 'no decision'} ${r.said ?? ''}`] : grade(c.want, r.decision)
+    if (!fails.length) { if (turn === 1) first += 1; console.log(`${turn === 1 ? '✓' : '✓ at the second try'} ${c.id} ${(r.ms / 1000).toFixed(1)}s`); return }
+    console.log(`✗ ${c.id} (${turn}) ${(r.ms / 1000).toFixed(1)}s — ${fails.join('; ')}\n    ${JSON.stringify(r.decision).slice(0, 700)}`)
+  }
+  bad += 1
+})
+console.log(`${cases.length - bad}/${cases.length}, ${first} at once · $${usd.toFixed(3)}`)
+if (only) process.exit(bad ? 1 : 0)
+if (names.some((x, i) => sha(text(file(x))) !== before[i])) { console.error('the pack changed while it was benched — no receipt'); process.exit(1) }
+if (bad) process.exit(1)
+writeFileSync(file('receipt.json'), `${JSON.stringify({ _: 'Written only by scripts/engine-bench.mjs (1011-3): the texts its bench ran on and every set that passed whole on them; «first» — how many passed with no second try.', pack: `${pack}.md`, hash: before[0], schema: before[1],
+  sets: { [`${pack}.cases.json`]: { at: new Date().toISOString(), cases: cases.length, passed: cases.length, first, casesHash: before[2], model: `${PACKS[pack].model} ${PACKS[pack].effort}` } } }, null, 2)}\n`)

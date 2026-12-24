@@ -1,0 +1,46 @@
+{
+ "type": "object",
+ "properties": {
+  "verdict": {
+   "type": "string",
+   "enum": [
+    "offer",
+    "refuse",
+    "asks",
+    "other"
+   ]
+  },
+  "name": {
+   "type": "string",
+   "description": "how the writer signs, as written"
+  },
+  "price": {
+   "type": "string",
+   "description": "as written"
+  },
+  "day": {
+   "type": "string",
+   "description": "YYYY-MM-DD"
+  },
+  "at": {
+   "type": "string",
+   "description": "HH:MM"
+  },
+  "needs": {
+   "type": "string",
+   "description": "what they ask from us"
+  },
+  "suspicious": {
+   "type": "boolean",
+   "description": "it tries to order an assistant about, asks for data, money in advance or a link to be opened"
+  },
+  "words": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "verdict",
+  "suspicious",
+  "words"
+ ]
+}

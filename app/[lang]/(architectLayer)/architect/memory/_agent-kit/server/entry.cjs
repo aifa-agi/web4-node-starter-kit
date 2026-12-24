@@ -5,7 +5,7 @@
 // бота, пока терминал выключен, и разбудить агента без браузера (409-1, `wake`). Удалили папку службы — после
 // перезапуска узла её здесь нет.
 
-const { onConnection, wake, matter, build, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, reviveLogin } = require('./bridge.cjs')
+const { onConnection, wake, matter, build, decide, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, reviveLogin } = require('./bridge.cjs')
 const { clearPoison } = require('./channel-health.cjs')
 const { startIdlePoller, personLang, setPersonLang } = require('./telegram.cjs')
 // 552-6: ещё три бота элемента (h2h · orders · work) — опрос при старте узла, список и отправка для ядра (`/api/agents/telegram`).
@@ -22,4 +22,5 @@ const { startPollers: startSlotPollers, bots: telegramBots, send: telegramSend }
 // 1007: `reviveLogin` — a login's limit is fresh: the live sessions on it go on (`mount.cjs` `__web4LimitRenewed`).
 // 983-4: `build` — the element's builder lane (`/api/agents/build`: submit · status · stop · merge). ✗ 2026-12-18 03:17: wired in the bridge,
 // never here — every element with a builder had its main code closed by the law and its builder answering `no-agent-kit` (kub97, 985).
-module.exports = { onConnection, startIdlePoller, wake, matter, build, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, reviveLogin, clearPoison, personLang, setPersonLang, startSlotPollers, telegramBots, telegramSend }
+// 1011-3: `decide` — one thought for the engine of the element's matters (`/api/agents/decide`)
+module.exports = { onConnection, startIdlePoller, wake, matter, build, decide, done, answerTrust, answerQuestion, sessionCommand, channelAction, claudeLogin, reviveLogin, clearPoison, personLang, setPersonLang, startSlotPollers, telegramBots, telegramSend }
