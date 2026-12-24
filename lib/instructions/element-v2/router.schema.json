@@ -77,7 +77,11 @@
           },
           "minutes": {
             "type": "integer",
-            "description": "only beside when: how long it takes, in minutes, when this message says so («на два часа» — 120, «полчаса» — 30); otherwise leave it out"
+            "description": "only beside when: how long it takes, in minutes, when this message says so («на два часа» — 120, «полчаса» — 30), the whole of it, a queue too; otherwise leave it out"
+          },
+          "wait": {
+            "type": "integer",
+            "description": "only beside minutes: how many of those minutes they only sit and wait before the thing itself begins, when this message says so («часа два: приём минут десять, остальное очередь» — 110); otherwise leave it out"
           },
           "what": {
             "type": "string",

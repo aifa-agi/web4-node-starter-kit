@@ -6,7 +6,7 @@
       "schema": "router.schema.json",
       "receipt": "router.receipt.json",
       "sets": {
-        "cases.json": 64,
+        "cases.json": 66,
         "cases-review.json": 15
       },
       "ratchet": [
@@ -54,7 +54,7 @@
       "schema": "listener.schema.json",
       "receipt": "listener.receipt.json",
       "sets": {
-        "listener.cases.json": 29
+        "listener.cases.json": 30
       },
       "ratchet": [
         {

@@ -2,23 +2,23 @@
   "_": "Written only by scripts/router-bench.mjs (993-4): the sha256 of router.md and router.schema.json (UTF-8, LF) its bench ran on, and every set that passed whole on them. A hand edit of the pack, its schema or this file fails npm run check:packs.",
   "pack": "router.md",
   "hash": "78295d12caccbbda008e02868e3ca1d4345f9c4cf73094fd40fd2e10f8883424",
-  "schema": "b32c6e80b73e2ece4d20d96d1ae74f1461e049aa4380d2dd7da72776e7a26cd4",
+  "schema": "6cbba850e5f1f0bbc7bf06b7c59e8ce70bf52c833e8fea699b3982cf43d4da80",
   "sets": {
     "cases.json": {
-      "at": "2026-12-23T17:29:35.727Z",
-      "cases": 64,
-      "passed": 64,
-      "casesHash": "962850759e44f23f8a4e0c8aae473d6d114c433a5ccc9b3259757deac0baf242",
+      "at": "2026-12-24T00:29:25.128Z",
+      "cases": 66,
+      "passed": 66,
+      "casesHash": "641053df7a2fc2df686bd8a8784996905b8f20515e685e3763466d938f1c383c",
       "model": "sonnet medium",
       "top": "opus max"
     },
     "cases-review.json": {
-      "at": "2026-12-23T17:29:55.340Z",
+      "at": "2026-12-24T00:29:53.530Z",
       "cases": 15,
       "passed": 15,
       "casesHash": "6e22104f4424052801c1d1348486f4bf8cd62fc64f49cf45d1ae3d6c95ea2ae6",
       "model": "sonnet medium",
-      "top": "opus high"
+      "top": "opus max"
     }
   }
 }

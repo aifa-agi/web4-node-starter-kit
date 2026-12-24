@@ -32,7 +32,7 @@ await t('the start is the router\'s bare one with the listener\'s own small text
   const a = argsOf('x', 'haiku', 'medium', { pack: 'listener' })
   assert.ok(bareOk(a))
   assert.match(a[a.indexOf('--system-prompt-file') + 1], /listener\.md$/)
-  assert.deepEqual(Object.keys(JSON.parse(a[a.indexOf('--json-schema') + 1]).properties), ['place', 'when', 'spot', 'minutes', 'what', 'displeased'])
+  assert.deepEqual(Object.keys(JSON.parse(a[a.indexOf('--json-schema') + 1]).properties), ['place', 'when', 'spot', 'minutes', 'wait', 'what', 'displeased'])
   assert.match(argsOf('x', 'sonnet', 'medium').join(' '), /router\.md/, 'negative: the router still starts with its own')
 })
 
