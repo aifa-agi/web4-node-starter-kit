@@ -426,7 +426,7 @@ the window — remove the old node and install the new one, or keep the old one.
 Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup)), run
 `claude` in an empty folder, paste the same link — the same window opens.
 
-See a live node: **[throughsongs.com](https://throughsongs.com)**.
+See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
 
 ## Updates and rollbacks
 
