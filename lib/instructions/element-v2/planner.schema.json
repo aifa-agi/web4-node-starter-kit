@@ -34,9 +34,10 @@
        "runs",
        "meal",
        "sport",
-       "rest"
+       "rest",
+       "decide"
       ],
-      "description": "what the person does then; event — a boat, a show, a trip that begins at its hour; rest — a pause with nothing booked; runs — it goes without them"
+      "description": "what the person does then; event — a boat, a show, a trip that begins at its hour; rest — a pause with nothing booked; runs — it goes without them; decide — nothing but to make up their mind (whom to invite, what to cook): no day, no hour, no minutes"
      },
      "day": {
       "type": "string",
@@ -204,6 +205,10 @@
   "later": {
    "type": "boolean",
    "description": "true — asked where or when, the person has not decided and will say later; what is known stays, nothing is asked again now"
+  },
+  "decided": {
+   "type": "boolean",
+   "description": "true — the open question asked what they decided, and these words say it"
   },
   "finish": {
    "type": "boolean"

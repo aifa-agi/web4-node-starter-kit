@@ -16,7 +16,7 @@ const { decide } = req('../lib/agent-kit/router-run.cjs'), { PACKS } = req('../l
 const args = process.argv.slice(2), pack = args[0], one = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
 if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader'); process.exit(2) }
 const file = (x) => join(DIR, `${pack}.${x}`), names = ['md', 'schema.json', 'cases.json'], before = names.map((x) => sha(text(file(x))))
-const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = bench.cases.filter((c) => !only || c.id === only)
+const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = bench.cases.filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
 
 const list = (v) => (Array.isArray(v) ? v : [v])
 const said = (v) => (String(v ?? '').trim() ? String(v).trim() : null)
@@ -61,6 +61,7 @@ export function gradePlanner(w, d) {
   // the HQ speaks to a friend: the polite form of Russian is a defect of the voice; «вы» of two people is not, so only where they are alone
   if (w.friend && /(?:^|[^а-яё])(?:вы|вас|вам|ваш\S*|[а-яё]+(?:ете|ёте|ите))(?=[^а-яё]|$)/i.test(d.ask?.text ?? '')) f.push(`says «вы»: ${d.ask.text}`)
   if (w.later !== undefined && Boolean(d.later) !== w.later) f.push(`later ${d.later}`)
+  if (w.decided !== undefined && Boolean(d.decided) !== w.decided) f.push(`decided ${d.decided}`)
   if (w.own_letters && acts.some((a) => (a.letter?.to ?? []).length > 1)) f.push('one letter to two people')
   if (w.finish !== undefined && d.finish !== w.finish) f.push(`finish ${d.finish}`)
   if ((w.some || w.moves) && !ev.length && !d.ask) f.push('nothing at all')
