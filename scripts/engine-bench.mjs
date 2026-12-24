@@ -2,7 +2,8 @@
 // THE BENCH OF THE ENGINE'S PACKS (core steps 1011-3, 1011-11): `planner` — what comes next in a matter, `reader` — what a letter from outside says, `people` — whom the person's own records name. Every case goes through the one bare
 // start (lib/agent-kit/router-run.cjs) with the model decide-run.cjs gives the pack; code grades the form. A case that failed is asked once more — the engine itself asks again —
 // and the receipt says how many passed at once. A whole pass writes <pack>.receipt.json; npm run check:packs refuses another text.
-//   node scripts/engine-bench.mjs planner|reader|people [--only <id>] [--lanes 6]
+// Core step 1011-7: `mail-out` — does a letter sell something, `mail-in` — may a stranger's letter be an answer that is waited for; they serve the native mail.
+//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in [--only <id>] [--lanes 6]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
@@ -14,7 +15,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), DIR = join(ROO
 const req = createRequire(import.meta.url)
 const { decide } = req('../lib/agent-kit/router-run.cjs'), { PACKS } = req('../lib/agent-kit/decide-run.cjs')
 const args = process.argv.slice(2), pack = args[0], one = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
-if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people'); process.exit(2) }
+if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in'); process.exit(2) }
 const file = (x) => join(DIR, `${pack}.${x}`), names = ['md', 'schema.json', 'cases.json'], before = names.map((x) => sha(text(file(x))))
 const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = bench.cases.filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
 
@@ -92,17 +93,27 @@ export function gradePeople(w, d) {
   const all = d.people ?? [], off = all.filter((p) => p.against), offered = all.filter((p) => p.together && !p.against && !off.some((x) => namedIn(x.name, p.name)))
   return [...w.offer.filter((n) => !offered.some((p) => namedIn(n, p.name))).map((n) => `${n} is not named`), ...offered.filter((p) => !w.offer.some((n) => namedIn(n, p.name))).map((p) => `${p.name} is offered`)]
 }
-const inputOf = (c) => (pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
+const gradeSells = (w, d) => [...(d.sells !== w.sells ? [`sells ${d.sells}: ${d.why}`] : []), ...(w.sells && !said(d.why) ? ['no word of what is sold'] : [])]
+/** The number and the words must stand on something: a number of the list, words that are in the letter. */
+function gradeMay(w, d, c) {
+  const f = d.may === w.may ? [] : [`may ${d.may}: ${d.shows}`], flat = (t) => String(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  if (w.which !== undefined && d.which !== w.which) f.push(`which ${d.which}`)
+  if (w.may && d.may && (!said(d.shows) || !flat(`${c.from} ${c.letter}`).includes(flat(d.shows)))) f.push(`words that are not there: ${d.shows}`)
+  return f
+}
+// the very words the mail gives (`fractera-mail-starter`, lib/mail/send.mjs and look.mjs)
+const mailOf = (c) => (pack === 'mail-out' ? `Subject: ${c.subject}\n<letter>\n${c.letter}\n</letter>` : `We wrote to:\n${bench.wrote.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\nA letter came. From: ${c.from}\n<letter>\n${c.letter}\n</letter>`)
+const inputOf = (c) => (pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
   ? `Time now: ${bench.now}. ${bench.about}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
-const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople }[pack]
+const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay }[pack]
 let usd = 0, first = 0, bad = 0
 await inLanes(cases, Number(one('lanes', 6)), async (c) => {
   let fails = []
   for (const turn of [1, 2]) {
     const r = await decide(inputOf(c), { ...PACKS[pack], pack, timeoutMs: 90_000 })
     usd += r.usd ?? 0
-    fails = r.err || !r.decision ? [`the call failed: ${r.err ?? 'no decision'} ${r.said ?? ''}`] : grade(c.want, r.decision)
+    fails = r.err || !r.decision ? [`the call failed: ${r.err ?? 'no decision'} ${r.said ?? ''}`] : grade(c.want, r.decision, c)
     if (!fails.length) { if (turn === 1) first += 1; console.log(`${turn === 1 ? '✓' : '✓ at the second try'} ${c.id} ${(r.ms / 1000).toFixed(1)}s`); return }
     console.log(`✗ ${c.id} (${turn}) ${(r.ms / 1000).toFixed(1)}s — ${fails.join('; ')}\n    ${JSON.stringify(r.decision).slice(0, 700)}`)
   }

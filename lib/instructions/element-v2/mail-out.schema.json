@@ -1,0 +1,8 @@
+{
+ "type": "object",
+ "properties": {
+  "sells": { "type": "boolean" },
+  "why": { "type": "string" }
+ },
+ "required": ["sells", "why"]
+}

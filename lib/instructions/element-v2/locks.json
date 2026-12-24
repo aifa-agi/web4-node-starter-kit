@@ -140,6 +140,36 @@
           "why": "the start of the lock: whom the person's own records name, as benched (step 1011, part 11)"
         }
       ]
+    },
+    "mail-out.md": {
+      "ceiling": 1024,
+      "schema": "mail-out.schema.json",
+      "receipt": "mail-out.receipt.json",
+      "sets": {
+        "mail-out.cases.json": 12
+      },
+      "ratchet": [
+        {
+          "at": "2026-12-24",
+          "bytes": 922,
+          "why": "the start of the lock: does a letter sell something, as benched (step 1011, part 7)"
+        }
+      ]
+    },
+    "mail-in.md": {
+      "ceiling": 1536,
+      "schema": "mail-in.schema.json",
+      "receipt": "mail-in.receipt.json",
+      "sets": {
+        "mail-in.cases.json": 15
+      },
+      "ratchet": [
+        {
+          "at": "2026-12-24",
+          "bytes": 1469,
+          "why": "the start of the lock: may a stranger's letter be an answer that is waited for, as benched (step 1011, part 7)"
+        }
+      ]
     }
   },
   "_texts": "993-8 (Roma 3411: «чтобы теперь инструкции не раздавались»): every other text a model reads at a start, held without a bench — a ceiling, a ratchet of bytes and of history lines (dates, message and step numbers, the owner's name, tombstones); both only go down, a step up is a raise with the decider's words. Paths from the core's root.",

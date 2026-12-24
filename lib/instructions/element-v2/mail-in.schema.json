@@ -1,0 +1,9 @@
+{
+ "type": "object",
+ "properties": {
+  "may": { "type": "boolean" },
+  "which": { "type": "integer" },
+  "shows": { "type": "string" }
+ },
+ "required": ["may", "which", "shows"]
+}
