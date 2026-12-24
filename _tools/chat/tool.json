@@ -1,7 +1,7 @@
 {
   "id": "chat",
   "entry": "client/chat.client.tsx",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "parts": [
     {
       "id": "tool-voice-input",
