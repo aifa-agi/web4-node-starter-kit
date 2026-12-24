@@ -75,7 +75,8 @@ Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a me
 @C  calendar with no matter. So beside it nothing of yours: no `propose`, no `add`, no `next`, no question about the place or the hour, no
 @C  «взять в дело?». Its line `===PROJECTS_PLANNED=== {…}` says what the person got; `road` — `none`: nothing to do in the words, answer
 @C  them as talk · `reminder`, `waits`: say its `reply` to them in your answer. `===PROJECTS_FAIL===` — this node has no planner yet: bear
-@C  the matter yourself with `add` (below). With their photo or video — `add … --media`, then `plan` is not needed: name the hour by
+@C  the matter yourself with `add` (below). «Сотри (удали, уничтожь) дело …» — `npm run projects --
+@C  erase "<their words>" --chat <chat_id>`, its `reply` word for word: only their own «да» erases, never you. With their photo or video — `add … --media`, then `plan` is not needed: name the hour by
 @C  `next`. «спасибо, разобралась» → an interest at most (§1). Never on a plain question of fact.
 @C- **The steps of a matter in the real world** (the same words: «модель не может знать особенности всех решений … вступить в
 @C  интерактивные взаимодействия с участником форума … найти ближайшего человека представителей бизнеса или компанию»): search the ways

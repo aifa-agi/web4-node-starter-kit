@@ -134,6 +134,16 @@ try {
   ok(p && !p.decision && /projects -- plan .* --chat 9296863226 --msg 501/.test(p.hookSpecificOutput.additionalContext) && !calls.some((x) => x[1] === 'plan'), 'beside a build the face does all of it: it is told the planner\'s command')
   p = await run([{ desk: 'new', unit: 'item', title: 'Папка «Авто»', text: 'Завести папку.' }], says({ plan: asked }))
   ok(p && !p.decision && !calls.some((x) => x[1] === 'plan'), 'negative: a new item of the tree is no plan')
+  // 1011-12 (Roma 4370): an order to erase a matter, and the «да» to its question, are read by the element's code before any head
+  const saysNow = async (text, spawn, parts = [fresh]) => { calls.length = 0; sent.length = 0; let heads = 0; const out = await hook.handle(event(text), 'el1', io({ route: async (...x) => { heads += 1; return decision(parts)(...x) }, spawn })); return { out, heads } }
+  let x1 = await saysNow('Сотри дело Барбекю', says({ erase: { road: 'stopped', erase: 'asks', said: [], reply: 'Стереть дело «Барбекю» насовсем?' }, plan: asked }))
+  ok(x1.heads === 1 && !calls.some((x) => x[1] === 'erase'), 'an element of before has no such command: as it was')
+  writeFileSync(join(dir, 'lib', 'engine', 'erase.mjs'), '// a stand-in')
+  x1 = await saysNow('Сотри дело Барбекю', says({ erase: { road: 'stopped', erase: 'asks', said: [], reply: 'Стереть дело «Барбекю» насовсем?' } }))
+  ok(x1.out?.decision === 'block' && x1.heads === 0 && sent.length === 1 && /насовсем/.test(sent[0].text) && calls.find((x) => x[1] === 'erase')?.[2] === 'Сотри дело Барбекю', 'the question goes to the person, no head is asked')
+  x1 = await saysNow('да', says({ erase: null, plan: asked }))
+  ok(x1.heads === 1 && x1.out?.decision === 'block', 'a «да» that answers no such question goes its usual way')
+  ok(['Удали это', 'да', 'нет, оставь', 'delete it'].every(hook.mayErase) && !['Купи молоко', 'Данные пришли', 'нетто 5 кг', `удали ${'я'.repeat(300)}`, ''].some(hook.mayErase), 'the sieve')
   const answer1 = [{ desk: 'matter', matter: 'm1', text: 'В Меркадоне.', kind: 'talk', unit: 'event' }]
   p = await run(answer1, says({ hand: { road: 'plan', matter: 'm1', said: ['Когда поедем?'] } }))
   ok(p?.decision === 'block' && sent.length === 0 && calls.find((x) => x[1] === 'hand').includes('--unit=event'), 'an answer to the planner: no «передал», its next question is the answer')
