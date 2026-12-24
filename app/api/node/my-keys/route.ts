@@ -1,7 +1,7 @@
 // @api list an element's declared keys and open the secure key form
 import { NextRequest, NextResponse } from "next/server"
 import { callerOf, refusal } from "@/lib/node/caller"
-import { elementKeys, keyEntry } from "@/lib/node/element-keys"
+import { elementKeys, givenKeyEntry, keyEntry } from "@/lib/node/element-keys"
 import { elementName } from "@/lib/web4-items/dashboard-rows"
 
 // КЛЮЧИ ЭЛЕМЕНТА ИЗ TELEGRAM (узел, шаг 927-1; Roma, Telegram 4483: «…в елемента такого нет и ввод ключа только через сайт. Нужно
@@ -21,9 +21,10 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const caller = callerOf(req.headers)
   if (!caller || !("element" in caller)) return NextResponse.json({ ok: false, reason: caller ? "element-key-only" : refusal(null).reason }, { status: 401, headers: HEADERS })
-  const body = (await req.json().catch(() => null)) as { name?: unknown; lang?: unknown } | null
+  const body = (await req.json().catch(() => null)) as { name?: unknown; lang?: unknown; gives?: unknown; link?: unknown } | null
   const name = typeof body?.name === "string" ? body.name.trim() : ""
   const lang = body?.lang === "en" ? "en" : "ru"
-  const out = keyEntry(caller.element, name, lang, elementName(caller.element, lang))
+  // 1011-7: `gives` — not its own key but the one it gives a native («mail»: the password of its mailbox), into that native's vault
+  const out = typeof body?.gives === "string" && body.gives ? givenKeyEntry(caller.element, name, body.gives, lang, elementName(caller.element, lang), body.link === true) : keyEntry(caller.element, name, lang, elementName(caller.element, lang))
   return NextResponse.json(out.body, { status: out.status, headers: HEADERS })
 }

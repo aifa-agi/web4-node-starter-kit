@@ -12,6 +12,9 @@ import "server-only"
 import asks from "@/lib/node/person-asks.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import secrets from "@/lib/node/person-secrets.cjs"
+import vault from "@/lib/node/caller-vault.cjs"
+import callKey from "@/lib/node/element-call-key.cjs"
+import { elementPassport } from "@/lib/a2a/element-passport"
 import webapp from "@/lib/node/telegram-webapp.cjs"
 import { listVars, readVar } from "@/lib/env-file"
 import { type Ask } from "@/lib/node/person-secret-save"
@@ -37,8 +40,8 @@ export function elementKeys(id: string): ElementKey[] {
 }
 
 const WORDS = {
-  ru: { text: "Введите ключ {name} для «{who}»", openai: "Введите ключ OpenAI для «{who}» — его собственные запросы к OpenAI", github: "Введите свой ключ GitHub для «{who}» — только для его репозитория" },
-  en: { text: "Type the key {name} for «{who}»", openai: "Type the OpenAI key of «{who}» — its own calls to OpenAI", github: "Type the own GitHub key of «{who}» — for its repository only" },
+  ru: { text: "Введите ключ {name} для «{who}»", openai: "Введите ключ OpenAI для «{who}» — его собственные запросы к OpenAI", github: "Введите свой ключ GitHub для «{who}» — только для его репозитория", mail: "Введите пароль почтового ящика для «{who}»" },
+  en: { text: "Type the key {name} for «{who}»", openai: "Type the OpenAI key of «{who}» — its own calls to OpenAI", github: "Type the own GitHub key of «{who}» — for its repository only", mail: "Type the password of the mailbox for «{who}»" },
 }
 
 type Out = { status: number; body: Record<string, unknown> }
@@ -82,5 +85,27 @@ export function githubKeyEntry(element: string, lang: "ru" | "en", who: string):
   const { token, entry } = webapp.issue() as { token: string; entry: unknown }
   if (!asks.setEntry(ROOT, ask.id, entry)) return no("gone", 410)
   console.log(`[node/my-build] ${element} «Ввести» its own GitHub key → card ${ask.id}${mine ? " (reused)" : ""}`)
+  return { status: 200, body: { ok: true, id: ask.id, url: `${base}/api/node/secret-entry?t=${token}&lang=${lang}` } }
+}
+
+/** 1011-7: the key an element gives a native it pays or signs in with ITSELF — the password of its mailbox — from its Mini App: a quiet request «on behalf of» (920-4) and a fresh one-time address of the core's
+ *  form; the value goes into that native's vault, the asker's own cell. The native is named by what it gives (`provides`), never by an id. 🔒 Only a name its card declares as paid by the caller.
+ *  `link` — the address in that card is right for this very key (an app password of Google is of no use to a mailbox elsewhere). */
+export function givenKeyEntry(element: string, name: string, gives: string, lang: "ru" | "en", who: string, link = false): Out {
+  const native = callKey.whoGives(gives, { root: ROOT, but: element }) as string | null
+  if (!native) return no("no-element", 404)
+  const why = vault.forRefusal({ ext: elementPassport(native)?.ext ?? null, native, asker: element, name }) as string | null
+  if (why) return no(why)
+  const base = (asksTg as { httpsBase: (root: string) => string | null }).httpsBase(ROOT)
+  if (!base) return no("no-https", 409)
+  const mine = (asks.open(ROOT) as Ask[]).find((a) => a.by === element && a.secret?.kind === "env" && a.secret.name === name && a.secret.for === native)
+  let ask = mine ?? null
+  if (!ask) {
+    const w = WORDS[lang], where = !link ? null : (vault.callerIntegration(elementPassport(native)?.ext, name) as { keys?: string } | null)?.keys ?? null
+    ask = asks.add(ROOT, { text: (gives === "mail" ? w.mail : w.text).replace("{name}", name).replace("{who}", who), by: element, quiet: true, secret: secrets.describe({ kind: "env", name, for: native, ...(where ? { where } : {}) }, element) }) as Ask
+  }
+  const { token, entry } = webapp.issue() as { token: string; entry: unknown }
+  if (!asks.setEntry(ROOT, ask.id, entry)) return no("gone", 410)
+  console.log(`[node/my-keys] ${element} «Ввести» ${name} for ${native} → card ${ask.id}${mine ? " (reused)" : ""}`)
   return { status: 200, body: { ok: true, id: ask.id, url: `${base}/api/node/secret-entry?t=${token}&lang=${lang}` } }
 }
