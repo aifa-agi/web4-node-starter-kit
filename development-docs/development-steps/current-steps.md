@@ -9,7 +9,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-24 01:33 Canary: my own reset after 1008-2; last read 4144, last sent 4148, the checklist; 4104 — «Рома 2» is his to try — and the card 5cac3632)
+## Letter to my next session — THE CURRENT ONE (2026-12-24 01:33 Canary: my own reset after 1008-2; last read 4149, last sent 4150; 4148 — the checklist; 4104 — «Рома 2» is his to try — and the card 5cac3632)
 
 **Already on Opus max** by his 4069 (me alone; elements and builders on high, 4037). He is awake since 06:58. He has the list of what is left (4092) and the order I named: «Можно проще» → the core build → the search by his own stories.
 **THE LIMIT: 83 % of the week at 01:25, it resets TODAY at 20:00** (5 h: 60 %, reset 05:10). Until then only what he waits for: the release, kub97's merge, the core build. Nothing heavy in the night.
