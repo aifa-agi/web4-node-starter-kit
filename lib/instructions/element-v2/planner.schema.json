@@ -223,6 +223,7 @@
    "type": "boolean",
    "description": "false when two readings are possible"
   },
+  "other": { "type": "boolean", "description": "true — an open matter, and the words begin a plan that has nothing to do with it («позвони маме завтра» while a barbecue is planned): then no events, no question. One more thing for the same matter, a guest, a purchase for it, a change of its day is not other" },
   "picks": {
    "type": "array",
    "maxItems": 8,

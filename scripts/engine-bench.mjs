@@ -70,6 +70,7 @@ export function gradePlanner(w, d) {
   if (w.picks && !(d.people?.length && !w.people && w.picks.length) && [...(d.picks ?? [])].sort().join() !== w.picks.join()) f.push(`picks ${d.picks}`)
   if (w.people && ((d.people ?? []).length !== w.people.length || !w.people.every((n, i) => namedIn(n, (d.people ?? [])[i])))) f.push(`people ${d.people}`)
   if (w.place_said && !ev.some((e) => String(e.place ?? '').includes(w.place_said))) f.push(`place ${ev.map((e) => e.place)}`)
+  if (w.other !== undefined && Boolean(d.other) !== w.other) f.push(`other ${d.other}`)
   if (w.own_letters && acts.some((a) => (a.letter?.to ?? []).length > 1)) f.push('one letter to two people')
   if (w.finish !== undefined && d.finish !== w.finish) f.push(`finish ${d.finish}`)
   if ((w.some || w.moves) && !ev.length && !d.ask) f.push('nothing at all')
