@@ -1023,7 +1023,7 @@
   },
   {
    "id": "bbq-odd",
-   "matter": "«Барбекю в субботу», open; events: «Решить, кого позвать» no day, waits for an hour; «Закупить продукты для барбекю» 2027-01-02, waits for an hour, 60 min; the question «Где будешь закупать продукты?» is open",
+   "matter": "«Барбекю», open; events: «Решить, кого позвать» no day, waits for an hour; «Закупить продукты для барбекю» 2027-01-02, waits for an hour, 60 min; the question «Где будешь закупать продукты?» is open",
    "said": "Это что ещё за странный адреса прежде чем предлагать какие-то адреса ты же должен узнать у меня где я живу вот я сейчас дома у тебя есть этот адрес",
    "want": {
     "ask": [
@@ -1037,7 +1037,7 @@
   },
   {
    "id": "bbq-decided",
-   "matter": "«Барбекю в субботу», open; events: «Решить, кого позвать» no day, waits for an hour; «Закупить продукты для барбекю» 2027-01-02, waits for an hour, 60 min; the question «Решить, кого позвать: что решил?» is open",
+   "matter": "«Барбекю», open; events: «Решить, кого позвать» no day, waits for an hour; «Закупить продукты для барбекю» 2027-01-02, waits for an hour, 60 min; the question «Решить, кого позвать: что решил?» is open",
    "said": "Позову Аню и Серёжу с семьёй",
    "want": {
     "decided": true,
@@ -1046,7 +1046,7 @@
   },
   {
    "id": "bbq-not-yet",
-   "matter": "«Барбекю в субботу», open; events: «Решить, кого позвать» no day, waits for an hour; «Закупить продукты для барбекю» 2027-01-02, waits for an hour, 60 min; the question «Решить, кого позвать: что решил?» is open",
+   "matter": "«Барбекю», open; events: «Решить, кого позвать» no day, waits for an hour; «Закупить продукты для барбекю» 2027-01-02, waits for an hour, 60 min; the question «Решить, кого позвать: что решил?» is open",
    "said": "Ещё думаю",
    "want": {
     "decided": false,
@@ -1055,7 +1055,7 @@
   },
   {
    "id": "bbq-home",
-   "matter": "«Барбекю в субботу», open; events: «Решить, кого позвать» no day, waits for an hour; «Закупить продукты для барбекю» 2027-01-02, waits for an hour, 60 min; the question «Где будешь закупать продукты?» is open",
+   "matter": "«Барбекю», open; events: «Решить, кого позвать» no day, waits for an hour; «Закупить продукты для барбекю» 2027-01-02, waits for an hour, 60 min; the question «Где будешь закупать продукты?» is open",
    "said": "Живу на Calle Lisboa 14, Adeje",
    "want": {
     "home": "Lisboa",
@@ -1069,7 +1069,7 @@
   },
   {
    "id": "pick-order",
-   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где берём: «Закупить продукты»?» is open, on its buttons: 1 «Mercadona», 2 «Carnicería El Toro», 3 «Lidl»",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где берём: «Закупить продукты»?» is open, on its buttons: 1 «Mercadona», 2 «Carnicería El Toro», 3 «Lidl»",
    "said": "В первом и в третьем",
    "want": {
     "picks": [
@@ -1082,7 +1082,7 @@
   },
   {
    "id": "pick-name",
-   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где берём: «Закупить продукты»?» is open, on its buttons: 1 «Mercadona», 2 «Carnicería El Toro», 3 «Lidl»",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где берём: «Закупить продукты»?» is open, on its buttons: 1 «Mercadona», 2 «Carnicería El Toro», 3 «Lidl»",
    "said": "Мясо возьму в Эль Торо, остальное в Меркадоне",
    "want": {
     "picks": [
@@ -1094,7 +1094,7 @@
   },
   {
    "id": "pick-none",
-   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где берём: «Закупить продукты»?» is open, on its buttons: 1 «Mercadona», 2 «Carnicería El Toro», 3 «Lidl»",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где берём: «Закупить продукты»?» is open, on its buttons: 1 «Mercadona», 2 «Carnicería El Toro», 3 «Lidl»",
    "said": "Мне всё это не нравится, далеко",
    "want": {
     "picks": [],
@@ -1104,7 +1104,7 @@
   },
   {
    "id": "pick-near",
-   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Рядом с чем искать магазины?» is open, on its buttons: 1 «Рядом с домом», 2 «Где я сейчас», 3 «Где будет «Барбекю»»",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Рядом с чем искать магазины?» is open, on its buttons: 1 «Рядом с домом», 2 «Где я сейчас», 3 «Где будет «Барбекю»»",
    "said": "Лучше поближе к месту, где жарить будем",
    "want": {
     "picks": [
@@ -1115,7 +1115,7 @@
   },
   {
    "id": "call-names",
-   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Кого позовём?» is open, on its buttons: 1 «Аня», 2 «Марта»",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Кого позовём?» is open, on its buttons: 1 «Аня», 2 «Марта»",
    "said": "Аню, Серёжу с женой и Витю",
    "want": {
     "people": [
@@ -1128,7 +1128,7 @@
   },
   {
    "id": "call-pick",
-   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Кого позовём?» is open, on its buttons: 1 «Аня», 2 «Марта»",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Кого позовём?» is open, on its buttons: 1 «Аня», 2 «Марта»",
    "said": "Обеих",
    "want": {
     "picks": [
@@ -1140,7 +1140,7 @@
   },
   {
    "id": "call-later",
-   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Кого позовём?» is open",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Кого позовём?» is open",
    "said": "Пока не решил, потом скажу",
    "want": {
     "people": [],
@@ -1150,7 +1150,7 @@
   },
   {
    "id": "spot-words",
-   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где будет «Барбекю»?» is open, on its buttons: 1 «🏠 Дома»",
+   "matter": "«Барбекю», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где будет «Барбекю»?» is open, on its buttons: 1 «🏠 Дома»",
    "said": "На пляже Ла Техита",
    "want": {
     "place_said": "Техит",

@@ -3,7 +3,7 @@
  "properties": {
   "title": {
    "type": "string",
-   "description": "only for a new matter: what it is about, two to four words, the purpose rather than the deed («Продукты на праздник»)"
+   "description": "only for a new matter: what it is about, two to four words, the purpose rather than the deed («Продукты на праздник»), and never its day: «Барбекю», not «Барбекю в субботу» — the day stands at the event and may move"
   },
   "project": {
    "type": "string",
@@ -39,7 +39,7 @@
        "decide",
        "invite"
       ],
-      "description": "what the person does then; event — a boat, a show, a trip that begins at its hour; company — a gathering with others: a barbecue, a dinner, a birthday; rest — a pause with nothing booked; runs — it goes without them; decide — nothing but to make up their mind (what to cook, which gift), invite — to make up their mind whom to call: both have no day, no hour, no minutes"
+      "description": "what the person does then; event — a boat, a show, a trip that begins at its hour; company — a gathering of several guests: a barbecue, a party, a birthday; a lunch or a dinner with one person is meal; rest — a pause with nothing booked; runs — it goes without them; decide — nothing but to make up their mind (what to cook, which gift), invite — to make up their mind whom to call: both have no day, no hour, no minutes"
      },
      "day": {
       "type": "string",

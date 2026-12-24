@@ -57,6 +57,8 @@ export function gradePlanner(w, d) {
   if (w.chooses !== undefined && said(d.chooses) !== w.chooses) f.push(`chooses ${d.chooses}`)
   if (w.project && !w.project.includes(d.project)) f.push(`project ${d.project}`)
   if ((w.project || w.titled) && !said(d.title)) f.push('no title')
+  // the day stands at the event and may move: in the name of the matter it becomes a lie (Roma, 4293)
+  if (/(?:^|[^а-яё])(?:сегодня|завтра|послезавтра|понедельник|вторник|сред[уы]|четверг|пятниц|суббот|воскресень)/i.test(d.title ?? '')) f.push(`a day in the title: ${d.title}`)
   if (w.find && !said(d.ask?.find)) f.push('no kind of place to look for')
   // the HQ speaks to a friend: the polite form of Russian is a defect of the voice; «вы» of two people is not, so only where they are alone
   if (w.friend && /(?:^|[^а-яё])(?:вы|вас|вам|ваш\S*|[а-яё]+(?:ете|ёте|ите))(?=[^а-яё]|$)/i.test(d.ask?.text ?? '')) f.push(`says «вы»: ${d.ask.text}`)

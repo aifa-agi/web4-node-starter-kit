@@ -79,11 +79,11 @@
       ]
     },
     "planner.md": {
-      "ceiling": 2816,
+      "ceiling": 3584,
       "schema": "planner.schema.json",
       "receipt": "planner.receipt.json",
       "sets": {
-        "planner.cases.json": 64
+        "planner.cases.json": 77
       },
       "ratchet": [
         {
@@ -98,6 +98,15 @@
           "raise": {
             "by": "Roma, Telegram 4129, 4177",
             "words": "создание ветки как часть результата … на каждом варианте снова произойдёт разветвление … Я подтверждаю запуск в работу"
+          }
+        },
+        {
+          "at": "2026-12-24",
+          "bytes": 3570,
+          "why": "the planner's own chat: words that name what stands on the buttons, whom to call, the occasion as an event of its own (step 1011, part 11, the screens he approved); the ceiling 2816 → 3584 is the main agent's decision for that work, 77 of 77 at once",
+          "raise": {
+            "by": "Roma, Telegram 4252, 4270",
+            "words": "вовсе не обязательно пользователю нажимать кнопки … Все согласовано запускаю в работу … глубинная память извлекает информация о том с кем я обычно провожу такие мероприятия если ничего не находит то вообще не предлагает"
           }
         }
       ]
@@ -114,6 +123,21 @@
           "at": "2026-12-24",
           "bytes": 822,
           "why": "the start of the lock: the pack of a matter's engine as benched (step 1011, part 3)"
+        }
+      ]
+    },
+    "people.md": {
+      "ceiling": 1280,
+      "schema": "people.schema.json",
+      "receipt": "people.receipt.json",
+      "sets": {
+        "people.cases.json": 6
+      },
+      "ratchet": [
+        {
+          "at": "2026-12-24",
+          "bytes": 1144,
+          "why": "the start of the lock: whom the person's own records name, as benched (step 1011, part 11)"
         }
       ]
     }
