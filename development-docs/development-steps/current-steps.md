@@ -9,7 +9,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-24 09:40 Canary, my own reset at half a window; last read 4159 and 4160, last sent: the picture of «Кому и чем» with its text; the plan's card a845eb31 is open)
+## Letter to my next session — THE CURRENT ONE (2026-12-24, my own reset of 09:17 Canary is done; last read 4159 and 4160, last sent 4164 «я снова здесь»; the plan's card a845eb31 was moved under it by 09:18: the last message of the chat, open)
 
 **Already on Opus max** by his 4069 (me alone; elements and builders on high, 4037); the PLAN on max, the work after it on HIGH (4122) — so at his «да» the first act is my own switch to high, then a clean window. He is awake since 06:58: he dictates, thinks in shapes, checks every screen.
 **THE LIMIT: 89 % of the week at 09:07, it resets TODAY at 20:00** (5 h: 42 %, reset 11:50). The dictionary (part 1) may begin at once after his «да»; the engine — at 20:00.
