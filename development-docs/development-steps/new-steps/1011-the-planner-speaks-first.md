@@ -1,6 +1,6 @@
 # 1011 — A matter of the day is talked over by a planner, in the general chat
 
-**THE PLAN IS WITH HIM (24 Dec, after 09:20): the section «THE PLAN» at the end; it waits for his «да». No code of the product before it.** The order (4151), the checklist (4144), the talk word for word, the research with its answers — below. The probe that proves the shape — `logs/1011/engine/` (`engine.mjs`, `run.mjs`, `live.mjs`, `bench.mjs`, `bench-more.mjs`, `packs/`).
+**HIS «ДА» TO THE PLAN: 24 Dec 09:51, Telegram 4177 — THE WORK HAS BEGUN, on high (4122): part 1 now, the engine at 20:00.** The plan — «THE PLAN» with «AFTER THE PLAN» (4159, 4160, 4167, 4173 are a part of it, about 16.5 h). The order (4151), the checklist (4144), the talk word for word, the research with its answers — below. The probe that proves the shape — `logs/1011/engine/` (`engine.mjs`, `run.mjs`, `live.mjs`, `bench.mjs`, `bench-more.mjs`, `packs/`).
 
 ## THE ORDER — his 4151, verbatim, and how I said it back (4152)
 «Самое главное что у тебя должно быть в этом плане это прежде всего переработка движка на новую сущность чтобы не было так что ты сейчас сверху на лепишь какое-то действие например которого нет в ядре и потом будешь пытаться этим манипулировать цель этого планирования на высокой степени размышления по каждому шагу провести исследование перепроверять себя будет ли это действительно работать так как мы захотели. Другими словами я требую с тебя глубокий запрет на попытка решить задачу поверхностный. Мы должны углубиться и создать стабильную автономную проактивную архитектуру которая пользователь сказал сделать и она действует создает задачи переходит в дальнейшие ветки углубляется и тогда ходят до решения в паре с пользователем поэтомутяп-ляп нельзя ты меня понимаешь подтвердишь что я так из моего текущего сообщения»
@@ -179,3 +179,17 @@ Sum: about 13 hours of work (release A after 6.5), about a quarter of the week's
   - THE SHAPE, by code: a master found on Google is kept as a `place_id`; the mail, the phone, the form are kept when OUR browser read them on the master's own site, or the master wrote, or he gave them; a master with no site — the phone is asked of Google anew at the moment of use. Door: `POST /api/places { query, near, openNow?, limit }`, `GET /api/places/<place_id>`; `provides: "places"`.
   - KEYS: each server's owner has their own (the mailbox, Google, Exa; Jev — optional), given once in the secure form when the tool is first needed; the law of 6 December stands — a caller pays with its own key. MEMORY: a native of this kind takes 121 MB (a7v66 now), four awake — about half a gigabyte: so they sleep and wake on a call.
   - Price: +2.5 h (8a — 1, 8b — 0.5, 8c — 1), about 16.5 h in all.
+- **4177, 24 Dec 09:51 (his own turn): «Я подтверждаю запуск в работу внутри формы какая-то ошибка красная так что продолжай»** — the «да» to the plan and to the dictionary (the card a845eb31 asked for both). The red words were mine: I put the news into the card by `ask-person -- again`, and its window prints that field red as «Не получилось: …».
+
+## THE DICTIONARY — approved by him (his 4124, 4132–4137; my 4138; the «да» — 4177), to be written word for word
+📁 Проект состоит из дел. «Питание и рецепты».
+📌 Дело состоит из событий, одного или нескольких. «Продукты на праздник».
+🗓 Событие занимает время, у него есть начало и конец. «Mercadona, 10:50–11:40». Оно назначено или ждёт назначения, двигается или закреплено, совмещается с другими или нет.
+⏭ Ближайшее событие: первое из событий дела, которое ещё впереди.
+🔔 Напоминание: событие без начала и конца. «Выключить чайник».
+⚡ Действие: что делается в событии. Цель, инструмент, результат, разрешение. Создаёт человек или ИИ.
+🎁 Результат действия: артефакт, ветки или ответ.
+🌿 Развилка: дело делится на ветки, в каждой свои события.
+🗺 План дела: все его события по порядку.
+Больше не говорим: «план на сегодня», «дата дела», «файл» и «задача» вместо дела, «шаг» и «точка» вместо события. Строки истории («нашёл», «решили», «ответил») — «записи»; вкладка «Шаги» — «События».
+Since then (4159, 4167, 4173), his word for a way to write to somebody is an INSTRUMENT («инструмент отправки»); «канал» in my pictures was mine. Mail, a site's form, WhatsApp, Telegram, the browser, the search on Google Maps, the web search, the person — each is an instrument of an action. Whom we write to is remembered with the instrument of the talk.
