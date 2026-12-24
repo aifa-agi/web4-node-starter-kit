@@ -156,6 +156,9 @@ try {
   const boat = { desk: 'matter', matter: 'm1', text: 'Завтра в 12 катер в Лос-Гигантесе', kind: 'talk', when: '2026-12-23 12:00', spot: ' «Лос-Гигантес» ', minutes: 150, what: 'event' }
   ok(JSON.stringify(hook.planOf({ parts: [boat] }, cands, clock).hands[0].attrs) === '{"at":"2026-12-23 12:00","wall":"2026-12-23 12:00","spot":"Лос-Гигантес","minutes":150,"what":"event"}', 'where it will be, how long and what kind ride with the time')
   ok(hook.aheadOf({ when: '2026-12-23 09:00', until: '2026-12-23 11:00' }).minutes === 120, '«с 9 до 11» is two hours')
+  // Roma, 2026-12-23, Telegram 4088: two hours at a doctor's, ten minutes of them the doctor
+  ok(JSON.stringify(hook.aheadOf({ when: '2026-12-24', minutes: 120, wait: 110, what: 'visit' })) === '{"minutes":120,"what":"visit","wait":110}', 'the queue rides beside the minutes it is a part of')
+  ok([{ wait: 30 }, { minutes: 60, wait: 60 }, { minutes: 60, wait: 0 }, { minutes: 60, wait: '30' }].every((p) => !('wait' in hook.aheadOf({ when: '2026-12-24', ...p }))), 'negative: a queue with no whole, as long as the whole, of nothing, in words — left out')
   ok(JSON.stringify(hook.aheadOf({ when: '2026-12-23', until: '2026-12-25', minutes: 0, what: 'DROP TABLE', spot: '' })) === '{}', 'negative: days, no minutes, a broken kind and no place — nothing invented')
   ok(hook.planOf({ parts: [{ ...boat, when: '2026-12-21 12:00' }] }, cands, clock).hands[0].attrs === null, 'negative: a time behind carries none of them')
   const line = hook.readingOf({ parts: [{ desk: 'new', title: 'Катер', text: 'Катер', when: '2026-12-23 12:00', spot: 'Лос-Гигантес', what: 'event' }] })

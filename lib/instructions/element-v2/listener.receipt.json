@@ -1,13 +1,13 @@
 {
   "hash": "92283dd5351c46363ccc2c567c4e09c9a5051a2c9a7859d776d007611235e76c",
-  "schema": "a903d7f2818dc9ec952efe4e49ca0943d9b8396455ed8f95179b21f05ebf0a64",
+  "schema": "d4ebadf62f47aeb4c073c16046554baabeefe891f2795b06a369e24a043d1409",
   "model": "haiku",
   "effort": "medium",
   "sets": {
     "listener.cases.json": {
-      "cases": 29,
-      "passed": 29,
-      "hash": "c62b81d58fefa49421026b9b9970db2dcf51daf91400a20349031e4456e84bb6"
+      "cases": 30,
+      "passed": 30,
+      "hash": "b94aea1dfb44c796d1c46b7cfb6d55d9fa23a1abacbd4ef52fcbfe87e8950544"
     }
   }
 }

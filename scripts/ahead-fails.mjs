@@ -1,10 +1,10 @@
 // WHAT A MODEL READ OF A TIME AHEAD, GRADED (node step 1009): one rule for both benches — the router's (scripts/router-bench.mjs) and the ears' of a
 // matter's own chat (scripts/listener-bench.mjs). `spot` — the root of the place's word, false: no place may be named; `minutes` — the number, null: none
-// said; `what` — the kinds that are right, false: none. A field the case does not name is not graded. 🔒 `minutes` is read as the live hook reads it: said, or from two ends.
+// said; `wait` — how many of them a queue takes, null: none; `what` — the kinds that are right, false: none. A field the case does not name is not graded. 🔒 `minutes` is read as the live hook reads it: said, or from two ends.
 import { createRequire } from 'node:module'
 const { aheadOf } = createRequire(import.meta.url)('../lib/agent-kit/route-hook.cjs')
 
-/** @param {Record<string, any> | null} p what came back @param {{ spot?: string | false, minutes?: number | null, what?: string[] | false }} rule → the failures */
+/** @param {Record<string, any> | null} p what came back @param {{ spot?: string | false, minutes?: number | null, wait?: number | null, what?: string[] | false }} rule → the failures */
 export function aheadFails(p, rule) {
   if (!p) return []
   const got = aheadOf(p)
@@ -15,6 +15,7 @@ export function aheadFails(p, rule) {
     if (got.spot && got.spot.split(/\s+/).length > 5) fails.push(`spot is a sentence: «${got.spot}»`)
   }
   if ('minutes' in rule && (got.minutes ?? null) !== rule.minutes) fails.push(`minutes ${got.minutes ?? '—'} ≠ ${rule.minutes ?? '—'}`)
+  if ('wait' in rule && (got.wait ?? null) !== rule.wait) fails.push(`wait ${got.wait ?? '—'} ≠ ${rule.wait ?? '—'}`)
   if (rule.what === false && got.what) fails.push(`what ${got.what} — no kind here`)
   if (Array.isArray(rule.what) && !rule.what.includes(got.what)) fails.push(`what ${got.what ?? '—'} ∉ ${rule.what.join('|')}`)
   return fails
