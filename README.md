@@ -462,24 +462,24 @@ element for you and eleven that serve it.
 
 | Built-in element | Repository | Role in the node |
 |---|---|---|
-| `auth` | [fractera-auth-starter](https://github.com/Fractera/fractera-auth-starter) | sign-in, roles and the users of the node |
-| `data` | [fractera-data-starter](https://github.com/Fractera/fractera-data-starter) | the database; the only door to stored data |
-| `storage` | [fractera-storage-starter](https://github.com/Fractera/fractera-storage-starter) | files: pictures, videos, documents (through `data`) |
-| `vectors` | [fractera-vectors-starter](https://github.com/Fractera/fractera-vectors-starter) | vectors and similarity search (through `data`) |
-| `embeddings` | [fractera-embeddings-starter](https://github.com/Fractera/fractera-embeddings-starter) | the node's own vectors: texts into 384 numbers on this computer, no key |
-| `graph` | [fractera-graph-lightrag-starter](https://github.com/Fractera/fractera-graph-lightrag-starter) | the knowledge graph |
-| `memory` | [fractera-memory-starter](https://github.com/Fractera/fractera-memory-starter) | the deep memory: «remember» and «remind me about» |
-| `config` | [fractera-config-starter](https://github.com/Fractera/fractera-config-starter) | project settings, menu, node mode |
-| `market` | [fractera-market-client-starter](https://github.com/Fractera/fractera-market-client-starter) | the marketplace in your node: ready starters, the cart, what your agents recommend |
-| `cache` | [fractera-redis-cache-starter](https://github.com/Fractera/fractera-redis-cache-starter) | the place for a fast store of counters and queues; off until you need it |
-| `stripe` | [fractera-stripe-starter](https://github.com/Fractera/fractera-stripe-starter) | card payments through your Stripe account; off until you enter its keys |
+| `auth` | [fractera-auth-starter](https://github.com/Fractera/fractera-auth-starter) | sign-in, roles and the users of the node. Page: [Next.js auth starter](https://fractera.ai/en/starters/auth) |
+| `data` | [fractera-data-starter](https://github.com/Fractera/fractera-data-starter) | the database; the only door to stored data. Page: [SQLite database starter](https://fractera.ai/en/starters/database) |
+| `storage` | [fractera-storage-starter](https://github.com/Fractera/fractera-storage-starter) | files: pictures, videos, documents (through `data`). Page: [self-hosted file storage starter](https://fractera.ai/en/starters/file-storage) |
+| `vectors` | [fractera-vectors-starter](https://github.com/Fractera/fractera-vectors-starter) | vectors and similarity search (through `data`). Page: [vector database starter](https://fractera.ai/en/starters/vector-database) |
+| `embeddings` | [fractera-embeddings-starter](https://github.com/Fractera/fractera-embeddings-starter) | the node's own vectors: texts into 384 numbers on this computer, no key. Page: [local embeddings starter](https://fractera.ai/en/starters/embeddings) |
+| `graph` | [fractera-graph-lightrag-starter](https://github.com/Fractera/fractera-graph-lightrag-starter) | the knowledge graph. Page: [LightRAG starter](https://fractera.ai/en/starters/knowledge-graph) |
+| `memory` | [fractera-memory-starter](https://github.com/Fractera/fractera-memory-starter) | the deep memory: «remember» and «remind me about». Page: [long-term memory starter](https://fractera.ai/en/starters/memory) |
+| `config` | [fractera-config-starter](https://github.com/Fractera/fractera-config-starter) | project settings, menu, node mode. Page: [multi-site settings starter](https://fractera.ai/en/starters/settings) |
+| `market` | [fractera-market-client-starter](https://github.com/Fractera/fractera-market-client-starter) | the marketplace in your node: ready starters, the cart, what your agents recommend. Page: [AI marketplace client starter](https://fractera.ai/en/starters/marketplace) |
+| `cache` | [fractera-redis-cache-starter](https://github.com/Fractera/fractera-redis-cache-starter) | the place for a fast store of counters and queues; off until you need it. Page: [Redis cache starter](https://fractera.ai/en/starters/cache) |
+| `stripe` | [fractera-stripe-starter](https://github.com/Fractera/fractera-stripe-starter) | card payments through your Stripe account; off until you enter its keys. Page: [Stripe starter](https://fractera.ai/en/starters/payments) |
 
 ### Templates and open projects
 
 | Repository | What it is |
 |---|---|
-| [fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter) | the template every new custom element is born from, your Personal HQ first |
-| [fractera-native-item-starter](https://github.com/Fractera/fractera-native-item-starter) | the template of native elements, the services many elements share |
+| [fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter) | the template every new custom element is born from, your Personal HQ first. Page: [proactive AI agent in Telegram](https://fractera.ai/en) |
+| [fractera-native-item-starter](https://github.com/Fractera/fractera-native-item-starter) | the template of native elements, the services many elements share. Page: [AI microservice starter template](https://fractera.ai/en/starters/service-template) |
 | [fractera-projects](https://github.com/Fractera/fractera-projects) | how the agent runs your matters, step by step |
 | [fractera-geochron](https://github.com/Fractera/fractera-geochron) | the day planner by time, place and road |
 | [fractera-design](https://github.com/Fractera/fractera-design) | design skills with live pages, to choose the look of an element |
