@@ -207,16 +207,42 @@ glossary page in the panel» — against CLAUDE.md §7, which names the panel's 
 Both are history; the text is in git.
 
 
-## Projects, matters, events, activities — the words of proactive work (Roma, 2026-12-17, Telegram 2116, 2119)
+## Projects, matters, events — the words of proactive work (Roma, 2026-12-24, Telegram 4124, 4132–4138, 4177: approved word for word)
+
+“📁 **Проект** состоит из дел. «Питание и рецепты».
+📌 **Дело** состоит из событий, одного или нескольких. «Продукты на праздник».
+🗓 **Событие** занимает время, у него есть начало и конец. «Mercadona, 10:50–11:40». Оно назначено или ждёт назначения, двигается или закреплено, совмещается с другими или нет.
+⏭ **Ближайшее событие**: первое из событий дела, которое ещё впереди.
+🔔 **Напоминание**: событие без начала и конца. «Выключить чайник».
+⚡ **Действие**: что делается в событии. Цель, инструмент, результат, разрешение. Создаёт человек или ИИ.
+🎁 **Результат действия**: артефакт, ветки или ответ.
+🌿 **Развилка**: дело делится на ветки, в каждой свои события.
+🗺 **План дела**: все его события по порядку.”
+
+| Term | The person may say | What it means here |
+|---|---|---|
+| **project** | «проект», «раздел», «пункт карты» | Holds matters: an item of the Projects map in the Mini App. Not the node's «part of the project» (an element's birth answer). |
+| **matter** | «дело», «задача», «файл» | Holds events, one or several. In code — a node of `tg_nodes` with `kind: 'file'`; the word «file» stays in code, never in a text an agent or a person reads. |
+| **event** | «событие», «шаг», «точка» | Takes time: a begin and an end. Set or waiting for its hour, movable or fixed, goes together with others or not. `npm run projects -- event`. |
+| **nearest event** | «ближайшее», «следующий шаг» | The first event of the matter that is still ahead. `npm run projects -- next`. |
+| **reminder** | «напомни», «чайник» | An event with no begin and no end. |
+| **action** | «действие», «пусть сделает» | What is done in an event: its aim, its instrument, its result, its permission. Made by the person or by the AI. |
+| **instrument** | «инструмент», «чем отправить» | What an action is done with: the mail, a site's form, WhatsApp, Telegram, the browser, the search on Google Maps, the web search, the person. Whom we write to is kept with the instrument of that talk (4159, 4167, 4173). |
+| **result of an action** | «что получилось» | An artifact, branches or an answer. |
+| **fork** | «развилка», «варианты» | The matter divides into branches, each with events of its own. |
+| **plan of a matter** | «план дела» | All its events in order. |
+| **record** | «запись», «история» | One line of the matter's history: found, decided, answered. `npm run projects -- record`. Never an event. |
+
+Not said any more — to a person and in every text an agent reads: «план на сегодня», «дата дела»; «файл» and «задача» for a matter;
+«шаг» and «точка» for an event; «activity» for what takes time. The person may say any of them: understand it, answer with the word above.
+The guard in every custom element — `npm run check:dictionary`; the packs of the core say the same words (`lib/agent-kit/project-verbs.cjs`).
+
+### The words of a day's fit (Geochron)
 
 | Term | The person may say | What it means |
 |---|---|---|
-| **project** | «проект», «раздел», «пункт карты» | An item of the Projects map in an element's Mini App (Дом, Машина, Instagram) — where its person's matters live. Not the node's «part of the project» (an element's birth answer). |
-| **matter** | «дело», «задача», «файл» | One goal with an end inside a project: «заказать буклеты», «отремонтировать шкаф». A simple matter («выключи чайник через 10 минут») is one event. In code a file of `tg/_projects`. |
-| **event** | «событие», «шаг», «точка» | A point in a matter's life: its start, its end, a step between. «Отправить письмо» takes no time. |
-| **activity** | «действие», «занятие», «время на дело» | What inside an event takes time — an interval: matter «Бодибилдинг» → event «зал во вторник» → activity 17:30–19:30. |
-| **channel** | «канал», «руки», «уши», «голова» | What an activity occupies of the person (Wickens' Multiple Resource Theory): eyes, ears, hands, voice, attention, body, place. Two activities fit together when they share no busy channel (training + podcast — yes; training + a call — no). |
+| **channel** | «канал», «руки», «уши», «голова» | What an event occupies of the person (Wickens' Multiple Resource Theory): eyes, ears, hands, voice, attention, body, place. Two events fit together when they share no busy channel (training + podcast — yes; training + a call — no). |
 | **Marey thread** | «нить Марея» | One line of the person's body through lanes of places in time; every move between places is labelled «travel · slack» — a deficit («−35 мин») is a conflict. Planned by the native element Geochron. |
-| **presence kind** | «якорь», «удержание», «авто», «совместимо», «удалённо» | How an activity needs the person: Anchor (be there) · Hold (be there, may wait in parallel) · Auto (runs without them) · Compatible (in parallel) · Remote (elsewhere, needs travel). |
-| **Geochron** | «Геохрон», «планировщик дня» | The native element of every node that places the activities of all projects in time and place (stays, routes, parallel bundles, series; trips, slack, leave-by times) and gives each project back only its own. It proposes, never creates a matter; sleeps until a person works with projects or planning (core step 986, skill `geochron`). |
+| **presence kind** | «якорь», «удержание», «авто», «совместимо», «удалённо» | How an event needs the person: Anchor (be there) · Hold (be there, may wait in parallel) · Auto (runs without them) · Compatible (in parallel) · Remote (elsewhere, needs travel). |
+| **Geochron** | «Геохрон», «планировщик дня» | The native element of every node that places the events of all projects in time and place (stays, routes, parallel bundles, series; trips, slack, leave-by times) and gives each project back only its own. It proposes, never creates a matter; sleeps until a person works with projects or planning (core step 986, skill `geochron`). |
 | **proactivity** | «проактивность» | A property of the whole system — matters, hands, clocks and Geochron together — never the name of an element (Roma, 2026-12-17; the element once named «Проактивность» became Geochron on 2026-12-18). |

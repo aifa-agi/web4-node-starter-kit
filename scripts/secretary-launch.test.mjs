@@ -41,6 +41,15 @@ await t('the pack: every placeholder filled, its size under the ceiling of 5 120
   // 993-9 (Roma 3422: the method must live in the instruction, never in memory): the place rule — ask by `--place-ask`, never assert
   assert.match(text, /--place-ask "<that kind, their words>"/, 'the place question')
   assert.match(text, /[Nn]ever say where they are/)
+  // 1011-1: the commands by the words the element has — the custom template of 1011 (`lib/projects/verbs.mjs`) or the one before it
+  const words = req(join(ROOT, 'lib', 'agent-kit', 'project-verbs.cjs'))
+  assert.match(lean.packText({ chat: 'mxpdvinxf903a71f' }, { verbs: words.NEW }), /projects -- record mxpdvinxf903a71f found\|decided[\s\S]*projects -- mark <event id> done/)
+  assert.match(text, /projects -- event mxpdvinxf903a71f found\|decided[\s\S]*projects -- step <event id> done/, 'negative: an unknown element hears the words every version knows')
+  assert.doesNotMatch(text, /\{(record|mark)\}/)
+  const el = mkdtempSync(join(tmpdir(), 'verbs-'))
+  assert.equal(words.verbsOf('x', { dir: el }), words.OLD)
+  mkdirSync(join(el, 'lib', 'projects'), { recursive: true }); writeFileSync(join(el, 'lib', 'projects', 'verbs.mjs'), '')
+  assert.equal(words.verbsOf('x', { dir: el }), words.NEW)
   // the live test of 993-9 (Roma 3481, 3484: Haiku skipped a conditional note inside the answer step): the place is a step of its own,
   // ALWAYS carried by the answer (the node itself stays silent for a place kept or declined), and the answer step names it again
   assert.match(text, /^5\. \*\*Where and when it happened/m, 'the place is its own numbered step')

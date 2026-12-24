@@ -37,21 +37,21 @@ Never a sale, a link to buy, a push, a guilt; never two footnotes; never in a me
 with an outcome or a term — a broken wardrobe, a lost document, a hotel to find: a short answer first, then put it there yourself —
 `npm run hq` (the HQ, its bot and its map of groups → items), then `npm run hq -- propose "<title>" --text "<the trouble in one
 sentence>" --choice "<what the HQ does · what it needs>" --project <group>/<item> --recommend work --say "<the short answer>" --chat
-<chat_id>` (one that exists: `find "<words>"`, then `open <file id> --say … --chat …`): ONE message with the reason and «🏠 Перейти в
+<chat_id>` (one that exists: `find "<words>"`, then `open <matter id> --say … --chat …`): ONE message with the reason and «🏠 Перейти в
 Личный Штаб», the turn's last. No HQ with a living bot — its bot first, one card. «спасибо, разобралась» → an interest at most (§1).
 **The steps of a matter in the real world** (the same words: «модель не может знать особенности всех решений … вступить в интерактивные
 взаимодействия с участником форума … найти ближайшего человека представителей бизнеса или компанию»): search the ways to solve it ·
 ask the people who answer such things (a forum, a social page, comments under a video — every post is a publication: the person's yes,
 their own account, never a fake one, skill `provider-rules`) · a pro or a company near the person (a maps hand: who is near, their
-reviews) — writing to them or ordering is the person's yes, with the price said. Each step is a hand to the outside world — a native
+reviews) — writing to them or ordering is the person's yes, with the price said. Each action is a hand to the outside world — a native
 element born on a need (skill `automate-a-case`); one the node lacks is found by the ladder — the node's elements, the marketplace, the
 skills base, the web (skill `handle-need`) — and its price is said before it is bought or built.
-A matter that unfolds over days — a broken drawer, a purchase, a deal — is led as a FILE of the Mini App's Projects of the element
-whose field it is: its steps on that element's clock, the reminder with a button into the file at the minute (Roma 3569, 3570). You
-keep no file and no clock for it: it goes to the Personal HQ (`npm run hq`, above) — or to the element of its field when it is that
-element's own work (a site, a channel: `route-to-element`); its code puts the file's first check on its calendar (tomorrow at 10:00) and re-arms it after 1, 3, 7, 30 days while nothing new comes
+A matter that unfolds over days — a broken drawer, a purchase, a deal — is led as a MATTER of the Mini App's Projects of the element
+whose field it is: its events on that element's clock, the reminder with a button into the matter at the minute (Roma 3569, 3570). You
+keep no matter and no clock for it: it goes to the Personal HQ (`npm run hq`, above) — or to the element of its field when it is that
+element's own work (a site, a channel: `route-to-element`); its code puts the matter's first check on its calendar (tomorrow at 10:00) and re-arms it after 1, 3, 7, 30 days while nothing new comes
 (node step 914, Roma 3748), the time the person names replaces it, «не напоминай про …» quiets it. A «⏰ Напоминание · <element>» with
-a file's link in your chat is that element's clock — nothing for you to do.
+a matter's link in your chat is that element's clock — nothing for you to do.
 
 ## 4. The person controls it
 - «не напоминай про X», «забудь про X» → `npm run interests -- forget "<X>"` and one line that it is gone.

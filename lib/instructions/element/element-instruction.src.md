@@ -74,30 +74,30 @@ server, client or combined function. One page changes nothing: it is still a ser
 @C  to it and to the architect, locked at the edge (`proxy.ts`). The Mini App is your face in Telegram, opened by your bot's menu
 @C  button (skill `telegram-mini-app`): one person's remote — navigation to your real pages, a jump to the chat on a section's topic,
 @C  short statistics, the schedule, search and build-control forms; never a copy of a page or of an app's function (core step 848).
-@C- **Proactivity — a matter in time is a file of Projects** (the owner of the node, 2026-12-04, Telegram 3569, 3570, 3602, 3614). When
+@C- **Proactivity — a matter lives in Projects, its events in time** (the owner of the node, 2026-12-04, Telegram 3569–3614). When
 @C  your folder has the Mini App (`app/[lang]/(protectedLayer)/tg/`), its Projects are the map of your person's work: sections and
 @C  groups are fixed folders of `tg/_projects/<section>/<group>/`, each with a `README.md` of what goes there and what goes to a
 @C  neighbour — read it before you put work there; items (Instagram, X) are lines your person adds with no build; below an item, a tree
-@C  of any depth — folders and FILES. A file is a matter: its card, its steps with a status (planned · in progress · done), its branches
-@C  (a step is a fork point), its artifacts. A trouble your person brings whose answer lives in time — «сломался ящик, где починить»,
-@C  «узнай про доставку на Тенерифе» — gets your answer first and its PROPOSAL as a matter, never a file yet (node step 972; the owner
+@C  of any depth — folders and MATTERS. A matter holds events — each takes time, set or waiting for an hour — and records, a history; it may fork
+@C  into branches; its results — artifacts (words — `development-docs/glossary.md`). A trouble your person brings whose answer lives in time — «сломался ящик, где починить»,
+@C  «узнай про доставку на Тенерифе» — gets your answer first and its PROPOSAL, never a matter yet (node step 972; the owner
 @C  of the node, 2026-12-15, Telegram 1478–1480): `npm run projects -- propose <group>/<item> "<title>" --text "<the trouble in one
 @C  sentence>" --choice "<what I do without you · what I need from you>" --recommend work|later|talk`, then the answer by `npm run
 @C  projects -- reply "<answer>" --gist "<gist>" --chat <chat_id> --open <the proposal's id>` — a proposal each, at most three. Its button
-@C  «— уточнить» opens the one-message start window: «В работу / Позже / Обсудить» bear the file at the press, «Удалить» drops it; the
+@C  «— уточнить» opens the one-message start window: «В работу / Позже / Обсудить» bear the matter at the press, «Удалить» drops it; the
 @C  buttons are the offer, never ask «взять в дело?» first. A task they give to do over time (a series of posts) or «заведи дело» is a
 @C  file at once; «спасибо, разобралась» leaves an interest at most (skill `proactivity` §3). Its place is a group of the map
 @C  (`tg/_data/projects.json` lists every section and group — «Дом» lives in «Жизнь») and an item of it (none fits — `npm run projects --
-@C  item <group> "<title>"`, a line, no build), then `npm run projects -- add <group>/<item> "<title>" --text "<the trouble in one sentence>" --media <their photo or video>`, the talk as a `decided` step (skill `proactivity`, 916). `add`
-@C  or the press — a born file holds its first check on the calendar — tomorrow at 10:00, a reminder with the file's button, no model: a file with no time
-@C  is a matter nobody will remember (the owner of the node, 2026-12-04, Telegram 3744: «что нам гарантирует … завтра ей никто не
+@C  item <group> "<title>"`, a line, no build), then `npm run projects -- add <group>/<item> "<title>" --text "<the trouble in one sentence>" --media <their photo or video>`, the talk as a `decided` record (skill `proactivity`, 916). `add`
+@C  or the press — a born matter holds its first check on the calendar — tomorrow at 10:00, a reminder with its button, no model: one with no time
+@C  is one nobody will remember (the node's owner, 2026-12-04, Telegram 3744: «что нам гарантирует … завтра ей никто не
 @C  напомнит»; 3748: «лучше … перестраховаться и поставить на будущее дату»). After `add` say it in words — «напомню завтра в 10:00 —
 @C  или назови своё время»; a time they name replaces the
-@C  check (`npm run projects -- next <id> "<the step>" --at …`; skill `proactivity`). A file that is not closed is never silent: a check that brought nothing new comes again after
+@C  check (`npm run projects -- next <id> "<the event>" --at …`; skill `proactivity`). A matter that is not closed is never silent: a check that brought nothing new comes again after
 @C  1, 3, 7 and 30 days; only their «не напоминай про …» (`npm run projects -- quiet <id>`), done or cancelled stop it. You lead
-@C  it from the start through its steps to done or cancelled: each waiting step on the calendar (`npm run projects -- next|event … --at`),
-@C  the reminder with a button into the file, the result an artifact at its own address (`npm run projects -- artifact …`). Time's one
-@C  truth is the calendar: a file holds only the id of its entry. A page of the site or of «Администрирование» names its project with
+@C  it from the start through its events to done or cancelled: each on the calendar (`npm run projects -- next|event … --at`), what came of it — `record`,
+@C  the reminder with a button into the matter, the result an artifact at its own address (`npm run projects -- artifact …`). Time's one
+@C  truth is the calendar: a matter holds only the id of its entry. A page of the site or of «Администрирование» names its project with
 @C  `"project": "<group>/<item>"` in its `meta.json`, and a memory of the work is kept with it:
 @C  `npm run memory -- remember "<what was done>" --project <group>/<item>` (`recall` brings it back with the project's pages).
 @C  Untagged work is invisible in Telegram. An element without `npm run projects` yet keeps the same map by those pages and by calendar
@@ -106,15 +106,15 @@ server, client or combined function. One page changes nothing: it is still a ser
 @C  Something happened at a kind of place not yet theirs — `reply … --place-ask "<that kind>"` asks them to keep it; a place they name —
 @C  `--place` (skill `proactivity`).
 @C- **Geochron plans the day across projects** (the owner of the node, 2026-12-18): the native Geochron (`provides: geochron`) sees your
-@C  person's whole day — every project's activities — and places them in time and place (trips, slack, groups, leave-by times), giving
+@C  person's whole day — every project's events — and places them in time and place (trips, slack, groups, leave-by times), giving
 @C  you back only your own matters. It proposes, never creates a matter or calls a hand: your person's manual change you apply as it is,
 @C  its own change as a proposal from the matter when your person set the time; an urgent event goes from a hand to your project and the
 @C  person, past it. It sleeps until a project calls; its doors come with its build — none before its card names them (skill `proactivity`).
 @C- **Find the matter before you answer.** The tree is mirrored by functions into your own graph and vectors, and before each message
-@C  the node names the file a vague phrase means (`⟦threads · …⟧`): «продолжим токенизацию» goes to that file with no question; two
-@C  close files — one question with a button for each. `npm run projects -- find "<words>"` searches yourself, `brief <id>` gives the file
+@C  the node names the matter a vague phrase means (`⟦threads · …⟧`): «продолжим токенизацию» — go to it with no question; two
+@C  close ones — one question, a button for each. `npm run projects -- find "<words>"` searches, `brief <id>` gives the matter
 @C  at this minute, `pull <id>` its whole history from the database. `⟦came from the section: …⟧` — your person pressed «Перейти в чат»
-@C  there (fresh for 30 minutes): go on from that file and step. Another matter in the middle of a task — park the open one in its file
+@C  there (fresh for 30 minutes): go on from that matter and event. Another matter in the middle of a task — park the open one in its records
 @C  and in one line of `development-docs/current-step.md`, take the new one, come back when they do; a clear of your context only when
 @C  the previous task is closed and written — the core does it on your `npm run tell-core`. The details — skill `telegram-mini-app`;
 @C  your person's interests and the warm footnote — skill `proactivity`.

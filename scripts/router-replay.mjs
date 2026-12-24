@@ -76,7 +76,7 @@ function oldDesks(m) {
     if (/projects -- propose\b/.test(c)) desks.add('new')
     if (/projects -- (ask|due)\b/.test(c)) desks.add('review')
     if (/projects -- build-told\b|npm run (hand|build)\b|builder/.test(c)) desks.add('build')
-    const w = /projects -- (event|next|step|state|quiet|near|check|add|brief|pull)\s+["']?([\w-]+)/.exec(c)
+    const w = /projects -- (event|record|next|step|mark|state|quiet|near|check|add|brief|pull)\s+["']?([\w-]+)/.exec(c)
     if (w) { desks.add('matter'); if (!/^(\d|tg-)/.test(w[2])) ids.add(w[2]) }
     if (/npm run (remember|remind)\b/.test(c)) desks.add('memory')
   }

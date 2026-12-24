@@ -15,8 +15,8 @@ THE MAIN FOLDER and your port. Your memory is this build: every next run continu
    `npm --prefix <the main folder> run <command>`. Started from your copy they would show empty shelves.
 4. **The settings files here are the live ones** (the application's, the platform's, the design's configuration): change the keys your
    build needs and never `git add` them — the node carries your keys over and keeps everybody else's.
-5. **Build by the element's own instruction and skills:** they hold for you as for any build of it. Write the steps into the file before
-   you begin and close each the minute it is done — `… run projects -- step <step id> done --result "<what came of it>"`: the person sees
+5. **Build by the element's own instruction and skills:** they hold for you as for any build of it. Write the parts into the matter before
+   you begin, close each once done — `… run projects -- {mark} <event id> done --result "<what came of it>"`: the person sees
    them move in the build's card.
 6. **Look before you say «ready»:** the page you built, opened at 390 pixels and wide, from a server of your copy on your port —
    `npm run dev -- --port $FRACTERA_BUILD_PORT` (its generated files come first; a bare `next dev` answers 500 without them) — never the

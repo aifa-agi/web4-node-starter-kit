@@ -9,20 +9,23 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-24 09:55 Canary: his «да» to the plan is given, I switch to HIGH and take a clean window; last read 4177, last sent 4179, then the card 1850d9db)
+## Letter to my next session — THE CURRENT ONE (2026-12-24 09:55 Canary: his «да» to the plan is given, I switch to HIGH and take a clean window; last read 4188, last sent 4192)
 
 **THE EFFORT:** the plan was made on max; from his «да» on I work on HIGH (his 4122), elements and builders too (4037); no ultracode, me alone. The switch to high is DONE, the clean window was ordered right after it: go on with part 1 at once.
-**THE LIMIT: 91 % of the week at 09:52, it resets TODAY at 20:00** (5 h: 52 %, reset 11:50). Part 1 now, thriftily; the engine at 20:00. His trial of «Рома 2» lives on the same limit: leave it 4–5 %.
+**THE LIMIT: 91 % of the week at 09:52, it resets TODAY at 20:00** (5 h: 52 %, reset 11:50). The engine does not wait for 20:00 (4184). His trial of «Рома 2» lives on the same limit: leave it 4–5 %.
 
 **🔒 STEP 1011 — HIS «ДА» IS GIVEN (4177, 09:51: «Я подтверждаю запуск в работу … так что продолжай»).** All of it is in `new-steps/1011-the-planner-speaks-first.md`: «THE PLAN» (parts 1–10 and 8a–8c, releases A, B, C, about 16.5 h) with «AFTER THE PLAN» (whom and by what 4159, a site's form 4160, answers in the spam 4167, FOUR NATIVES ON EVERY SERVER 4173: the mail, the browser, the search on Google Maps, Exa) — a part of the plan.
-**NEXT ACTION — PART 1, THE DICTIONARY** (his approved words — the step's section «THE DICTIONARY», word for word): a) the glossary of the custom template (`development-docs/glossary.md:76–78` holds the old «activity»), of the native template, of the panel (`_data`); b) the instructions and skills of the HQ and of Geochron, the packs of the router and the ears; c) the agents' commands: `event` makes an EVENT, `record` writes the history, the old names live one release with a hint; d) a guard, red on an old word put back; the router's bench as before. It starts from the template's branch `w-1010-finder` (85b0b047), worktree `data/workshop/custom-993-10-11`; it ships in release A, nothing is released alone. Show him the glossary's text when it stands, then go on.
+**PART 1, THE DICTIONARY, IS DONE (24 Dec)** — `completed-steps/1011-1.md` with its hashes; the template's branch `w-1011-dictionary`. Its text went to Roma in 4187. Left on purpose: the router's and the ears' packs — part 6, one bench; Geochron's texts and the word «activities» in the sealed CLAUDE.md — part 9. `element-instruction.src.md` stands at its ratchet, 52585 bytes: a new line there needs a line out.
+**HIS DEFECT 4188 IS MENDED BESIDE** (an old reminder stood after «напомни мне в 10:51»): the end of a matter's run and every reply look at the reminder, settled by words — the card is deleted. Live with the core build; told him in 4192.
+**4184, 24 Dec 09:58 (inside my turn, by the channel): «Токены есть я дам доступ , продолжай как будто у тебя нет предела»** — so the engine does not wait for 20:00.
+**NEXT ACTION — PART 2, events of their own and ONE hand** (the plan's row 2; the probe `logs/1011/engine/engine.mjs`; R1, R2, R12). It starts from `w-1011-dictionary`.
 Proven before the code, on a probe outside the product (`logs/1011/engine/`): the drawer's whole way with no screen, the power off at every write, real models. The pictures he has: planner, app, deep, engine, send, form (`logs/1011/shots/`).
 Still never asked again: did he himself close «Посмотреть на телефоне чек-лист крана» (4117). Decided by me in the plan, his to refuse, he did not: the first button «Дело» · a kettle is a line of the day · the window «В работу / Позже / Обсудить» goes away.
 ✗ **News for a waiting card — `npm run ask-person -- reword <id> "…"` (972b262c2), never `again`:** its window prints `again` red, «Не получилось: …»; he took my news for an error (4177).
 🔒 In ONE turn only my last text message stays in the chat; one with files always stays: a picture first, the text last; two texts — two turns.
 
 **A. v0.3.331 IS LIVE IN «РОМА 2» since 24 Dec 07:17** (his press 07:05; kub97 on ab249e3; the core's half merged, d6e945ddf; the record of the deployment carries its `commit` — 1008-2's first real run; four live screens looked at, `logs/1009/live-0331/`). He has his own phrase to copy (4104, the router's case `ahead-4088`): three matters, «Во сколько приём?», the proposal, «Принять», «Вернуть». NOT seen yet: this on his own words.
-1. THE FORM FOR kub97's OWN GitHub key IS WITH HIM AGAIN: the card 1850d9db, Telegram 4180, sent (the first, 5cac3632, never reached the chat). Its saving wakes me: check by a push of kub97 (…L26b ended at 00:40; the node's shared …9uoO is refused by GitHub too, `token-rejected`). Geochron's own …FkwO ends 27 Dec, no repository is bound to it now.
+1. kub97's OWN GitHub key IS NEW AND PROVEN (24 Dec 10:00 UTC): …HOoU, it ends 23 Jan 2027; pushed, GitHub's `pushed_at` 10:00:32Z, main ab249e3. Geochron's own …FkwO ends 27 Dec, no repository is bound to it now.
 2. In the background since 08:46 for 90 minutes, after a reset again: `node logs/1009/trial-watch.mjs 2026-12-24T07:20:30Z 90` — it waits for his next message to «Рома 2», then prints the router's line and photographs tomorrow (`logs/1009/trial/`); no model, GET only. AFTER HIS TRIAL: what went wrong goes to its owner (the router's pack — the core, screens and commands — the template); all right → 1009 and 1006 are closed.
 3. THE CORE BUILD: asked only after his trial (told him in 4104), one line, its own «да»; before it the skill `before-a-build`. It carries 1003, 1007-1, 1008-1, 1008-2, the ears of a matter's chat (1009), the GitHub line.
 
@@ -47,7 +50,7 @@ live in kub97 = «Рома 2». **HIS STANDING WORDS:** 3607 «Ты у меня 
 
 **⚠ THE SUBSCRIPTION:** What ate it: whole benches of the router at max effort, whole files read, a window over half. AFTER A CHANGE OF THE ACCOUNT NOBODY WAKES BY ITSELF until 1007 is live: `npm run where`, then `node logs/1007/builder-again.mjs kub97`.
 
-**kub97's** GitHub token (…L26b) ends TODAY, 24 Dec: he was told (4092) the form comes in the daytime — a card of its own, after the release card is closed. The landing's section of step 1000 is stopped by his word (4056).
+The landing's section of step 1000 is stopped by his word (4056).
 
 **STEP 1006** (`new-steps/1006-the-day-in-three-screens.md`): 1–6 DONE (the bench of twelve days: `S=<scratchpad with day-data/> zsh logs/1006/map-cases.sh [case …]`). LEFT: 7 (Geochron's part 2) and 8 — both are carried by 1009; close it with 1009.
 Our curve of the straight line is given to Geochron in 1009. The map is held for k9u76 — `release` it at the end of the cycle.
