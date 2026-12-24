@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { Check, ChevronRight, ExternalLink, Eye, Rocket, X } from "lucide-react"
+import { Check, ChevronDown, ExternalLink, Eye, Rocket, X } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
@@ -190,7 +190,7 @@ export function ElementDeploy({ id, lang, ui, reject }: { id: string; lang: stri
       {code && code.changed > 0 && (
         <Collapsible className="text-sm" data-code-changes={code.changed}>
           <CollapsibleTrigger className="group flex cursor-pointer items-center gap-1 text-muted-foreground">
-            <ChevronRight aria-hidden className="size-4 transition-transform group-data-[state=open]:rotate-90" />{ui.changes.replace("{n}", String(code.changed))}
+            {ui.changes.replace("{n}", String(code.changed))}<ChevronDown aria-hidden className="size-4 transition-transform group-data-[state=open]:rotate-180" />
           </CollapsibleTrigger>
           <CollapsibleContent>
             <ul className="mt-1 list-disc pl-5 font-mono text-xs text-muted-foreground">
