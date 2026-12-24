@@ -11,7 +11,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 ## Letter to my next session — THE CURRENT ONE (2026-12-24 09:55 Canary: his «да» to the plan is given, I switch to HIGH and take a clean window; last read 4177, last sent 4179, then the card 1850d9db)
 
-**THE EFFORT:** the plan was made on max; from his «да» on I work on HIGH (his 4122), elements and builders too (4037); no ultracode, me alone. The switch was ordered at 09:58 (`session model opus --effort high --continue`): woken by it with the OLD conversation — first `npm run session -- clear --continue`, then part 1; with an empty window — part 1 at once. He is awake since 06:58: he dictates, thinks in shapes, checks every screen.
+**THE EFFORT:** the plan was made on max; from his «да» on I work on HIGH (his 4122), elements and builders too (4037); no ultracode, me alone. The switch to high is DONE, the clean window was ordered right after it: go on with part 1 at once.
 **THE LIMIT: 91 % of the week at 09:52, it resets TODAY at 20:00** (5 h: 52 %, reset 11:50). Part 1 now, thriftily; the engine at 20:00. His trial of «Рома 2» lives on the same limit: leave it 4–5 %.
 
 **🔒 STEP 1011 — HIS «ДА» IS GIVEN (4177, 09:51: «Я подтверждаю запуск в работу … так что продолжай»).** All of it is in `new-steps/1011-the-planner-speaks-first.md`: «THE PLAN» (parts 1–10 and 8a–8c, releases A, B, C, about 16.5 h) with «AFTER THE PLAN» (whom and by what 4159, a site's form 4160, answers in the spam 4167, FOUR NATIVES ON EVERY SERVER 4173: the mail, the browser, the search on Google Maps, Exa) — a part of the plan.
