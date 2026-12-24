@@ -74,6 +74,10 @@ LOGNAME, SHELL, NODE_OPTIONS.
 
 ## 5. Traps already paid for (newest first; add every new one here with its date and fix)
 
+- 2026-12-24 1011 (caught before release A, not paid): the door `/api/agents/decide` was born in the core and called by the template's
+  branch, and stood in no list of `ELEMENT_DOORS`; the Mac let it through, a server would have answered 401. The guard of 847 reads the
+  workshop's MAIN clone, and the work lay in a worktree's branch: green for a day. Rule: a door for elements enters `lib/node/element-doors.mjs`
+  in the commit that bears it, and `node scripts/node-key-split.test.mjs` runs again once the template's main carries its caller.
 - 2026-12-22 (paid: Roma could not sign a new element in to Claude on fractera.ai, and a restart of the core cut every agent's session; the
   server's agent found the cause): TWO doors to one sign-in — the form in Telegram (`login-runner.cjs`) and the page «Подписка Claude
   Code» — under ONE unit name `shell`. The second start stopped the first (the verb `agent` stops a unit of its name), the dying first
