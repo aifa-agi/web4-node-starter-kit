@@ -11,12 +11,12 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 ## Letter to my next session — THE CURRENT ONE (2026-12-24 23:00 UTC: v0.3.334 is LIVE on «Рома 2»; of the 15 points for v0.3.335 twelve are built; last read 4394)
 
-**READ FIRST:** the plan file 1011, its last section «24 Dec, 22:40–23:00 — after the reset», then THE LIST FOR v0.3.335 above it. Everything is on `w-1011-keys` (custom, 39bdecb4) and `core-1345` `w-1011-mail` (f3d422650); NOTHING RELEASED, nothing on «Рома 2» without his «да», all checks before it (4364).
+**READ FIRST:** the plan file 1011, its last section «24 Dec, 22:40–23:00 — after the reset», then THE LIST FOR v0.3.335 above it. Everything is on `w-1011-keys` (custom, 90d8d051) and `core-1345` `w-1011-mail` (f3d422650); NOTHING RELEASED, nothing on «Рома 2» without his «да», all checks before it (4364).
 **NEXT, in this order:**
-1. The erasing walked on the real screen: `sh logs/1011/bench/fresh.sh`, `node logs/1011/seed-class.mjs <template>` , `serve.sh`, `plan-look.mjs … "say:сотри дело кулинарный мастер-класс" "say:да"`; the lanes on 39bdecb4 (`logs/1011/bench/lanes.log`); a still to him.
-2. **WAITS FOR HIS WORDS:** the three natives born on the node — «Создавать эти три сейчас?» (4397, his 4394) · point 13 by the measured rule (12 of 16 right, 3 asked, 0 wrong) · his word on the card (4396).
-3. v0.3.335 (a card with a button; the dry run first), the core build (his «да»; the core's lanes on f3d422650 NOT run yet), `npm run needs -- answer need-20261224-f9b7bf --told`, the covers of his three planner matters by hand.
-4. The native glossary is corrected in its workshop clone, not committed. The graph's door `graph-forget` — a task for the element `graph`.
+1. DONE 23:05: the erasing walked on the real screen (`sh logs/1011/bench/erase.sh`), the stills and the measure sent (4398, 4399); the template's lanes green on fd7595c3, the last commit 90d8d051 changes one phrase. The core's lanes on f3d422650: one red alone, `tools-protocol` — the pinned template v0.3.334 holds the chat tool 1.9.1; on the new template the same planner says ok. 🔒 SO THE ORDER IS: the template released and pinned FIRST, then the core built.
+2. **WAITS FOR HIS WORDS:** the three natives born on the node — «Создавать эти три сейчас?» (4397, his 4394) · point 13 by the measured rule (12 of 16 right, 3 asked, 0 wrong) · his word on the card (4396) and on the erasing (4398).
+3. v0.3.335 (a card with a button; the dry run first), the core build (his «да»; after the template's pin run the core's lanes again), `npm run needs -- answer need-20261224-f9b7bf --told`, the covers of his three planner matters by hand.
+4. The native glossary is corrected and committed in its workshop clone, not pushed. The graph's door `graph-forget` — a task for the element `graph`.
 5. Points 14, 15, the natives; part 7 — «Почта» is shot clean (`logs/1011/shots/mail/sheet.png`), NOT shown to him yet; the box — his card b4b55917.
 **4391, 22:39 (it came inside my turn, his words):** «Уходи в автономную работу делай все что запланировал». What stays his own, as he was promised in 4390: the release and the core build — one card with a button; the box; the erasing of any real matter.
 **ASKED AND OPEN:** «Уложился?» at «Выполнить» (4379) — an idea, not begun.
