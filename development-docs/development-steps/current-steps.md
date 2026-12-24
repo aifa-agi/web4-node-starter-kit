@@ -9,11 +9,13 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-24 23:00 UTC: v0.3.334 is LIVE on «Рома 2»; of the 15 points for v0.3.335 twelve are built; last read 4394)
+## Letter to my next session — THE CURRENT ONE (2026-12-24 23:00 UTC: v0.3.334 is LIVE on «Рома 2»; of the 15 points for v0.3.335 twelve are built; last read 4400)
 
 **READ FIRST:** the plan file 1011, its last section «24 Dec, 22:40–23:00 — after the reset», then THE LIST FOR v0.3.335 above it. Everything is on `w-1011-keys` (custom, 90d8d051) and `core-1345` `w-1011-mail` (f3d422650); NOTHING RELEASED, nothing on «Рома 2» without his «да», all checks before it (4364).
 **NEXT, in this order:**
 1. DONE 23:05: the erasing walked on the real screen (`sh logs/1011/bench/erase.sh`), the stills and the measure sent (4398, 4399); the template's lanes green on fd7595c3, the last commit 90d8d051 changes one phrase. The core's lanes on f3d422650: one red alone, `tools-protocol` — the pinned template v0.3.334 holds the chat tool 1.9.1; on the new template the same planner says ok. 🔒 SO THE ORDER IS: the template released and pinned FIRST, then the core built.
+0. **🔒 4400 (his own turn, 23:07): «Отлично в работу»** — his «да» to 4397/4399: the three natives are BORN ON THE NODE, one by one: 1) «Браузер» 2) «Поиск по картам» 3) «Голос»; files `logs/1011/births/`; after each birth the address (`POST /api/architect/items/<id>/address` → browser, maps, voice), then `npm run task -- <id> --plan-only`; I assess the plan, code only after it. Repositories are linked at the end. Point 13 is BUILT (ba9ff2b9, `lib/engine/routes.mjs`), not yet walked on the real screen, the lanes not run on it.
+   **BORN 23:12–23:19:** «Браузер» feakv → browser · «Поиск по картам» q1ah4 → maps · «Голос» b0df5 → voice (ids stay, the addresses move; `data/services/<id>/move.json`). `check:dev-docs` was RED by one problem in each at the birth — their agents mend it. NEXT: `--plan-only` to each, assess, code.
 2. **WAITS FOR HIS WORDS:** the three natives born on the node — «Создавать эти три сейчас?» (4397, his 4394) · point 13 by the measured rule (12 of 16 right, 3 asked, 0 wrong) · his word on the card (4396) and on the erasing (4398).
 3. v0.3.335 (a card with a button; the dry run first), the core build (his «да»; after the template's pin run the core's lanes again), `npm run needs -- answer need-20261224-f9b7bf --told`, the covers of his three planner matters by hand.
 4. The native glossary is corrected and committed in its workshop clone, not pushed. The graph's door `graph-forget` — a task for the element `graph`.
