@@ -180,3 +180,7 @@ What it costs: a native element (new repository, its release), a core build, a t
   README shows the API with curl, but no terms of use were found on 2026-12-22 (the repository's README and the site read). On one node it is one cut per area; on every
   server it is a load on somebody's free machine. Before the release: their word or their published terms, a named User-Agent, one cut at a time, and Geofabrik's regional
   file as the second source (measured: Canary Islands 61 MB). Step 999, part 2.
+- **An element on a server sees no neighbours (found 2026-12-24, release A):** the custom template's `OWN-SERVICE-PROPS/server.ts:129` and `:198` ask
+  `/api/node/projects` and `/api/node/state` with the element's own key; both doors are the architect's on purpose, so on a server the passport's «project» is
+  empty and the place unknown (the Mac's owner rule hides it). Mend in the TEMPLATES: the neighbours from `/api/node/elements` (it takes an element's key and
+  carries roles), the place from the node window; the guard of 847 also reads `OWN-SERVICE-PROPS/`. Rides with release B.
