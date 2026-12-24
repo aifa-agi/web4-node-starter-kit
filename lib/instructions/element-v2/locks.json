@@ -6,7 +6,7 @@
       "schema": "router.schema.json",
       "receipt": "router.receipt.json",
       "sets": {
-        "cases.json": 66,
+        "cases.json": 72,
         "cases-review.json": 15
       },
       "ratchet": [
@@ -46,6 +46,11 @@
             "by": "Roma, Telegram 3546",
             "words": "сделай так чтобы модель понимала и отличала когда создается продуктовый квиз а именно для того чтобы построить свой сайт или продукт, а когда для текущего личного Бренда нужно создать мощное автономное решение прежде всего нуждающиеся в своей собственной подписки"
           }
+        },
+        {
+          "at": "2026-12-24",
+          "bytes": 5353,
+          "why": "the bench passed cases.json whole on a smaller text"
         }
       ]
     },
@@ -78,7 +83,7 @@
       "schema": "planner.schema.json",
       "receipt": "planner.receipt.json",
       "sets": {
-        "planner.cases.json": 49
+        "planner.cases.json": 64
       },
       "ratchet": [
         {

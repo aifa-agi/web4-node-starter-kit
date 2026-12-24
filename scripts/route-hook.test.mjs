@@ -112,6 +112,36 @@ try {
   const c = await hook.handle(event('Сделаем видео для Instagram'), 'el1', io({ route: decision([{ desk: 'new', title: 'Видео для Instagram', text: 'Сделать видео.' }]) }))
   ok(c?.hookSpecificOutput?.additionalContext?.includes('Видео для Instagram') && !c.decision, 'a new matter passes to the face with the router\'s reading')
 
+  // 1011-6 (Roma 4105, 4177): the element has a planner — something new is its own from the first word
+  mkdirSync(join(dir, 'lib', 'engine'), { recursive: true }); writeFileSync(join(dir, 'lib', 'engine', 'live.mjs'), '// a stand-in')
+  const says = (byVerb) => (cmd, args) => { calls.push(args); const p = byVerb[args[1]]; return p === undefined ? { status: 0, stdout: '' } : p === null ? { status: 1, stderr: '===PROJECTS_FAIL=== no planner' } : { status: 0, stdout: `a line\n===PROJECTS_PLANNED=== ${JSON.stringify(p)}\n` } }
+  const fresh = { desk: 'new', unit: 'matter', title: 'Продукты на праздник', text: 'Сегодня до обеда закупить продукты на праздник.' }
+  const run = async (parts, spawn, more = {}) => { calls.length = 0; sent.length = 0; return hook.handle(event('Сегодня до обеда закупить продукты'), 'el1', io({ route: decision(parts), spawn, ...more })) }
+  const asked = { road: 'plan', matter: 'm5', title: 'Продукты на праздник', said: ['В какой магазин поедем?'] }
+  let p = await run([fresh], says({ plan: asked }))
+  const planArgs = calls.find((x) => x[1] === 'plan')
+  ok(p?.decision === 'block' && planArgs?.[2] === 'Сегодня до обеда закупить продукты' && planArgs.includes('--title') && planArgs.includes('501') && sent.length === 0, 'something new: the planner\'s command with their own words, the face blocked, no word of the router beside its question')
+  ok(readFileSync(join(episodes, `${new Date().toISOString().slice(0, 7)}.jsonl`), 'utf8').includes('В какой магазин поедем?'), 'the planner\'s question is in the diary: the next message is read with it')
+  p = await run([{ desk: 'answer', reply: 'Привет!' }, fresh], (cmd, args) => { if (args[1] === 'plan') sent.push({ text: 'QUESTION' }); return says({ plan: asked })(cmd, args) })
+  ok(p?.decision === 'block' && sent.map((x) => x.text).join() === 'Привет!,QUESTION', 'a greeting stands above the planner\'s question')
+  p = await run([fresh], says({ plan: { road: 'reminder', said: [], reply: '🔔 Напомню сегодня в 10:51' } }))
+  ok(p?.decision === 'block' && sent.length === 1 && /Напомню сегодня/.test(sent[0].text), 'a reminder: one line and no card')
+  p = await run([fresh], says({ plan: { road: 'none', said: [] } }))
+  ok(p && !p.decision && !/one command for each/.test(p.hookSpecificOutput.additionalContext), 'nothing to do in the words: the face answers, nothing is planned twice')
+  p = await run([fresh], says({ plan: null }))
+  ok(p && !p.decision && !/one command for each/.test(p.hookSpecificOutput.additionalContext), 'the planner refused (an older core): the face works as before')
+  p = await run([fresh, { desk: 'build', text: 'Сделать страницу.' }], says({}))
+  ok(p && !p.decision && /projects -- plan .* --chat 9296863226 --msg 501/.test(p.hookSpecificOutput.additionalContext) && !calls.some((x) => x[1] === 'plan'), 'beside a build the face does all of it: it is told the planner\'s command')
+  p = await run([{ desk: 'new', unit: 'item', title: 'Папка «Авто»', text: 'Завести папку.' }], says({ plan: asked }))
+  ok(p && !p.decision && !calls.some((x) => x[1] === 'plan'), 'negative: a new item of the tree is no plan')
+  const answer1 = [{ desk: 'matter', matter: 'm1', text: 'В Меркадоне.', kind: 'talk', unit: 'event' }]
+  p = await run(answer1, says({ hand: { road: 'plan', matter: 'm1', said: ['Когда поедем?'] } }))
+  ok(p?.decision === 'block' && sent.length === 0 && calls.find((x) => x[1] === 'hand').includes('--unit=event'), 'an answer to the planner: no «передал», its next question is the answer')
+  p = await run(answer1, says({ hand: { road: 'talk', matter: 'm1', said: [] } }))
+  ok(p?.decision === 'block' && sent.length === 1 && /секретарь уже работает/.test(sent[0].text), 'only talk in the words: the secretary has them, and it is said')
+  ok(hook.plannedOf('===PROJECTS_HANDED=== «x»') === null && hook.plannedOf('===PROJECTS_PLANNED=== {broken') === null, 'negative: another command\'s line is no word of the planner')
+  rmSync(join(dir, 'lib'), { recursive: true, force: true })
+
   const d = await hook.handle(event('Привет'), 'el1', io({ route: async () => { throw new Error('claude is gone') } }))
   ok(d === null || !d.decision, 'the router failed — the message passes to the face')
 

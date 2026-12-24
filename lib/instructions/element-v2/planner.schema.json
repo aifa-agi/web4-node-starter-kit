@@ -3,7 +3,11 @@
  "properties": {
   "title": {
    "type": "string",
-   "description": "the matter's short title, only when it is new"
+   "description": "only for a new matter: what it is about, two to four words, the purpose rather than the deed («Продукты на праздник»)"
+  },
+  "project": {
+   "type": "string",
+   "description": "only for a new matter: where it lives — one place of the given list, copied letter by letter"
   },
   "events": {
    "type": "array",
@@ -136,6 +140,21 @@
        "tool",
        "gives"
       ]
+     },
+     "wait": {
+      "type": "integer",
+      "description": "only when it was said: how many of these minutes they sit in a queue before the thing itself begins"
+     },
+     "repeat": {
+      "type": "string",
+      "enum": [
+       "daily",
+       "weekdays",
+       "weekly",
+       "monthly",
+       "yearly"
+      ],
+      "description": "only when they said it comes again and again; day — its first one"
      }
     },
     "required": [
@@ -158,7 +177,8 @@
      ]
     },
     "text": {
-     "type": "string"
+     "type": "string",
+     "description": "one short question to a friend: the informal «you» of their language (ты, du, tú), never the polite one"
     },
     "options": {
      "type": "array",
@@ -166,6 +186,10 @@
      "items": {
       "type": "string"
      }
+    },
+    "find": {
+     "type": "string",
+     "description": "only when about is where and no name was said: the kind of place a street map knows, in the person's language, one or two words («супермаркет», «строительный магазин», «ferretería»)"
     }
    },
    "required": [
@@ -176,6 +200,10 @@
   "chooses": {
    "type": "string",
    "description": "only when the person's words take a branch: its bare name, without the address; all — every one of them"
+  },
+  "later": {
+   "type": "boolean",
+   "description": "true — asked where or when, the person has not decided and will say later; what is known stays, nothing is asked again now"
   },
   "finish": {
    "type": "boolean"

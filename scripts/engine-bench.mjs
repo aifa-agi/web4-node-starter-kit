@@ -29,6 +29,7 @@ function eventFails(e, w) {
   if (w.at !== undefined && said(e.at) !== w.at) f.push(`at ${e.at}`)
   if (w.minutes !== undefined && (e.minutes ?? 0) !== w.minutes) f.push(`minutes ${e.minutes}`)
   if (w.short && (e.minutes ?? 0) > 15) f.push(`minutes ${e.minutes}`)
+  for (const k of ['repeat', 'wait']) if (w[k] !== undefined && (e[k] ?? null) !== w[k]) f.push(`${k} ${e[k]}`)
   if (w.place !== undefined && Boolean(said(e.place)) !== Boolean(w.place)) f.push(`place ${e.place}`)
   if (w.before && !said(e.not_after)) f.push('no «not after»')
   if (w.after && !said(e.not_before)) f.push('no «not before»')
@@ -54,6 +55,12 @@ export function gradePlanner(w, d) {
   if (Array.isArray(w.ask) && !w.ask.includes(d.ask?.about)) f.push(`asks ${d.ask?.about ?? 'nothing'}`)
   if (w.noAsk?.includes(d.ask?.about)) f.push(`asks ${d.ask.about} again`)
   if (w.chooses !== undefined && said(d.chooses) !== w.chooses) f.push(`chooses ${d.chooses}`)
+  if (w.project && !w.project.includes(d.project)) f.push(`project ${d.project}`)
+  if ((w.project || w.titled) && !said(d.title)) f.push('no title')
+  if (w.find && !said(d.ask?.find)) f.push('no kind of place to look for')
+  // the HQ speaks to a friend: the polite form of Russian is a defect of the voice; «вы» of two people is not, so only where they are alone
+  if (w.friend && /(?:^|[^а-яё])(?:вы|вас|вам|ваш\S*|[а-яё]+(?:ете|ёте|ите))(?=[^а-яё]|$)/i.test(d.ask?.text ?? '')) f.push(`says «вы»: ${d.ask.text}`)
+  if (w.later !== undefined && Boolean(d.later) !== w.later) f.push(`later ${d.later}`)
   if (w.own_letters && acts.some((a) => (a.letter?.to ?? []).length > 1)) f.push('one letter to two people')
   if (w.finish !== undefined && d.finish !== w.finish) f.push(`finish ${d.finish}`)
   if ((w.some || w.moves) && !ev.length && !d.ask) f.push('nothing at all')
@@ -69,7 +76,7 @@ export function gradeReader(w, d) {
   return f
 }
 const inputOf = (c) => (pack === 'planner'
-  ? `Time now: ${bench.now}. ${bench.about}\nThe matter now: ${c.matter}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
+  ? `Time now: ${bench.now}. ${bench.about}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
 const grade = pack === 'planner' ? gradePlanner : gradeReader
 let usd = 0, first = 0, bad = 0
