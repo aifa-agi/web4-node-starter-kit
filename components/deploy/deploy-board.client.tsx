@@ -11,6 +11,7 @@ import type { AppDialogUi } from "@/components/dialog/app-dialog.i18n"
 import { LiveLog } from "@/app/[lang]/(architectLayer)/_components/live-log.client"
 import { CoreDeploy, type CoreDeployState, type CoreDeployWords } from "./core-deploy.client"
 import { FailureNote, type FailureCause, type FailureWords } from "./failure-note.client"
+import { VersionBack, type PreviousVersion, type VersionBackWords } from "./version-back.client"
 
 // A hint on a button that may be disabled (step 730: a hint is a Tooltip, never `title=`): a disabled button gets no pointer events, so
 // the trigger is a focusable span around it. No text — the button alone.
@@ -60,6 +61,8 @@ export type DeployBoardWords = {
   rollback: string
   /** подсказка: версия взята из истории реестра, её успех не записан */
   rollbackGit: string
+  /** 1008-2: вопрос перед возвратом версии */
+  back: VersionBackWords
   /** 337-2: «правок кода: {n}» */
   codeChanges: string
   /** 555: кнопка «Развернуть» ядра и её окно */
@@ -86,7 +89,7 @@ type Element = {
   builtAt: string | null
   takesSettings: boolean
   pending: boolean
-  previous: { version: string; source: "history" | "git" } | null
+  previous: PreviousVersion | null
   /** 337-2: состояние кода элемента по git (`lib/web4-items/element-code-state.ts`). */
   code: { head: string | null; running: string | null; changed: number; changes: string[]; pending: boolean } | null
 }
@@ -188,19 +191,18 @@ export function DeployBoard({ words, lang, dialogUi }: { words: DeployBoardWords
     return () => clearInterval(t)
   }, [forkUpdating, loadFork])
 
-  async function rollbackTo(id: string) {
-    setRefused(false)
-    const r = await fetch(DOOR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ rollback: id }) })
-    if (r.status === 409) setRefused(true)
-    setTimeout(load, 800)
+  // 1008-2: «Вернуть» спрашивает под строкой элемента (`version-back.client.tsx`), прежде чем менять сайт.
+  const [asking, setAsking] = useState<string | null>(null)
+  // 353-3: нажатие видно сразу — терминал открывается до ответа двери.
+  function began(ids: string[]) {
+    setHidden((was) => new Set([...was].filter((x) => !ids.includes(x))))
+    setLogs((was) => ({ ...was, ...Object.fromEntries(ids.map((x) => [x, [words.starting]])) }))
   }
 
   async function deploy(ids: string[]) {
     setRefused(false)
-    // 353-3: нажатие видно сразу — терминал открывается до ответа двери.
-    setHidden((was) => new Set([...was].filter((x) => !ids.includes(x))))
-    setLogs((was) => ({ ...was, ...Object.fromEntries(ids.map((x) => [x, [words.starting]])) }))
-    const r = await fetch(DOOR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids }) })
+    began(ids)
+    const r = await fetch(DOOR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids, committed: false }) })
     if (r.status === 409) setRefused(true)
     setTimeout(load, 800)
   }
@@ -284,11 +286,9 @@ export function DeployBoard({ words, lang, dialogUi }: { words: DeployBoardWords
               <span className="ml-auto flex flex-wrap gap-2">
                 {/* 287: откат до предыдущей рабочей версии — та же команда, что с машины. */}
                 {e.previous && (
-                  <Hint text={e.previous.source === "git" ? words.rollbackGit : undefined}>
-                    <Button variant="ghost" size="sm" onClick={() => rollbackTo(e.id)} disabled={running} data-deploy-rollback={e.id}>
-                      {words.rollback.replace("{version}", e.previous.version)}
-                    </Button>
-                  </Hint>
+                  <Button variant="ghost" size="sm" onClick={() => setAsking(asking === e.id ? null : e.id)} disabled={running} aria-expanded={asking === e.id} data-deploy-rollback={e.id}>
+                    {e.previous.commit ? words.back.button : words.rollback.replace("{version}", e.previous.version)}
+                  </Button>
                 )}
                 <Hint text={e.installed && !e.pending ? words.nothingWaiting : undefined}>
                   <Button variant="outline" size="sm" onClick={() => deploy([e.id])} disabled={running || !e.installed || !e.pending} data-deploy-one={e.pending ? "on" : "off"}>
@@ -297,6 +297,13 @@ export function DeployBoard({ words, lang, dialogUi }: { words: DeployBoardWords
                 </Hint>
               </span>
             </div>
+            {asking === e.id && e.previous && !running && (
+              <VersionBack
+                id={e.id} to={e.previous} dirty={e.code?.changed ?? 0} note={e.previous.source === "git" ? words.rollbackGit : undefined} words={words.back} lang={lang}
+                onClose={() => setAsking(null)}
+                onStarted={() => { setAsking(null); began([e.id]); setTimeout(load, 800) }}
+              />
+            )}
             {lines && !hidden.has(e.id) && (now || result) && (
               <div className="flex flex-col gap-2" data-deploy-log={e.id}>
                 <LiveLog

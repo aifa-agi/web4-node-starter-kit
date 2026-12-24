@@ -8,10 +8,12 @@ import { requireRoles } from "@/lib/auth/require-roles"
 import { callerOf, deployAllowed, refusal } from "@/lib/node/caller"
 import paths from "@/lib/web4-items/paths.cjs"
 import rollback from "@/lib/deploy/previous-version.cjs"
+import code from "@/lib/deploy/element-code.cjs"
 import deployLock from "@/lib/deploy/deploy-lock.cjs"
 import previewLock from "@/lib/deploy/preview-lock.cjs"
 import liveLog from "@/lib/deploy/live-log.cjs"
 import { elementCodeStateAsync } from "@/lib/web4-items/element-code-state"
+import { rollbackElement } from "@/lib/web4-items/element-rollback"
 import elementProps from "@/lib/web4-items/element-props.cjs"
 
 // ДАШБОРД РАЗВЁРТЫВАНИЙ — ДВЕРЬ (280-11b).
@@ -41,6 +43,7 @@ function startFree(script: string, args: string[], env?: Record<string, string>)
 }
 
 type Entry = { id: string; version?: string; port?: number; kind?: string }
+type Previous = { version: string; at: string | null; source: "live" | "history" | "git"; commit: string | null; subject: string | null; loose?: number }
 
 // 555: сборка ядра по кнопке — итог последней (`scripts/core-deploy.mjs`). `running` без живого процесса — прервана (машина выключилась).
 type CoreDeploy = { state: "running" | "done" | "failed" | "interrupted"; startedAt?: string; finishedAt?: string; rc?: number | null; pid?: number }
@@ -96,7 +99,7 @@ async function elements() {
       }
     }
     // 337-2: правки кода и «последний коммит ≠ работающий» — тоже ожидание развёртывания, а не только настройки.
-    const code = stamp ? await elementCodeStateAsync(dir) : null
+    const [codeState, previous] = stamp ? await Promise.all([elementCodeStateAsync(dir), rollback.previousOf(ROOT, s.id, dir) as Promise<Previous | null>]) : [null, null]
     return {
       id: s.id,
       version: s.version ?? null,
@@ -104,11 +107,12 @@ async function elements() {
       installed: !!stamp,
       builtAt,
       takesSettings: owns.length > 0,
-      pending: !!(settingsChangedAt && builtAt && settingsChangedAt > Date.parse(builtAt)) || !!code?.pending,
-      code,
+      pending: !!(settingsChangedAt && builtAt && settingsChangedAt > Date.parse(builtAt)) || !!codeState?.pending,
+      code: codeState,
       settingsChangedAt: settingsChangedAt ? new Date(settingsChangedAt).toISOString() : null,
-      // 287: предыдущая рабочая версия — для кнопки «Вернуть»; `source: git` — успех той версии не записан.
-      previous: stamp ? rollback.previousVersion(s.id) : null,
+      // 287: предыдущая рабочая версия — для кнопки «Вернуть»; `source: git` — успех той версии не записан; `live` (1008-2) — коммит
+      // самого элемента, работавший до нынешнего.
+      previous,
     }
   }))
 }
@@ -197,9 +201,9 @@ export async function POST(req: NextRequest) {
     const denied = await requireRoles(req, ROLES)
     if (denied) return denied
   }
-  let body: { ids?: unknown; rollback?: unknown; core?: unknown; debug?: unknown } = {}
+  let body: { ids?: unknown; rollback?: unknown; core?: unknown; debug?: unknown; committed?: unknown } = {}
   try {
-    body = (await req.json()) as { ids?: unknown; rollback?: unknown; core?: unknown; debug?: unknown }
+    body = (await req.json()) as typeof body
   } catch {
     return NextResponse.json({ ok: false, reason: "bad-json" }, { status: 400 })
   }
@@ -219,21 +223,38 @@ export async function POST(req: NextRequest) {
     startFree("core-deploy.mjs", [])
     return NextResponse.json({ ok: true, core: "started" })
   }
-  const known = new Set((await elements()).filter((e) => e.installed).map((e) => e.id))
-  // 287: откат — та же команда, что с машины (`npm run deploy:rollback -- <id>`), отдельным процессом.
+  const dirs = new Map((readJson<{ services?: Entry[] }>(paths.REGISTRY_FILE)?.services ?? []).map((s) => [s.id, paths.entryDir(s) as string] as const).filter(([, dir]) => existsSync(join(dir, ".install-stamp.json"))))
+  // 946-4: the main agent (the node's key) started it — its end wakes the main agent with the outcome, no polling
+  const wakes: Record<string, string> = caller && "node" in caller ? { FRACTERA_DEPLOY_BY: "build" } : {}
+  // 287: откат — та же команда, что с машины (`npm run deploy:rollback -- <id>`). 1008-2: элемент из своих коммитов получает файлы той версии
+  // новым коммитом здесь же — отказ приходит словом, а не теряется в отдельном процессе; стоящий на теге — прежний тег, отдельным процессом.
   if (typeof body.rollback === "string") {
-    if (!known.has(body.rollback)) return NextResponse.json({ ok: false, reason: "no-elements" }, { status: 400 })
-    if (previewLock.pendingPreview(ROOT, body.rollback)) return NextResponse.json({ ok: false, reason: "preview-pending", ids: [body.rollback] }, { status: 409 })
-    if (!rollback.previousVersion(body.rollback)) return NextResponse.json({ ok: false, reason: "no-previous" }, { status: 409 })
-    startFree("deploy-rollback.mjs", [body.rollback])
-    return NextResponse.json({ ok: true, rollback: body.rollback })
+    const id = body.rollback
+    const dir = dirs.get(id)
+    if (!dir) return NextResponse.json({ ok: false, reason: "no-elements" }, { status: 400 })
+    if (previewLock.pendingPreview(ROOT, id)) return NextResponse.json({ ok: false, reason: "preview-pending", ids: [id] }, { status: 409 })
+    const to = (await rollback.previousOf(ROOT, id, dir)) as Previous | null
+    if (!to) return NextResponse.json({ ok: false, reason: "no-previous" }, { status: 409 })
+    if (to.commit) {
+      const r = rollbackElement(id, to.commit, wakes)
+      if (!r.ok) return NextResponse.json({ ok: false, reason: r.error === "deploy-running" ? "already-running" : r.error, ...(r.detail ? { detail: r.detail } : {}) }, { status: 409 })
+      return NextResponse.json({ ok: true, rollback: id, to: { version: to.version, subject: to.subject, at: to.at }, commit: r.commit, saved: r.saved })
+    }
+    startFree("deploy-rollback.mjs", [id], wakes)
+    return NextResponse.json({ ok: true, rollback: id, to: { version: to.version } })
   }
-  const ids = Array.isArray(body.ids) ? body.ids.filter((x): x is string => typeof x === "string" && known.has(x)) : []
+  const ids = Array.isArray(body.ids) ? body.ids.filter((x): x is string => typeof x === "string" && dirs.has(x)) : []
   if (ids.length === 0) return NextResponse.json({ ok: false, reason: "no-elements" }, { status: 400 })
   // 353-1: предпросмотр, ждущий «Принять»/«Отклонить», держит соседнюю папку — развёртывание этого элемента запрещено.
   const waiting = ids.filter((x) => previewLock.pendingPreview(ROOT, x))
   if (waiting.length > 0) return NextResponse.json({ ok: false, reason: "preview-pending", ids: waiting }, { status: 409 })
-  // 946-4: the main agent (the node's key) started it — its end wakes the main agent with the outcome, no polling
-  startFree("deploy-elements.mjs", ids, caller && "node" in caller ? { FRACTERA_DEPLOY_BY: "build" } : undefined)
+  // 🔒 1008-2: WHAT GOES LIVE IS WHAT IS COMMITTED (✗ 2026-12-24 00:34: Geochron's unfinished landing went live with my own call, while its stamp
+  // named the last commit). Only a button that shows the person the unsaved files first says `committed: false` — the panel's two pages and
+  // the element's Mini App; any other call, an agent's first of all, is refused with the names of those files.
+  if (body.committed !== false) {
+    const refused = code.looseEdits(ids.map((id) => ({ id, dir: dirs.get(id) as string })))
+    if (refused) return NextResponse.json({ ok: false, ...refused }, { status: 409 })
+  }
+  startFree("deploy-elements.mjs", ids, wakes)
   return NextResponse.json({ ok: true, started: ids })
 }

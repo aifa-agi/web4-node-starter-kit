@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic"
 
 const ROLES = ["architect", "admin"] as const
 const noStore = { headers: { "Cache-Control": "no-store" } }
-const STATUS: Record<string, number> = { "not-born": 404, "bad-commit": 400, "not-in-history": 400, "same-version": 409, "deploy-running": 409, "preview-pending": 409, "git-failed": 500 }
+const STATUS: Record<string, number> = { "not-born": 404, "bad-commit": 400, "not-in-history": 400, "same-version": 409, "deploy-running": 409, "preview-pending": 409, "folder-busy": 409, "git-failed": 500 }
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   if (isTemporaryPublicAddress(req)) return NextResponse.json({ ok: false, error: "temporary-address" }, { status: 403, ...noStore })

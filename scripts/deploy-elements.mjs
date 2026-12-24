@@ -26,6 +26,9 @@ const tgMenu = createRequire(import.meta.url)('../lib/node/tg-menu.cjs')
 const { causeOf } = createRequire(import.meta.url)('../lib/deploy/build-failure.cjs')
 // 1008-1: the deploy cards of the Pult — an end closes them by effect and wakes who asked; a press that waited for this one starts next
 const deployCard = createRequire(import.meta.url)('../lib/deploy/deploy-card.cjs')
+// 1008-2: what the folder holds before and after the build — the record names the commit that went live and what went with it unsaved
+const code = createRequire(import.meta.url)('../lib/deploy/element-code.cjs')
+const { itemDirAt } = createRequire(import.meta.url)('../lib/web4-items/paths.cjs')
 const CARD = /^[a-f0-9]{8}$/.test(process.env.FRACTERA_DEPLOY_CARD ?? '') ? process.env.FRACTERA_DEPLOY_CARD : null
 let toldMain = false
 const RETRY_PAUSE_MS = Number(process.env.FRACTERA_RETRY_PAUSE_MS) || 20_000
@@ -37,6 +40,12 @@ const LOG = join(ROOT, 'logs', 'deploy.log')
 // отказ с понятной строкой и кодом выхода 1. ✗ До этого неизвестное имя «собиралось» за секунду с ok: true и ничего не делало
 // (замер 2026-10-12: deploy-elements lagrix → seconds: 1, ok: true).
 const { addressOf } = createRequire(import.meta.url)('../lib/web4-items/paths.cjs')
+// 1008-2: two builds in one folder destroy each other, and the second one's record would hide the first — a dead one's lock does not hold (337-1)
+const other = createRequire(import.meta.url)('../lib/deploy/deploy-lock.cjs').readState()
+if (other?.running) {
+  console.error(`deploy-elements: уже идёт другое развёртывание (${other.current ?? (other.queue ?? []).join(', ')}) — повторите, когда оно закончится`)
+  process.exit(1)
+}
 const known = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), 'utf8')).services || [] } catch { return [] } })()
 const unknown = []
 const ids = process.argv.slice(2).filter((a) => /^[a-z][a-z0-9-]{0,31}$/.test(a)).map((a) => {
@@ -74,6 +83,8 @@ for (const id of ids) {
     continue
   }
   const t0 = Date.now()
+  const dir = itemDirAt(ROOT, id, known.find((s) => s.id === id)?.kind)
+  const before = code.codeNow(dir)
   // 353-3: ход — в `logs/deploy-<id>.log` по мере работы (установщик пишет туда же сборку); страница читает его хвост.
   const live = liveLog.logPath(ROOT, 'deploy', id)
   liveLog.startLog(live, `▶ ${new Date().toISOString()} — развёртывание ${id} начато`)
@@ -103,11 +114,21 @@ for (const id of ids) {
     previousUp = port ? await fetch(`http://127.0.0.1:${port}/`, { signal: AbortSignal.timeout(5000), redirect: 'manual' }).then((x) => x.status < 500).catch(() => false) : null
   }
   appendFileSync(live, ok ? '■ готово\n' : `■ не удалось — ${previousUp === false ? 'прежняя версия НЕ отвечает' : 'работает прежняя версия'}\n`)
+  // 1008-2 (✗ 2026-12-24 00:34: Geochron's unfinished landing went live while its stamp named the last commit): a build takes the FOLDER. What
+  // was in no commit when it began, and new code committed while it ran, are said in the result — the stamp alone would keep silent.
+  const after = code.codeNow(dir)
+  const commit = (ok ? code.runningOf(dir) : before?.head)?.slice(0, 12) ?? null
+  const loose = before?.edits.length ?? 0
+  const moved = before && after && code.differs(dir, before.head, after.head) ? after.head.slice(0, 7) : null
+  const aside = [loose ? `вместе с несохранёнными файлами: ${loose} (${before.edits.slice(0, 3).join(', ')}${loose > 3 ? '…' : ''})` : '', moved ? `во время сборки появился коммит ${moved} — разверните ещё раз` : ''].filter(Boolean)
   state.results.push({
     id,
     ok,
     seconds: Math.round((Date.now() - t0) / 1000),
-    note: (out.match(/собран[^\n]*|ОШИБКА[^\n]*|прежняя сборка[^\n]*/g) || []).join(' · ').slice(0, 300),
+    note: [(out.match(/собран[^\n]*|ОШИБКА[^\n]*|прежняя сборка[^\n]*/g) || []).join(' · ').slice(0, 300), ...aside].filter(Boolean).join(' · '),
+    commit,
+    ...(loose ? { loose } : {}),
+    ...(moved ? { moved } : {}),
     ...(ok ? {} : { cause, previousUp }),
     ...(retried ? { retried: retried.kind } : {}),
   })
@@ -117,7 +138,7 @@ for (const id of ids) {
   try {
     version = (JSON.parse(readFileSync(join(ROOT, 'WEB4-ITEMS-REGISTRY', 'web4-items.json'), 'utf8')).services || []).find((s) => s.id === id)?.version ?? null
   } catch { /* реестр не прочитан — версия неизвестна */ }
-  appendFileSync(join(ROOT, 'logs', 'deploy-history.jsonl'), JSON.stringify({ id, version, ok, at: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), ...(CARD ? { card: CARD, commit: deployCard.find(ROOT, CARD)?.deployRun?.commit?.slice(0, 7) ?? null, by: deployCard.find(ROOT, CARD)?.deployRun?.by ?? null } : {}) }) + '\n')
+  appendFileSync(join(ROOT, 'logs', 'deploy-history.jsonl'), JSON.stringify({ id, version, ok, at: new Date().toISOString(), seconds: Math.round((Date.now() - t0) / 1000), commit, ...(loose ? { loose } : {}), ...(CARD ? { card: CARD, by: deployCard.find(ROOT, CARD)?.deployRun?.by ?? null } : {}) }) + '\n')
   // 344-3: развёрнутая версия уходит и в копию публичных страниц в Cloudflare (только у элемента со своим доменом).
   // 576-1: установщик уже снял её с прогрева новой сборки; второй раз — только если его копия не удалась.
   if (ok && !copiedSince(id, t0)) startStaticCopy(ROOT, id)
@@ -160,7 +181,8 @@ if (state.results.some((r) => !r.ok)) process.exitCode = 1
 if (process.env.FRACTERA_DEPLOY_BY === 'build' && !toldMain) {
   const req = createRequire(import.meta.url)
   const nodeLine = req('../lib/agent-kit/node-line.cjs')
-  const said = state.results.map((r) => `${r.id} ${r.ok ? 'deployed' : `failed: ${String(r.note ?? 'see logs/deploy-live.log').slice(0, 160)}`}`).join('; ')
+  const live = (r) => `deployed${r.commit ? ` at ${r.commit.slice(0, 7)}` : ''}${r.loose ? ` WITH ${r.loose} unsaved files that are in no commit` : ''}${r.moved ? ` — the commit ${r.moved} came during the build and is live in part at best: deploy again` : ''}`
+  const said = state.results.map((r) => `${r.id} ${r.ok ? live(r) : `failed: ${String(r.note ?? 'see logs/deploy-live.log').slice(0, 160)}`}`).join('; ')
   await req('../lib/deploy/agent-return.cjs').wakeMainByNode(ROOT, `${nodeLine.head('deploy', 'build')}Node: the deployment you started has ended — ${said || 'nothing ran'}. Look at it (npm run eyes) before you report.`).catch(() => null)
 }
 // 1008-1: a press in the Pult that waited for this deployment starts now (its version unchanged, the press not older than an hour)

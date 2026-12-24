@@ -42,7 +42,7 @@ An element born on a node is never rolled into (the rollout leaves an element ah
 preinstalled ones) and the core never writes into its code. After a release is pinned: `npm run template -- offer <kind> <id> --dry`
 (what it would take: its last taken tag → the pin, the paths, the releases' subjects), then without `--dry` — its agent wakes with the
 merge task (its own commits stay, its prebuild, a commit, no deploy, `reply-core`). After its report: `npm run template -- taken <kind>
-<id> <tag>` (registry `templateTaken`, one commit), push the core, deploy it (`POST /api/node/deploy {ids}`) and prove it live. On a
+<id> <tag>` (registry `templateTaken`, one commit), push the core, deploy it (`POST /api/node/deploy {ids}`; 409 `loose-edits` — its agent commits first) and prove it live. On a
 server without a workshop — `npm run template -- clone <kind>` first (the public template needs no token).
 
 ## Laws (each was paid for)

@@ -82,7 +82,7 @@ t('7 the board dialog: «Развернуть» locks with a spinner at the pres
 const door = readFileSync(join(ROOT, 'app/api/node/deploy/route.ts'), 'utf8')
 const codeState = readFileSync(join(ROOT, 'lib/web4-items/element-code-state.ts'), 'utf8')
 t('815-8 the deployments door reads the elements without freezing the core: async git, all at once (negative: no sync call left)', () => {
-  assert.match(door, /await elementCodeStateAsync\(dir\)/)
+  assert.match(door, /await Promise\.all\(\[elementCodeStateAsync\(dir\), rollback\.previousOf\(/)
   assert.match(door, /Promise\.all\(/)
   assert.doesNotMatch(door, /[^.\w]elementCodeState\(/)
   assert.match(codeState, /export async function elementCodeStateAsync[\s\S]*gitAsync\(dir/)

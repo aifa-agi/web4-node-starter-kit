@@ -2,14 +2,17 @@
 // ✗ 2026-12-16: a public push of «Рома 2» would have committed the node's `telegramBots` (a personal bot's name) with its passport.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 // the module is «server-only» TypeScript: bundled with that marker emptied, so the rule runs here as the core runs it
-const out = await build({ entryPoints: [join(ROOT, 'lib', 'web4-items', 'element-code-state.ts')], bundle: true, platform: 'node', format: 'esm', write: false, plugins: [{ name: 'server-only', setup: (b) => { b.onResolve({ filter: /^server-only$/ }, () => ({ path: 'so', namespace: 'so' })); b.onLoad({ filter: /.*/, namespace: 'so' }, () => ({ contents: '' })) } }] })
-const { NODE_PASSPORT_FIELDS, PASSPORT_PATHS, onlyNodePassportFields } = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`)
+const out = await build({ entryPoints: [join(ROOT, 'lib', 'web4-items', 'element-code-state.ts')], bundle: true, platform: 'node', format: 'cjs', write: false, plugins: [{ name: 'server-only', setup: (b) => { b.onResolve({ filter: /^server-only$/ }, () => ({ path: 'so', namespace: 'so' })); b.onLoad({ filter: /.*/, namespace: 'so' }, () => ({ contents: '' })) } }] })
+const bundled = { exports: {} }
+new Function('module', 'exports', 'require', out.outputFiles[0].text)(bundled, bundled.exports, createRequire(import.meta.url))
+const { NODE_PASSPORT_FIELDS, PASSPORT_PATHS, onlyNodePassportFields } = bundled.exports
 let passed = 0
 const t = (name, fn) => { try { fn(); passed++; console.log(`  ✓ ${name}`) } catch (e) { process.exitCode = 1; console.log(`  ✗ ${name}\n    ${e.message}`) } }
 const committed = JSON.stringify({ name: 'shop', role: 'sells', development: { step: 1 } })

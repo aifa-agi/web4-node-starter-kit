@@ -69,6 +69,14 @@ await t('a commit after the card, or an unsaved edit: the press starts nothing a
   assert.equal(card.press(tmp, a.id, { print: now.print, start }).ok, true); assert.equal(started.length, 1)
   fresh()
 })
+await t('the agent writes its records and the person adds an item while the card waits: the code is the same — the press goes, nothing is shown as unfinished', () => {
+  const docs = (text) => put('WEB4-ITEMS/user/aaa11/development-docs/current-step.md', text); const items = 'app/[lang]/(protectedLayer)/tg/_projects/life/family/items.json'
+  const a = newCard(); const started = []; docs('step 4'); put(`WEB4-ITEMS/user/aaa11/${items}`, '[]')
+  assert.equal(card.facts(tmp, 'aaa11').dirty, 0); git('add', '-A'); git('commit', '-qm', 'node: what stood unsaved'); docs('step 5')
+  const f = card.facts(tmp, 'aaa11'); assert.equal(f.print, a.deploy.print); assert.ok(!f.subjects.includes('node: what stood unsaved') && f.commit !== a.deploy.commit)
+  assert.equal(card.press(tmp, a.id, { print: a.deploy.print, start: () => started.push(1) }).ok, true); assert.equal(started.length, 1); git('add', '-A'); git('commit', '-qm', 'docs'); fresh()
+  stamp(git('rev-parse', 'HEAD~2')); assert.equal(card.facts(tmp, 'aaa11').nothing, true, 'only records since the running commit — nothing to deploy'); stamp(first)
+})
 await t('another deployment goes: the press waits and names it; its end starts the waiting one, once', () => {
   const a = newCard(); const started = []; const start = (r, id, c) => started.push(c)
   lock({ running: true, pid: process.pid, startedAt: new Date().toISOString(), queue: ['bbb22'], current: 'bbb22', results: [] })
@@ -115,10 +123,47 @@ await t('«ok» without the effect closes nothing: another commit serves, or the
   const told = await card.settle(tmp, 'aaa11', { ok: true, seconds: 9 }, answers(200))
   assert.deepEqual([told[0].ok, card.status(tmp, a.id).state, asks.open(tmp).length], [true, 'done', 0])
 })
+// ── 1008-3 (R7): the way back in the same window ───────────────────────────────────────────────────────────────────────────────────────
+const went = (rows) => put('logs/deploy-history.jsonl', rows.map((commitSha) => `${JSON.stringify({ id: 'aaa11', version: 'v0.3.1', ok: true, commit: commitSha.slice(0, 12), at: '2026-12-23T18:36:00Z', seconds: 90 })}\n`).join(''))
+const over = async () => { // a deployment whose card is closed: its window stands on «Готово»
+  const a = newCard(); card.press(tmp, a.id, { print: a.deploy.print, start: () => {} }); stamp(git('rev-parse', 'HEAD')); went([first, git('rev-parse', 'HEAD')])
+  await card.settle(tmp, 'aaa11', { ok: true, seconds: 9 }, answers(200)); assert.equal(card.status(tmp, a.id).state, 'done'); return a
+}
+await t('«Вернуть»: the earlier version goes live as a card of its own, watched and closed like any deployment; the asker hears which version left', async () => {
+  commit('a.txt', 'a new page', 'The new page'); const a = await over(); const left = git('rev-parse', '--short=7', 'HEAD')
+  const said = card.facts(tmp, 'aaa11', { lines: ['Карта дня', 'Новая погода'] }); const old = asks.add(tmp, { text: 'x', check: 'deploy:aaa11', deploy: said }); asks.drop(tmp, old.id)
+  const row = (o) => put('logs/deploy-history.jsonl', [{ commit: first.slice(0, 12), ...o }, { commit: git('rev-parse', 'HEAD') }].map((x) => `${JSON.stringify({ id: 'aaa11', ok: true, at: '2026-12-23T18:36:00Z', ...x })}\n`).join(''))
+  row({ card: old.id }); assert.equal((await card.backTo(tmp, 'aaa11')).subject, 'Карта дня · Новая погода', 'the words its own card told the person')
+  row({}); const v = await card.backTo(tmp, 'aaa11'); assert.deepEqual([v.version, v.subject], [first.slice(0, 7), 'The first version'])
+  const started = []; const press = () => card.bringBack(tmp, a.id, { to: v.version, by: 'telegram:1', text: 'Вернуть прежнюю версию', start: (...x) => started.push(x) })
+  const [r, again] = await Promise.all([press(), press()]); assert.equal(r.ok, true, JSON.stringify(r))
+  assert.deepEqual([again.already, again.card, started.length, started[0][2]], [true, r.card, 1, r.card], 'two presses at once — one return')
+  assert.equal(readFileSync(join(el, 'a.txt'), 'utf8'), '1'); assert.deepEqual([card.status(tmp, r.card).state, card.status(tmp, r.card).returned], ['building', 'The first version'])
+  stamp(git('rev-parse', 'HEAD')); const told = await card.settle(tmp, 'aaa11', { ok: true, seconds: 9 }, answers(200))
+  assert.deepEqual([told[0].ok, card.status(tmp, r.card).state, asks.open(tmp).length], [true, 'done', 0])
+  assert.match(told[0].text, new RegExp(`pressed «Вернуть» — the version «The first version».*code of ${left} is off the site`))
+})
+await t('nothing comes back that the person did not see: another version by now, an open card, another build going, no earlier version (negatives)', async () => {
+  commit('a.txt', 'one more page', 'One more page'); const a = await over(); const head = git('rev-parse', 'HEAD'); const never = () => assert.fail('nothing may start')
+  const press = (to, id = a.id) => card.bringBack(tmp, id, { to, text: 'x', start: never })
+  const stale = await press('0000000'); assert.deepEqual([stale.reason, stale.back.version], ['changed', first.slice(0, 7)])
+  const fresh2 = newCard(); assert.equal((await press(first.slice(0, 7), fresh2.id)).reason, 'gone'); fresh()
+  lock({ running: true, pid: process.pid, startedAt: new Date().toISOString(), queue: ['bbb22'], current: 'bbb22', results: [] })
+  assert.equal((await press(first.slice(0, 7))).reason, 'already-running'); idle()
+  went([git('rev-parse', 'HEAD')]); assert.equal(await card.backTo(tmp, 'aaa11'), null); assert.equal((await press(first.slice(0, 7))).reason, 'no-previous')
+  assert.deepEqual([git('rev-parse', 'HEAD'), git('status', '--porcelain'), asks.open(tmp).length], [head, '', 0])
+})
+await t('a card never leads out to a deployment page: the refusal names the right card; a waiting preview and the core\'s own page stay lawful (negatives)', () => {
+  const link = (href) => asks.add(tmp, { text: 'Разверните, пожалуйста', href })
+  for (const h of ['/ru/aaa11/build/deployments', 'https://architect.n.example/ru/architect/aaa11/build/deployments?x=1']) assert.throws(() => link(h), /never a link .*--check deploy:aaa11/)
+  assert.ok(link('/ru/architect/build/deployments').id); assert.ok(link('/ru/aaa11/build/terminal').id)
+  put('data/services/aaa11/preview.json', JSON.stringify({ state: 'ready', serverPid: process.pid })); assert.ok(link('/ru/aaa11/build/deployments').id)
+  rmSync(join(tmp, 'data/services/aaa11/preview.json')); fresh()
+})
 await t('the wiring: the door asks a launch of an hour for the press, the script settles before it frees the lock, the chat names the button', () => {
   const src = (f) => readFileSync(join(ROOT, f), 'utf8')
   const door = src('app/api/node/tg-app/route.ts'); const at = door.indexOf('action === "deploy"')
-  assert.ok(at > 0 && /maxAgeS: 3600/.test(door.slice(at, at + 700)))
+  assert.ok(at > 0 && /b\?\.do === "go" \|\| b\?\.do === "back"\) \{[^}]*maxAgeS: 3600/.test(door.slice(at, at + 700)))
   const s = src('scripts/deploy-elements.mjs'); assert.ok(s.indexOf('deployCard.settle(') > 0 && s.indexOf('deployCard.settle(') < s.indexOf('state.running = false') && s.indexOf('state.running = false') < s.indexOf('deployCard.startNext('))
   const tg = req(join(ROOT, 'lib', 'node', 'person-asks-telegram.cjs'))
   const m = tg.message({ id: 'x', text: 'Выложить?', deploy: { lines: ['Карта дня'], more: 0 } }, 'ru', null, null, null, 'https://n.example/x')

@@ -3731,6 +3731,7 @@
         "components/deploy/core-terminal.client.tsx",
         "components/deploy/deploy-board.client.tsx",
         "components/deploy/failure-note.client.tsx",
+        "components/deploy/version-back.client.tsx",
         "components/design/design-colors.client.tsx",
         "components/design/design-fonts.client.tsx",
         "components/design/design-section-loader.client.tsx",
@@ -4020,6 +4021,7 @@
       "usedBy": [
         "_tools/thread-timeline/client/timeline-step.client.tsx",
         "app/[lang]/(architectLayer)/_components/capability-cards.client.tsx",
+        "app/[lang]/(architectLayer)/_components/element-deploy.client.tsx",
         "app/[lang]/(architectLayer)/_components/element-domain-more.client.tsx",
         "app/[lang]/(architectLayer)/architect/[item]/_agent-kit/client/agent-terminal.client.tsx",
         "app/[lang]/(architectLayer)/architect/[item]/_agent-kit/client/claude-subscription.client.tsx",

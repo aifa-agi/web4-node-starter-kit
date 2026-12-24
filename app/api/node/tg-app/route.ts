@@ -322,15 +322,15 @@ export async function POST(req: NextRequest) {
   }
   // 1008-1 (Roma 1444): an element's new version put live inside Telegram by the person's press; the press itself — a launch of an hour
   if (action === "deploy") {
-    const b = body as { do?: unknown; print?: unknown; reply?: unknown } | null
-    if (b?.do === "go") {
+    const b = body as { do?: unknown; print?: unknown; reply?: unknown; to?: unknown } | null
+    if (b?.do === "go" || b?.do === "back") {
       const fresh = webapp.check(typeof body?.initData === "string" ? body.initData : "", bot.token, { allow: bot.chats, maxAgeS: 3600 })
       if (!fresh.ok) {
         console.log(`[node/tg-app] deploy card ${id} refused — ${fresh.reason}`)
         return no(fresh.reason ?? "stale", 401)
       }
     }
-    const out = await deployAction(ROOT, id, b?.do, b, `telegram:${signed.user}`)
+    const out = await deployAction(ROOT, id, b?.do, b, `telegram:${signed.user}`, lang)
     return out.ok ? NextResponse.json(out, { headers: HEADERS }) : NextResponse.json(out, { status: out.status, headers: HEADERS })
   }
   if (action === "bot") {

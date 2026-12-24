@@ -47,7 +47,7 @@ t('the wiring: the pulse starts it at an element\'s turn end; «done» marks it;
   const pulse = readFileSync(join(ROOT, 'lib', 'agent-kit', 'pulse.cjs'), 'utf8')
   assert.match(pulse, /if \(event === 'turn-end' && element !== 'build'\) reportWake\(\)/)
   assert.match(readFileSync(join(ROOT, 'lib', 'agent-kit', 'mount.cjs'), 'utf8'), /report-wake\.cjs'\)\)\.markDelivered\(process\.cwd\(\), modes\.baseOf\(service\)\)/)
-  assert.match(readFileSync(join(ROOT, 'app', 'api', 'node', 'deploy', 'route.ts'), 'utf8'), /startFree\("deploy-elements\.mjs", ids, caller && "node" in caller \? \{ FRACTERA_DEPLOY_BY: "build" \} : undefined\)/)
+  assert.match(readFileSync(join(ROOT, 'app', 'api', 'node', 'deploy', 'route.ts'), 'utf8'), /caller && "node" in caller \? \{ FRACTERA_DEPLOY_BY: "build" \} : \{\}[\s\S]*startFree\("deploy-elements\.mjs", ids, wakes\)/)
   assert.match(readFileSync(join(ROOT, 'scripts', 'deploy-elements.mjs'), 'utf8'), /if \(process\.env\.FRACTERA_DEPLOY_BY === 'build' && !toldMain\)[\s\S]*wakeMainByNode/)
 })
 rmSync(tmp, { recursive: true, force: true })

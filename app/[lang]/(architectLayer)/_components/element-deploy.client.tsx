@@ -1,9 +1,10 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { Check, ExternalLink, Eye, Rocket, X } from "lucide-react"
+import { Check, ChevronRight, ExternalLink, Eye, Rocket, X } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
 import type { ElementDeployUi } from "../_i18n/element-deploy.i18n"
@@ -133,7 +134,7 @@ export function ElementDeploy({ id, lang, ui, reject }: { id: string; lang: stri
     setRefused(null)
     setLog([])
     setStarting({ kind: "deploy", at: Date.now() })
-    const r = await fetch(DEPLOY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids: [id] }) })
+    const r = await fetch(DEPLOY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids: [id], committed: false }) })
     if (!r.ok) {
       setStarting(null)
       setRefused(r.status === 409 ? await refusal(r) : ui.unavailable)
@@ -187,12 +188,16 @@ export function ElementDeploy({ id, lang, ui, reject }: { id: string; lang: stri
           : <Badge variant="outline">{ui.upToDate}</Badge>}
       </div>
       {code && code.changed > 0 && (
-        <details className="text-sm" data-code-changes={code.changed}>
-          <summary className="cursor-pointer text-muted-foreground">{ui.changes.replace("{n}", String(code.changed))}</summary>
-          <ul className="mt-1 list-disc pl-5 font-mono text-xs text-muted-foreground">
-            {code.changes.map((c) => <li key={c}>{c}</li>)}
-          </ul>
-        </details>
+        <Collapsible className="text-sm" data-code-changes={code.changed}>
+          <CollapsibleTrigger className="group flex cursor-pointer items-center gap-1 text-muted-foreground">
+            <ChevronRight aria-hidden className="size-4 transition-transform group-data-[state=open]:rotate-90" />{ui.changes.replace("{n}", String(code.changed))}
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <ul className="mt-1 list-disc pl-5 font-mono text-xs text-muted-foreground">
+              {code.changes.map((c) => <li key={c}>{c}</li>)}
+            </ul>
+          </CollapsibleContent>
+        </Collapsible>
       )}
 
       {/* 353-2 (слово владельца 2026-10-01: «до тех пор пока я не принял или отложил … мне запрещено видеть … интерфейс для запуска

@@ -28,10 +28,11 @@ export async function POST(req: NextRequest) {
   const body = (await req.json().catch(() => null)) as { act?: unknown; commit?: unknown; lang?: unknown } | null
   const act = typeof body?.act === "string" ? body.act : ""
   if (act === "deploy") {
-    // «Выкатить на сайт» — the deploy door itself, with this element's own key: its locks, its preview check, its script
+    // «Выкатить на сайт» — the deploy door itself, with this element's own key: its locks, its preview check, its script. The Mini App shows the
+    // person how many files are not saved before this press (`uncommitted`), so they go too (1008-2)
     const r = await fetch(`http://localhost:${process.env.PORT || 24680}/api/node/deploy`, {
       method: "POST", headers: { "content-type": "application/json", "x-node-key": req.headers.get("x-node-key") ?? "" },
-      body: JSON.stringify({ ids: [id] }), cache: "no-store", signal: AbortSignal.timeout(15_000),
+      body: JSON.stringify({ ids: [id], committed: false }), cache: "no-store", signal: AbortSignal.timeout(15_000),
     }).catch(() => null)
     const b = r ? ((await r.json().catch(() => null)) as Record<string, unknown> | null) : null
     return NextResponse.json(b ?? { ok: false, reason: "deploy-door-silent" }, { status: r?.status ?? 502, headers: HEADERS })
