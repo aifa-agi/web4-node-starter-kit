@@ -23,5 +23,7 @@ Rules:
 9. A field nobody gave you is left out — never «not stated», never a guess.
 10. A matter at a fork has branches. The person's words take one that waits, or change the choice — `chooses`: its bare name, `all` for all of them, and no events. A doubt, a question, a comparison choose nothing.
 11. Whoever must be told gets a letter of their own; the visit is an event without a letter.
-12. What they still have to make up their mind about — «подумать, кого позвать» — is an event `decide` beside the others, never an errand and never an hour. When the open question asked what they decided and they say it — `decided: true`, and only what now follows from it as events.
-13. They are displeased with what was offered — it is no answer: the place or the hour is still unknown, ask again.
+12. What they still have to make up their mind about is an event `decide` beside the others, never an errand and never an hour; «подумать, кого позвать» — `invite`. When the open question asked what they decided and they say it — `decided: true`, and only what now follows from it as events.
+13. They are displeased with what was offered — it is no answer: the place or the hour is still unknown, ask again, choose nothing.
+14. The occasion itself is an event too: «барбекю в субботу, купить продукты» — the barbecue (`company`, its day) and the errand.
+15. The open question has numbered buttons and the words name some of them, by the name or by the order — `picks`, no events. Asked whom to call, they name people — `people`.

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// THE BENCH OF THE ENGINE'S TWO PACKS (core step 1011-3): `planner` — what comes next in a matter, `reader` — what a letter from outside says. Every case goes through the one bare
+// THE BENCH OF THE ENGINE'S PACKS (core steps 1011-3, 1011-11): `planner` — what comes next in a matter, `reader` — what a letter from outside says, `people` — whom the person's own records name. Every case goes through the one bare
 // start (lib/agent-kit/router-run.cjs) with the model decide-run.cjs gives the pack; code grades the form. A case that failed is asked once more — the engine itself asks again —
 // and the receipt says how many passed at once. A whole pass writes <pack>.receipt.json; npm run check:packs refuses another text.
-//   node scripts/engine-bench.mjs planner|reader [--only <id>] [--lanes 6]
+//   node scripts/engine-bench.mjs planner|reader|people [--only <id>] [--lanes 6]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
@@ -14,7 +14,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), DIR = join(ROO
 const req = createRequire(import.meta.url)
 const { decide } = req('../lib/agent-kit/router-run.cjs'), { PACKS } = req('../lib/agent-kit/decide-run.cjs')
 const args = process.argv.slice(2), pack = args[0], one = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
-if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader'); process.exit(2) }
+if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people'); process.exit(2) }
 const file = (x) => join(DIR, `${pack}.${x}`), names = ['md', 'schema.json', 'cases.json'], before = names.map((x) => sha(text(file(x))))
 const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = bench.cases.filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
 
@@ -63,6 +63,11 @@ export function gradePlanner(w, d) {
   if (w.later !== undefined && Boolean(d.later) !== w.later) f.push(`later ${d.later}`)
   if (w.home !== undefined && (w.home === null ? said(d.home) : !String(d.home ?? '').includes(w.home))) f.push(`home ${d.home}`)
   if (w.decided !== undefined && Boolean(d.decided) !== w.decided) f.push(`decided ${d.decided}`)
+  // 1011-11: what the words name of the open question's buttons, and the people they name
+  if (w.has) for (const k of w.has) if (!ev.some((e) => e.what === k)) f.push(`no event ${k}`)
+  if (w.picks && !(d.people?.length && !w.people && w.picks.length) && [...(d.picks ?? [])].sort().join() !== w.picks.join()) f.push(`picks ${d.picks}`)
+  if (w.people && ((d.people ?? []).length !== w.people.length || !w.people.every((n, i) => namedIn(n, (d.people ?? [])[i])))) f.push(`people ${d.people}`)
+  if (w.place_said && !ev.some((e) => String(e.place ?? '').includes(w.place_said))) f.push(`place ${ev.map((e) => e.place)}`)
   if (w.own_letters && acts.some((a) => (a.letter?.to ?? []).length > 1)) f.push('one letter to two people')
   if (w.finish !== undefined && d.finish !== w.finish) f.push(`finish ${d.finish}`)
   if ((w.some || w.moves) && !ev.length && !d.ask) f.push('nothing at all')
@@ -77,10 +82,17 @@ export function gradeReader(w, d) {
   for (const k of ['day', 'at']) if (w[k] !== undefined && said(d[k]) !== w[k]) f.push(`${k} ${d[k]}`)
   return f
 }
-const inputOf = (c) => (pack === 'planner'
+const stem = (n) => String(n).toLowerCase().replace(/ё/g, 'е').split(' ')[0].slice(0, 3)
+const namedIn = (a, b) => stem(a) === stem(b ?? '')
+/** 1011-11: whom the records name — exactly those wanted, nobody a record is against or that is no company. */
+export function gradePeople(w, d) {
+  const all = d.people ?? [], off = all.filter((p) => p.against), offered = all.filter((p) => p.together && !p.against && !off.some((x) => namedIn(x.name, p.name)))
+  return [...w.offer.filter((n) => !offered.some((p) => namedIn(n, p.name))).map((n) => `${n} is not named`), ...offered.filter((p) => !w.offer.some((n) => namedIn(n, p.name))).map((p) => `${p.name} is offered`)]
+}
+const inputOf = (c) => (pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
   ? `Time now: ${bench.now}. ${bench.about}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
-const grade = pack === 'planner' ? gradePlanner : gradeReader
+const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople }[pack]
 let usd = 0, first = 0, bad = 0
 await inLanes(cases, Number(one('lanes', 6)), async (c) => {
   let fails = []

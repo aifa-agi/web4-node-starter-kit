@@ -1,0 +1,36 @@
+{
+ "type": "object",
+ "properties": {
+  "people": {
+   "type": "array",
+   "maxItems": 20,
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "record": {
+      "type": "integer",
+      "description": "the number of the record that names them"
+     },
+     "together": {
+      "type": "boolean"
+     },
+     "against": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "name",
+     "record",
+     "together",
+     "against"
+    ]
+   }
+  }
+ },
+ "required": [
+  "people"
+ ]
+}

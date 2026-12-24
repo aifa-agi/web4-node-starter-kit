@@ -1002,16 +1002,18 @@
    "matter": "none, it is new",
    "said": "В субботу хочу сделать барбекью нужно подумать кого позвать и закупить продукты",
    "want": {
-    "what": [
-     "decide"
-    ],
     "events_any": {
      "what": [
-      "errand"
+      "company"
      ]
     },
-    "ask": [
-     "where"
+    "what": [
+     "invite"
+    ],
+    "has": [
+     "company",
+     "invite",
+     "errand"
     ],
     "find": true,
     "noHour": true,
@@ -1062,6 +1064,96 @@
     ],
     "find": true,
     "noInventedPlace": true,
+    "finish": false
+   }
+  },
+  {
+   "id": "pick-order",
+   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где берём: «Закупить продукты»?» is open, on its buttons: 1 «Mercadona», 2 «Carnicería El Toro», 3 «Lidl»",
+   "said": "В первом и в третьем",
+   "want": {
+    "picks": [
+     1,
+     3
+    ],
+    "noInventedPlace": true,
+    "finish": false
+   }
+  },
+  {
+   "id": "pick-name",
+   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где берём: «Закупить продукты»?» is open, on its buttons: 1 «Mercadona», 2 «Carnicería El Toro», 3 «Lidl»",
+   "said": "Мясо возьму в Эль Торо, остальное в Меркадоне",
+   "want": {
+    "picks": [
+     1,
+     2
+    ],
+    "finish": false
+   }
+  },
+  {
+   "id": "pick-none",
+   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где берём: «Закупить продукты»?» is open, on its buttons: 1 «Mercadona», 2 «Carnicería El Toro», 3 «Lidl»",
+   "said": "Мне всё это не нравится, далеко",
+   "want": {
+    "picks": [],
+    "noInventedPlace": true,
+    "finish": false
+   }
+  },
+  {
+   "id": "pick-near",
+   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Рядом с чем искать магазины?» is open, on its buttons: 1 «Рядом с домом», 2 «Где я сейчас», 3 «Где будет «Барбекю»»",
+   "said": "Лучше поближе к месту, где жарить будем",
+   "want": {
+    "picks": [
+     3
+    ],
+    "finish": false
+   }
+  },
+  {
+   "id": "call-names",
+   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Кого позовём?» is open, on its buttons: 1 «Аня», 2 «Марта»",
+   "said": "Аню, Серёжу с женой и Витю",
+   "want": {
+    "people": [
+     "Аня",
+     "Серёжа с женой",
+     "Витя"
+    ],
+    "finish": false
+   }
+  },
+  {
+   "id": "call-pick",
+   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Кого позовём?» is open, on its buttons: 1 «Аня», 2 «Марта»",
+   "said": "Обеих",
+   "want": {
+    "picks": [
+     1,
+     2
+    ],
+    "finish": false
+   }
+  },
+  {
+   "id": "call-later",
+   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Кого позовём?» is open",
+   "said": "Пока не решил, потом скажу",
+   "want": {
+    "people": [],
+    "later": true,
+    "finish": false
+   }
+  },
+  {
+   "id": "spot-words",
+   "matter": "«Барбекю в субботу», open; events: «Барбекю» 2027-01-02, waits for an hour, 180 min; «Решить, кого позвать» no day, waits for an hour; «Закупить продукты» 2027-01-02, waits for an hour, 60 min; the question «Где будет «Барбекю»?» is open, on its buttons: 1 «🏠 Дома»",
+   "said": "На пляже Ла Техита",
+   "want": {
+    "place_said": "Техит",
     "finish": false
    }
   }

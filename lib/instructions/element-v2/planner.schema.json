@@ -35,9 +35,11 @@
        "meal",
        "sport",
        "rest",
-       "decide"
+       "company",
+       "decide",
+       "invite"
       ],
-      "description": "what the person does then; event — a boat, a show, a trip that begins at its hour; rest — a pause with nothing booked; runs — it goes without them; decide — nothing but to make up their mind (whom to invite, what to cook): no day, no hour, no minutes"
+      "description": "what the person does then; event — a boat, a show, a trip that begins at its hour; company — a gathering with others: a barbecue, a dinner, a birthday; rest — a pause with nothing booked; runs — it goes without them; decide — nothing but to make up their mind (what to cook, which gift), invite — to make up their mind whom to call: both have no day, no hour, no minutes"
      },
      "day": {
       "type": "string",
@@ -220,6 +222,22 @@
   "sure": {
    "type": "boolean",
    "description": "false when two readings are possible"
+  },
+  "picks": {
+   "type": "array",
+   "maxItems": 8,
+   "items": {
+    "type": "integer"
+   },
+   "description": "only when the open question has buttons and the person's words name some of them: their numbers"
+  },
+  "people": {
+   "type": "array",
+   "maxItems": 12,
+   "items": {
+    "type": "string"
+   },
+   "description": "only when the open question is whom to call: the names in their new words, one by one, in the nominative, «Серёжа с женой» as it was said"
   }
  },
  "required": [

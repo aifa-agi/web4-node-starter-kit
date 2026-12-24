@@ -20,6 +20,6 @@ export async function POST(req: NextRequest) {
   if (!("element" in who)) return say({ ok: false, reason: who.reason }, who.status)
   const think = thinker()
   if (!think) return say({ ok: false, reason: "agent kits are not mounted in this process" }, 503)
-  const r = await think(who.element, { pack: body.pack, input: body.input })
+  const r = await think(who.element, { pack: body.pack, input: body.input, model: body.model, effort: body.effort })
   return say(r, r.ok ? 200 : r.reason === "pack" || r.reason === "input" ? 400 : 503)
 }
