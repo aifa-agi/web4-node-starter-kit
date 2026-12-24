@@ -41,8 +41,16 @@ ok(line.includes('Fractera/f2f-marketpalce') && line.includes('its own token') &
 ok(news('mkt01', tmp) === '', 'heard once — silent until the next change')
 
 // The door's shape: the token's source and tail come from it.
-ok(g.lineOf({ repo: 'o/r', tokenSource: 'element', tokenTail: '4p2L', expires: '2026-11-30', lastPushedAt: '2026-11-23T11:48:00Z', lastCommit: '9b5c671', ahead: 1, commit: 'fe9d4d7' }).includes('its own token …4p2L, until 2026-11-30'), 'the door state names the token by its tail')
+ok(g.lineOf({ repo: 'o/r', tokenSource: 'element', tokenTail: '4p2L', expires: '2026-11-30', lastPushedAt: '2026-11-23T11:48:00Z', lastCommit: '9b5c671', ahead: 1, commit: 'fe9d4d7' }, Date.parse('2026-11-24T11:50:00Z')).includes('its own token …4p2L, until 2026-11-30'), 'the door state names the token by its tail')
 ok(g.lineOf({ repo: 'o/r', tokenSource: null }).includes('NO token now'), 'a link without a token says no push can go')
+// A token that ended names itself; the shared key never wears its date (24 December, «Рома 2»).
+const at = Date.parse('2026-12-24T07:00:00Z'), gone = { repo: 'o/r', expires: '2026-12-24 00:40:56 UTC', lastPushedAt: '2026-12-23T18:16:00Z', lastCommit: '19f3dde', ahead: 0 }
+const shared = g.lineOf({ ...gone, tokenSource: 'node', tokenTail: 'L26b', activeTail: '9uoO' }, at)
+ok(shared.includes("the node's shared token …9uoO; its own token …L26b ENDED 2026-12-24") && !shared.includes('until') && !shared.includes('was checked when'), 'the shared key does not wear the date of the ended own one')
+ok(g.lineOf({ ...gone, tokenSource: 'element', tokenTail: 'L26b' }, at).includes('its own token …L26b, ENDED 2026-12-24'), 'an ended own token with nothing instead says so')
+ok(g.lineOf({ ...gone, ownToken: true }, at).includes("the node's shared token, if the node has one; its own token ENDED 2026-12-24"), 'measured without the door it says the same')
+ok(g.lineOf({ ...gone, tokenSource: 'node', activeTail: '9uoO' }, at).includes("the node's shared token …9uoO, until 2026-12-24"), 'an element that never had its own keeps the date of the shared one')
+ok(g.lineOf({ ...gone, expires: '2026-12-27', tokenSource: 'element', tokenTail: 'FkwO' }, at).includes('its own token …FkwO, until 2026-12-27'), 'a living token keeps its date')
 
 // The main agent's own session never gets the hook's line.
 ok(news('build', tmp) === '', 'the main agent is not an element')
