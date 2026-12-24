@@ -9,7 +9,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-24, after part 3 of 1011: done and committed, a clean window for part 4; last read 4199, last sent 4200)
+## Letter to my next session — THE CURRENT ONE (2026-12-24, after part 3 of 1011: done and committed, a clean window for part 4; last read 4199, last sent 4202)
 
 **THE EFFORT:** the plan was made on max; from his «да» on I work on HIGH (his 4122), elements and builders too (4037); no ultracode, me alone. HIGH is on: go on with part 4 at once.
 **THE LIMIT: 95 % of the week at 10:50, it resets TODAY at 20:00** (5 h: 87 %, reset 11:50). The engine does not wait for 20:00 (4184: «Токены есть я дам доступ , продолжай как будто у тебя нет предела»). His trial of «Рома 2» lives on the same limit.
