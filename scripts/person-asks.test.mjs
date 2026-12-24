@@ -404,5 +404,20 @@ await (async () => {
   t('893-10 the same element gets no second bot card', () => { assert.equal(again.already, true); assert.equal(again.id, a.id) })
 })()
 
+t('1011 news for a waiting card changes its own words, never the red «Не получилось»; a failed act still says why', () => {
+  const a = asks.add(tmp, { text: 'Даёшь «да» плану?' })
+  asks.claim(tmp, a.id)
+  asks.setWords(tmp, a.id, { text: 'Даёшь «да» плану с почтой и браузером?' })
+  const b = asks.again(tmp, a.id, '')
+  assert.equal(b.text, 'Даёшь «да» плану с почтой и браузером?')
+  assert.equal(b.again, null, 'nothing red in the window')
+  assert.equal(b.claimedAt, null, 'it waits for the person again')
+  assert.equal(asks.again(tmp, a.id, 'ключ не подошёл').again, 'ключ не подошёл')
+  const cli = readFileSync(join(ROOT, 'scripts', 'ask-person.mjs'), 'utf8')
+  const verb = cli.slice(cli.indexOf("args[0] === 'reword'"), cli.indexOf("args[0] === 'drop'"))
+  assert.match(verb, /setWords\(ROOT, was\.id, \{ text \}\)[\s\S]*asks\.again\(ROOT, was\.id, ''\)/, 'the verb hands no words to the red field')
+  asks.drop(tmp, a.id)
+})
+
 rmSync(tmp, { recursive: true, force: true })
 console.log(process.exitCode ? `===PERSON_ASKS_FAILED=== ${passed} passed` : `===PERSON_ASKS_OK=== ${passed} passed`)

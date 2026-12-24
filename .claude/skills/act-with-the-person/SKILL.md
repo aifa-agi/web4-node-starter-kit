@@ -32,6 +32,8 @@ npm run ask-person -- "<what to do, one sentence, their language>" --href <where
   it shows «Проверяю…» and wakes you with `⟦node · person-done · …⟧` and the card's id. Check by effect (the page, the record, the door,
   the tag), then `npm run ask-person -- done <id>` (the card disappears) or `npm run ask-person -- again <id> "<what is wrong, their
   language>"` (the card shows it and waits). Never `done` on their word alone.
+  News for a card that still waits (the plan has grown, the question is asked better) — `npm run ask-person -- reword <id> "<its new
+  words>"`, never `again`: the window prints `again` red, «Не получилось: …», and Roma took it for an error (2026-12-24, Telegram 4177).
 - **Several steps — ONE checklist, one card at a time** (step 945; Roma, 2026-12-10, Telegram 239: «агент хочет предложить несколько
   карточек — вместо этого он должен предоставить чеклист … и будет выдавать по одной карточке в соответствии со степенью важности»):
   `npm run ask-person -- checklist "<title>" --step "<step 1>" --step "<step 2>" …` — the first is the one the others need — prints its

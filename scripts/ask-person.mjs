@@ -23,7 +23,10 @@
 //   The card carries the checklist (✅ done, 🔴 not yet, «шаг N из M»); the next card goes in your next answer, after this one is checked
 //   done. npm run ask-person -- checklist-done <id> <n> — a step done without a card (you did it yourself).
 //   [--after <card id>]   945: the card waits until that card closes (not shown, not sent until then)
-// npm run ask-person -- list | drop <id> | done <id> | again <id> "<what is wrong>"
+// npm run ask-person -- list | drop <id> | done <id> | again <id> "<what is wrong>" | reword <id> "<the card's new words>"
+//   1011 (Roma 4177: «внутри формы какая-то ошибка красная»): `again` is ONLY for an act that did not succeed — its words stand in the window red,
+//   «Не получилось: …». News for a card that waits (the plan has grown, the question is asked better) — `reword`: the card's own words
+//   change (400 characters at most) and it goes to the end of the chat anew.
 //   893-3 (Roma 2860): a card the node cannot check itself is never closed by the person's press — the press shows «Проверяю…» and
 //   wakes you; check by effect, then `done <id>` (the card disappears) or `again <id> "<why>"` (the card shows your words and waits)
 // Node step 761-16: a step needs the person's own hands — the request shows at the bottom of every page of the panel until «Готово»,
@@ -78,6 +81,18 @@ if (args[0] === 'list') {
   const back = a?.tg?.via ? await tg.announce(ROOT, { ...a, text: a.again ? `🔁 ${a.again}\n\n${a.text}` : a.text }).catch((e) => ({ detail: String(e) })) : null
   console.log(a ? `===ASK_AGAIN=== ${a.id} — the card shows «${a.again ?? ''}» and waits for the person again${back ? ` (telegram: ${back.detail})` : ''}` : '===ASK_NOT_FOUND===')
   if (!a) process.exitCode = 1
+} else if (args[0] === 'reword') {
+  const text = args.slice(2).join(' ').trim()
+  const was = asks.open(ROOT).find((x) => x.id === args[1])
+  if (!was || !text || text.length > 400) {
+    console.log(!was ? '===ASK_NOT_FOUND===' : `===ASK_REFUSED=== ${text ? `${text.length} characters, 400 at most` : 'reword <id> "<the card\'s new words>"'}`)
+    process.exit(1)
+  }
+  if (was.tg?.via) await tg.vanish(ROOT, was).catch(() => null)
+  asks.setWords(ROOT, was.id, { text })
+  const a = asks.again(ROOT, was.id, '')
+  const back = a?.tg?.via ? await tg.announce(ROOT, a).catch((e) => ({ detail: String(e) })) : null
+  console.log(`===ASK_REWORDED=== ${was.id} — the card says the new words${back ? ` (telegram: ${back.detail})` : ''}`)
 } else if (args[0] === 'drop') {
   // 922-0 (2026-12-07): two «Выполнить» cards were dropped AFTER the person's press had run them — 1.3.30 went out twice under one
   // number. A card whose run log exists ran (or runs): it is never dropped; read the log and close it with `done`.
@@ -131,7 +146,7 @@ if (args[0] === 'list') {
     if (signin && href) throw new Error('--signin builds its own link (the way back to the panel on the domain): drop --href')
     // 893-3 (✗ 2026-12-02 12:08: `ask-person -- --help` put a window titled «--help» in front of Roma): a text that is a flag is refused
     if (/^--?[a-z]/i.test(args.join(' ').trim()) || !args.join(' ').trim()) throw new Error('the text is the request in the person\'s words; usage — the lines at the top of scripts/ask-person.mjs')
-    if (asks.mistypedVerb(args.join(' '))) throw new Error(`«${args.join(' ').trim()}» is no request of a person — the verbs are list, drop <id>, done <id>, again <id> "<why>", checklist, checklist-done`)
+    if (asks.mistypedVerb(args.join(' '))) throw new Error(`«${args.join(' ').trim()}» is no request of a person — the verbs are list, drop <id>, done <id>, reword <id> "<words>", again <id> "<why>", checklist, checklist-done`)
     let run = null
     if (runCmd != null) {
       const p = req(join(ROOT, 'lib', 'node', 'person-run.cjs')).parse(ROOT, runCmd)
