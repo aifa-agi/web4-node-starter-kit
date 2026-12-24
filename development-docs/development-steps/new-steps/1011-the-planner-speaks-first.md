@@ -180,6 +180,9 @@ Sum: about 13 hours of work (release A after 6.5), about a quarter of the week's
   - KEYS: each server's owner has their own (the mailbox, Google, Exa; Jev — optional), given once in the secure form when the tool is first needed; the law of 6 December stands — a caller pays with its own key. MEMORY: a native of this kind takes 121 MB (a7v66 now), four awake — about half a gigabyte: so they sleep and wake on a call.
   - Price: +2.5 h (8a — 1, 8b — 0.5, 8c — 1), about 16.5 h in all.
 - **4177, 24 Dec 09:51 (his own turn): «Я подтверждаю запуск в работу внутри формы какая-то ошибка красная так что продолжай»** — the «да» to the plan and to the dictionary (the card a845eb31 asked for both). The red words were mine: I put the news into the card by `ask-person -- again`, and its window prints that field red as «Не получилось: …».
+- **4213, 24 Dec 11:54 (inside my turn: answered in words only):** «Кстати как ты отправляешь письма? Mcp gmail? Или resend? Кстати говоря второй вариант тоже хороший он у нас из коробки подключён уже к авторизации. Давай его запланируем в рамках разработки рассыльщика».
+  - Answered (4216 or near): masters get letters from a real mailbox (R8: Resend forbids letters to people who did not opt in); a MAILER on Resend for those who signed up is a second instrument beside the mail. Not in the plan until his own turn says so.
+- **4215, 12:02 (inside my turn):** «… число предустановленных элементов на старте проекта обязательно должен войти елемент озвучивания, и элемент Gemini который будет участвовать в генерации медиаконтента, и в консультациях по поисковой оптимизации об этом поговорим позже …». NOT in the list of 4173 (mail, browser, Google Maps, Exa): kept for the talk he promised, nothing is begun.
 
 ## THE DICTIONARY — approved by him (his 4124, 4132–4137; my 4138; the «да» — 4177), to be written word for word
 📁 Проект состоит из дел. «Питание и рецепты».

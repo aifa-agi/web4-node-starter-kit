@@ -53,6 +53,8 @@ export function gradePlanner(w, d) {
   if (w.ask === null && d.ask) f.push(`asks ${d.ask.about}: ${d.ask.text}`)
   if (Array.isArray(w.ask) && !w.ask.includes(d.ask?.about)) f.push(`asks ${d.ask?.about ?? 'nothing'}`)
   if (w.noAsk?.includes(d.ask?.about)) f.push(`asks ${d.ask.about} again`)
+  if (w.chooses !== undefined && said(d.chooses) !== w.chooses) f.push(`chooses ${d.chooses}`)
+  if (w.own_letters && acts.some((a) => (a.letter?.to ?? []).length > 1)) f.push('one letter to two people')
   if (w.finish !== undefined && d.finish !== w.finish) f.push(`finish ${d.finish}`)
   if ((w.some || w.moves) && !ev.length && !d.ask) f.push('nothing at all')
   return f

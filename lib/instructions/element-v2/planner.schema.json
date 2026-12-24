@@ -32,7 +32,7 @@
        "sport",
        "rest"
       ],
-      "description": "what the person does then; runs — it goes without them"
+      "description": "what the person does then; event — a boat, a show, a trip that begins at its hour; rest — a pause with nothing booked; runs — it goes without them"
      },
      "day": {
       "type": "string",
@@ -172,6 +172,10 @@
     "about",
     "text"
    ]
+  },
+  "chooses": {
+   "type": "string",
+   "description": "only when the person's words take a branch: its bare name, without the address; all — every one of them"
   },
   "finish": {
    "type": "boolean"

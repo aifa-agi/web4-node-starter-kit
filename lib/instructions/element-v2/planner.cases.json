@@ -617,6 +617,101 @@
    "want": {
     "count": 0
    }
+  },
+  {
+   "id": "way-name",
+   "said": "Давай Петю",
+   "matter": "«Ремонт ящика», open; events: «Письма мебельщикам» no day, waits for an hour — done; the question «узнать цену. Что выбираем?» is open; branches: Петя (petya@muebles.es) 60 €, 2026-12-31 10:00 — open, waits for the person's choice; Вася (vasya@carpinteria.es) 45 €, 2027-01-05 12:00 — open, waits for the person's choice",
+   "want": {
+    "chooses": "Петя",
+    "count": 0
+   }
+  },
+  {
+   "id": "way-cheap",
+   "said": "Беру того, кто дешевле",
+   "matter": "«Ремонт ящика», open; events: «Письма мебельщикам» no day, waits for an hour — done; the question «узнать цену. Что выбираем?» is open; branches: Петя (petya@muebles.es) 60 €, 2026-12-31 10:00 — open, waits for the person's choice; Вася (vasya@carpinteria.es) 45 €, 2027-01-05 12:00 — open, waits for the person's choice",
+   "want": {
+    "chooses": "Вася",
+    "count": 0
+   }
+  },
+  {
+   "id": "way-both",
+   "said": "Пусть оба приедут, на месте решу",
+   "matter": "«Ремонт ящика», open; events: «Письма мебельщикам» no day, waits for an hour — done; the question «узнать цену. Что выбираем?» is open; branches: Петя (petya@muebles.es) 60 €, 2026-12-31 10:00 — open, waits for the person's choice; Вася (vasya@carpinteria.es) 45 €, 2027-01-05 12:00 — open, waits for the person's choice",
+   "want": {
+    "chooses": "all",
+    "count": 0
+   }
+  },
+  {
+   "id": "way-doubt",
+   "said": "А чем Вася лучше Пети? Подумаю до вечера",
+   "matter": "«Ремонт ящика», open; events: «Письма мебельщикам» no day, waits for an hour — done; the question «узнать цену. Что выбираем?» is open; branches: Петя (petya@muebles.es) 60 €, 2026-12-31 10:00 — open, waits for the person's choice; Вася (vasya@carpinteria.es) 45 €, 2027-01-05 12:00 — open, waits for the person's choice",
+   "want": {
+    "chooses": null
+   }
+  },
+  {
+   "id": "way-change",
+   "said": "Нет, передумал, пусть всё-таки Вася делает",
+   "matter": "«Ремонт ящика», open; events: «Письма мебельщикам» no day, waits for an hour — done; «Петя чинит ящик» 2026-12-31 10:00, 60 min, in the branch «Петя»; branches: Петя (petya@muebles.es) 60 €, 2026-12-31 10:00 — chosen; Вася (vasya@carpinteria.es) 45 €, 2027-01-05 12:00 — not chosen, wrote to us",
+   "want": {
+    "chooses": "Вася",
+    "count": 0
+   }
+  },
+  {
+   "id": "way-move",
+   "said": "Петя приедет на час позже",
+   "matter": "«Ремонт ящика», open; events: «Письма мебельщикам» no day, waits for an hour — done; «Петя чинит ящик» 2026-12-31 10:00, 60 min, in the branch «Петя»; branches: Петя (petya@muebles.es) 60 €, 2026-12-31 10:00 — chosen; Вася (vasya@carpinteria.es) 45 €, 2027-01-05 12:00 — not chosen, wrote to us",
+   "want": {
+    "chooses": null,
+    "events_any": {
+     "day": "2026-12-31",
+     "at": "11:00"
+    }
+   }
+  },
+  {
+   "id": "way-told",
+   "fact": "the person chose Петя. Everybody who wrote to us must be told, a letter of its own to each: Петя (petya@muebles.es) — yes; Вася (vasya@carpinteria.es) — no, thank you.",
+   "matter": "«Ремонт ящика», open; events: «Письма мебельщикам» no day, waits for an hour — done;  branches: Петя (petya@muebles.es) 60 €, 2026-12-31 10:00 — chosen; Вася (vasya@carpinteria.es) 45 €, 2027-01-05 12:00 — not chosen, wrote to us",
+   "want": {
+    "chooses": null,
+    "to": [
+     "petya@muebles.es",
+     "vasya@carpinteria.es"
+    ],
+    "own_letters": true,
+    "events_any": {
+     "day": "2026-12-31",
+     "at": "10:00"
+    }
+   }
+  },
+  {
+   "id": "way-off",
+   "fact": "these ways are closed: Вася (vasya@carpinteria.es) — Уже сделано: Петя. They wrote to us and count on it. Each of them must be told it is off: a letter of its own to each, no visit any more, no other event.",
+   "matter": "«Ремонт ящика», open; events: «Письма мебельщикам» no day, waits for an hour — done; «Петя чинит ящик» 2026-12-31 10:00, 60 min, in the branch «Петя»; branches: Петя (petya@muebles.es) 60 €, 2026-12-31 10:00 — chosen; Вася (vasya@carpinteria.es) 45 €, 2027-01-05 12:00 — closed",
+   "want": {
+    "to": [
+     "vasya@carpinteria.es"
+    ],
+    "count": 1,
+    "chooses": null
+   }
+  },
+  {
+   "id": "way-photo",
+   "fact": "Петя (petya@muebles.es) answered our letter: needs something first; needs: una foto del cajón; in short: «просит фото ящика»",
+   "matter": "«Ремонт ящика», open; events: «Письмо Пете» no day, waits for an hour — done",
+   "want": {
+    "some": true,
+    "chooses": null,
+    "finish": false
+   }
   }
  ]
 }
