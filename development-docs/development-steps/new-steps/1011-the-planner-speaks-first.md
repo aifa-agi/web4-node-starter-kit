@@ -345,3 +345,12 @@ So: the thinking line is DELETED when the answer is there · the quick head writ
 
 **02:51, his answer on card 30b97cf1 (point 7, an ordinary question):** «Да. И подобного рода диалоги не следует хранить в памяти в памяти храним в реальной проекты планы строительства всё остальное и истории маршрутизатора охранять не стоит. Отвечать на вопросы когда я искал ответ на вопрос почему небо голубое будет нам стоить дороже чем теоретическая благода от этого учитывай пожалуйста оптимизацию нашей архитектуры под это».
 So: the memory holds matters, plans and builds; an ordinary question, its answer, small talk and the router's own lines leave no row in the diary, the vectors, the graph or the chat store. The last two exchanges stand in one small file for 30 minutes, so that «а детям?» is understood; it is overwritten and never read by the memory.
+
+## PART 15 — «Выполнить» asks first (4506, 25 Dec 2026 04:48)
+
+**4506, verbatim:** «Я же тебе давал задание я же его ждал почти 03:00 не ложился спать думал что ты сделаешь его кроме маршрутизации да маршрутизацию увидел работает быстро это хорошо ну вот я создал карточку дня кое-как она появилась на следующий день и там эта дурацкая кнопка выполнено … Я же тебе сказал кнопка называется не выполнено а выполнить. А когда она уже нажата нужно написать подтверждение выполнено 0 04:44 . Но сама себе эту кнопку ничего не меняет нажатие на эту кнопку пусть раскрывает вниз эту форму и требует нажатия кнопки подтверждения висит хотите выполнить эту задачу обратите внимание что это задача на: 26 декабря 08:00 а сейчас 25 декабря 04:44. Кнопка подтвердить внизу кнопка отменить. И даже когда выполнено это задание всё равно эту кнопку должна открывать ту же форму сейчас я опять в очередной раз ошибочно закрыл задачу … Ещё и свой экран и запускаю работает обновления»
+
+- So 4350's «✓ Выполнено» as a plain word GIVES WAY: it is a key too, «Выполнено 04:44», and opens the same form, which takes it back. The records hold no earlier order of the form (4350 names the keys alone); told him so.
+- What happened: my2b1c4s4a03348e «Ремонт в офисе», the event «Первая встреча с дизайнером» (26 Dec 08:00) closed 04:42:48 by one press. To be opened again.
+- His last sentence is not understood (does the whole screen refresh at the press?): look at the code, then ask.
+- The road: built on the bench → the still at 390 px to him → his word → the release v0.3.337.
