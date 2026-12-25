@@ -2,6 +2,7 @@
 // проводить в Telegram …» — the node's own Mini App, opened by the main agent's bot. Read here, by code, no model: the requests waiting
 // for the person (the action window's, 761-16), every element with its power and where its development stands (the same records
 // `npm run where` reads), the subscription's limits. Never a value of a secret, never a full address of a tab, never the node's keys.
+import chromeLock from "@/lib/agent-kit/chrome-lock.cjs"
 import { quizGlance, type QuizGlance } from "@/lib/web4-items/product-quiz"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
@@ -80,7 +81,7 @@ export type TgStop = { kind: "five" | "week" | "inactive" | "none"; until: strin
 /** 898-2: the state of the Claude account the agent runs on — noted by the node where it saw a refused call, cleared by a good turn
  *  (`lib/agent-kit/claude-state.cjs`). `until` — a limit's reset. Never a word of the session. */
 export type TgClaude = { state: "ok" | "none" | "inactive" | "limit"; until: string | null; at: string | null }
-export type TgElement = { build: "building" | "queued" | null; serve: TgServe; claude: "own" | "node" | "none"; subscription: string | null; id: string; name: string; native: boolean; required: boolean; on: boolean; offReason: string | null; live: boolean; step: string | null; turn: { event: string; at: string; last: string | null } | null; agent: TgAgent ; description: string | null; site: string | null; botLink: string | null; glance: TgGlance; quiz: QuizGlance | null; free: boolean; shared: boolean }
+export type TgElement = { browser: boolean; build: "building" | "queued" | null; serve: TgServe; claude: "own" | "node" | "none"; subscription: string | null; id: string; name: string; native: boolean; required: boolean; on: boolean; offReason: string | null; live: boolean; step: string | null; turn: { event: string; at: string; last: string | null } | null; agent: TgAgent ; description: string | null; site: string | null; botLink: string | null; glance: TgGlance; quiz: QuizGlance | null; free: boolean; shared: boolean }
 /** 840-2 (the owner, Telegram 942: «на каждом элементе сразу видно его учетную запись … контекстного окна … расход подписки»). */
 export type TgGlance = { account: string | null; context: number | null; fiveHour: number | null }
 /**
@@ -353,6 +354,8 @@ function subscriptionUrl(id: string, lang: Lang): string | null {
 function elementsOf(lang: Lang, builds: TgBuilds, procs: Map<string, string> | null): TgElement[] {
   const entries = readJson<{ services?: Entry[] }>(paths.REGISTRY_FILE, {}).services ?? []
   const live = new Set(((sessions() as { service: string; running?: boolean }[]) ?? []).filter((s) => s.running).map((s) => s.service))
+  let browserKeeper: string | null = null
+  try { browserKeeper = chromeLock.keeper(ROOT) as string | null } catch { /* an unreadable registry shows no entry */ }
   return entries.map((e): TgElement => {
     const off = power.offOf(e)
     let dir: string | null = null
@@ -376,6 +379,7 @@ function elementsOf(lang: Lang, builds: TgBuilds, procs: Map<string, string> | n
       agent: agentOf(e.id, live.has(e.id)),
       description: descriptionOf(e),
       site: e.kind === "user" ? siteOf(e.id) : null,
+      browser: e.id === browserKeeper,
       botLink: null,
       glance: glanceOf(e),
       // 852-8: the Pult lists only the elements whose quiz tree has started, with a link to each one's bot.
