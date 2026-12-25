@@ -219,7 +219,7 @@
     "patterns": [
       "seeing a block to giving its agent",
       "data-block",
-      "onFailure",
+      "onFailure, 'block'",
       "#block=",
       "blocks:ids",
       "check-block-ids",
