@@ -149,6 +149,24 @@ await t('where a tab stands is told without the address\'s query, fragment or na
   assert.equal(b.bareUrl('https://me:pw@a.b/in/ok?code=1#t'), 'https://a.b/in/ok')
   assert.equal(b.bareUrl('chrome://newtab/x?y'), 'chrome://newtab/x'); assert.equal(b.bareUrl('about:blank'), null)
 })
+await t('a press from the Personal HQ: signed for its bot\'s launch by the owner alone; a stranger, a forged, an old launch, another element — refused', () => {
+  const press = req(join(ROOT, 'lib', 'node', 'owner-press.cjs')), app = req(join(ROOT, 'lib', 'node', 'telegram-webapp.cjs')), NOW = 1_800_000_000_000
+  const home = node('press-home', [{ id: 'brows', kind: 'user', folder: 'b', port: 1, card: { provides: ['browser-gate'] }, provides: ['browser-gate'] }, { id: 'hq1', kind: 'user', folder: 'h', port: 2 }, { id: 'other', kind: 'user', folder: 'o', port: 3 }])
+  const asks = req(join(ROOT, 'lib', 'node', 'person-asks-telegram.cjs'))
+  const bot = (id, token, allowFrom) => { const d = join(home, 'data', 'services', id, 'channel', 'telegram'); mkdirSync(d, { recursive: true }); writeFileSync(join(d, '.env'), `TELEGRAM_BOT_TOKEN=${token}\n`); writeFileSync(join(d, 'access.json'), JSON.stringify({ allowFrom })) }
+  bot('build', '1:main', ['7']); bot('hq1', '2:hq', ['7', '8']); bot('other', '3:other', ['7'])
+  assert.ok(asks.bot(home, 'hq1'), 'the stand holds the bots where the node looks for them')
+  mkdirSync(join(home, 'data', 'main-agent'), { recursive: true }); writeFileSync(join(home, 'data', 'main-agent', 'hq.json'), JSON.stringify({ id: 'hq1' }))
+  const launch = (id, token, at = NOW) => { const f = { auth_date: String(at / 1000), user: JSON.stringify({ id }) }; return new URLSearchParams({ ...f, hash: app.sign(f, token) }).toString() }
+  const ok = press.pressFrom(home, 'hq1', launch(7, '2:hq'), NOW)
+  assert.equal(ok.ok, true, ok.reason)
+  const [body, sign] = ok.token.split('.'), { exp, nonce, ...said } = JSON.parse(Buffer.from(body, 'base64url'))
+  assert.deepEqual([said, exp], [{ who: 'owner', do: 'press', to: 'brows', via: 'hq1' }, NOW + press.TTL_MS]); assert.ok(nonce)
+  assert.ok(verify(null, Buffer.from(body), createPublicKey({ key: Buffer.from(press.publicKey(home), 'base64'), format: 'der', type: 'spki' }), Buffer.from(sign, 'base64url')))
+  const why = (via, init, now = NOW) => press.pressFrom(home, via, init, now).reason
+  assert.deepEqual([why('hq1', launch(8, '2:hq')), why('hq1', launch(9, '2:hq')), why('hq1', launch(7, '1:main')), why('hq1', ''), why('hq1', launch(7, '2:hq'), NOW + 25 * 3600e3), why('other', launch(7, '3:other')), why(null, launch(7, '2:hq'))],
+    ['not-owner', 'not-allowed', 'forged', 'no-data', 'stale', 'not-hq', 'not-hq'])
+})
 await t('a worktree of the workshop belongs to its node', () => {
   assert.equal(lock.nodeRoot('/n/data/workshop/core-1'), '/n'); assert.equal(lock.nodeRoot('/n'), '/n')
 })
