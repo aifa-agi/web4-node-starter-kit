@@ -276,6 +276,17 @@ try {
     ok(diaryRows().length === rows0 + 1 && diaryRows().at(-1).who === 'person' && diaryRows().at(-1).text === 'Хочу отпуск в мае' && small.talkOf(root, 'el1').length === 0, 'negative: a plan keeps their words — and not the living line of the router')
     q = await go('Напомни в 9 про врача', head('P', null, 'Врач, хорошо!'), [], { spawn: says({ plan: { road: 'reminder', said: [], reply: '🔔 Напомню завтра в 9:00' } }) })
     ok(diaryRows().at(-1).who === 'agent' && diaryRows().at(-1).text === '🔔 Напомню завтра в 9:00', 'negative: what was done is kept')
+    // the draft: the answer takes the place of the lines, one change at a time, and nothing is on its way when the message itself goes
+    {
+      mkdirSync(join(root, 'data', 'services', 'el1', 'channel', 'telegram'), { recursive: true }); writeFileSync(join(root, 'data', 'services', 'el1', 'channel', 'telegram', '.env'), 'TELEGRAM_BOT_TOKEN=1:x\n')
+      const drawn = []; let flying = 0, most = 0
+      const th = hook.thinking(root, 'el1', 1, { fetchImpl: async (_u, i) => { flying += 1; most = Math.max(most, flying); drawn.push(JSON.parse(i.body).text); await new Promise((r) => setTimeout(r, 20)); flying -= 1; return new Response('{}') } })
+      for (const w of ['Свет', 'Свет <рас', 'Свет <рассеивается>']) th.show(w)
+      await new Promise((r) => setTimeout(r, 60)); th.show('Свет <рассеивается> весь'); const from = Date.now(); await th.stop(); const n = drawn.length, took = Date.now() - from
+      th.show('позже'); await new Promise((r) => setTimeout(r, 40))
+      ok(most === 1 && flying === 0 && /^<b>🗂 Личный Штаб<\/b>\nСвет/.test(drawn[0]) && drawn.every((d) => !/<рас/.test(d)) && drawn.length === n && took < 400, 'the draft: the HQ\'s voice and the words so far; stopped at once, and silent after it')
+      rmSync(join(root, 'data', 'services', 'el1', 'channel'), { recursive: true, force: true })
+    }
     // the bare head itself: its one instruction, the way out, a markup nobody asked for
     {
       const events = (text) => async (_b, args, o, done) => { asks.push(args); for (const piece of text.match(/.{1,6}/gs)) o.onText(piece); done(null, JSON.stringify({ type: 'result', result: text, usage: { input_tokens: 5, output_tokens: 9 }, total_cost_usd: 0.004 })) }, grown = []
