@@ -4,7 +4,7 @@
 
 **His order (Telegram 4578, 25 Dec 11:31):** «В остальном я думаю ты продумал хорошую схему которую надо запускать в работу противном случае
 наша самая сильная проактивность останется нашей слабостью из-за того что пользователь не поймёт как этим пользоваться». The talk whole:
-4552–4578, verbatim in `current-steps.md`; the screens — `logs/1011/still-browser.mjs`, 24 stills in `logs/1011/browser/shots/`; the thinking
+4552–4578, verbatim in `current-steps.md`; the screens — `logs/1011/still-browser.mjs`, 27 stills in `logs/1011/browser/shots/`; the thinking
 at max effort — `logs/1011/browser/think-answer.md`.
 
 ## The goal
@@ -31,7 +31,10 @@ permission they understand, and is called only where a human is needed.
    last page on the computer. **The feed «Браузер ждёт вас»** (22–24; his 4582, 25 Dec 11:34: «новая лента уведомлений от браузера USЕ в которой
    пользователь видит что от него требуется ожидает капчи для сайта создана дата время»): a group of its own on the Mini App's home, by
    place — at the computer, from the phone, not waited for; site, matter, when created, a term only when the site named it; «Я за ноутбуком»
-   walks them one by one. One record behind the notice in the chat and the row in the feed: solved in one, gone in both.
+   walks them one by one. One record behind the notice in the chat and the row in the feed: solved in one, gone in both. **The way in** (22, 25–27; his 4588 with a photo of his home, 11:41: «на главной странице же нужно повесить виджет … это уведомление
+   будет гореть в том случае если браузер недоступен или выключен или пришли сообщение»): a widget right under «Сегодня» of the Mini App's
+   home, orange — something waits (a number), the browser is not reachable (why, how many matters stand), it is off (what it could do); all
+   is well — no widget. Proposed by me: «Не напоминать» inside it. The states «not reachable» and «off» come with part 1.
 5. **Consents by site** (18–21). The list, one consent from inside, its journal, the recall; asked anew when the text changes.
 6. **«Действовать самому в делах»** (17). The frame of a matter; outside it a question; a payment never.
 7. **What the browser remembers.** The ways through sites and «what is already known» in a job; the card of a thing in the HQ. Measured on
