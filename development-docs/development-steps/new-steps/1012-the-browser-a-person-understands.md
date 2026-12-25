@@ -4,7 +4,7 @@
 
 **His order (Telegram 4578, 25 Dec 11:31):** «В остальном я думаю ты продумал хорошую схему которую надо запускать в работу противном случае
 наша самая сильная проактивность останется нашей слабостью из-за того что пользователь не поймёт как этим пользоваться». The talk whole:
-4552–4578, verbatim in `current-steps.md`; the screens — `logs/1011/still-browser.mjs`, 27 stills in `logs/1011/browser/shots/`; the thinking
+4552–4578, verbatim in `current-steps.md`; the screens — `logs/1011/still-browser.mjs`, 30 stills in `logs/1011/browser/shots/`; the thinking
 at max effort — `logs/1011/browser/think-answer.md`.
 
 ## The goal
@@ -37,9 +37,18 @@ permission they understand, and is called only where a human is needed.
    is well — no widget. Proposed by me: «Не напоминать» inside it. The states «not reachable» and «off» come with part 1.
 5. **Consents by site** (18–21). The list, one consent from inside, its journal, the recall; asked anew when the text changes.
 6. **«Действовать самому в делах»** (17). The frame of a matter; outside it a question; a payment never.
-7. **What the browser remembers.** The ways through sites and «what is already known» in a job; the card of a thing in the HQ. Measured on
+7. **Turbo and what the browser remembers** (28–30; his 4593, 25 Dec 11:45: «что-то вроде записка своего себе для будущего использования
+   сайта», «Turbo режимы … требуется активация аPI»). Turbo — a switch of its own beside the two permissions, for open sites with no sign-in:
+   the clean Chrome led by Jev, written already, waits for the key (card 336584db); one task in both modes gives the only figure we say. The
+   maker's own: 0.114 s against 8.566 s for one decision, «193.6x» (typesafe.ai, 25 Dec 2026) — never said of a whole run. The ways through sites and «what is already known» in a job; the card of a thing in the HQ. Measured on
    ten pairs by the thresholds of `think-answer.md`; not twice cheaper — not kept.
 After them the landing out of the page's document.
+
+## Readiness — the page's marks (his 4593)
+«поставить оранжевый чек бокс идёт тестирование после того как будет доказано что все работает поставим зелёный чекбокс и это все чиксы будут
+закрыты будем считать что проект готов к продакшн». ⬜ not built · 🟧 built, being tested · ✅ two proofs of different kinds, one on the
+deployed element. Each use and each screen of https://browser.throughsongs.com carries one; the count is made by code. Every part of this step
+ends by moving its marks. All green = ready for production.
 
 ## Measured already
 - Five Chrome profiles hold the extension, five native hosts are alive, `list_connected_browsers` names one: it shows only the browsers of
