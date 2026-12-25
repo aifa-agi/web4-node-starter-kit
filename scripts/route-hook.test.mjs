@@ -160,10 +160,13 @@ try {
     const plannerOn = () => { mkdirSync(join(dir, 'lib', 'engine'), { recursive: true }); writeFileSync(join(dir, 'lib', 'engine', 'live.mjs'), '// a stand-in') }
     const liveRow = () => JSON.parse(readFileSync(join(root, 'data', 'node', 'router-live', 'el1.jsonl'), 'utf8').trim().split('\n').at(-1))
     let thought = [], id = 800
-    const go = async (text, quick, parts, { spawn = says({}), ...more } = {}) => {
-      calls.length = 0; sent.length = 0; dropped.length = 0; thought = []
-      return hook.handle(event(text), 'el1', io({ quick, spawn, sendImpl: async (_r, _e, chat, t, o = {}) => { id += 1; sent.push({ id, text: t, button: o.button ?? null }); return { ok: true, id } }, route: async (input, o) => { thought.push(o); return (await decision(parts)()) }, ...more }))
+    const edits = []
+    const go = async (text, quick, parts, { spawn = says({}), line = null, ready = null, ...more } = {}) => {
+      calls.length = 0; sent.length = 0; dropped.length = 0; edits.length = 0; thought = []
+      return hook.handle(event(text), 'el1', io({ quick, spawn, sendImpl: async (_r, _e, chat, t, o = {}) => { id += 1; sent.push({ id, text: t, button: o.button ?? null }); return { ok: true, id } }, route: async (input, o) => { thought.push(o); const r = await decision(parts)(); return line ? { ...r, decision: { ...r.decision, line } } : r }, editImpl: async (_r, _e, _c, mid, t) => { edits.push([mid, t]); return { ok: true, id: mid } }, readyImpl: ready ? () => ready : null, ...more }))
     }
+    /** The element's one command, as it answers: `out` — its last line, or null: it does not know the word. */
+    const oneCommand = (out) => { const r = { got: [], left: 0, async go(words) { r.got.push(words); return out && { ok: true, out: `===PROJECTS_PLANNED=== ${JSON.stringify(out)}` } }, cancel() { r.left += 1 } }; return r }
     plannerOn()
     let q = await go('Спасибо', head('T', null, 'Всегда рад!'), [])
     ok(q?.decision === 'block' && sent.length === 1 && sent[0].text === 'Всегда рад!' && thought.length === 0, 'T: the line is the answer, nobody thinks')
@@ -193,13 +196,47 @@ try {
     ok(dropped.length === 1 && dropped[0] === sent[0].id && calls.some((x) => x[1] === 'plan') && liveRow().after === 'new', 'the thinking router led it elsewhere: the untrue line is taken back, the journal counts it')
     q = await go('Купил уголки', head('M', 7, 'Несу.'), mine)
     ok(sent[0].text === 'Несу.' && liveRow().letter === 'S', 'a number that is not in the list: it is thought over')
-    q = await go('Сайт, дизайнер и Барселона', head('S', null, 'Хм, сразу три вещи, секунду.'), [{ desk: 'build', text: 'Доделать анимацию.' }, { ...fresh, title: 'Дизайнер', text: 'Встреча с дизайнером', line: 'Дизайнер завтра, отлично!' }, { ...fresh, title: 'Барселона', text: 'Поездка' }], { spawn: says({ plan: asked }) })
+    q = await go('Сайт, дизайнер и Барселона', head('S', null, 'Хм, сразу три вещи, секунду.'), [{ desk: 'build', text: 'Доделать анимацию.' }, { ...fresh, title: 'Дизайнер', text: 'Встреча с дизайнером' }, { ...fresh, title: 'Барселона', text: 'Поездка' }], { spawn: says({ plan: asked }), line: 'Беру всё сразу!' })
     const plans = calls.filter((x) => x[1] === 'plan')
     ok(thought.length === 1 && thought[0].model === 'opus' && thought[0].effort === 'low', 'S is thought over by the strongest head, once')
-    ok(q && !q.decision && plans.length === 2 && plans[0].includes('Встреча с дизайнером') && plans[0].includes('--line=Дизайнер завтра, отлично!') && !plans[1].some((x) => String(x).startsWith('--line=')) && plans[1].includes('--title'), 'S: each plan goes to the planner with its own words and its own invitation')
+    ok(q && !q.decision && plans.length === 2 && plans[0].includes('Встреча с дизайнером') && plans[1].includes('--title') && !plans.flat().some((x) => String(x).startsWith('--line=')), 'S, an older element: each plan goes to the planner with its own words, none invites by itself')
+    ok(edits.length === 1 && edits[0][0] === sent[0].id && edits[0][1] === 'Беру всё сразу!\n🛠 Доделать анимацию\n🗓 Дизайнер\n🗓 Барселона' && sent.length === 1, 'and the word that it thinks becomes what was understood: the same message, nothing new is sent')
     ok(/build/.test(q.hookSpecificOutput.additionalContext) && !/Барселона|new «/.test(q.hookSpecificOutput.additionalContext.split('yours is only this')[1] ?? 'new «') && !/one command for each/.test(q.hookSpecificOutput.additionalContext), 'the build alone is left to the face: nothing is planned twice')
     q = await go('Врач и кино', head('S'), [fresh, { ...fresh, title: 'Кино' }], { spawn: says({ plan: asked }) })
     ok(q?.decision === 'block' && dropped.length === 1 && dropped[0] === sent[0].id && /секунд|Минутку|вчитываюсь|порядку|разобрать|разберусь/.test(sent[0].text) && liveRow().after === 'same', 'S without a line: a ready one, and it leaves when the plans are made (4472)')
+    // the element of 1011-14: one command for all the plans, and the message that stands there is the one way in (Roma 4466)
+    const three = [{ desk: 'answer', reply: 'Привет!' }, { desk: 'build', text: 'Доделать анимацию главной.' }, { ...fresh, title: 'встреча с дизайнером', text: 'Завтра встреча с дизайнером', when: '2099-01-02 10:00' }, { ...fresh, title: 'Барселона', text: 'Поездка в Барселону' }], row = (road, more = {}) => ({ road, matter: 'x', title: 'x', said: [], ...more }), HM = head('S', null, 'Хм, сразу три вещи, секунду.')
+    let c = oneCommand({ road: 'several', door: 'stands', plans: [row('plan'), row('plan')] })
+    q = await go('Привет! Анимация, дизайнер, Барселона', HM, three, { ready: c, line: 'Беру всё сразу!' })
+    const understood = 'Привет! Беру всё сразу!\n🛠 Доделать анимацию главной\n🗓 Встреча с дизайнером, 2 января, 10:00\n🗓 Барселона'
+    ok(c.got.length === 1 && JSON.stringify(c.got[0]) === JSON.stringify({ plans: [{ title: 'встреча с дизайнером', text: 'Завтра встреча с дизайнером' }, { title: 'Барселона', text: 'Поездка в Барселону' }], door: { text: understood, voice: '🗂 Личный Штаб', msg: sent[0].id } }), 'one command with both plans, the words of the one way in and the message that becomes it')
+    ok(!calls.some((x) => x[1] === 'plan') && edits.length === 0 && dropped.length === 0 && sent.length === 1, 'nothing is planned twice; the message with the button is the planner\'s: not changed, not taken away')
+    const rest = q.hookSpecificOutput.additionalContext
+    ok(!q.decision && /told already: «Привет! Беру всё сразу! 🛠/.test(rest) && /yours is only this[^⟧]*⟧ ⟦router · build —/.test(rest) && !/new «/.test(rest), 'the build alone is left to the face, told what the person has seen')
+    ok(JSON.parse(readFileSync(join(root, 'data', 'node', 'progress', 'turn-el1.json'), 'utf8')).replies.every((x) => !x.ids.includes(sent[0].id)), 'and the way in does not go with the face\'s answer')
+    c = oneCommand({ road: 'several', door: 'free', plans: [row('reminder', { reply: '🔔 Врач в 9' }), row('reminder', { reply: '🔔 Мама в 12' })] })
+    q = await go('Врач в 9, мама в 12', HM, [fresh, { ...fresh, title: 'Мама', text: 'Позвонить маме' }], { ready: c })
+    ok(q?.decision === 'block' && edits.length === 1 && edits[0][1] === '🔔 Врач в 9\n🔔 Мама в 12' && sent.length === 1 && dropped.length === 0, 'nothing had to be asked: the same message says what was done')
+    c = oneCommand({ road: 'several', door: 'free', plans: [row('plan', { said: ['«Врач»: завтра'] }), row('none')] })
+    q = await go('Врач и ещё что-то', HM, [fresh, { ...fresh, title: 'Что-то', text: 'Что-то ещё' }], { ready: c })
+    ok(!q.decision && /new «Что-то»/.test(q.hookSpecificOutput.additionalContext) && !/new «Продукты/.test(q.hookSpecificOutput.additionalContext.split('yours is only this')[1]), 'nothing to plan in one of them: it alone goes to the face')
+    c = oneCommand({ road: 'several', door: 'free', plans: [row('plan', { said: ['«Врач»: завтра'] })] })
+    q = await go('Врач завтра в 9', HM, [fresh], { ready: c, line: 'Врач, правильно!' })
+    ok(q?.decision === 'block' && c.got[0].door.text === 'Врач, правильно!' && dropped[0] === sent[0].id && sent.length === 1, 'one thing after all: its line invites, and leaves when its card says it all')
+    c = oneCommand(null)
+    q = await go('Врач и кино', HM, [fresh, { ...fresh, title: 'Кино', text: 'Кино' }], { ready: c, spawn: says({ plan: asked }) })
+    ok(q?.decision === 'block' && calls.filter((x) => x[1] === 'plan').length === 2 && edits.length === 1, 'an element that does not know the word: one plan after another, as before')
+    // matters alone: the list is the line of the hand-over; a question back stands in the place of the word that it thinks
+    const two = [{ id: 'm1', title: 'Ремонт ящика', place: 'Дом' }, { id: 'm2', title: 'Кран', place: 'Дом' }]
+    q = await go('Уголки купил, кран течёт', HM, [...mine, { desk: 'matter', matter: 'm2', text: 'Кран снова течёт.', kind: 'talk' }], { match: async () => ({ verdict: { named: two } }), line: 'Уголки и кран, понял!' })
+    const kept = JSON.parse(readFileSync(join(root, 'data', 'node', 'progress', 'hand-el1.json'), 'utf8')).at(-1)
+    ok(q?.decision === 'block' && edits[0][1] === 'Уголки и кран, понял!\n💬 Ремонт ящика\n💬 Кран' && sent.length === 1 && dropped.length === 0 && kept.id === sent[0].id && kept.matters.join() === 'm1,m2', 'two matters: one message names both, and goes when both have answered')
+    q = await go('Перенеси', HM, [{ desk: 'ask', text: 'Перенеси', reply: 'Что перенести: кран или ящик?' }])
+    ok(q?.decision === 'block' && edits.length === 1 && edits[0][1] === 'Что перенести: кран или ящик?' && sent.length === 1 && dropped.length === 0, 'a question back: the same message')
+    q = await go('Перенеси', HM, [{ desk: 'ask', text: 'Перенеси', reply: 'Что перенести?' }], { editImpl: async () => ({ ok: false, why: 'gone' }) })
+    ok(q?.decision === 'block' && sent.length === 2 && dropped[0] === sent[0].id, 'negative: Telegram refused the change — the answer is sent, the old word leaves')
+    ok(hook.understood({ parts: [{ desk: 'answer', reply: 'Привет!' }, fresh] }) === null && hook.understood({ parts: [fresh, { desk: 'ask', reply: 'Что?' }] }).endsWith('🗓 Продукты на праздник'), 'a greeting beside one thing is one thing; a question back is no row')
+    ok(hook.whenWords('2026-12-26 11:00', '2026-12-25 02:40') === 'завтра, 11:00' && hook.whenWords('2026-12-27', '2026-12-25 02:40') === '27 декабря' && hook.whenWords('2026-12-26', '2026-12-25 02:40', 'en') === 'tomorrow' && hook.whenWords('скоро', '2026-12-25 02:40') === '' && hook.whenWords('2026-12-26', null) === '', 'a day in the person\'s words; a broken one is not invented')
     ok(hook.thinkingLine('хм', [hook.thinkingLine('хм')]) !== hook.thinkingLine('хм') && !/[а-яё]/i.test(hook.thinkingLine('hm')), 'a ready line is never the last one again; in their language')
     q = await go('Привет', async () => { throw new Error('no claude') }, [{ desk: 'answer', reply: 'Привет!' }])
     ok(q?.decision === 'block' && thought.length === 1 && sent[0].text === 'Привет!' && liveRow().letter === '?', 'the letter did not come: the thinking router alone, as before')
