@@ -354,3 +354,9 @@ So: the memory holds matters, plans and builds; an ordinary question, its answer
 - What happened: my2b1c4s4a03348e «Ремонт в офисе», the event «Первая встреча с дизайнером» (26 Dec 08:00) closed 04:42:48 by one press. To be opened again.
 - His last sentence is not understood (does the whole screen refresh at the press?): look at the code, then ask.
 - The road: built on the bench → the still at 390 px to him → his word → the release v0.3.337.
+
+**4508:** «… я сейчас ухожу спать а ты должен продолжить эту работу. Когда заверши ж эту работу сам протестируй …» **4511 (04:53, his own turn):** «… попробуй расширить сценарий тестирования и если найдёшь недостатки сам автоматически исправляй их если же все будет на твой взгляд хорошо то Приступай к созданию элементы браузер … он попадает например на сайт не нужно оставить заявку например на вызов мастера и это заявка на сайте и агент должен иметь заявки вспомнить. Логично заявки Google картах … Google запрещает использовать управление браузером для Google карт? Но ведь в нашем случае это даже законно мы сможем это оставить?»
+- His yes to the plan of «Браузер» (feakv), after the form is proven. Mine, told him: the main scenario — a request to a master on the master's site, filled in, REMEMBERED (where, when, what was written, what was answered), sent only after his yes to that very request; no Jev in version 1; a clean profile, no sign-ins.
+- Google Maps, read at the source 25 Dec: robots.txt allows `/maps/search/`, `/maps?q=`, `/maps/dir/`, closes the rest of `/maps/` (the cards of places); the Terms of Service forbid automated access against robots.txt; the Maps terms forbid mass download and a listings database for a like service. So he opens a card himself, the agent works on the master's own site.
+- **BUILT (not released):** template `w-1011-337` — `tg-done-form.client.tsx`, `doneAt` of a day's row and of a matter's event; core `w-1011-15` b9f05a0b7 — a reminder's key «✅ Выполнить».
+
