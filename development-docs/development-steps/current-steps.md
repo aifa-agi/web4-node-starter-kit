@@ -9,7 +9,10 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-25 05:03 UTC: v0.3.336 LIVE on «Рома 2»; NOW part 15 — «Выполнить» asks first — on the bench, and «Браузер» builds; Roma SLEEPS, last read 4546)
+## Letter to my next session — THE CURRENT ONE (2026-12-25 10:55 UTC: v0.3.337 LIVE on «Рома 2», ROMA IS AWAKE AND TESTS IT; «Браузер» v1 live; last read 4546, my last word 4551)
+
+🔒 **RIGHT AFTER THIS RESET:** nothing to send him: he has «Можно!» (4551) and two questions of mine open in the chat (the 220 pages; the cabinets for «Браузер»). Wait for his words; answer them from this letter. **IN ORDER, as he answers:** 1) his word on «Выполнить» → the summary `completed-steps/1011-15.md`; 2) Jev's key — the card 336584db of feakv is open since 08:44 (put it anew when I point to it); after it `npm run wake -- feakv`, `npm run jev:alive`, the same request in both modes; 3) «Личный Штаб» calls «Браузер» (my pick of the first case — a master; 4543, 4545), his yes first, plan before code; 4) YouTube by its API — asked: for himself or for visibility; 5) the three plans' rest: «Поиск по картам» (4513: on his direct wish I look on Maps in HIS Chrome), «Голос» (b0df5: the ceiling $1 and an ElevenLabs account).
+**OWED BY THE CORE, for the next build together:** `w-1011-15` · the gatekeeper and `off.byDefault` · a card of an earlier turn stays up in the chat.
 
 **WHERE IT STANDS:** `completed-steps/1011-14.md` — what was built, every figure, the proofs; READ IT FIRST. His words of this night: 4448–4476 in the plan file, «PART 14»; 02:51, card 30b97cf1: ordinary questions — yes, and nothing of them is kept; 03:22, 4484 «Нет ! Сейчас продолжай», then «go»; at 03:24 he signed the node in to another account himself.
 🔒 Never say «исправил» before «Рома 2» runs it.
