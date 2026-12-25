@@ -59,6 +59,10 @@ After them the landing out of the page's document.
 - The text of a consent is read by a lawyer before strangers use it.
 - Never opened by a consent: inflated numbers, fake reviews, mailing strangers, a CAPTCHA, a password, a payment.
 
+## Settled by the core, told to Roma with the plan's part 5
+- Google Maps: the element's law says «never», his list of consents (4578) names it. Both hold: never the robot in the clean Chrome, never a
+  collection; one look at a time in the person's own Chrome, at their word, under their consent (his 4513 before it).
+
 ## Builds
 Part 1 needs a build of the core: it also carries `w-1011-15`, the reminder's «Выполнить», and the debts of the letter. Asked before it. The
 template's half goes in one release with the notice of part 3 where the order allows.
