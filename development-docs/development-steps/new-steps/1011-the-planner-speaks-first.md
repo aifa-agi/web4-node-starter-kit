@@ -316,3 +316,26 @@ His words 4448–4466 and every measurement stand in `current-steps.md`, the let
 6. **«In the app»** — point c) of the letter: only his open Telegram screen marks him present.
 7. **The walk** of the whole road on the bench with a stopwatch, message → first question, three kinds: one plan, a build, a compound. Then the figures to him and the question of the update. 🔒 No release, no core build, no «Рома 2» before his yes.
 Proof planes: the kept phrases (with negatives: long single ones are not E) and the walked road with its times.
+
+**4470, 01:56 (mid-turn, words about point 5):** «Всё хорошо только фразы имитирующий размышления они должны генерироваться так что не были однообразными я вот про эти: хм … нужно подумать дайте мне секундочку». So the line at E is no fixed string: the quick head writes it itself beside its letter, about what it heard in the message; a set of ready lines, never the last ones again, stands behind it for the case it writes none.
+
+**4472, 01:58 (mid-turn, words about points 2 and 5):** «Ну и потом когда размышления закончатся эту фразу надо убирать. Приглашение пройти проект или приглашение пройти план также должно генерироваться так чтобы она не звучало одинаково несло себе оттенок то мысли которые была в запросе например: Замечательно идея построить план для этой вечеринки. Строительство сайтов это моя любимая работа с удовольствием её продолжу. Мне нравится вам помогать с создание креативных публикаций в Instagram давайте продолжим». 4473: «С учётом этих дополнения запускаю работу».
+So: the thinking line is DELETED when the answer is there · the quick head writes one short line beside every letter — the invitation into the planner, into the matter, the word before a build — with a shade of what was asked, never the same.
+
+**READ IN THE CODE (25 Dec 02:00), what the design stands on:** the first question is chosen by CODE (`lib/engine/order.mjs` nextAsk: here → spot → near → where → guests → long → when), its keys too; a head only names the events. So «a fast first question» = a SHORT FORM of the planner (events: title, what, day, at, place, minutes), and the engine asks at once with its keys. · No switch stops Claude's thinking (`logs/1011/think-off.cjs`: env, `--thinking disabled`, the setting, all together: it thinks by itself where the task is hard): only a short task and a short instruction do. · Real desks of kub97 (36 messages): answer 12, matter 12, new 5, ask 4, face 2, command 1, several 3. · The whole road of 25 Dec 01:21 was 27.8 s: router 9.5, planner 10.2, EIGHT more seconds are neither: to be measured stage by stage.
+
+### Part 14 — what is decided and measured, 25 Dec 02:30 (write nothing of it anew)
+
+**The sets** (`data/node/router-bench/quick/`): `test.json` 149 phrases and `test2.json` 60, written by me before the text they check; `real.json` 87 real messages from this node's diary (never in git). The bench `logs/1011/quick/bench.cjs`.
+
+| the instruction | the model | test 149 | dev 100 | real 87 | test2 60 | the line whole, six at once |
+|---|---|---|---|---|---|---|
+| twenty-odd examples a branch | Haiku, the letter alone | 139 | 93 | 82 | | 2.1 s |
+| the same | Sonnet, the letter and the line | 149 | 97 | 83 | 59 | 2.7–2.9 s |
+| the rules alone (`quick.md`, 3604 bytes) | Sonnet | 146 | 100 | 77 | 60 | 2.2–2.3 s |
+
+- By the rule told to him (4464) SONNET sits at the quick router. Haiku writes no living line: it told the rules aloud and mixed languages. The short text is the one: as right, 0.45 s faster; its misses on real words go to the thinking router or to the face, none of them harms.
+- Alone: a cold start 0.33 s, the first letter 1.0–1.3 s, the line +0.25 s. A process that waits costs 94 MB and saves 0.35 s: NOT built.
+- **A HEAD ANSWERS IN TEXT, never by the form as a tool:** the same planner's pack 2.2–2.7 s instead of 6–10 (39 of 41 new, 40 of 41 old at the first try), the thinking router 72 of 72 in 2.2 s on average instead of 6.8, no doubt, no Opus.
+- The eight seconds beside the models: `projects plan` waits 4 s for the graph AFTER the question is sent (the mirror), its boot 0.65–0.78 s, 70 queries after the head 0.7–0.9 s. The search of candidates is 80 ms.
+- The screen of the planner's chat looks every 2.5 s: its question stands ready for up to 2.5 s unseen (`plan-door.client.ts` LOOK_MS).
