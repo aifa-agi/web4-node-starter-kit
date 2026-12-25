@@ -42,5 +42,9 @@ Check 1 of 10: 12:43 UTC, seen, 5.8 s, $0.0012. Nine more run by themselves, one
 - `/api/node/browser`: its callers are the elements (node or element key); nobody inside the core calls it over HTTP, `npm run browser` uses the same file.
 - NOT looked at: the runs inside elements (their code is theirs) — feakv and kub97 name their own in their plans.
 
-## Waiting
-2 and 4 (what the hook gets from a real page; does the extension ask on a new site) open a tab in his Chrome: only when nobody is at the laptop (`ioreg -c IOHIDSystem`, HIDIdleTime over 600 s) — it was 0 at 12:44.
+## 2 and 4. One visit of a run to a site never opened by it (25 Dec 13:34, the laptop idle 10 min, `hook-live.mjs`, 15.7 s, $0.0022)
+- **The extension asked nothing**: `navigate` to www.iana.org and `read_page` passed at once. One site, one profile, one run; whether «all sites» was allowed there earlier is not known, so the stop `allow` stays a possibility for another person's Chrome, not a rule.
+- The hook BEFORE gets the tool's name and input (`url`, `tabId`, `filter`). The hook AFTER gets the answer's text: every available tab with its `tabId`, title and ADDRESS after each call, and from `read_page` the lines `link "Domains" [ref_2] href="/domains"` — the name of the element by its `ref`. So the lock can know the address of a tab and what is pressed: both guesses of the plan hold.
+- Claude Code itself advises the model to use `browser_batch`: a run without it in its list must be told so.
+- `tabs_context_mcp` with `createIfEmpty` leaves one empty tab of its group behind: the run that made it closes it last.
+- The raw events: `data/services/feakv/hook-live.jsonl`, for the element's tests.
