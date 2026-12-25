@@ -4,7 +4,7 @@
 
 **His order (Telegram 4578, 25 Dec 11:31):** «В остальном я думаю ты продумал хорошую схему которую надо запускать в работу противном случае
 наша самая сильная проактивность останется нашей слабостью из-за того что пользователь не поймёт как этим пользоваться». The talk whole:
-4552–4578, verbatim in `current-steps.md`; the screens — `logs/1011/still-browser.mjs`, 21 stills in `logs/1011/browser/shots/`; the thinking
+4552–4578, verbatim in `current-steps.md`; the screens — `logs/1011/still-browser.mjs`, 24 stills in `logs/1011/browser/shots/`; the thinking
 at max effort — `logs/1011/browser/think-answer.md`.
 
 ## The goal
@@ -28,7 +28,10 @@ permission they understand, and is called only where a human is needed.
 3. **Notices and the first real case** (1–3, 16). The four kinds in the matter's chat and the same words in the bot's feed. The case: a
    request to a master out of a matter — found, filled, shown, sent by «да», the site's answer back in the matter.
 4. **Barriers and payment** (10–15). Stop, say where, wait, go on from the same place. A payment link opens on the phone; with no link — the
-   last page on the computer.
+   last page on the computer. **The feed «Браузер ждёт вас»** (22–24; his 4582, 25 Dec 11:34: «новая лента уведомлений от браузера USЕ в которой
+   пользователь видит что от него требуется ожидает капчи для сайта создана дата время»): a group of its own on the Mini App's home, by
+   place — at the computer, from the phone, not waited for; site, matter, when created, a term only when the site named it; «Я за ноутбуком»
+   walks them one by one. One record behind the notice in the chat and the row in the feed: solved in one, gone in both.
 5. **Consents by site** (18–21). The list, one consent from inside, its journal, the recall; asked anew when the text changes.
 6. **«Действовать самому в делах»** (17). The frame of a matter; outside it a question; a payment never.
 7. **What the browser remembers.** The ways through sites and «what is already known» in a job; the card of a thing in the HQ. Measured on
