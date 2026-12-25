@@ -5,7 +5,7 @@
       "ceiling": 4096,
       "receipt": "quick.receipt.json",
       "sets": {
-        "quick.cases.json": 209
+        "quick.cases.json": 256
       },
       "ratchet": [
         {
@@ -15,6 +15,15 @@
           "raise": {
             "by": "Roma, Telegram 4458",
             "words": "с обычной и небольшой инструкции и просто её спросить это сообщение"
+          }
+        },
+        {
+          "at": "2026-12-25",
+          "bytes": 4086,
+          "why": "the letter Q: an ordinary question goes to a bare head and never wakes the HQ's agent with its whole instruction; 47 samples more",
+          "raise": {
+            "by": "Roma, Telegram 4476 and card 30b97cf1",
+            "words": "пользователь может задать обычный вопрос который не связан с работой … Какие запросы должна вызвать модель Sonnet тоже без каких-либо инструкций лёгкую и быструю"
           }
         }
       ]

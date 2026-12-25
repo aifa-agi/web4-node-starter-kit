@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const req = createRequire(import.meta.url)
 const b = req(join(ROOT, 'lib', 'agent-kit', 'busy-line.cjs'))
+const small = req(join(ROOT, 'lib', 'agent-kit', 'small-talk.cjs'))
 let passed = 0
 const t = async (name, fn) => { try { await fn(); passed++; console.log(`  ✓ ${name}`) } catch (e) { process.exitCode = 1; console.log(`  ✗ ${name}\n    ${e.message}`) } }
 
@@ -47,6 +48,10 @@ await t('fractera.ai 17:26–17:36: one line after 20 s, none for every next «�
   const { root, file } = setup(lines)
   const io = tg()
   assert.equal(await b.tick({ root, element: 'build', file, now: T0 + 320_000, ...io }), 'waiting', 'under 20 s')
+  // 1011-14 (Roma, card 30b97cf1): the look at a living session wipes the last ordinary words off the disk after half an hour, those of an element that sleeps too
+  small.keepTalk(root, 'build', 'Почему небо голубое?', 'Свет рассеивается.'); small.keepTalk(root, 'kub97', 'А ночью?', 'Света нет.')
+  await b.tick({ root, element: 'build', file: null, now: Date.now() + 29 * 60_000, ...tg() }); assert.deepEqual([small.talkOf(root, 'build').length, small.talkOf(root, 'kub97').length], [2, 2])
+  await b.tick({ root, element: 'build', file: null, now: Date.now() + 31 * 60_000, ...tg() }); assert.deepEqual([small.talkOf(root, 'build').length, small.talkOf(root, 'kub97').length, small.sweep(root)], [0, 0, 0])
   assert.equal(await b.tick({ root, element: 'build', file, now: T0 + 340_000, ...io }), 'sent')
   assert.equal(io.sent.length, 1)
   assert.match(io.sent[0].text, /Вижу ваше сообщение\. Главный агент сейчас занят \(передаю задачу root\) уже 6 мин/)
