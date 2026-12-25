@@ -84,21 +84,29 @@ function claudeOwnLogout(configDir) {
  * 666: уровни `--effort`, которые знает Claude Code этой машины, — из его собственной справки (2.1.319: «(low, medium, high, xhigh,
  * max)»). `null` — флага нет вовсе: старый CLI с `--effort` не запустился бы, и узел флаг не передаёт. Спрашивается один раз на процесс.
  */
-const effortCache = new Map()
+const helpCache = new Map()
 function claudeEfforts(bin = claudeBin()) {
-  if (effortCache.has(bin)) return effortCache.get(bin)
+  const help = claudeHelp(bin)
+  if (help === null) return null
+  const m = /--effort <level>[\s\S]{0,240}?\(([a-z][a-z, ]*)\)/.exec(help)
+  return /--effort\b/.test(help) ? (m ? m[1].split(/\s*,\s*/).filter(Boolean) : ['low', 'medium', 'high']) : null
+}
+
+/** The help of this machine's Claude Code, kept once it came; null — it did not come this time (the next start asks again). */
+function claudeHelp(bin = claudeBin()) {
+  if (helpCache.has(bin)) return helpCache.get(bin)
   let help = ''
   try {
     const out = spawnSync(bin, ['--help'], { encoding: 'utf8', timeout: 15_000, windowsHide: true })
     help = `${out.stdout ?? ''}${out.stderr ?? ''}`
   } catch { /* справки нет — ниже: не запоминать */ }
-  // Справка не пришла (сбой, таймаут) — ответ «не знаю» не запоминается: следующий запуск спросит снова.
   if (!/--help|Usage|Options/i.test(help)) return null
-  const m = /--effort <level>[\s\S]{0,240}?\(([a-z][a-z, ]*)\)/.exec(help)
-  const levels = /--effort\b/.test(help) ? (m ? m[1].split(/\s*,\s*/).filter(Boolean) : ['low', 'medium', 'high']) : null
-  effortCache.set(bin, levels)
-  return levels
+  helpCache.set(bin, help)
+  return help
 }
+
+/** Does this machine's Claude Code know the flag? A session started with an unknown flag does not start at all. */
+const claudeKnows = (flag, bin = claudeBin()) => new RegExp(`(^|\\s)${flag}\\b`, 'm').test(claudeHelp(bin) ?? '')
 
 // 837-0b (the owner, Telegram 814, a photo of the server's login terminal; 816: «почему у нас в одном проекте должны существовать разные
 // архитектуры»): on the server the core and every native element typed `claude auth login` into the node user's zsh — it has none of its
@@ -121,4 +129,4 @@ function loginShellArgs(shell, dir = process.env.ZDOTDIR || os.homedir()) {
   return ZSH_START_FILES.some((f) => existsSync(path.join(dir, f))) ? [] : ['-f']
 }
 
-module.exports = { claudeBin, claudeAuthState, claudeOwnLogout, claudeEfforts, extraBins, resolveBin, shellCandidates, loginShellArgs }
+module.exports = { claudeBin, claudeAuthState, claudeOwnLogout, claudeEfforts, claudeKnows, extraBins, resolveBin, shellCandidates, loginShellArgs }

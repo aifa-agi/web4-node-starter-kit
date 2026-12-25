@@ -15,6 +15,7 @@ export const dynamic = "force-dynamic"
 
 const HEADERS = { "Cache-Control": "no-store" }
 
+import hq from "@/lib/node/hq.cjs"
 export async function GET(req: NextRequest) {
   const caller = callerOf(req.headers)
   if (!caller) {
@@ -22,7 +23,8 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: false, reason: r.reason }, { status: r.status, headers: HEADERS })
   }
   const gives = (req.nextUrl.searchParams.get("provides") ?? "").trim()
-  const to = gives ? whoGives(gives, { but: callerElement(caller) }) : (req.nextUrl.searchParams.get("to") ?? "").trim()
+  // 1012-1: the Personal HQ is a record of the node, never a word an element says of itself (lib/node/hq.cjs)
+  const to = gives === "personal-hq" ? hq.read(process.cwd())?.id ?? null : gives ? whoGives(gives, { but: callerElement(caller) }) : (req.nextUrl.searchParams.get("to") ?? "").trim()
   if (gives && !to) return NextResponse.json({ ok: false, reason: `no element on this node gives «${gives.slice(0, 40)}»` }, { status: 404, headers: HEADERS })
   const { status, body } = keyToCall(caller, to) as { status: number; body: { ok: boolean; key?: string | null } }
   if (status === 200 && body.key) console.log(`[node/pair-key] ${callerElement(caller) ?? "node"} → ${to}`)

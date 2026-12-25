@@ -6,6 +6,7 @@ import asks from "@/lib/node/person-asks.cjs"
 import asksTg from "@/lib/node/person-asks-telegram.cjs"
 import webapp from "@/lib/node/telegram-webapp.cjs"
 import page from "@/lib/node/tg-app/page.cjs"
+import ownerPress from "@/lib/node/owner-press.cjs"
 import choice from "@/lib/node/tg-app/model-choice.cjs"
 import nodeLine from "@/lib/agent-kit/node-line.cjs"
 import { tgState } from "@/lib/node/tg-app/state"
@@ -170,6 +171,14 @@ export async function POST(req: NextRequest) {
   if (action === "report") {
     const out = await reportAction(id, (body as { do?: unknown } | null)?.do, lang)
     return out.ok ? NextResponse.json(out, { headers: HEADERS }) : NextResponse.json(out, { status: out.status, headers: HEADERS })
+  }
+  // 1012-1: «Работа в браузере» — the page of «Браузер» with this press as the owner's entry; a fresh launch, as «Выполнить» asks
+  if (action === "browser") {
+    const fresh = webapp.check(typeof body?.initData === "string" ? body.initData : "", bot.token, { allow: bot.chats, maxAgeS: 3600 })
+    if (!fresh.ok) return no(fresh.reason ?? "stale", 401)
+    const url = ownerPress.browserPage(ROOT, lang) as string | null
+    console.log(`[node/tg-app] the browser's page by ${fresh.user} → ${url ? "signed" : "no page"}`)
+    return url ? NextResponse.json({ ok: true, url }, { headers: HEADERS }) : no("no-page", 409)
   }
   if (action === "run" || action === "runStatus") {
     const ask = (asks.open(ROOT) as (Ask & { run?: unknown })[]).find((a) => a.id === id) ?? null

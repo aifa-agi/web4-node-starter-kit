@@ -118,6 +118,21 @@ no list, no titles); outside its field it passes the words to you by `tell-core`
 of its own (step 804) are refused: the browser of this computer is the architect's. Not measured: Windows and Linux (a window can be raised, a tab
 cannot), Safari, Firefox; a dedicated server has no browser.
 
+## The person's switch «Мой браузер» (core step 1012)
+
+On a node with the element «Браузер» (`browser-gate` in its passport) the person's Chrome is «запрещено» until they move the switch
+themselves; it stays as they left it. Code holds it, not your word:
+- **You** — before every Chrome call a hook asks the switch and writes the call (the site, never the address) into the journal of
+  «Браузер». Refused — say it in one line and offer the switch, the page «Работа в браузере»; never look for another way in. «Браузер»
+  silent — refused too: look why it is down.
+- **An element's agent** has no Chrome tool at all, nor its matters' runs. It asks «Браузер»; a task that needs the person's sign-ins goes
+  there, not to that agent.
+- **A tab brought forward by an element** — only the page of an open stop: `/api/node/browser` `{ from, do: front | open | where, stop }`;
+  `focus` and `open` with an address answer `ask-browser` there. You keep `npm run browser`.
+- The fence refuses a command that goes round (`claude --chrome`, `osascript` with Chrome, its profile folders, a debugging port). It
+  catches a mistake, not an intent: do not test it, do not reword a refused command.
+A node without that element works as the rest of this skill says.
+
 ## The person's own hands — skill `act-with-the-person`
 
 A step only the person may do is a window at the bottom of the panel (`npm run ask-person`, «Готово» wakes you), never a chat line;
