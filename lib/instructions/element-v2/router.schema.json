@@ -148,6 +148,10 @@
           "reply": {
             "type": "string",
             "description": "only for desk answer and ask"
+          },
+          "line": {
+            "type": "string",
+            "description": "only for desk new: what the person sees over the button into their planner — one living sentence of at most twelve words in their language, to a friend, glad to plan just this, with a shade of what they said; trouble or grief — quiet and kind; no question, no promise"
           }
         },
         "required": [

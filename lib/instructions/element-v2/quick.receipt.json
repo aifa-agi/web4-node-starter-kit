@@ -1,0 +1,15 @@
+{
+  "_": "Written only by scripts/quick-bench.mjs (1011-14): the text its bench ran on and every set that passed whole on it; «first» — how many were right with no second try.",
+  "pack": "quick.md",
+  "hash": "43c8d50784e5d65d771082107b47c6c85783e0737f00c832e0eec52659c6cc8a",
+  "sets": {
+    "quick.cases.json": {
+      "at": "2026-12-25T02:33:16.458Z",
+      "cases": 209,
+      "passed": 209,
+      "first": 207,
+      "casesHash": "8f4097e8ddd5f75df27450338f7ce3b4214ff6b37a76820d6f3e93fb8b76fc4c",
+      "model": "sonnet low"
+    }
+  }
+}

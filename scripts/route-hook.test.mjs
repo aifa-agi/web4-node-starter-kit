@@ -78,7 +78,9 @@ const sendOk = async (r, el, chat, text) => { sent.push({ chat, text }); return 
 const sendFails = async () => ({ ok: false, why: 'bot blocked' })
 const decision = (parts) => async () => ({ decision: { parts, sure: true }, first: { model: 'sonnet', start: 3400, tokens: { in: 2, cw: 600, cr: 2798, out: 120 }, ms: 5000, usd: 0.0044 }, top: null, unsure: false })
 const match = async () => ({ verdict: { named: cands } })
-const io = (o) => ({ root, match, spawn: spawnOk, sendImpl: sendOk, episodes, memoryOn: () => true, ...o })
+// 1011-14: `quick: null` — the thinking router alone, the road of a message whose letter did not come; the quick one has its own part below
+const io = (o) => ({ root, match, spawn: spawnOk, sendImpl: sendOk, episodes, memoryOn: () => true, quick: null, dropImpl: async (r, el, chat, id) => { dropped.push(id); return true }, ...o })
+const dropped = []
 const event = (text) => ({ prompt: msg(text), cwd: dir, session_id: 's1' })
 
 try {
@@ -131,7 +133,7 @@ try {
   p = await run([fresh], says({ plan: null }))
   ok(p && !p.decision && !/one command for each/.test(p.hookSpecificOutput.additionalContext), 'the planner refused (an older core): the face works as before')
   p = await run([fresh, { desk: 'build', text: 'Сделать страницу.' }], says({}))
-  ok(p && !p.decision && /projects -- plan .* --chat 9296863226 --msg 501/.test(p.hookSpecificOutput.additionalContext) && !calls.some((x) => x[1] === 'plan'), 'beside a build the face does all of it: it is told the planner\'s command')
+  ok(p && !p.decision && calls.some((x) => x[1] === 'plan') && /build/.test(p.hookSpecificOutput.additionalContext) && /new «Продукты на праздник»/.test(p.hookSpecificOutput.additionalContext) && !/one command for each/.test(p.hookSpecificOutput.additionalContext), 'beside a build the planner is asked by code; it said nothing — the face does all of it, and never by the same command')
   p = await run([{ desk: 'new', unit: 'item', title: 'Папка «Авто»', text: 'Завести папку.' }], says({ plan: asked }))
   ok(p && !p.decision && !calls.some((x) => x[1] === 'plan'), 'negative: a new item of the tree is no plan')
   // 1011-12 (Roma 4370): an order to erase a matter, and the «да» to its question, are read by the element's code before any head
@@ -151,6 +153,67 @@ try {
   ok(p?.decision === 'block' && sent.length === 1 && /секретарь уже работает/.test(sent[0].text), 'only talk in the words: the secretary has them, and it is said')
   ok(hook.plannedOf('===PROJECTS_HANDED=== «x»') === null && hook.plannedOf('===PROJECTS_PLANNED=== {broken') === null, 'negative: another command\'s line is no word of the planner')
   rmSync(join(dir, 'lib'), { recursive: true, force: true })
+
+  // ── 1011-14: THE TWO ROUTERS (Roma 4448, 4458, 4466, 4472) ──
+  {
+    const head = (letter, m = null, line = '') => async (_input, { onLetter }) => { onLetter?.({ letter, m, line: '' }); return { letter, m, line, model: 'sonnet', start: 1900, tokens: { in: 2, cw: 100, cr: 1800, out: 30 }, ms: 1700, first: 1400, usd: 0.002 } }
+    const plannerOn = () => { mkdirSync(join(dir, 'lib', 'engine'), { recursive: true }); writeFileSync(join(dir, 'lib', 'engine', 'live.mjs'), '// a stand-in') }
+    const liveRow = () => JSON.parse(readFileSync(join(root, 'data', 'node', 'router-live', 'el1.jsonl'), 'utf8').trim().split('\n').at(-1))
+    let thought = [], id = 800
+    const go = async (text, quick, parts, { spawn = says({}), ...more } = {}) => {
+      calls.length = 0; sent.length = 0; dropped.length = 0; thought = []
+      return hook.handle(event(text), 'el1', io({ quick, spawn, sendImpl: async (_r, _e, chat, t, o = {}) => { id += 1; sent.push({ id, text: t, button: o.button ?? null }); return { ok: true, id } }, route: async (input, o) => { thought.push(o); return (await decision(parts)()) }, ...more }))
+    }
+    plannerOn()
+    let q = await go('Спасибо', head('T', null, 'Всегда рад!'), [])
+    ok(q?.decision === 'block' && sent.length === 1 && sent[0].text === 'Всегда рад!' && thought.length === 0, 'T: the line is the answer, nobody thinks')
+    ok(liveRow().letter === 'T' && liveRow().after === 'same' && liveRow().lineMs === 1700 && liveRow().calls.length === 1 && !JSON.stringify(liveRow()).includes('рад'), 'the journal: the letter, its seconds, what came of it — no words')
+    q = await go('Что ты умеешь?', head('H'), [])
+    ok(q && !q.decision && /⟦router · face/.test(q.hookSpecificOutput.additionalContext) && sent.length === 0 && thought.length === 0, 'H: the HQ\'s own agent answers at once')
+    q = await go('Сделай сайт', head('B', null, 'Люблю строить магазины!'), [])
+    ok(q && !q.decision && /⟦router · build/.test(q.hookSpecificOutput.additionalContext) && /told already: «Люблю строить магазины!»/.test(q.hookSpecificOutput.additionalContext) && thought.length === 0, 'B: the line first, then the face with it')
+    const turn = JSON.parse(readFileSync(join(root, 'data', 'node', 'progress', 'turn-el1.json'), 'utf8'))
+    ok(turn.replies.at(-1).ids[0] === sent[0].id && turn.replies.at(-1).asks === false, 'the line before a build is an earlier reply of this turn: it goes when the answer is there')
+    q = await go('Хочу отпуск в мае', head('P', null, 'Май у моря, чудесно!'), [], { spawn: says({ plan: asked }) })
+    const planned = calls.find((x) => x[1] === 'plan')
+    ok(q?.decision === 'block' && planned?.[2] === 'Хочу отпуск в мае' && planned.includes('--line=Май у моря, чудесно!') && !planned.includes('--title') && sent.length === 0 && thought.length === 0, 'P: the planner at once with their words and the living invitation; the hook itself says nothing')
+    q = await go('Хочу отпуск в мае', head('P', null, 'Май!'), [], { spawn: says({ plan: { road: 'none', said: [] } }) })
+    ok(q && !q.decision && liveRow().after === 'nothing to plan', 'P and nothing to plan in it: the face answers, and the journal counts an error')
+    rmSync(join(dir, 'lib'), { recursive: true, force: true })
+    q = await go('Хочу отпуск в мае', head('P', null, 'Май!'), [{ desk: 'new', title: 'Отпуск', text: 'Отпуск в мае' }])
+    ok(q && !q.decision && thought.length === 1 && /Отпуск/.test(q.hookSpecificOutput.additionalContext) && sent.length === 0, 'P without a planner: the thinking router reads it for the face, as before')
+    plannerOn()
+    const mine = [{ desk: 'matter', matter: 'm1', text: 'Уголки куплены.', kind: 'talk' }]
+    q = await go('Купил уголки', head('M', 1, 'Уголки есть, несу к ящику.'), mine)
+    ok(q?.decision === 'block' && sent.length === 1 && sent[0].text === 'Уголки есть, несу к ящику.' && dropped.length === 0 && calls.some((x) => x[1] === 'hand' && x[2] === 'm1') && liveRow().after === 'same', 'M1: one line at once, the hand after it, no second «передал»')
+    const hands = JSON.parse(readFileSync(join(root, 'data', 'node', 'progress', 'hand-el1.json'), 'utf8'))
+    ok(hands.at(-1).id === sent[0].id && hands.at(-1).matters[0] === 'm1', 'the line leaves when the secretary has answered')
+    ok(thought[0].trust({ parts: mine, sure: false }) === true && thought[0].trust({ parts: [{ desk: 'new', text: 'x' }] }) === false && thought[0].trust({ parts: [...mine, { desk: 'build', text: 'x' }] }) === false, 'two witnesses of one matter need no third; another reading does')
+    q = await go('Купил уголки', head('M', 1, 'Несу к ящику.'), [{ desk: 'new', title: 'Полка', text: 'Собрать полку' }], { spawn: says({ plan: asked }) })
+    ok(dropped.length === 1 && dropped[0] === sent[0].id && calls.some((x) => x[1] === 'plan') && liveRow().after === 'new', 'the thinking router led it elsewhere: the untrue line is taken back, the journal counts it')
+    q = await go('Купил уголки', head('M', 7, 'Несу.'), mine)
+    ok(sent[0].text === 'Несу.' && liveRow().letter === 'S', 'a number that is not in the list: it is thought over')
+    q = await go('Сайт, дизайнер и Барселона', head('S', null, 'Хм, сразу три вещи, секунду.'), [{ desk: 'build', text: 'Доделать анимацию.' }, { ...fresh, title: 'Дизайнер', text: 'Встреча с дизайнером', line: 'Дизайнер завтра, отлично!' }, { ...fresh, title: 'Барселона', text: 'Поездка' }], { spawn: says({ plan: asked }) })
+    const plans = calls.filter((x) => x[1] === 'plan')
+    ok(q && !q.decision && plans.length === 2 && plans[0].includes('Встреча с дизайнером') && plans[0].includes('--line=Дизайнер завтра, отлично!') && !plans[1].some((x) => String(x).startsWith('--line=')) && plans[1].includes('--title'), 'S: each plan goes to the planner with its own words and its own invitation')
+    ok(/build/.test(q.hookSpecificOutput.additionalContext) && !/Барселона|new «/.test(q.hookSpecificOutput.additionalContext.split('yours is only this')[1] ?? 'new «') && !/one command for each/.test(q.hookSpecificOutput.additionalContext), 'the build alone is left to the face: nothing is planned twice')
+    q = await go('Врач и кино', head('S'), [fresh, { ...fresh, title: 'Кино' }], { spawn: says({ plan: asked }) })
+    ok(q?.decision === 'block' && dropped.length === 1 && dropped[0] === sent[0].id && /секунд|Минутку|вчитываюсь|порядку|разобрать|разберусь/.test(sent[0].text) && liveRow().after === 'same', 'S without a line: a ready one, and it leaves when the plans are made (4472)')
+    ok(hook.thinkingLine('хм', [hook.thinkingLine('хм')]) !== hook.thinkingLine('хм') && !/[а-яё]/i.test(hook.thinkingLine('hm')), 'a ready line is never the last one again; in their language')
+    q = await go('Привет', async () => { throw new Error('no claude') }, [{ desk: 'answer', reply: 'Привет!' }])
+    ok(q?.decision === 'block' && thought.length === 1 && sent[0].text === 'Привет!' && liveRow().letter === '?', 'the letter did not come: the thinking router alone, as before')
+    ok(hook.linesOf(root, 'el1').length <= 6 && hook.linesOf(root, 'el1').some((l) => /три вещи/.test(l)), 'its own lines are kept, so the next one begins another way')
+    // the reserve: a letter that errs often is thought over first
+    const jf = join(root, 'data', 'node', 'router-live', 'el1.jsonl'), was = readFileSync(jf, 'utf8')
+    writeFileSync(jf, Array.from({ length: 30 }, (_, i) => JSON.stringify({ letter: 'T', after: i % 5 ? 'same' : 'new', lineMs: 1500 + i })).join('\n') + '\n')
+    q = await go('Спасибо', head('T', null, 'Рад!'), [{ desk: 'answer', reply: 'Пожалуйста!' }])
+    ok(thought.length === 1 && sent[0].text === 'Пожалуйста!', 'a letter led elsewhere in every fifth case is read by the thinking router first')
+    writeFileSync(jf, was)
+    const T = require('../lib/agent-kit/router-trust.cjs'), list = (n, bad) => Array.from({ length: n }, (_, i) => ({ letter: 'P', after: i < bad ? 'new' : 'same' }))
+    ok(T.weak(list(19, 19)).size === 0 && T.weak(list(20, 3)).has('P') && !T.weak(list(20, 2)).has('P') && T.weak([...list(60, 60), ...list(60, 0)]).size === 0, 'few cases say nothing; the last sixty count, and trust is earned back')
+    ok(T.weak(Array.from({ length: 40 }, () => ({ letter: 'S', after: 'new' }))).size === 0 && T.count([{ letter: 'P' }]).P === undefined, 'negative: S is never in reserve; a letter nobody acted on is not counted')
+    rmSync(join(dir, 'lib'), { recursive: true, force: true })
+  }
 
   const d = await hook.handle(event('Привет'), 'el1', io({ route: async () => { throw new Error('claude is gone') } }))
   ok(d === null || !d.decision, 'the router failed — the message passes to the face')
