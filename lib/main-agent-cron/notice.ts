@@ -177,7 +177,7 @@ async function toOwnBot(root: string, from: string, html: string, id: string | n
   const rows = card && id && files.length ? kit.rowsOf(files, { doneFor: (i) => signer.doneUrl(root, from, id, ownLang, i), origin, lang: ownLang, ask, id }) : null
   const doneUrl = card && id && !rows ? signer.doneUrl(root, from, id, ownLang) : null
   const markup = rows ? { reply_markup: { inline_keyboard: rows } }
-    : doneUrl ? { reply_markup: { inline_keyboard: [[{ text: ownLang === "en" ? "✅ Done" : "✅ Выполнено", web_app: { url: doneUrl } }]] } }
+    : doneUrl ? { reply_markup: { inline_keyboard: [[{ text: ownLang === "en" ? "✅ Done" : "✅ Выполнить", web_app: { url: doneUrl } }]] } }
     : url ? { reply_markup: { inline_keyboard: [[{ text: lang === "ru" ? "📲 Открыть" : "📲 Open", web_app: { url } }]] } } : {}
   let n = 0
   for (const chat of b.chats) {
