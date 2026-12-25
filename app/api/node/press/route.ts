@@ -1,4 +1,4 @@
-// @api sign one press of the owner made in the Personal HQ's Mini App
+// @api sign one press of the owner made in the headquarters
 import { NextRequest, NextResponse } from "next/server"
 
 import { callerElement, callerOf, refusal } from "@/lib/node/caller"
