@@ -88,6 +88,16 @@
             "command": "node .claude/hooks/window-guard.mjs reply"
           }
         ]
+      },
+      {
+        "matcher": "mcp__claude-in-chrome__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/lib/agent-kit/chrome-lock.cjs\" main || exit 2",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [

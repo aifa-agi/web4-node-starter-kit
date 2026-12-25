@@ -4,12 +4,16 @@ import { actsFor, callerOf, refusal } from "@/lib/node/caller"
 
 import { listServices } from "@/lib/microservices/registry"
 import browser from "@/lib/node/browser.cjs"
+import lock from "@/lib/agent-kit/chrome-lock.cjs"
 
 // БРАУЗЕР ЧЕЛОВЕКА ИЗ TELEGRAM — ДВЕРЬ ЭЛЕМЕНТОВ (узел, шаг 767). Владелец 2026-11-16: «если пользуйтесь с ним разговаривать на предмет
 // управления браузером то соотносится ли это с возможностями его элемента». Агент элемента делает работу своего поля в браузере сам
 // (расширение Claude), а вывести вкладку человеку на экран умеет только macOS — эту часть ядро отдаёт всем элементам без модели:
 // POST `{ from, focus: <адрес или хост> }` — вкладка выходит вперёд; `{ from, open: <https://…>, profile?: <имя профиля Chrome> }` —
 // страница открывается перед глазами. С ключом узла (`X-Node-Key`), как `tell-core`.
+// 1012-1: на узле, где «Браузер» держит переключатель человека (`browser-gate`), адрес называет не просящий, а «Браузер» — по номеру своей
+// остановки: `{ from, do: 'front' | 'open' | 'where', stop }`; `where` — где вкладка стоит сейчас, без параметров адреса. `focus` и `open`
+// с произвольным адресом там отказаны: страницу по слову человека показывает `npm run browser` главного агента.
 // 🔒 Элементу не отдаётся список вкладок, ни заголовок, ни адрес: ответ — только «нашлась / открыта» или причина. Поиск — по адресу или
 // хосту, не по словам: слова заголовков чужих вкладок — данные человека.
 // 🔒 Браузер этого компьютера — архитектора: элемент на подписке своего человека (689) и самостоятельное приложение (804-3) —
@@ -21,12 +25,15 @@ const HEADERS = { "Cache-Control": "no-store" }
 
 type Result = { ok: boolean; reason?: string; host?: string; profile?: string; front?: string }
 
+/** Does «Браузер» keep the person's switch here? An unreadable registry — yes: a doubt never opens an address. */
+const gated = () => { try { return lock.keeper(ROOT) !== null } catch { return true } }
+
 export async function POST(req: NextRequest) {
   const caller = callerOf(req.headers)
   if (!caller) {
     return NextResponse.json({ ok: false, reason: refusal(null).reason }, { status: 401, headers: HEADERS })
   }
-  let body: { from?: unknown; focus?: unknown; open?: unknown; profile?: unknown }
+  let body: { from?: unknown; focus?: unknown; open?: unknown; profile?: unknown; do?: unknown; stop?: unknown }
   try { body = await req.json() } catch {
     return NextResponse.json({ ok: false, reason: "invalid JSON" }, { status: 400, headers: HEADERS })
   }
@@ -45,6 +52,17 @@ export async function POST(req: NextRequest) {
     console.log(`[node/browser] ${from} refused: ${denied}`)
     return NextResponse.json({ ok: false, reason: denied }, { status: 403, headers: HEADERS })
   }
+  if (body.do !== undefined) {
+    const act = body.do
+    if (act !== "front" && act !== "open" && act !== "where") return NextResponse.json({ ok: false, reason: "do: front, open or where" }, { status: 400, headers: HEADERS })
+    const stop = String(body.stop ?? "")
+    const found = await lock.stopPage(stop, { root: ROOT }) as { ok: boolean; status: number; reason?: string; page?: string }
+    if (!found.ok) return NextResponse.json({ ok: false, reason: found.reason }, { status: found.status, headers: HEADERS })
+    const r = (await browser.forStop(act, stop, found.page ?? "")) as Result & { url?: string | null }
+    console.log(`[node/browser] ${from} ${act} of stop ${stop} → ${r.ok ? "ok" : r.reason}`)
+    return NextResponse.json(r.ok ? { ok: true, ...(r.host ? { host: r.host } : {}), ...(r.url ? { url: r.url } : {}) } : { ok: false, reason: r.reason }, { status: r.ok ? 200 : r.reason === "not-found" ? 404 : 409, headers: HEADERS })
+  }
+  if (gated()) return NextResponse.json({ ok: false, reason: "ask-browser" }, { status: 403, headers: HEADERS })
   let out: Result
   if (typeof body.focus === "string") {
     const target = body.focus.trim()
