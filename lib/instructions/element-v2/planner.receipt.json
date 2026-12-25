@@ -5,11 +5,11 @@
   "schema": "c4c4cf9947806dc9bf716f61f697250c93e79604ba92b0ce13449762098ea454",
   "sets": {
     "planner.cases.json": {
-      "at": "2026-12-25T02:32:50.905Z",
-      "cases": 82,
-      "passed": 82,
-      "first": 82,
-      "casesHash": "ba2a6dfa2e3e689ed9c2c908c47c3e1bc535f1f81984e259c9a20d600044548b",
+      "at": "2026-12-25T03:48:49.494Z",
+      "cases": 86,
+      "passed": 86,
+      "first": 84,
+      "casesHash": "7f317cd13aa847c4971d3907783945c99738329b7c25c9501f7875c1ad56bf82",
       "model": "sonnet low"
     }
   }

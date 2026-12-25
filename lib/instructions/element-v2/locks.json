@@ -110,7 +110,7 @@
       "schema": "planner.schema.json",
       "receipt": "planner.receipt.json",
       "sets": {
-        "planner.cases.json": 82
+        "planner.cases.json": 86
       },
       "ratchet": [
         {
