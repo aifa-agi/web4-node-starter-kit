@@ -17,7 +17,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 3. Compare his matters: `node logs/1011/dump.mjs logs/1012/after` against `logs/1012/before` (33 matters, 180 records, taken 18:02).
 4. AFTER the deploy has ended: `npm run template -- taken custom kub97 v0.3.339`.
 5. Look at the live home: the plate «Браузер выключен» (feakv's state is `allowed:false, ready:checking`; its own Chrome stands at step 4 of the helper: Chrome and the extension are there). Read only: a press needs Telegram's signature, I have none.
-6. Write him «Можно!» and ONE thing to try: open «Рома 2» in Telegram, press «Включить» on the plate. What may come: it turns on (5–10 s) and the plate goes away; or the sheet «Сначала подключим браузер» → the helper. Proof by effect: `node <scratchpad>/ask.cjs`-like GET `/api/state` of feakv → `allowed:true` (port and key by `lib/node/element-call-key.cjs` `entryOf`, `keyFor`).
+6. Write him «Можно!» and ONE thing to try: open «Рома 2» in Telegram, press «Включить» on the plate. What may come: it turns on (5–10 s) and the plate goes away; or the sheet «Сначала подключим браузер» → the helper. Proof by effect: `node logs/1012/ask.cjs /api/state "/api/journal?limit=5"` (feakv, read only) → `allowed:true`.
 **NOT PROVEN BY ANYBODY:** a real press from his phone; the proof page `/try` in his real Chrome; «Пришли ссылку на компьютер» (a message of his HQ's bot with a button).
 
 **HIS WORDS TODAY, in force:**
