@@ -4,7 +4,7 @@
 
 **His order (Telegram 4578, 25 Dec 11:31):** «В остальном я думаю ты продумал хорошую схему которую надо запускать в работу противном случае
 наша самая сильная проактивность останется нашей слабостью из-за того что пользователь не поймёт как этим пользоваться». The talk whole:
-4552–4578, verbatim in `current-steps.md`; the screens — `logs/1011/still-browser.mjs`, 30 stills in `logs/1011/browser/shots/`; the thinking
+4552–4578, verbatim in `current-steps.md`; the screens — `logs/1011/still-browser.mjs`, 31 stills in `logs/1011/browser/shots/`; the thinking
 at max effort — `logs/1011/browser/think-answer.md`.
 
 ## The goal
@@ -37,9 +37,16 @@ permission they understand, and is called only where a human is needed.
    is well — no widget. Proposed by me: «Не напоминать» inside it. The states «not reachable» and «off» come with part 1.
 5. **Consents by site** (18–21). The list, one consent from inside, its journal, the recall; asked anew when the text changes.
 6. **«Действовать самому в делах»** (17). The frame of a matter; outside it a question; a payment never.
-7. **Turbo and what the browser remembers** (28–30; his 4593, 25 Dec 11:45: «что-то вроде записка своего себе для будущего использования
-   сайта», «Turbo режимы … требуется активация аPI»). Turbo — a switch of its own beside the two permissions, for open sites with no sign-in:
-   the clean Chrome led by Jev, written already, waits for the key (card 336584db); one task in both modes gives the only figure we say. The
+7. **Turbo and what the browser remembers** (28–31; his 4593, 25 Dec 11:45: «что-то вроде записка своего себе для будущего использования
+   сайта», «Turbo режимы … требуется активация аPI»). Turbo — a switch of its own beside the two permissions. ✗ I called it «for open
+   sites with no sign-in»; his 4596 (11:50): «я видел презентацию … как люди работают внутри своего YouTube очень быстро точно также в
+   LinkedIn в чем граница возможно ты ошибаешься?» — HE IS RIGHT: that was the limit of our version 1, not of Jev. Read at the sources 25 Dec:
+   a) a Chrome of its own folder («Рабочий Chrome», my pick): the person signs in there once by hand, an outside program may drive it, the
+   person's other tabs stay unseen; Google refuses a sign-in in a browser led by a program, so it is opened for the sign-in with no program
+   attached (to be proven); b) the person's everyday Chrome: since Chrome 136 closed to outside programs, since 144 opened by
+   chrome://inspect#remote-debugging with a dialog of permission at EVERY session — at the computer, never from the phone, and the program then
+   sees every tab. jev-browser takes a page of a signed-in context (`page`, `storageState`). LinkedIn 8.2 and YouTube forbid automated access:
+   such a site works only under the consent of part 5. The clean Chrome led by Jev is written, waits for the key (card 336584db); one task in both modes gives the only figure we say. The
    maker's own: 0.114 s against 8.566 s for one decision, «193.6x» (typesafe.ai, 25 Dec 2026) — never said of a whole run. The ways through sites and «what is already known» in a job; the card of a thing in the HQ. Measured on
    ten pairs by the thresholds of `think-answer.md`; not twice cheaper — not kept.
 After them the landing out of the page's document.
