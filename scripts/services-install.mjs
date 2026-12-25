@@ -123,6 +123,7 @@ if (!existsSync(REGISTRY)) {
 const registry = JSON.parse(readFileSync(REGISTRY, 'utf8'))
 // 834-12: the ids this install started with — an element deleted from the panel meanwhile must not come back (`registry-merge.cjs`)
 const registryAtStart = new Set(registry.services.map((s) => s.id))
+const entriesAtStart = new Map(registry.services.map((s) => [s.id, structuredClone(s)])) // 1012-2: the last write changes only what this install changed
 
 // ── 374-5: ВОССТАНОВЛЕНИЕ ПРОЕКТА ИЗ СВОЕГО ФОРКА ──────────────────────────────
 // Слово владельца 2026-10-02: «Если нужно восстановить весь проект то просто делаем Fork основного проекта» — уточнено: клон
@@ -1293,7 +1294,7 @@ for (const entry of registry.services) {
 {
   const { mergeRegistry } = require('../lib/web4-items/registry-merge.cjs')
   const disk = (() => { try { return JSON.parse(readFileSync(REGISTRY, 'utf8')) } catch { return null } })()
-  const m = mergeRegistry(registry, disk, registryAtStart)
+  const m = mergeRegistry(registry, disk, registryAtStart, entriesAtStart)
   registry.services = m.registry.services
   if (m.dropped.length) say(`  удалены из панели во время установки — в реестр не возвращаю: ${m.dropped.join(', ')}`)
   if (m.born?.length) say(`  рождены во время установки — сохранены в реестре: ${m.born.join(', ')}`)
