@@ -1,6 +1,6 @@
 # 1012 — The browser a person understands
 
-**State:** the plan, no code. Brought to Roma 25 Dec 2026; code only after his «да» to it.
+**State:** THE FINAL PLAN IS `1012-final-plan.md` (six parts; it wins over the seven draft parts below). Brought to Roma 25 Dec 2026 with a card; code only after his «да» to it, the build of the core after a separate one.
 
 **His order (Telegram 4578, 25 Dec 11:31):** «В остальном я думаю ты продумал хорошую схему которую надо запускать в работу противном случае
 наша самая сильная проактивность останется нашей слабостью из-за того что пользователь не поймёт как этим пользоваться». The talk whole:
