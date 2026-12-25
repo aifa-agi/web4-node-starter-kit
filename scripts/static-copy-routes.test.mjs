@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-const { MACHINE_MAPS, workerFirst } = createRequire(import.meta.url)('../lib/web4-items/static-copy-routes.cjs')
+const { MACHINE_MAPS, HEADERS, workerFirst } = createRequire(import.meta.url)('../lib/web4-items/static-copy-routes.cjs')
 
 const routes = workerFirst(['en', 'ru', 'en'])
 for (const p of ['/', '/en', '/en/*', '/ru', '/ru/*', '/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt']) assert.ok(routes.includes(p), `${p} asks home first`)
@@ -15,4 +15,8 @@ assert.ok(MACHINE_MAPS.every((p) => /^\/[a-z-]+\.(xml|txt|webmanifest)$/.test(p)
 const script = readFileSync(new URL('./static-copy.mjs', import.meta.url), 'utf8')
 assert.match(script, /run_worker_first: copyRoutes\.workerFirst\(workerLangs\)/)
 assert.ok(!/run_worker_first: \[/.test(script), 'no second list in the script')
+// 1013-1: the files of a build are kept for a year, as the element's own server says; nothing else is named, or a changed picture would never come
+assert.match(HEADERS, /^\/_next\/static\/\*\n {2}Cache-Control: public, max-age=31536000, immutable\n$/)
+assert.equal(HEADERS.split('\n').filter((l) => l.startsWith('/')).length, 1, 'one path only')
+assert.match(script, /_headers: copyRoutes\.HEADERS/)
 console.log('===STATIC_COPY_ROUTES_OK=== the machine maps ask home first, the build\'s files stay with the copy')
