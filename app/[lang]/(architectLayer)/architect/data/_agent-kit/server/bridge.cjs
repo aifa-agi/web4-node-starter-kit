@@ -16,7 +16,7 @@ const path = require('node:path')
 const { redeemGrant } = require('./ticket.cjs')
 const session = require('./session.cjs')
 const { serviceDir, ownClaudeDir, onLoan } = require('./workspace.cjs')
-const { claudeBin, claudeEfforts, resolveBin, shellCandidates, loginShellArgs } = require('./claude-cli.cjs')
+const { claudeBin, claudeEfforts, claudeKnows, resolveBin, shellCandidates, loginShellArgs } = require('./claude-cli.cjs')
 const telegram = require('./telegram.cjs')
 const { channelLaunch } = telegram
 // 781-1/3: does the bot hear — the plugin's pid, the poison out, the state file for the panel and the Pult.
@@ -256,7 +256,13 @@ function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = fa
   // 946-1 (✗ fractera.ai 2026-12-10: ten minutes deaf in one foreground wait): every session with a Telegram channel, the main agent and
   // every element (behind a wall the relay carries it, name `guard-wait`)
   const waitGuard = viaChannel ? waitGuardHook() : null
-  const extra = { PreToolUse: [...(guard ? [guard] : []), ...(waitGuard ? [waitGuard] : []), ...(progress?.PreToolUse ?? [])], PostToolUse: progress?.PostToolUse ?? [], UserPromptSubmit: progress?.UserPromptSubmit ?? [], Stop: progress?.Stop ?? [] }
+  // 1012-1 (Roma 4552: his browser is «запрещено» until he moves the switch): no Chrome tool in an element's session, its matters' runs and
+  // their subagents; the fence on the terminal — for every session, the main agent too, whose own Chrome calls ask the switch by a hook of
+  // the core's .claude/settings.json (`lib/agent-kit/chrome-lock.cjs`).
+  const chrome = require(path.join(process.cwd(), 'lib', 'agent-kit', 'chrome-lock.cjs'))
+  const fence = chrome.fenceHook(process.cwd())
+  const noChrome = chrome.sessionLock(element, { root: process.cwd(), flagKnown: claudeKnows('--no-chrome', bin) })
+  const extra = { PreToolUse: [...(guard ? [guard] : []), ...(waitGuard ? [waitGuard] : []), ...(fence ? [fence] : []), ...(progress?.PreToolUse ?? [])], PostToolUse: progress?.PostToolUse ?? [], UserPromptSubmit: progress?.UserPromptSubmit ?? [], Stop: progress?.Stop ?? [] }
   let hooks = memHooks
   // 686-2: пульс — каждой сессии, и рабочей тоже: как закончился ход, записанное кодом (`lib/agent-kit/pulse.cjs`).
   const pulse = !matter && typeof modes.pulseHooks === 'function' ? modes.pulseHooks(element, mode) : null
@@ -310,6 +316,7 @@ function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = fa
     // 666: рабочие процессы и ultracode — только у подтверждённого ultracode; у всех остальных сессий явно выключены.
     const settings = { ...modes.modeSettings(cwd, mode, plug, pass), ...mem, enableWorkflows: ultra, ultracode: ultra }
     settings.skillOverrides = { ...(settings.skillOverrides ?? {}), ...NO_SETUP }
+    if (noChrome) settings.permissions = { ...(settings.permissions ?? {}), deny: [...(settings.permissions?.deny ?? []), ...noChrome.deny] }
     args = [...args, ...mcp, '--settings', JSON.stringify(settings), ...modes.promptArgs(cwd, mode, path.join(process.cwd(), 'data', 'node', 'agent-prompts'), service, pass)]
   }
   else {
@@ -317,7 +324,7 @@ function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = fa
     // --append-system-prompt-file below always follows, so the list flag never eats the first task (548-13).
     if (mcp.length) args = [...args, ...mcp]
     // 595-5: one --settings per session; 614-2: it always says whether the Telegram plugin runs in it.
-    args = [...args, '--settings', JSON.stringify({ enabledPlugins: plug, ...mem, skillOverrides: NO_SETUP, enableWorkflows: ultra, ultracode: ultra })]
+    args = [...args, '--settings', JSON.stringify({ enabledPlugins: plug, ...mem, skillOverrides: NO_SETUP, enableWorkflows: ultra, ultracode: ultra, ...(noChrome ? { permissions: { deny: noChrome.deny } } : {}) })]
   }
   // 591: душа узла (`lib/agent-kit/soul.md`) — в системной подсказке каждой сессии: у элемента с группами её кладёт `promptArgs`
   // первой, у остальных (главный агент, элемент старого шаблона) — здесь, одна.
@@ -334,6 +341,7 @@ function agentArgs({ service, element, mode, cwd, pass = 'main', viaChannel = fa
   // 666: ultracode — всегда Opus; усилия — всегда явным флагом, чтобы сессию узла не решали настройки Claude Code человека.
   const model = ultra ? 'opus' : ['opus', 'sonnet', 'haiku'].includes(chosen) ? chosen : typeof modes.launchModel === 'function' ? modes.launchModel(cwd, mode, pass) : null
   if (model) args = [...args, '--model', model]
+  if (noChrome) args = [...args, ...noChrome.args]
   // core step 1000 (Roma 3792: «опус на режим усилия Макс до 25 декабря»): the node's mode of building for some days — a building session on Opus
   // starts on it when nobody chose its effort (`asked`); a choice, a run of a matter, the working process — as they are.
   if (!asked && model === 'opus' && mode !== 'work') effort = require(path.join(process.cwd(), 'lib', 'agent-kit', 'build-mode.cjs')).read(process.cwd())?.effort ?? effort
