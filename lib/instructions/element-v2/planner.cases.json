@@ -1205,6 +1205,74 @@
     "some": true,
     "finish": false
    }
+  },
+  {
+   "id": "asked-aunt",
+   "new": "Смерть тёти",
+   "fact": "the person asked «Умерла тётя, какие шаги?», was answered «Соболезную. 1. Если умерла дома, вызовите скорую и полицию. 2. Получите медицинское свидетельство о смерти. 3. Оформите свидетельство о смерти в ЗАГСе. 4. Организуйте похороны. 5. В течение 6 месяцев обратитесь к нотариусу по наследству.» and now wants it planned: name the first things to do",
+   "want": {
+    "events": [
+     {},
+     {}
+    ],
+    "tool": "person",
+    "noInvented": true,
+    "noInventedPlace": true,
+    "noHour": true,
+    "finish": false,
+    "titled": true,
+    "friend": true
+   }
+  },
+  {
+   "id": "asked-passport",
+   "new": "Утерянный паспорт за границей",
+   "fact": "the person asked «Потерял паспорт за границей, что делать», was answered «Сначала заяви в местную полицию и возьми справку. Потом позвони в консульство и запишись на свидетельство на возвращение: нужны справка, две фотографии и копия паспорта. Предупреди авиакомпанию.» and now wants it planned: name the first things to do",
+   "want": {
+    "events": [
+     {},
+     {}
+    ],
+    "tool": "person",
+    "noInvented": true,
+    "noInventedPlace": true,
+    "noHour": true,
+    "finish": false,
+    "titled": true,
+    "friend": true
+   }
+  },
+  {
+   "id": "asked-flood",
+   "new": "Затопили соседи сверху",
+   "fact": "the person asked «Затопили соседи сверху, с чего начать?», was answered «Перекрой воду и выключи электричество, где течёт. Сними всё на видео. Вызови управляющую компанию, пусть составит акт в присутствии соседей. Закажи независимую оценку ущерба и предложи соседям договориться.» and now wants it planned: name the first things to do",
+   "want": {
+    "events": [
+     {},
+     {}
+    ],
+    "tool": "person",
+    "noInvented": true,
+    "noInventedPlace": true,
+    "noHour": true,
+    "finish": false,
+    "titled": true,
+    "friend": true
+   }
+  },
+  {
+   "id": "asked-marathon",
+   "new": "Подготовка к первому марафону",
+   "fact": "the person asked «Как подготовиться к первому марафону, какие этапы», was answered «Нужно 16–20 недель. База: 6 недель по 3–4 пробежки. Объём: 8 недель, длинная пробежка до 30 км. Подводка: последние 2–3 недели объём снижаем. До начала проверь сердце у врача.» and now wants it planned: name the first things to do",
+   "want": {
+    "some": true,
+    "noInvented": true,
+    "noInventedPlace": true,
+    "noHour": true,
+    "finish": false,
+    "titled": true,
+    "friend": true
+   }
   }
  ],
  "tree": "product/value product/pricing product/roadmap product/cases my-services/formats my-services/briefs my-services/stages my-services/booking my-services/quality sales/catalog sales/funnel customers/new customers/regular customers/fading customers/vip customers/feedback suppliers/wholesale suppliers/retail suppliers/logistics production/equipment production/materials production/technology subscriptions/monthly subscriptions/yearly competitors/product-research competitors/financial-research competitors/offers economy/income economy/budget investors/metrics investors/analytics investors/pitch fintech/accounts fintech/acquiring fintech/transfers fintech/billing fintech/loyalty fintech/kyc legal/contracts legal/taxes legal/copyright legal/licences assets/property assets/shares assets/ip assets/equipment assets/digital assets/registry team/freelancers team/partners team/roles team/hiring hr/structure hr/onboarding hr/pay hr/shifts hr/growth hr/vacancies digital-staff/sales-ai digital-staff/assistant digital-staff/support digital-staff/smm digital-staff/analyst digital-staff/rules social/instagram social/youtube social/telegram platform/medium platform/site content/author content/images content/video content/editing content/music content/clip content/texts content/covers content/shorts mailings/email mailings/whatsapp mailings/telegram mailings/funnels marketing/ads marketing/collabs marketing/promos marketing/seo brand/positioning brand/identity brand/tov brand/personal community/clubs community/contacts community/affiliate community/experts events/webinars events/conferences events/launch events/newsjacking watch/cnn watch/trends ideas/business ideas/personal focus/goals focus/current focus/routine focus/sprints analytics/tests analytics/ab analytics/dashboards analytics/insights knowledge-base/references knowledge-base/books knowledge-base/guides knowledge-base/archive tools/software tools/cloud tools/domains tools/access automation/ai-tools automation/prompts automation/bots automation/integrations ai/llm ai/system-prompts ai/generation ai/agents ai/rag ai/news web3/wallets web3/defi web3/contracts web3/nft web3/airdrops web3/networks career/cv career/jobs career/study career/grades job-search/boards job-search/letters job-search/pipeline job-search/interviews job-search/offers job-search/recruiters self/health self/psychology self/sport self/habits self/learning finance/budget finance/savings finance/investing finance/payments family/dates family/household family/kids family/plans home/scenarios home/devices home/renovation home/upkeep home/shopping food/menu food/recipes food/shopping food/nutrition travel/routes travel/stays travel/wishlist travel/packing travel/budget car/service car/insurance car/fuel car/parts pets/health pets/care pets/vets pets/training hobby/music hobby/art hobby/diy hobby/collecting media/films media/books media/music media/ratings games/backlog games/guides games/esports games/squad games/hardware games/gamedev"

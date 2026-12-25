@@ -206,7 +206,7 @@
   },
   "later": {
    "type": "boolean",
-   "description": "true — asked where or when, the person has not decided and will say later; what is known stays, nothing is asked again now"
+   "description": "true — the person has not decided where or when and will say later, asked or by themselves («some day, I do not know when yet»); what is known stays, nothing is asked again now"
   },
   "decided": {
    "type": "boolean",
@@ -214,7 +214,7 @@
   },
   "home": {
    "type": "string",
-   "description": "only when they say by an address where they live: that address, as said; «I am at home» is no address"
+   "description": "only when they say by an address where they live: that address, as said; «I am at home» is no address. It answers no question about a shop or a meeting: that one is asked again beside it, with its find"
   },
   "finish": {
    "type": "boolean"

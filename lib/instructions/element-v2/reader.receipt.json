@@ -5,10 +5,10 @@
   "schema": "cacedbc9e16010d533a33cabb8f4c871ca4aae80d943a51d0c984d882fca09f5",
   "sets": {
     "reader.cases.json": {
-      "at": "2026-12-24T10:45:00.993Z",
+      "at": "2026-12-25T02:29:58.948Z",
       "cases": 10,
       "passed": 10,
-      "first": 9,
+      "first": 10,
       "casesHash": "60760255dd0b8c99281ddb47293931d9b0e4f43e094d5e0bb3c9c00626e17282",
       "model": "haiku medium"
     }

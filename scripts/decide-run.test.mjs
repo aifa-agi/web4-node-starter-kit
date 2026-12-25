@@ -19,7 +19,7 @@ await t('the core chooses the model by the pack; the call is bare, on the elemen
   assert.ok(!readFileSync(logFile(root, 'k9'), 'utf8').includes('секретные'), 'the journal has no words of the person')
 })
 await t('🔒 the person\'s own model takes the place of the pack\'s: one of three; anything else is not heard', async () => {
-  for (const [sent, want] of [[{ model: 'opus' }, ['opus', 'high']], [{ model: 'opus', effort: 'max' }, ['opus', 'max']], [{ model: 'haiku', effort: 'max' }, ['haiku', 'medium']], [{ model: 'claude-opus-5-6' }, ['sonnet', 'medium']], [{ model: '--dangerously', effort: 'x' }, ['sonnet', 'medium']], [{ model: 'constructor' }, ['sonnet', 'medium']], [{ effort: 'max' }, ['sonnet', 'medium']]]) {
+  for (const [sent, want] of [[{ model: 'opus' }, ['opus', 'high']], [{ model: 'opus', effort: 'max' }, ['opus', 'max']], [{ model: 'haiku', effort: 'max' }, ['haiku', 'low']], [{ model: 'claude-opus-5-6' }, ['sonnet', 'low']], [{ model: '--dangerously', effort: 'x' }, ['sonnet', 'low']], [{ model: 'constructor' }, ['sonnet', 'low']], [{ effort: 'max' }, ['sonnet', 'low']]]) {
     const w = make({ decision: { a: 1 } }); await w.think('k9', { pack: 'planner', input: 'x', ...sent })
     assert.deepEqual([w.calls[0].o.model, w.calls[0].o.effort], want, JSON.stringify(sent))
   }

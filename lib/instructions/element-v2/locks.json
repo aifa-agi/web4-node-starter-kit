@@ -1,6 +1,33 @@
 {
   "_": "993-4, the locks of the role packs. Per pack: a hard ceiling in bytes (UTF-8, LF line ends); a ratchet — its steps only go down, a step up only as a raise with the date, who decided and their words; the receipt of its bench (the hash of the pack and of its schema, every set passed whole); the case sets its bench must pass, each no smaller than its floor (the floor too only grows). The bench lowers the ratchet by itself when a smaller text passes. Guard: npm run check:packs (prebuild), its negative controls: scripts/check-packs.test.mjs.",
   "packs": {
+    "quick.md": {
+      "ceiling": 4096,
+      "receipt": "quick.receipt.json",
+      "sets": {
+        "quick.cases.json": 256
+      },
+      "ratchet": [
+        {
+          "at": "2026-12-25",
+          "bytes": 3688,
+          "why": "the start: one letter and one living line in the first second or two; a text with twenty examples a branch was as right on three sets of four and half a second slower",
+          "raise": {
+            "by": "Roma, Telegram 4458",
+            "words": "с обычной и небольшой инструкции и просто её спросить это сообщение"
+          }
+        },
+        {
+          "at": "2026-12-25",
+          "bytes": 4086,
+          "why": "the letter Q: an ordinary question goes to a bare head and never wakes the HQ's agent with its whole instruction; 47 samples more",
+          "raise": {
+            "by": "Roma, Telegram 4476 and card 30b97cf1",
+            "words": "пользователь может задать обычный вопрос который не связан с работой … Какие запросы должна вызвать модель Sonnet тоже без каких-либо инструкций лёгкую и быструю"
+          }
+        }
+      ]
+    },
     "router.md": {
       "ceiling": 5376,
       "schema": "router.schema.json",
@@ -83,7 +110,7 @@
       "schema": "planner.schema.json",
       "receipt": "planner.receipt.json",
       "sets": {
-        "planner.cases.json": 82
+        "planner.cases.json": 86
       },
       "ratchet": [
         {
