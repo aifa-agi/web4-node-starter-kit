@@ -11,14 +11,11 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 ## Letter to my next session — THE CURRENT ONE (2026-12-25 18:15 UTC: v0.3.339 WITH THE BROWSER INSIDE «ЛИЧНЫЙ ШТАБ» IS RELEASED; «РОМА 2» IS TAKING IT; last read 4679 and the card 0708ea50)
 
-🔴 **NEXT ACTION.** kub97's builder takes v0.3.339 since 18:10 (the last time 23 minutes); its report wakes me (`supervision-done` came already — that was only the hand-over). Then, in this order:
-1. `npm run state -- kub97` (the report, the commit «Take the custom template v0.3.339»), `curl -s localhost:24680/api/node/deploy` → head of kub97. It was 6abd2be3.
-2. Deploy: `node logs/1009/deploy-wait.mjs kub97 <head>` in the BACKGROUND (kub97 is his own live element; his release card said «я передам версию «Рома 2»»). Look before it that he is not in the middle of a talk with it (`node logs/1011/bench/watch-quiet.mjs` only; NEVER the plan's door).
-3. Compare his matters: `node logs/1011/dump.mjs logs/1012/after` against `logs/1012/before` (33 matters, 180 records, taken 18:02).
-4. AFTER the deploy has ended: `npm run template -- taken custom kub97 v0.3.339`.
-5. Look at the live home: the plate «Браузер выключен» (feakv's state is `allowed:false, ready:checking`; its own Chrome stands at step 4 of the helper: Chrome and the extension are there). Read only: a press needs Telegram's signature, I have none.
-6. Write him «Можно!» and ONE thing to try: open «Рома 2» in Telegram, press «Включить» on the plate. What may come: it turns on (5–10 s) and the plate goes away; or the sheet «Сначала подключим браузер» → the helper. Proof by effect: `node logs/1012/ask.cjs /api/state "/api/journal?limit=5"` (feakv, read only) → `allowed:true`.
-**NOT PROVEN BY ANYBODY:** a real press from his phone; the proof page `/try` in his real Chrome; «Пришли ссылку на компьютер» (a message of his HQ's bot with a button).
+🔴 **NEXT ACTION.** DONE 18:32: v0.3.339 is LIVE on «Рома 2» (ae666bc, built 18:31:39), 33 matters of 33 equal, `taken` recorded, «Можно!» sent with the walk (four sheets, 16 stills). Now two things side by side (4710: «буду согласовывать с тобой экраны почты пока заканчиваю браузером»):
+1. THE MAIL: rewrite `logs/1015/mail/page.ru.md` and redraw under Gmail — see 4708 below; send the sheets; no code.
+2. THE BROWSER: his press on the plate from the laptop. Proof by effect: `node logs/1012/ask.cjs /api/state "/api/journal?limit=5"` (feakv, read only) → `allowed:true`.
+**PROVEN on the bench:** `node logs/1012/story.mjs` (needs `node logs/1012/serve.mjs` in the background), one session from «выключен» to «почему нельзя», the template's real build, a STAND-IN «Браузер». **NOT PROVEN BY ANYBODY:** a real press from his phone; the page `/try` in his real Chrome; «Пришли ссылку на компьютер».
+**A DEFECT FOUND LIVE (18:32), told to him, for the next template release:** the first question after a restart of the element got 502 (`state()` in `browser/api/browser/route.ts` waits 1 s and asks once), and the home showed no plate until it was opened again; three opens after it — 200 in 0.4–0.5 s. The cure to weigh: one more ask by the plate after a silence. `node logs/1012/live-home.mjs` shows it.
 
 **HIS WORDS TODAY, in force:**
 - 4664 (angry): the agreed screens inside «Рома 2», inside Telegram, nothing else. DONE: 4–9, 25–27 built, `logs/1012/shots/beside-1…3.png`, shown 4681–4686.
