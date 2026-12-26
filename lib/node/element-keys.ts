@@ -40,8 +40,8 @@ export function elementKeys(id: string): ElementKey[] {
 }
 
 const WORDS = {
-  ru: { text: "Введите ключ {name} для «{who}»", openai: "Введите ключ OpenAI для «{who}» — его собственные запросы к OpenAI", github: "Введите свой ключ GitHub для «{who}» — только для его репозитория", mail: "Введите пароль почтового ящика для «{who}»" },
-  en: { text: "Type the key {name} for «{who}»", openai: "Type the OpenAI key of «{who}» — its own calls to OpenAI", github: "Type the own GitHub key of «{who}» — for its repository only", mail: "Type the password of the mailbox for «{who}»" },
+  ru: { text: "Введите ключ {name} для «{who}»", openai: "Введите ключ OpenAI для «{who}» — его собственные запросы к OpenAI", github: "Введите свой ключ GitHub для «{who}» — только для его репозитория", mail: "Введите пароль почтового ящика для «{who}»", google: "Введите 16 букв от Google для почты в «{who}». Обычный пароль от Google здесь не подойдёт" },
+  en: { text: "Type the key {name} for «{who}»", openai: "Type the OpenAI key of «{who}» — its own calls to OpenAI", github: "Type the own GitHub key of «{who}» — for its repository only", mail: "Type the password of the mailbox for «{who}»", google: "Type the 16 letters from Google for the mail in «{who}». Your usual Google password does not fit here" },
 }
 
 type Out = { status: number; body: Record<string, unknown> }
@@ -102,7 +102,7 @@ export function givenKeyEntry(element: string, name: string, gives: string, lang
   let ask = mine ?? null
   if (!ask) {
     const w = WORDS[lang], where = !link ? null : (vault.callerIntegration(elementPassport(native)?.ext, name) as { keys?: string } | null)?.keys ?? null
-    ask = asks.add(ROOT, { text: (gives === "mail" ? w.mail : w.text).replace("{name}", name).replace("{who}", who), by: element, quiet: true, secret: secrets.describe({ kind: "env", name, for: native, ...(where ? { where } : {}) }, element) }) as Ask
+    ask = asks.add(ROOT, { text: (gives === "mail" || gives === "mailbox" ? (link ? w.google : w.mail) : w.text).replace("{name}", name).replace("{who}", who), by: element, quiet: true, secret: secrets.describe({ kind: "env", name, for: native, ...(where ? { where } : {}) }, element) }) as Ask
   }
   const { token, entry } = webapp.issue() as { token: string; entry: unknown }
   if (!asks.setEntry(ROOT, ask.id, entry)) return no("gone", 410)

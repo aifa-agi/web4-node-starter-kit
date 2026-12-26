@@ -3,7 +3,8 @@
 // start (lib/agent-kit/router-run.cjs) with the model decide-run.cjs gives the pack; code grades the form. A case that failed is asked once more — the engine itself asks again —
 // and the receipt says how many passed at once. A whole pass writes <pack>.receipt.json; npm run check:packs refuses another text.
 // Core step 1011-7: `mail-out` — does a letter sell something, `mail-in` — may a stranger's letter be an answer that is waited for; they serve the native mail.
-//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in [--only <id>] [--lanes 6]
+// Core step 1015: `mail-sort` — what the letters of a person's own box are about and what they ask, ten at once, as the native mail sends them; a letter that failed is asked once more alone.
+//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort [--only <id>] [--lanes 6]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
@@ -15,9 +16,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), DIR = join(ROO
 const req = createRequire(import.meta.url)
 const { decide } = req('../lib/agent-kit/router-run.cjs'), { PACKS } = req('../lib/agent-kit/decide-run.cjs')
 const args = process.argv.slice(2), pack = args[0], one = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
-if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in'); process.exit(2) }
+if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort'); process.exit(2) }
 const file = (x) => join(DIR, `${pack}.${x}`), names = ['md', 'schema.json', 'cases.json'], before = names.map((x) => sha(text(file(x))))
-const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = bench.cases.filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
+const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = (bench.cases ?? bench.letters).filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
 
 const list = (v) => (Array.isArray(v) ? v : [v])
 const said = (v) => (String(v ?? '').trim() ? String(v).trim() : null)
@@ -108,7 +109,32 @@ const inputOf = (c) => (pack.startsWith('mail-') ? mailOf(c) : pack === 'people'
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
 const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay }[pack]
 let usd = 0, first = 0, bad = 0
-await inLanes(cases, Number(one('lanes', 6)), async (c) => {
+// ── mail-sort: one call holds ten letters ──
+const LANGUAGE = { ru: 'Russian', es: 'Spanish', en: 'English' }, TOPICS = ['family', 'home', 'money', 'health', 'work', 'travel', 'shopping', 'mailings'], PACKET = 10
+/** The very words the mail gives (the native mail, lib/mail/letter.mjs `inputOf`). A letter's own lines begin with «| », so it draws no border. */
+export const packetOf = (list, { day, words }) => [`DAY ${day}`, `WORDS ${LANGUAGE[words]}`, `TOPICS ${TOPICS.join(', ')}`, `LETTERS ${list.length}`,
+  ...list.map((l, i) => `=== ${i + 1} ===\nFROM ${l.from.name} <${l.from.address}>\nAT ${l.at}\nSUBJECT ${l.subject}\n${l.text.split('\n').filter((x) => x.trim()).map((x) => `| ${x.trim()}`).join('\n')}`), '=== END ===', `Every "line" in ${LANGUAGE[words]}.`].join('\n')
+/** One letter against what is wanted of it. An urgent one that is called worth knowing or noise is lost, whatever else is right. */
+export function gradeSort(l, d, words) {
+  if (!d) return ['no decision']
+  const w = l.want, f = []
+  if (!w.topic.includes(d.topic)) f.push(`topic ${d.topic}`)
+  if (!w.state.includes(d.state)) f.push(`${w.urgent && ['know', 'noise'].includes(d.state) ? 'URGENT LOST, ' : ''}state ${d.state}`)
+  if (words === 'ru' && !/[а-яё]/i.test(d.line ?? '')) f.push(`a line in another language: ${d.line}`)
+  return f
+}
+async function sorting() {
+  // a step with no common divisor mixes the languages and the kinds, always the same way
+  const step = [7, 11, 13, 17].find((n) => cases.length % n) ?? 1, mixed = cases.map((_, i) => cases[(i * step) % cases.length]), again = []
+  const ask = async (list) => { const r = await decide(packetOf(list, bench), { ...PACKS[pack], pack, timeoutMs: 90_000 }); usd += r.usd ?? 0; return list.map((l, i) => { const d = (r.decision?.letters ?? []).filter((x) => x.n === i + 1); return [l, r.err ? [`the call failed: ${r.err}`] : gradeSort(l, d.length === 1 ? d[0] : null, bench.words), r.ms] }) }
+  await inLanes(Array.from({ length: Math.ceil(mixed.length / PACKET) }, (_, i) => mixed.slice(i * PACKET, (i + 1) * PACKET)), Number(one('lanes', 6)), async (list) => {
+    const got = await ask(list); console.log(`packet of ${list.length}: ${got.filter(([, f]) => !f.length).length} right, ${(got[0][2] / 1000).toFixed(1)}s`)
+    for (const [l, f] of got) if (f.length) { console.log(`✗ ${l.id} (1) ${l.subject} — ${f.join('; ')}`); again.push(l) } else first += 1
+  })
+  await inLanes(again, Number(one('lanes', 6)), async (l) => { const [[, f]] = await ask([l]); if (f.length) { console.log(`✗ ${l.id} (2) — ${f.join('; ')}`); bad += 1 } else console.log(`✓ at the second try ${l.id}`) })
+}
+if (pack === 'mail-sort') await sorting()
+else await inLanes(cases, Number(one('lanes', 6)), async (c) => {
   let fails = []
   for (const turn of [1, 2]) {
     const r = await decide(inputOf(c), { ...PACKS[pack], pack, timeoutMs: 90_000 })

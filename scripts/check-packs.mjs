@@ -7,6 +7,8 @@
 //                and their words (the bench lowers the ratchet by itself when a smaller text passes);
 //   · history  — no dates, message or step numbers, the owner's name, tombstones or «previously» lines: history lives in git and in the
 //                step documents, never in the text a model reads at every start («…» quotes stay: the router's examples use them);
+//   · form     — its schema is one the reader of a decision understands (lib/agent-kit/router-run.cjs `fit`): one type a field, and nothing
+//                required that may be null — null is «no such field» there, and a required field that is missing throws the whole answer away;
 //   · receipt  — the pack and its schema are the very texts its bench passed: their sha256 equal the receipt's, and every case set the
 //                lock names passed whole, with no fewer cases than its floor. The receipt is written only by scripts/router-bench.mjs.
 // Reads only files in git (never data/), so it runs the same on this computer, on a server and in a fresh clone.
@@ -39,6 +41,13 @@ export const HISTORY = [
   [/🪦|~~/, 'a tombstone or a strike-through'],
   [/\b(previously|formerly|was replaced|earlier version|deprecated|no longer(?! than))\b/i, 'a history word'],
 ]
+
+/** What the reader of a decision cannot read in a form → a list of lines. ✗ 1015: `"type": ["string", "null"]`, required — 82 answers of 92 were thrown away whole, and the bench said only «no decision». */
+export function formProblems(s, at = 'the form') {
+  if (!s || typeof s !== 'object') return []
+  const own = Array.isArray(s.type) ? [`${at}: a list of types`] : s.type === 'null' || (Array.isArray(s.enum) && s.enum.includes(null)) ? [`${at}: null`] : []
+  return [...own, ...Object.entries(s.properties ?? {}).flatMap(([k, v]) => formProblems(v, `${at === 'the form' ? '' : `${at}.`}${k}`)), ...(s.items ? formProblems(s.items, `${at === 'the form' ? '' : at}[]`) : [])]
+}
 
 /** Every problem of one pack under its lock → a list of lines (empty = held). */
 export function checkPack(dir, name, lock) {
@@ -73,6 +82,7 @@ export function checkPack(dir, name, lock) {
     const sFile = join(dir, lock.schema)
     if (!existsSync(sFile)) problems.push(`${name}: its schema ${lock.schema} is missing`)
     else if (r.schema !== sha(text(sFile))) problems.push(`${name}: the schema ${lock.schema} is not the one its bench passed — run the bench`)
+    if (existsSync(sFile)) { let form = null; try { form = JSON.parse(text(sFile)) } catch { problems.push(`${name}: the schema ${lock.schema} is not JSON`) } for (const p of formProblems(form)) problems.push(`${name}: ${lock.schema}, ${p} — one type a field; what may be missing is not required and is left out`) }
   }
   for (const [set, floor] of Object.entries(lock.sets ?? {})) {
     const e = r.sets?.[set]
