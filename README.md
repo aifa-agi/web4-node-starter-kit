@@ -1,8 +1,7 @@
-# Fractera — Self-hosted AI workspace for solo developers using Claude Code
+# AI agentic workspace: self-hosted AI agent architecture, open source
 
-An agent that builds and runs huge apps, app factories and content for the Web4 + A2A era. Supports development of up to 980 domains
-on your PC or VPS, including AI agents with a context window of 1,000,000,000+ tokens, without losing focus. Manage everything
-through Telegram, right from your phone.
+An AI agentic workspace you install on your own computer or server. A chat in Telegram stands in front; behind it work a core,
+separate services with agents of their own, memory, a knowledge graph and sign-in with roles.
 
 > **AI agent given this link?** Read **[fractera-launch.md](fractera-launch.md)**. In short: in a cloud session
 > (`CLAUDE_CODE_REMOTE=true`) or on any machine that is not the person's own computer, install nothing. Otherwise the person's own
@@ -13,274 +12,390 @@ through Telegram, right from your phone.
 > and stop — the window and their own Telegram bot lead the rest. The person's words say «репетиция» / «rehearsal» — add `--rehearsal`.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Reverse_engineering-E11D48?style=for-the-badge" alt="Reverse engineering">
-  <img src="https://img.shields.io/badge/Starter_kit-F7C600?style=for-the-badge" alt="Starter kit">
-  <img src="https://img.shields.io/badge/Web4_ready-7C3AED?style=for-the-badge" alt="Web4 ready">
-  <img src="https://img.shields.io/badge/A2A_agents-1A73E8?style=for-the-badge" alt="A2A agents">
-  <img src="https://img.shields.io/badge/Lagrix-0EA5E9?style=for-the-badge" alt="Lagrix">
+  <img src="https://img.shields.io/badge/Microservices-E11D48?style=for-the-badge" alt="Microservices">
+  <img src="https://img.shields.io/badge/AI_agent_orchestrator-F7C600?style=for-the-badge" alt="AI agent orchestrator">
+  <img src="https://img.shields.io/badge/Zero--token_architecture-7C3AED?style=for-the-badge" alt="Zero-token architecture">
+  <img src="https://img.shields.io/badge/Agent_per_service-1A73E8?style=for-the-badge" alt="Agent per service">
+  <br>
+  <img src="https://img.shields.io/badge/Deep_memory-0EA5E9?style=for-the-badge" alt="Deep memory">
+  <img src="https://img.shields.io/badge/Knowledge_graph_+_vectors-10B981?style=for-the-badge" alt="Knowledge graph + vectors">
+  <img src="https://img.shields.io/badge/One_sign--in_14_roles-F97316?style=for-the-badge" alt="One sign-in 14 roles">
+  <img src="https://img.shields.io/badge/Static--first_pages-DB2777?style=for-the-badge" alt="Static-first pages">
+  <br>
+  <img src="https://img.shields.io/badge/Self--hosted-16A34A?style=for-the-badge" alt="Self-hosted">
+  <img src="https://img.shields.io/badge/Sandbox_per_service-B91C1C?style=for-the-badge" alt="Sandbox per service">
+  <img src="https://img.shields.io/badge/Model_per_task-6D28D9?style=for-the-badge" alt="Model per task">
+  <img src="https://img.shields.io/badge/Agent--to--agent_doors-0F766E?style=for-the-badge" alt="Agent-to-agent doors">
   <br>
   <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code">
-  <img src="https://img.shields.io/badge/Telegram_remote_code_controller-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram remote code controller">
-  <img src="https://img.shields.io/badge/LightRAG_graph-10B981?style=for-the-badge" alt="LightRAG knowledge graph">
-  <br>
+  <img src="https://img.shields.io/badge/Telegram_Mini_App-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Mini App">
   <img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16">
   <img src="https://img.shields.io/badge/React_19-087EA4?style=for-the-badge&logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <br>
   <img src="https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
   <img src="https://img.shields.io/badge/shadcn%2Fui-111111?style=for-the-badge&logo=shadcnui&logoColor=white" alt="shadcn/ui">
-  <br>
-  <img src="https://img.shields.io/badge/Node.js_22-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js 22">
   <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
   <img src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare">
-  <img src="https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Stripe">
-  <img src="https://img.shields.io/badge/License-MIT-FACC15?style=for-the-badge" alt="MIT license">
+  <img src="https://img.shields.io/badge/MIT_license-FACC15?style=for-the-badge" alt="MIT license">
 </p>
 
-## What a node and an element are
+**One link installs it: the link to your fork.** Paste it into Claude on your computer and the install window opens by itself.
+The nine steps are in [How to install](#how-to-install); an AI agent takes the short road in the box above.
 
-A **node** is one computer or server that runs Fractera: the core (this repository, with the control panel, the registry of
-elements and the main agent that leads the work) and every element installed on it. Your laptop can be a node, and so can a
-rented server.
-
-An **element** is a microservice of the node and a server in its own right, with its own folder, repository, port, process,
-agent and address. It may have many pages or none. Sign-in, the database, file storage, vectors and memory are elements, and so
-is every app you build.
-
-## What's in the box, in numbers
-
-A fresh install of Fractera is the core (this repository) plus 13 element repositories that
-`serve:start` clones on the first run ([list below](#in-the-fractera-project)). Together that is
-about **18,500 files and 1.19 million lines of code** (TypeScript, JavaScript, Python, CSS, shell),
-not counting documentation, JSON and lockfiles.
-
-Most of that volume is shared on purpose: every element is a complete Next.js 16 app built from
-the same template, so it can run, build and be replaced on its own. Without byte-identical
-copies, about **280,000 lines** are distinct: roughly **137,000** live only in the core and
-**60,000** belong to individual elements (auth, memory and config are the largest).
-
-All of it was designed and built by one developer in under a year, working with Claude Code on
-two Claude subscriptions at $20 a month each, with no team and no funding. Almost every commit
-carries its Claude co-author line, so the history shows exactly how it was made. That budget
-shaped the architecture: memory, sign-in and design live in one place, so a new feature costs
-the agent as few tokens as possible.
-
-### How it is put together
-
-- **One core, many elements.** The core holds the control panel, the registry of elements and
-  the rules every element follows. Each element is its own Next.js 16 project, in its own
-  repository, on its own port.
-- **Shared memory.** One database behind the `data` element, plus file storage, vectors,
-  a Redis cache and a LightRAG knowledge graph, available to every element and to the agents.
-- **Shared sign-in and roles.** A new element gets guest and role-based access from `auth`;
-  it only declares its roles.
-- **Room to grow.** Elements take ports from the 24680–25679 range, so one node can hold up to
-  about 1,000 of them; 13 ship by default.
-- **Agent tooling.** A catalog of 5,300+ third-party skills from the skills.sh leaderboard,
-  each with a card Fractera wrote (purpose, quality 1–5, licence), loaded only when a task needs
-  it; 108 design skills; up to 82 languages.
-- **Product questionnaires.** A documentation and questionnaire flow that turns an element into
-  a product specification step by step.
-
-### Status
-
-Fractera works today on a regular Web2 stack (Next.js, SQLite, Cloudflare). Agent-to-agent (A2A)
-features, what this project calls Web4, are in development. Contributors are welcome.
-
+[How to install](#how-to-install) · [The parts of the architecture](#microservices-for-ai-agents-a-separate-server-for-every-solution) · [Limits](#the-honest-limits-of-the-architecture) · [Questions](#questions-about-the-architecture) · [All the repositories](#in-the-fractera-project)
 
 <p align="center">
-  <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="public/video/git-fork.gif" alt="Fork the project on GitHub" width="400"></a>
+  <a href="https://fractera.ai/en/ai-workspace-architect"><img src="public/images/readme/motherboard.png" alt="Fractera | Self-hosted AI agent architecture: what stands under the chat" width="880"></a>
 </p>
 
-Reverse-engineer any popular product and build your own: a starter kit for a large full-stack app or an app factory, on your PC
-or a VPS. Sign-in, data, files, memory and a knowledge graph come ready, and every element designs its own pages. Work from
-Telegram by voice. On the way with the Lagrix network: blockchain payments, agent discovery, fair rating. Open source, MIT.
+**Each part of this AI agentic workspace is a starter you can take out, run and rewrite for yourself.**
 
-You describe what you want in your own words. The agent of your node builds it for you.
+You talk to it in Telegram, but the chat is just the front door. The work is done by a node: the core and a set of independent
+servers, every one with an agent inside. The whole of it sits on a machine you own, and no part is closed to reading. The same
+architecture, with drawings, is on the page [Self-hosted AI agent architecture](https://fractera.ai/en/ai-workspace-architect).
 
-## Six things people build with it
+- 1.19 million lines of code, of which about 280,000 are distinct
+- written by one developer in less than a year
+- 198 steps that must pass before the core is built
 
-### 1. A large full-stack app
-
-From idea to money 99% faster. Sign-in, data, files and settings are already in the node, so the agent builds only your product:
-the screens, the logic and the texts that make it yours. Each element's agent designs its own pages from your brief (who it is for,
-a few words about its character, references, what to avoid). Payments by card go through the node's Stripe element with one call.
-
-### 2. An app factory
-
-Make your own versions of popular products. The node studies how they work with reverse engineering and builds yours on their
-ideas, never on their code, texts or pictures. One node carries many independent sites and apps at once, each with its own address,
-agent and repository. How many depends only on your computer.
-
-### 3. Web4: a swarm of A2A agents (on the way)
-
-Inside one node this works today: the agents of your elements find each other and agree on an API (i2i). The step outside is being
-built: with the [Lagrix](https://lagrix.dev) network, the agents of other nodes will find yours, agree on the work and pay for it,
-with no platform in between, and a rating will count only real paid work. Until the network launches, the node hides its Lagrix
-pages; every element already carries an A2A card (`/.well-known/agent-card.json`), so nothing has to be rebuilt when it comes.
-
-### 4. Agents for a family or a team
-
-One architect gives every person an element of their own. A person creates a Telegram bot and simply talks to the agent, never opening
-the computer. Each works on their own Claude subscription, and each element keeps its own memory, data and people.
-
-### 5. A content factory
-
-A channel element for every platform you publish on, an element of author portraits, and posts written in the voices of the authors
-you admire. Each channel reads the numbers of its publications back and learns what works on its platform, and a scout watches social
-networks, Telegram channels, YouTube and the news to catch a topic while it rises. Nothing is published without your yes.
-
-### 6. Your own agents
-
-A coach, a dietitian, an economist, an investor, a keeper of the dates you must not miss: a tax return, a car's service. Say in
-Telegram what you need; the agent looks for the best way, proposes it, and then works in the chat or on a page of its own, on the
-node's deep memory and stores. It is not a doctor or a licensed adviser, and it says so.
-
-## Killer features
-
-### 108 design skills compete for your element
-
-Fractera keeps 108 design skills by third-party developers, each with a link to its GitHub repository. Pick a few for an element, show
-a screenshot or a link of a site you like, and each skill builds its own test page of that element in about ten minutes. You flip
-through the results, fine-tune the one that wins and approve it: its colours, fonts and shapes become the element's design, and the
-agent builds every other page in it. The whole path works from Telegram. A family of elements can share one look, or each can keep its
-own.
-
-### A tuning studio for your AI agent: a billion tokens of context
-
-![An agent with a billion tokens of context](public/images/readme/one-billion-tokens.jpg)
-
-No model today has a context window of a billion tokens, and a node gets there another way. Every element works in its own Claude
-Code window of up to a million tokens, and its steps, memory and development diary carry the work from session to session, so tens
-or hundreds of projects grow side by side. Compaction is off: past 55% of a window the agent writes a letter to its next session, and
-the node starts a clean one from it. The elements last and agree an API once, so nothing is read twice; a swarm of short-lived
-subagents spends about fifteen times the tokens of a chat, by Anthropic's own measure.
-
-### Reverse engineering and the product quiz: one cycle
-
-Name a popular site or SDK, and the node studies how it works: its pages, user flows, API and data. It handles sites, npm and Python
-packages, .NET and native libraries, Android apps and WASM. The study is done by [REA](https://github.com/morluto/rea), an open
-tool the core keeps one copy of; the element's own agent runs it, and the study stays in that element's folder. The node takes ideas
-and structure and never copies foreign code, texts, pictures or design. If a site's rules forbid a study, you show it with
-screenshots, and the node studies similar sites whose rules allow it.
-
-Then the product quiz puts your product into plain words before any code. The element's agent asks one question at a time: who the
-product is for, what it does, what it needs. It checks what the node already has and suggests a study where one helps, with its price.
-The quiz turns into stages: stage 0 is static pages with first data, and each next stage adds one capability that works on its own.
-
-### Deep memory and a curious soul
-
-Say «remember…» to the main agent in your own words, in any language, in Telegram or in the terminal, and add a photo, a PDF or a
-voice note if you like («remember, this is my mom»). Ask «remind me about…» a month or a year later, and the answer comes with the
-date, the source and how sure the memory is; if it finds a thing, the agent sends you its file. Pictures are described in words, PDFs
-are read whole, voice notes become text.
-
-Each element keeps only its own, in every store of the node: its tables, files, vectors, graph and memory, opened with its own key.
-What is said or kept through an element lands in that element's space, and only that element finds it again; the main agent of the
-node reads every space. On a family node mom's phrases and files never reach her son's element, and the architect, who owns the
-computer, sees everything. The stores keep the doors apart, not the disk: all elements run as one user of the computer.
-
-```mermaid
-flowchart TB
-  main["The main agent of the node: reads every space of every store"]
-  main --> mom["Mom's element: only its own, in every store"]
-  main --> son["Son's element: only its own, in every store"]
-  main --> site["Your site: only its own, in every store"]
-```
-
-Before it builds something new, an agent looks in the node's skills base and in the catalog below for how other projects solved the
-same task. The base comes with every copy of the node, and each skill keeps its own licence. The agent mixes what it finds with its own
-reasoning, says it in its own words and names whose skill it was.
-
-### 5,300 ready skills, no tokens until one is needed
-
-Every node comes with more than 5,300 of the most popular agent skills of 2026, the top 6,000 of the skills.sh leaderboard. Fractera
-read each one and wrote it a card: what it does, how useful it is for a node, whether it works as written, needs an outside service or
-is worth only its ideas, a quality mark from 1 to 5, its scripts, its licence and the security audits of skills.sh partners. The cards
-stay out of the agents' context and cost no tokens until a task needs them.
-
-When a task comes, the agent searches the cards by meaning — in any language, on your computer, in a few hundredths of a second — and
-reads the few skills that fit, so it starts from the ways other projects already solved the same task and reasons with them. The
-catalog arrives as one ready file (about 25 MB) with every install and update: nothing is marked or counted on your computer. A skill
-is installed only into the element that needs it, never into the whole project, and only after your «yes»; Fractera keeps a checked
-copy of every skill whose licence allows it, so a skill that disappears from GitHub stays available and a changed one is refused. A
-skill with scripts waits for a separate «yes», a skill with a risk is never offered, and the open skills.sh is looked at only when
-you ask for it.
-
-Tell the agent which sources of skills to watch and how often, and after your «yes» it adds fresh ones on that schedule: each new skill
-is marked, laid into the knowledge graph and left alone until a task needs it. Found a skill yourself? Name it or send its link, and
-the agent finds it, checks it and adds it to the library.
-
-### Continuous evolution
-
-At first an agent may see a task its own way. Tell it what result you need, and it keeps that in memory or in a skill and next time
-does it your way. When an element finishes a task, it can review its own session and suggest up to three changes to its skills; it
-makes only the ones you accept. An element that lacks a capability asks the node: the main agent looks for someone who can already do
-it, and if nobody can, it asks you and, after your «yes», leads the building.
-
-### Many times less work for the model
-
-The project is split into elements, and an agent reads only its own element and its own instruction, not the whole code. Sign-in,
-data, files, settings and ready solutions are already built and shared, so the agent connects them instead of writing them
-again. Elements agree with each other through an API (i2i), without extra requests to the model.
-
-### Click, say, accept
-
-Click a section in the preview, say what to change, and the task goes to that element's agent. Every change is first built in a
-preview, and you accept it with one button, so the live version never breaks. Every element lives in its own GitHub repository, with
-history and rollback at hand.
-
-### You do not have to open the panel
-
-Connect your Telegram and tell it what you want to build. You can stay on your phone the whole time and build large projects that
-anyone can open by a link. One Claude Pro subscription ($20 a month) runs the whole node; search by meaning and the skills base
-work on your computer with no key; an OpenAI key, kept on your computer, adds voice notes and translations.
-
-## It runs on your computer as a real server
-
-The node runs in production on your own computer: pages are pre-built and open in milliseconds. The first start puts it on the
-internet by itself, at a temporary Cloudflare address. When the computer is off, Cloudflare keeps answering: it returns the latest
-version of your site or app as static pages from your own Cloudflare account, on the free plan.
-
-**Use it with your own domain.** The copy that answers while the computer sleeps lives on your domain and its subdomains, sign-in
-works only there, and the address never changes.
-
-## Launch your own server whenever you want
-
-You can start on your own computer and later run the node on your own Ubuntu server, where it works around the clock while
-your computer is off. In the panel, «Domain and hosting» → «A dedicated server», you give the server's IP address and root
-password, and the node does the rest in seven steps without a model: it checks the server, connects your domain, installs a
-fresh node from your fork, points the DNS records at it, issues the certificates and switches sign-in on.
-
-Domains, subdomains and certificates are the node's job. Every element gets its own subdomain with a certificate; when you
-rename or delete an element, its name follows it or goes away. A launch never stops or changes your computer, and you can
-launch a second server, or a tenth, the same way. Each server starts as a fresh node with its own keys and accounts, and the
-data on your computer stays on your computer.
-
-## Updates and rollbacks
-
-Fractera keeps developing the core and the elements. When a new version comes out, a banner in your panel says so and takes
-you through it in two moves: sync your fork on GitHub (the main agent can do it for you), then «Update the core build», which
-opens the Deployments tab. There the node takes the changes from your fork, moves every element to its new version and
-rebuilds. If the core's build fails, the previous version comes back and keeps serving.
-
-If an element misbehaves after an update, or you do not like the change, open its «Deployments» page and press «Roll back to
-a version». Any earlier version from its history comes back as a new commit with no downtime, and you can return to the current
-one the same way. A rollback changes the element's code; its database stays as it is.
-
-## Made for a personal brand
-
-One person rarely does one thing. A node lets you run a site for each direction, a coach page, a shop, a blog, a portfolio, side by
-side, under one domain, and gives each of them the technical part that search and social networks expect:
-
-- static pages that search engines read without JavaScript, with a sitemap, robots rules and language alternates;
-- `llms.txt` for AI search, and a preview image for every shared link;
-- Google Analytics and Search Console from the settings, with a cookie banner when they need one;
-- up to 82 languages, and you choose which of them search engines see;
-- review pages and a Telegram bot of your own.
+The lines were counted on a fresh install, without documentation, JSON and lockfiles. Most of them repeat on purpose, so that any
+service can be built and replaced alone. The steps were counted in `package.json` on 24 December 2026.
 
 <p align="center">
-  <a href="https://github.com/Fractera/web4-node-starter-kit"><img src="public/video/git-star.gif" alt="Star the project on GitHub" width="400"></a>
+  <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
+
+## Microservices for AI agents: a separate server for every solution
+
+*Your shop, your site, your search and your memory do not share a roof.*
+
+**How it is built.** Each service keeps its code, its process, its versions and its agent to itself. If one needs another, it knocks
+at a published door; reading a neighbour's code or tables is not possible. A service that stops answering is noticed by a watcher and
+started again with no model involved, and the rest do not feel it.
+
+**Check it yourself.** One file lists all the services with their repositories and exact versions:
+[web4-items.json](https://github.com/Fractera/web4-node-starter-kit/blob/main/WEB4-ITEMS-REGISTRY/web4-items.json).
+
+**Take it.** [fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter) is an empty service with Next.js, sign-in, an agent
+and the checks in place.
+
+**Limit.** There is one sign-in, one database and one file store for everybody. When the database is down, all the services notice.
+
+[More about microservices for AI agents](https://fractera.ai/en/ai-workspace-architect/microservices-for-ai-agents)
+
+## AI agent orchestrator: the core holds one standard
+
+*The core introduces services to each other, and programs, not promises, keep the order.*
+
+**How it is built.** The orchestrator knows who lives in the node. It gives birth to a service from the template, puts in a ready one
+and helps two agents meet. Its own build starts only after 198 steps of checking, testing and preparing files. One failure is enough
+to stop it, and an agent cannot argue its way past.
+
+**Check it yourself.** Read the `prebuild` line of [package.json](https://github.com/Fractera/web4-node-starter-kit/blob/main/package.json): the steps stand there one after
+another.
+
+**Take it.** You are in the right repository: the panel, the registry, the rules and the main agent are all here.
+
+**Limit.** A restart of the core puts the agents out for a while. They return on their own, and visitors of your sites do not notice.
+
+[More about the AI agent orchestrator](https://fractera.ai/en/ai-workspace-architect/ai-agent-orchestrator)
+
+## A Claude Code agent inside every service
+
+*Every agent minds its own business and remembers its own talks.*
+
+**How it is built.** What an agent must obey comes in two halves. One half is common and carries a seal, so a build fails if somebody
+changed it in secret. The other half the agent fills in as it learns the job of its service. That is why neighbours follow the same
+laws and are good at different things.
+
+**Check it yourself.** The seal is verified by
+[check-instruction.mjs](https://github.com/Fractera/fractera-custom-item-starter/blob/main/scripts/check-instruction.mjs).
+
+**Take it.** The agent comes ready, with its skills, in [fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter).
+
+**Limit.** It may propose three changes to its instruction in one review, and none is made before your yes.
+
+[More about Claude Code agents](https://fractera.ai/en/ai-workspace-architect/claude-code-agents)
+
+## Zero token architecture: code runs what repeats
+
+*Think once with a model, then let a program do it every day.*
+
+**How it is built.** A job that returns is a reason for the agent to suggest a script, a door between services or a line in the
+calendar. The same goes for talks between services: their agents settle on an API one time, after which plain code makes the calls.
+The name «zero token architecture» comes from Kelsey Hightower.
+
+**Check it yourself.** The skill that tells the agent when to suggest it:
+[repeated-work-to-scripts](https://github.com/Fractera/web4-node-starter-kit/blob/main/.claude/skills/repeated-work-to-scripts/SKILL.md).
+
+**Take it.** [fractera-native-item-starter](https://github.com/Fractera/fractera-native-item-starter), the template of a utility service with a door, a key
+and a sign-in check already written.
+
+**Limit.** The agent offers and you decide. Nothing turns into a script behind your back.
+
+[More about zero token architecture](https://fractera.ai/en/ai-workspace-architect/zero-token-architecture)
+
+## Which AI model for which task
+
+*Do not pay the price of an architect for a reminder.*
+
+**How it is built.** The kind of work picks the model: Opus for code and for leading a build, Sonnet for texts and daily processes,
+Haiku for one simple act. Speech and translation use OpenAI through a key of yours. Vectors are computed at home by a small model that
+asks for no key.
+
+**Check it yourself.** The whole table is a few lines of [modes.cjs](https://github.com/Fractera/web4-node-starter-kit/blob/main/lib/agent-kit/modes.cjs).
+
+**Take it.** In a service of your own you may set another rule or plug in another model.
+
+**Limit.** The agents think with Claude and with nothing else, and the subscription is yours.
+
+[More about choosing the model](https://fractera.ai/en/ai-workspace-architect/which-ai-model-for-which-task)
+
+## AI agent memory: from a file on disk to deep memory
+
+*The cheapest place is searched first, the expensive one last.*
+
+**How it is built.** The memory has floors: the file, then a row in the database, then a vector, then the graph. When something new
+arrives, a model reads it a single time and spreads it over the floors. Later it is found by its words, its sense or its links, and
+the reply costs one model call at the most.
+
+**Check it yourself.** Three verbs and one form of reply are the whole contract:
+[Using the memory](https://github.com/Fractera/fractera-memory-starter#using-the-memory).
+
+**Take it.** [fractera-memory-starter](https://github.com/Fractera/fractera-memory-starter) remembers phrases, photos, PDFs and voice notes.
+
+**Limit.** It is not instant: the two replies we timed took 36 and 42 seconds. Forgetting something at your request is not built yet.
+
+[More about AI agent memory](https://fractera.ai/en/ai-workspace-architect/ai-agent-memory)
+
+## Knowledge graph and vectors without an LLM
+
+*The processor you already own does this work, with no key.*
+
+**How it is built.** Texts become vectors of 384 numbers through a local MiniLM model; a short phrase takes from 6 to 25 milliseconds.
+LightRAG holds the graph: things, the links between them, search by keywords. Expect about two seconds for a call to the graph.
+
+**Check it yourself.** The model and its timings are written down in
+[fractera-embeddings-starter](https://github.com/Fractera/fractera-embeddings-starter#the-model).
+
+**Take it.** [fractera-graph-lightrag-starter](https://github.com/Fractera/fractera-graph-lightrag-starter): the graph with a fixed engine version and
+documented doors.
+
+**Limit.** To see the links in free text, a language model has to read it once. Without that reading the graph takes ready data only.
+
+[More about the knowledge graph](https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm)
+
+## Auth and roles for AI apps: one sign-in, 14 roles
+
+*You write the app, and somebody else already stands at the door.*
+
+**How it is built.** One service signs people in, and all the others ask it for the name and the roles. Fourteen roles and a guest are
+ready. You open each page to the ones you choose, and the server, not the browser, refuses the rest. E-mail and password work from
+the first minute; Google and a link by e-mail need keys from you.
+
+**Check it yourself.** The roles stand in [roles.ts](https://github.com/Fractera/web4-node-starter-kit/blob/main/lib/roles.ts).
+
+**Take it.** [fractera-auth-starter](https://github.com/Fractera/fractera-auth-starter) holds the sessions, the people, the roles and one sign-in for your
+whole domain.
+
+**Limit.** A forgotten password cannot be recovered, a second factor is absent, and no outside company has audited the code.
+
+[More about auth and roles](https://fractera.ai/en/ai-workspace-architect/auth-and-roles)
+
+## Next.js boilerplate where pages are ready before the request
+
+*The page was finished before the visitor came, and the database can rest.*
+
+**How it is built.** Services run on Next.js 16 and React 19. A public page is made during the build; to add one, you put data in a
+folder and write no code. If a line would force a page to be computed on each visit, the build is refused. Personal data arrives
+separately, through a door that looks at the role.
+
+**Check it yourself.** The guard of finished pages is [check-static.mjs](https://github.com/Fractera/web4-node-starter-kit/blob/main/scripts/check-static.mjs).
+
+**Take it.** Routes, languages, search, design and private areas come together in
+[fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter).
+
+**Limit.** We have no load test, so we name no number of visitors.
+
+[More about the Next.js boilerplate](https://fractera.ai/en/ai-workspace-architect/nextjs-boilerplate)
+
+## AI project management by time and place
+
+*You say a sentence, and it finds its hour in your day.*
+
+**How it is built.** One message may hide several matters. The agent takes them apart and gives each its steps, its model and its dates.
+Then Geochron puts them on the map of the day: how long the road is, when the workshop is open, what fits into one trip. The model reads
+your words, and ordinary code does the arithmetic.
+
+**Check it yourself.** Two live pages: [Projects](https://fractera.ai/en/projects) and [Geochron](https://fractera.ai/en/geochron).
+
+**Take it.** [fractera-projects](https://github.com/Fractera/fractera-projects) and [fractera-geochron](https://github.com/Fractera/fractera-geochron) are open, and a section of
+your own is added without a build.
+
+**Limit.** The time of the road comes from maps and timetables. If they have not heard of a traffic jam, the plan has not either.
+
+[More about AI project management](https://fractera.ai/en/ai-workspace-architect/ai-project-management)
+
+## AI agent skills: a catalog of 3,240 checked ones
+
+*Before inventing, the agent asks how others did it.*
+
+**How it is built.** From skills.sh we took 5,330 skills and wrote a card for each: the job, the needs, the licence. 3,240 of them are
+shown to agents. You name a task, and a search by meaning on your own machine brings back seven at most. When no skill suits, the agent
+composes one out of the best pieces.
+
+**Check it yourself.** The cards lie in [cards.jsonl](https://github.com/Fractera/web4-node-starter-kit/blob/main/lib/agent-kit/skills/catalog/cards.jsonl).
+
+**Take it.** For design there is a catalog where every skill has a live page: [fractera-design](https://github.com/Fractera/fractera-design).
+
+**Limit.** The marks were given by a model, which is not a security audit. Without your agreement no skill is installed.
+
+[More about AI agent skills](https://fractera.ai/en/ai-workspace-architect/ai-agent-skills)
+
+## AI workspace for teams: an agent for every employee
+
+*Tell the main agent about a new person, and their desk is ready in minutes.*
+
+**How it is built.** A new colleague receives a headquarters with an agent, a memory, a bot, a calendar of projects, pages and roles for
+the customers they serve. The owner's headquarters looks exactly the same, so there is one thing to learn. We made three, and each took
+between 5 and 8 minutes.
+
+**Check it yourself.** The agent follows the skill [integrator](https://github.com/Fractera/web4-node-starter-kit/blob/main/.claude/skills/integrator/SKILL.md).
+
+**Take it.** The template of a headquarters is the template of any service:
+[fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter).
+
+**Limit.** Each person brings a Claude subscription. There is no report of who spent how much.
+
+[More about the AI workspace for teams](https://fractera.ai/en/ai-workspace-architect/ai-workspace-for-teams)
+
+## A marketplace of microservices for AI agents
+
+*Buy a solved problem and put it on the shelf with your own.*
+
+**How it is built.** The author of a starter names its price. You see what it can do and what it asks for, and the core sets it up beside
+the other services. The agents agree how to call it, and from that day it helps everyone in the node.
+
+**Check it yourself.** Prices and contents are open to all in the [store of starters](https://fractera.ai/en/starters).
+
+**Take it.** You can stand on the other side of the counter with a microservice of yours. The buyer's part is
+[fractera-market-client-starter](https://github.com/Fractera/fractera-market-client-starter).
+
+**Limit.** The shelf is almost empty: one paid starter, web search on Exa. We have installed a free starter from start to finish, and have
+not yet watched a paid purchase go the whole way.
+
+[More about the marketplace of microservices](https://fractera.ai/en/ai-workspace-architect/ai-microservices-marketplace)
+
+## Run AI agents locally: room for a thousand services that sleep
+
+*A thousand addresses, and only the busy ones use memory.*
+
+**How it is built.** The node reserves close to a thousand places. An agent that is closed costs neither memory nor tokens, and it opens
+its eyes at a message, at a task from the core or at an hour in its calendar. If the machine runs short, the node suggests putting
+sites to sleep too. One of them answered 2.9 seconds after it was called.
+
+**Check it yourself.** The places are set in [server-port.cjs](https://github.com/Fractera/web4-node-starter-kit/blob/main/lib/server-port.cjs).
+
+**Take it.** Fill any place with a service born from [the template](https://github.com/Fractera/fractera-custom-item-starter).
+
+**Limit.** A thousand at work together has never been tried; the memory of the machine sets the real number. The 2.9 seconds is a single
+measurement.
+
+[More about running AI agents locally](https://fractera.ai/en/ai-workspace-architect/run-ai-agents-locally)
+
+## Home server vs VPS for AI agents
+
+*Begin on the laptop, and rent a server on the day you need one.*
+
+**How it is built.** For a home node 8 GB of memory will do. It reaches the internet through a Cloudflare tunnel, with no ports opened on
+your router. A rented server does not sleep at night. You enter its address and password in the panel, and seven steps without a model
+put a new node there, made from your fork and with its certificates.
+
+**Check it yourself.** The installation of a server is in
+[scripts/dedicated-server](https://github.com/Fractera/web4-node-starter-kit/tree/main/scripts/dedicated-server).
+
+**Take it.** Your fork is the seed of both: the node at home and the node on a server.
+
+**Limit.** They are two nodes, not one. Data does not travel from the computer to the server by itself.
+
+[More about the home server and the VPS](https://fractera.ai/en/ai-workspace-architect/home-server-vs-vps)
+
+## AI agent security: a wall and a person's last word
+
+*We wrote a program that attacks the wall, and we run it.*
+
+**How it is built.** On a server a service lives under a Linux user of its own. It cannot open the files of the others, the keys of the
+node or processes that are not its own. In every store its key opens its corner only. Whatever costs money, goes public or needs a
+secret waits until you say yes.
+
+**Check it yourself.** [redteam.sh](https://github.com/Fractera/web4-node-starter-kit/blob/main/scripts/dedicated-server/redteam.sh) attacks from inside a service and prints
+HOLDS or HOLE for each attempt.
+
+**Take it.** The wall is put up by
+[fractera-element.sh](https://github.com/Fractera/web4-node-starter-kit/blob/main/scripts/dedicated-server/fractera-element.sh).
+
+**Limit.** The services still share a processor and memory, because this is not a virtual machine. On a home computer the wall is
+absent.
+
+[More about AI agent security](https://fractera.ai/en/ai-workspace-architect/ai-agent-security)
+
+## The honest limits of the architecture
+
+### The model thinks elsewhere
+
+Claude runs at Anthropic. Take away the internet or the subscription and the agents fall silent, while your sites and data stay.
+
+### The load was not measured
+
+Finished pages should carry many visitors, but until somebody measures it we name no figure.
+
+### The fast cache is off
+
+The place for Redis exists, the connection to it does not yet.
+
+### The network between nodes is being built
+
+Agents of one node find each other today. Work between two different nodes is still to come.
+
+### There was no audit
+
+Nobody independent has examined the code. It is open, so you may ask a specialist you trust.
+
+## Questions about the architecture
+
+### Is this a wrapper over ChatGPT?
+
+No. The agents are Claude, and ChatGPT is not used. What you install around the model is an AI agentic workspace: the core, the
+registry, a database, vectors, a graph and sign-in with roles, about 280,000 distinct lines in all.
+
+### What leaves my computer?
+
+Anthropic receives your talk with the agent and whatever the task needs. OpenAI receives voice notes and texts for translation, if you
+gave a key. Messages pass through Telegram. The database, the files, the vectors and the graph do not leave the disk.
+
+### What happens if Fractera disappears?
+
+Your node keeps running, because the code is with you under the MIT licence. There would be no more updates, no new installations and no
+store of starters.
+
+### Do I need an API key?
+
+The agents need only a Claude subscription. Add an OpenAI key if you want voice, translation and reading by the deep memory.
+
+### Can I take one part without the rest?
+
+You can: sign-in, the database, the memory, the graph and the vectors each have a repository under MIT. They expect a node around them,
+so elsewhere the addresses and keys are your job.
+
+### Can it work without Telegram?
+
+It can. The panel in the browser has a chat with the agents too. You would miss the phone, voice messages and cards with buttons.
+
+## Take the architecture whole or in parts
+
+All the code is in the open. [Install the whole AI agentic workspace](#how-to-install), or pick a single starter from
+[the list](#in-the-fractera-project) and grow your own thing out of it.
 
 ## How to install
 
@@ -311,43 +426,18 @@ the window — remove the old node and install the new one, or keep the old one.
 Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup)), run
 `claude` in an empty folder, paste the same link — the same window opens.
 
-See a live node: **[throughsongs.com](https://throughsongs.com)**.
+See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
 
-## What this template gives you
+## Updates and rollbacks
 
-- **A light public page** — a clean, ready-to-edit starting point.
-- **Auth-ready, role-aware out of the box.** The starter integrates with Fractera's shared auth
-  substrate and gates pages by role. Access tiers it enforces today: **`guest` → `user` → `architect`**
-  (the architect is the owner / top tier).
-- **A demo dashboard** that changes real project state (the included example manages products), built on
-  typed, reusable route patterns — the seed an AI uses to grow your app further.
+Fractera keeps developing the core and the elements. When a new version comes out, a banner in your panel says so and takes
+you through it in two moves: sync your fork on GitHub (the main agent can do it for you), then «Update the core build», which
+opens the Deployments tab. There the node takes the changes from your fork, moves every element to its new version and
+rebuilds. If the core's build fails, the previous version comes back and keeps serving.
 
-### The full role model
-
-The project recognises a complete set of roles, so you can grow role-specific experiences without
-inventing the access model yourself:
-
-| Group | Roles |
-|---|---|
-| **Access tiers** (enforced) | `guest` · `user` · `architect` |
-| **Customer-facing** | `buyer` · `vip_user` · `subscriber_lite` · `subscriber_standard` · `subscriber_max` |
-| **Staff / operations** | `manager` · `senior_manager` · `support_manager` · `delivery_manager` · `finance` · `content_editor` |
-| **Admin** | `admin` |
-
-### Designed for role-based dashboards
-
-Because the role model and the dashboard patterns are already in place, an AI assistant can scaffold
-interactive, per-role experiences for you — for example:
-
-- **Buyer / user** — add items to a cart, simulate checkout, chat with a manager, track delivery, leave a review.
-- **Architect / admin** — manage the product catalogue, assign customers to managers.
-- **Finance (accountant)** — confirm simulated payments.
-- **Manager** — view requests from their own customers, message the customer.
-- **Delivery** — view and confirm delivery.
-
-These ready patterns let today's AI models adapt to your app's conventions and extend it to any level you
-need **using a fraction of the tokens** — saving tens of millions of tokens over building from scratch,
-and, more importantly, giving you an expert-grade architecture that scales at minimal token cost.
+If an element misbehaves after an update, or you do not like the change, open its «Deployments» page and press «Roll back to
+a version». Any earlier version from its history comes back as a new commit with no downtime, and you can return to the current
+one the same way. A rollback changes the element's code; its database stays as it is.
 
 ## Equal starting rights
 
@@ -362,22 +452,48 @@ frame of every element (menu, element pages, installation), so make it with Clau
 `CLAUDE.md`. It shows after `npm run serve:rebuild` (8 to 12 minutes, the node's processes stop for that time and Cloudflare serves
 copies of the pages). Fractera's own changes reach your fork when you sync it with this repository on GitHub.
 
-The other repositories of the project and what they do:
+### What the first start installs
 
-| Repository | Role in the node |
+The list lives in one file, [WEB4-ITEMS-REGISTRY/web4-items.json](WEB4-ITEMS-REGISTRY/web4-items.json): every repository with its pinned version. The first start clones twelve of them: one
+element for you and eleven that serve it.
+
+**Your Personal HQ** is the one custom element a new node starts with: your own agent with its Telegram bot, your projects and calendar, your pages. It is born from
+[fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter), stands in the registry as `root`, and every next element you ask for is born from the same template.
+
+| Built-in element | Repository | Role in the node |
+|---|---|---|
+| `auth` | [fractera-auth-starter](https://github.com/Fractera/fractera-auth-starter) | sign-in, roles and the users of the node. Page: [Next.js auth starter](https://fractera.ai/en/starters/auth) |
+| `data` | [fractera-data-starter](https://github.com/Fractera/fractera-data-starter) | the database; the only door to stored data. Page: [SQLite database starter](https://fractera.ai/en/starters/database) |
+| `storage` | [fractera-storage-starter](https://github.com/Fractera/fractera-storage-starter) | files: pictures, videos, documents (through `data`). Page: [self-hosted file storage starter](https://fractera.ai/en/starters/file-storage) |
+| `vectors` | [fractera-vectors-starter](https://github.com/Fractera/fractera-vectors-starter) | vectors and similarity search (through `data`). Page: [vector database starter](https://fractera.ai/en/starters/vector-database) |
+| `embeddings` | [fractera-embeddings-starter](https://github.com/Fractera/fractera-embeddings-starter) | the node's own vectors: texts into 384 numbers on this computer, no key. Page: [local embeddings starter](https://fractera.ai/en/starters/embeddings) |
+| `graph` | [fractera-graph-lightrag-starter](https://github.com/Fractera/fractera-graph-lightrag-starter) | the knowledge graph. Page: [LightRAG starter](https://fractera.ai/en/starters/knowledge-graph) |
+| `memory` | [fractera-memory-starter](https://github.com/Fractera/fractera-memory-starter) | the deep memory: «remember» and «remind me about». Page: [long-term memory starter](https://fractera.ai/en/starters/memory) |
+| `config` | [fractera-config-starter](https://github.com/Fractera/fractera-config-starter) | project settings, menu, node mode. Page: [multi-site settings starter](https://fractera.ai/en/starters/settings) |
+| `market` | [fractera-market-client-starter](https://github.com/Fractera/fractera-market-client-starter) | the marketplace in your node: ready starters, the cart, what your agents recommend. Page: [AI marketplace client starter](https://fractera.ai/en/starters/marketplace) |
+| `cache` | [fractera-redis-cache-starter](https://github.com/Fractera/fractera-redis-cache-starter) | the place for a fast store of counters and queues; off until you need it. Page: [Redis cache starter](https://fractera.ai/en/starters/cache) |
+| `stripe` | [fractera-stripe-starter](https://github.com/Fractera/fractera-stripe-starter) | card payments through your Stripe account; off until you enter its keys. Page: [Stripe starter](https://fractera.ai/en/starters/payments) |
+
+### Templates and open projects
+
+| Repository | What it is |
 |---|---|
-| `Fractera/fractera-auth-starter` | sign-in, roles and the users of the node (built-in element `auth`) |
-| `Fractera/fractera-data-starter` | the database; the only door to stored data (built-in `data`) |
-| `Fractera/fractera-storage-starter` | files: pictures, videos, documents (built-in `storage`, through `data`) |
-| `Fractera/fractera-vectors-starter` | vectors and similarity search (built-in `vectors`, through `data`) |
-| `Fractera/fractera-embeddings-starter` | the node's own vectors: texts into 384 numbers on this computer, no key (built-in `embeddings`) |
-| `Fractera/fractera-graph-lightrag-starter` | the knowledge graph (built-in `graph`) |
-| `Fractera/fractera-memory-starter` | the deep memory: «remember» and «remind me about» (built-in `memory`) |
-| `Fractera/fractera-config-starter` | project settings, menu, node mode (built-in `config`) |
-| `Fractera/fractera-redis-cache-starter` | the fast store for counters and queues (built-in `cache`) |
-| `Fractera/fractera-stripe-starter` | card payments through the owner's Stripe account (built-in `stripe`) |
-| `Fractera/fractera-root-starter` | retired (915): the old template of `root`, kept read-only for nodes that have not updated; root is born from the custom template |
-| `Fractera/fractera-custom-item-starter` | the template every new custom element is born from |
-| `Fractera/fractera-native-item-starter` | the template of native elements |
+| [fractera-custom-item-starter](https://github.com/Fractera/fractera-custom-item-starter) | the template every new custom element is born from, your Personal HQ first. Page: [proactive AI agent in Telegram](https://fractera.ai/en) |
+| [fractera-native-item-starter](https://github.com/Fractera/fractera-native-item-starter) | the template of native elements, the services many elements share. Page: [AI microservice starter template](https://fractera.ai/en/starters/service-template) |
+| [fractera-projects](https://github.com/Fractera/fractera-projects) | how the agent runs your matters, step by step |
+| [fractera-geochron](https://github.com/Fractera/fractera-geochron) | the day planner by time, place and road |
+| [fractera-design](https://github.com/Fractera/fractera-design) | design skills with live pages, to choose the look of an element |
 
-Every element repository has a section like this one: what it does, whether you can change it, how, and how the change is used. 
+Every element repository has a section like this one: what it does, whether you can change it, how, and how the change is used.
+
+## What to see next
+
+- [A proactive AI agent in Telegram](https://fractera.ai/en): what it does for you every day, and how to get it free.
+- [How the agent runs your projects](https://fractera.ai/en/projects): a sentence turns into matters that reach their end.
+- [AI day planner that counts the travel time](https://fractera.ai/en/geochron): people, places and hours in one plan.
+- [Design skills for Claude Code](https://fractera.ai/en/design): styles to look through before you choose one.
+- The licence: [MIT](LICENSE)
+
+<p align="center">
+  <a href="https://github.com/Fractera/web4-node-starter-kit"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-star.gif" alt="Star Fractera on GitHub" width="400"></a>
+</p>
