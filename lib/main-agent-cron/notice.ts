@@ -57,6 +57,7 @@ export type OwnFile = { thread: string; entry: string; step: string | null; titl
 export type Own = { text: string; files: OwnFile[]; ask?: boolean }
 
 type OwnKit = {
+  ownFirst: (n: { kind: string; from: string; native: boolean }) => boolean
   stripClock: (text: string) => string
   originOf: (url: string) => string | null
   rowsOf: (files: OwnFile[], o: { doneFor: (i: number) => string | null; origin: string | null; lang?: string; ask?: boolean; id?: string | null }) => unknown[][] | null
@@ -90,6 +91,20 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
     journal(root, { from: n.from, kind: n.kind, ok: true, quiet: true, ...(own ? { own } : {}) })
     return { ok: true, sent: 0, own, id: kept.id, detail: `kept for the Pult's list${own ? `, sent to ${own} chat(s) of the element's own bot` : ""}` }
   }
+  const kit = noticeOwn as OwnKit
+  const ownText = n.own?.text ? kit.stripClock(n.own.text) || text : text
+  const toOwn = () => toOwnBot(root, n.from, html, kept?.id ?? null, lang, n.kind, ownText, n.own?.files ?? [], n.own?.ask === true)
+  // 1018 (Roma, 2026-12-26, Telegram 4834: «напоминание из личного штаба дублируются в чате ядра … его надо убрать»): a reminder of an element that
+  // speaks in its own bot is heard there alone. Its bot did not take it, or it has none — the main chat, so a reminder is never lost
+  let own = 0
+  const first = kit.ownFirst({ kind: n.kind, from: n.from, native: n.from !== "build" && (tgMenu as { isNative: (id: string, r: string) => boolean }).isNative(n.from, root) })
+  if (first) {
+    if (n.own || n.ownBot !== false) own = await toOwn()
+    if (own > 0 || (n.ownBot === false && !n.own)) {
+      journal(root, { from: n.from, kind: n.kind, ok: true, sent: 0, ...(own ? { own } : { said: true }) })
+      return { ok: true, sent: 0, own, ...(kept ? { id: kept.id } : {}), detail: own ? `sent to ${own} chat(s) of the element's own bot` : "the element said it in its own bot" }
+    }
+  }
   const open = kept ? ((asksTg as { pultOpenUrl: (r: string, l: string, k: string, id: string) => string | null }).pultOpenUrl(root, lang, "notice", kept.id)) : null
   const markup = open ? { reply_markup: { inline_keyboard: [[{ text: lang === "ru" ? "📲 Открыть" : "📲 Open", web_app: { url: open } }]] } } : {}
   let sent = 0
@@ -116,9 +131,8 @@ export async function sendNotice(root: string, n: { kind: NoticeKind; from: stri
   // into its own Mini App's window; the main chat and the Pult keep the duplicate, and «Понятно» in either closes it in both (one store)
   // Telegram 2109: an element that already spoke in its own bot asks for no copy there (`ownBot: false`)
   // 989-9: an element that asks the core to deliver its own copy (`own`) gets it — the core is the ONE sender in its chat (G1, G3)
-  const kit = noticeOwn as OwnKit
-  const ownText = n.own?.text ? kit.stripClock(n.own.text) || text : text
-  const own = n.from !== "build" && (n.own || n.ownBot !== false) ? await toOwnBot(root, n.from, html, kept?.id ?? null, lang, n.kind, ownText, n.own?.files ?? [], n.own?.ask === true) : 0
+  // (1018: a reminder of a custom element has been there already, before the main chat)
+  if (!first && n.from !== "build" && (n.own || n.ownBot !== false)) own = await toOwn()
   // 947-2 (Roma 452): the repeats this signal replaced leave the chat once it is there
   if (sent && kept?.replaced?.length) await (noticeRetract as { retract: (r: string, items: unknown[]) => Promise<unknown> }).retract(root, kept.replaced).catch(() => null)
   journal(root, { from: n.from, kind: n.kind, ok: sent > 0, sent, ...(own ? { own } : {}), ...(why ? { detail: why.slice(0, 200) } : {}) })
