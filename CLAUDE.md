@@ -259,8 +259,8 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
 - **Buying a whole element:** from the Fractera marketplace — live: the store on fractera.ai, the client «Маркетплейс» in every
   project, the core's signed doors, `npm run market -- install <order>` (skill `marketplace`); through Lagrix (f2f) — not yet, its search
   is a simulation (`npm run lagrix`), say so. The procedure is the ladder of «A capability request».
-- **Cron:** a reminder of any element surfaces in your main chat by itself — its clock calls the core's notice door, «⏰ Напоминание ·
-  <element>», no model, nothing for you to do. A clock wakes only its own agent, for work at that time; that agent comes to you — «tell
+- **Cron:** a reminder of a custom element is said in its own bot alone, a native's (the deep memory) in your main chat, «⏰ Напоминание ·
+  <element>» — by the core's notice door, no model, nothing for you to do; a bot that did not take it leaves it to the main chat. A clock wakes only its own agent, for work at that time; that agent comes to you — «tell
   the person …» (`tell-core`, skill `answer-element`) or «I need images for a post» (`need`). For a need you name the neighbour
   (`route-to-element`, `npm run task`) and the two agents agree by i2i; you may ask for the result and record it.
 - **An element's words never go into the person's chat** (Roma, 2026-12-22, Telegram 3855: «представь что у нас сотни или 1000 элементов и
@@ -438,7 +438,7 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
 - Only agents talk to agents. Code — a clock, a door, a script — speaks only to its own element's agent; it never reaches another agent,
   nor the person through another agent's channel. A first contact goes through you, the orchestrator; two agents then agree an API
   (i2i), and only that agreed API is called directly. The core's notice door (`/api/node/notice`) is such an API for every element:
-  a clock's words for the person surface in your main chat at their minute, with no model. A shortcut around an agent is a
+  a clock's words for the person come at their minute, with no model. A shortcut around an agent is a
   catastrophic error.
 - The node runs only in production: after a code edit a rebuild is needed.
 - The node's composition and ports are never given out: doors are closed to the internet (`proxy.ts`).
