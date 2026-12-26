@@ -51,6 +51,7 @@ await t('the ladder: doubt goes to the top once; a second witness of the same ma
 await t('the letter: read as soon as it can be no other, its number, one line without quotes; a word is no letter', () => {
   assert.deepEqual(R.letterOf('M2 «The gasket is here.»\nmore'), { letter: 'M', m: 2, line: 'The gasket is here.' })
   assert.deepEqual([R.letterOf('H')?.letter, R.letterOf('**P** — Отлично')?.line, R.letterOf('Hello there'), R.letterOf('План готов'), R.letterOf('')], ['H', 'Отлично', null, null, null])
+  assert.deepEqual([R.letterOf('L')?.letter, R.letterOf('L ', { whole: false })?.letter, R.letterOf('Let me see'), R.letterOf('L', { whole: false })], ['L', 'L', null, null])
   assert.deepEqual([R.letterOf('S', { whole: false }), R.letterOf('M', { whole: false }), R.letterOf('M1', { whole: false }), R.letterOf('S ', { whole: false })?.letter, R.letterOf('M12 T', { whole: false })?.m], [null, null, null, 'S', 12])
 })
 await t('the quick one: its letter is told before the line is whole; no letter, a failure, a limit — null, and nothing is guessed', async () => {
@@ -64,8 +65,12 @@ await t('the quick one: its letter is told before the line is whole; no letter, 
 })
 await t('what the quick one reads: the talk, the numbered matters, its own lines, the message, the language', () => {
   const s = R.quickText({ message: 'Готово', recent: ['HQ: Кран?'], cands: [{ title: 'Кран', place: 'Дом', state: 'open', next: 'мастер' }, { title: 'Ящик', state: 'waiting' }], lines: ['Рад!'] })
-  assert.equal(s, 'The talk before:\n- HQ: Кран?\nOpen matters:\n1 «Кран» · Дом · next: мастер\n2 «Ящик» · waiting\nYour lines before: «Рад!»\nThe message: «Готово»\nThe line — in the language this message is written in.')
+  assert.equal(s, 'The talk before:\n- HQ: Кран?\nOpen matters:\n1 «Кран» · Дом · next: мастер\n2 «Ящик» · waiting\nYour lines before: «Рад!»\nThe message: «Готово»\nThe line — in the language this message is written in, and that is not English.')
   assert.match(R.quickText({ message: 'x' }), /Open matters:\nnone\n/)
+  // 1015: code says which language the message is not; of a number or a sign alone it says nothing
+  assert.match(R.quickText({ message: 'Quiero una página', cands: [{ title: 'Reforma' }] }), /written in, and that is not Russian\.$/)
+  assert.match(R.quickText({ message: 'Открой Mercadona' }), /written in, and that is not English\.$/)
+  for (const m of ['77', '👍']) assert.match(R.quickText({ message: m }), /written in\.$/)
 })
 await t('the program is read as it speaks: the answer is taken while it still closes; a silent and a broken one are errors in their time', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'router-run-')), fake = (name, code) => { const f = join(dir, name); writeFileSync(f, `#!/usr/bin/env node\n${code}\n`); chmodSync(f, 0o755); return f }

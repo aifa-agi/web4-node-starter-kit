@@ -2,10 +2,10 @@
   "_": "993-4, the locks of the role packs. Per pack: a hard ceiling in bytes (UTF-8, LF line ends); a ratchet — its steps only go down, a step up only as a raise with the date, who decided and their words; the receipt of its bench (the hash of the pack and of its schema, every set passed whole); the case sets its bench must pass, each no smaller than its floor (the floor too only grows). The bench lowers the ratchet by itself when a smaller text passes. Guard: npm run check:packs (prebuild), its negative controls: scripts/check-packs.test.mjs.",
   "packs": {
     "quick.md": {
-      "ceiling": 4096,
+      "ceiling": 4864,
       "receipt": "quick.receipt.json",
       "sets": {
-        "quick.cases.json": 256
+        "quick.cases.json": 361
       },
       "ratchet": [
         {
@@ -24,6 +24,15 @@
           "raise": {
             "by": "Roma, Telegram 4476 and card 30b97cf1",
             "words": "пользователь может задать обычный вопрос который не связан с работой … Какие запросы должна вызвать модель Sonnet тоже без каких-либо инструкций лёгкую и быструю"
+          }
+        },
+        {
+          "at": "2026-12-26",
+          "bytes": 4743,
+          "why": "the letter L: a question to the letters of the person's own mailbox goes to the node's mail, no agent of the HQ is woken; 105 samples more, 42 of the last 43 right at once and never seen before; plans against matters, 198 calls on each text: 9 errors before it, 7 with it (core step 1015)",
+          "raise": {
+            "by": "Roma, Telegram 4748 and 4776",
+            "words": "как использовать просто почту в том числе из общего чата в ответе на вопрос: кто-нибудь писал сегодня про инвестиции? … Хорошо отправляй работу"
           }
         }
       ]
@@ -296,6 +305,16 @@
             "by": "Roma, Telegram 4067, 4069",
             "words": "могу ли я быть уверенным что при планировании ты в полной мере используешь взаимодействия с Геохрон? … переходи к полноценному завершению полного цикла планирования"
           }
+        },
+        {
+          "at": "2026-12-26",
+          "bytes": 4553,
+          "history": 0,
+          "why": "what the matter does not say a letter may: a step of its own: inside another one Haiku passed it by 6 times of 10, as a step 0 of 15 (core step 1015, screen 27)",
+          "raise": {
+            "by": "Roma, Telegram 4748 and 4776",
+            "words": "как использовать просто почту в том числе из общего чата в ответе на вопрос: кто-нибудь писал сегодня про инвестиции? … Хорошо отправляй работу"
+          }
         }
       ]
     },
@@ -318,6 +337,16 @@
           "bytes": 3453,
           "history": 4,
           "why": "the start of the text locks (993-8): as it stands"
+        },
+        {
+          "at": "2026-12-26",
+          "bytes": 3493,
+          "history": 4,
+          "why": "the same way to the letters for a matter led by a bigger model (core step 1015, screen 27)",
+          "raise": {
+            "by": "Roma, Telegram 4748 and 4776",
+            "words": "как использовать просто почту в том числе из общего чата в ответе на вопрос: кто-нибудь писал сегодня про инвестиции? … Хорошо отправляй работу"
+          }
         }
       ]
     },
@@ -371,6 +400,16 @@
           "raise": {
             "by": "Roma, Telegram 3424",
             "words": "Я не понял почему ты Личный Штаб не собираешься обновлять?"
+          }
+        },
+        {
+          "at": "2026-12-26",
+          "bytes": 52640,
+          "history": 53,
+          "why": "a voice note is read by the element's agent and not by the router: it has the way to the person's letters too (core step 1015)",
+          "raise": {
+            "by": "Roma, Telegram 4748 and 4776",
+            "words": "как использовать просто почту в том числе из общего чата в ответе на вопрос: кто-нибудь писал сегодня про инвестиции? … Хорошо отправляй работу"
           }
         }
       ]
