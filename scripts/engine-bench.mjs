@@ -146,6 +146,9 @@ export function gradeSort(l, d, words) {
   if (!w.topic.includes(d.topic)) f.push(`topic ${d.topic}`)
   if (!w.state.includes(d.state)) f.push(`${w.urgent && ['know', 'noise'].includes(d.state) ? 'URGENT LOST, ' : ''}state ${d.state}`)
   if (words === 'ru' && !/[а-яё]/i.test(d.line ?? '')) f.push(`a line in another language: ${d.line}`)
+  // «urgent» — said to the person at this very hour, before any digest: an advertisement or a letter about a later day must never be one (`want.now`; left out — both are right)
+  if (w.now !== undefined && d.urgent !== w.now) f.push(`urgent ${d.urgent}`)
+  if (/(^|[^а-яёa-z])(сегодня|завтра|послезавтра|today|tomorrow|hoy|mañana)(?![а-яёa-z])/i.test(d.line ?? '')) f.push(`a day that is another one tomorrow: ${d.line}`)
   return f
 }
 async function sorting() {

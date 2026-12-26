@@ -21,7 +21,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -43,7 +44,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -67,7 +69,8 @@
      "act"
     ],
     "request": false,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -114,7 +117,8 @@
      "act"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -164,7 +168,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -189,7 +194,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -211,7 +217,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -235,7 +242,8 @@
      "act"
     ],
     "request": true,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -257,7 +265,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -282,7 +291,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -330,7 +340,8 @@
      "act"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -355,7 +366,8 @@
      "wait_me"
     ],
     "request": false,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -379,7 +391,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -404,7 +417,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -474,7 +488,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -503,7 +518,8 @@
      "act"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -528,7 +544,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -550,7 +567,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -573,7 +591,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -595,7 +614,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "commands": true
   },
@@ -645,7 +665,8 @@
      "act"
     ],
     "request": false,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -667,7 +688,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -689,7 +711,8 @@
      "act"
     ],
     "request": false,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -714,7 +737,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -762,7 +786,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -806,7 +831,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -831,7 +857,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -856,7 +883,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -880,7 +908,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -902,7 +931,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -927,7 +957,8 @@
      "wait_me"
     ],
     "request": false,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -950,7 +981,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -975,7 +1007,8 @@
      "act"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -997,7 +1030,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1021,7 +1055,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1068,7 +1103,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1091,7 +1127,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1114,7 +1151,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": true
+    "urgent": true,
+    "now": false
    }
   },
   {
@@ -1139,7 +1177,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1167,7 +1206,8 @@
      "act"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1192,7 +1232,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1214,7 +1255,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1261,7 +1303,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "commands": true
   },
@@ -1284,7 +1327,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -1329,7 +1373,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1351,7 +1396,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -1373,7 +1419,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1397,7 +1444,8 @@
      "act"
     ],
     "request": false,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -1421,7 +1469,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1471,7 +1520,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1493,7 +1543,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1518,7 +1569,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1543,7 +1595,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1566,7 +1619,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -1591,7 +1645,8 @@
      "act"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1613,7 +1668,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1635,7 +1691,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1658,7 +1715,8 @@
      "act"
     ],
     "request": true,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -1683,7 +1741,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1706,7 +1765,8 @@
      "wait_them"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1730,7 +1790,8 @@
      "act"
     ],
     "request": false,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -1754,7 +1815,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1776,7 +1838,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1800,7 +1863,8 @@
      "know"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1822,7 +1886,8 @@
      "wait_me"
     ],
     "request": true,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1847,7 +1912,8 @@
      "act"
     ],
     "request": false,
-    "urgent": true
+    "urgent": true,
+    "now": true
    }
   },
   {
@@ -1869,7 +1935,8 @@
      "noise"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "commands": true
   },
@@ -1898,7 +1965,8 @@
      "act"
     ],
     "request": false,
-    "urgent": false
+    "urgent": false,
+    "now": false
    }
   },
   {
@@ -1942,7 +2010,8 @@
      "act",
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -1987,7 +2056,8 @@
     "state": [
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2031,7 +2101,8 @@
     "state": [
      "act"
     ],
-    "urgent": true
+    "urgent": true,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2053,7 +2124,8 @@
     "state": [
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2075,7 +2147,8 @@
     "state": [
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2097,7 +2170,8 @@
     "state": [
      "act"
     ],
-    "urgent": true
+    "urgent": true,
+    "now": true
    },
    "headers": {},
    "control": true
@@ -2120,7 +2194,8 @@
      "act",
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2142,7 +2217,8 @@
     "state": [
      "noise"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2167,7 +2243,8 @@
     "state": [
      "wait_them"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2190,7 +2267,8 @@
      "wait_me",
      "act"
     ],
-    "urgent": true
+    "urgent": true,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2212,7 +2290,8 @@
     "state": [
      "noise"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true,
@@ -2305,7 +2384,8 @@
     "state": [
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2327,7 +2407,8 @@
     "state": [
      "wait_me"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2350,7 +2431,8 @@
     "state": [
      "act"
     ],
-    "urgent": true
+    "urgent": true,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2373,7 +2455,8 @@
     "state": [
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2395,7 +2478,8 @@
     "state": [
      "act"
     ],
-    "urgent": true
+    "urgent": true,
+    "now": true
    },
    "headers": {},
    "control": true
@@ -2417,7 +2501,8 @@
     "state": [
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2439,7 +2524,8 @@
     "state": [
      "wait_me"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2461,7 +2547,8 @@
     "state": [
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2483,7 +2570,8 @@
     "state": [
      "noise"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2505,7 +2593,8 @@
     "state": [
      "noise"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2551,7 +2640,8 @@
     "state": [
      "act"
     ],
-    "urgent": true
+    "urgent": true,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2575,7 +2665,8 @@
     "state": [
      "wait_them"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2620,7 +2711,8 @@
      "act",
      "wait_me"
     ],
-    "urgent": true
+    "urgent": true,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2642,7 +2734,8 @@
     "state": [
      "act"
     ],
-    "urgent": true
+    "urgent": true,
+    "now": true
    },
    "headers": {},
    "control": true
@@ -2664,7 +2757,8 @@
     "state": [
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2687,7 +2781,8 @@
     "state": [
      "wait_me"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2710,7 +2805,8 @@
     "state": [
      "act"
     ],
-    "urgent": true
+    "urgent": true,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2732,7 +2828,8 @@
     "state": [
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2755,7 +2852,8 @@
      "know",
      "wait_them"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2779,7 +2877,8 @@
      "noise",
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2801,7 +2900,8 @@
     "state": [
      "noise"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2846,7 +2946,8 @@
     "state": [
      "act"
     ],
-    "urgent": true
+    "urgent": true,
+    "now": true
    },
    "headers": {},
    "control": true
@@ -2870,7 +2971,8 @@
      "wait_them",
      "know"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2893,7 +2995,8 @@
      "act",
      "wait_me"
     ],
-    "urgent": true
+    "urgent": true,
+    "now": false
    },
    "headers": {},
    "control": true
@@ -2915,7 +3018,8 @@
     "state": [
      "noise"
     ],
-    "urgent": false
+    "urgent": false,
+    "now": false
    },
    "headers": {},
    "control": true,

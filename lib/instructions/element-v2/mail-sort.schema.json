@@ -10,12 +10,13 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["n", "topic", "state", "request", "line", "proof", "sure"],
+        "required": ["n", "topic", "state", "request", "urgent", "line", "proof", "sure"],
         "properties": {
           "n": { "type": "integer", "minimum": 1, "maximum": 20 },
           "topic": { "type": "string", "maxLength": 20 },
           "state": { "type": "string", "enum": ["wait_me", "wait_them", "act", "know", "noise"] },
           "request": { "type": "boolean" },
+          "urgent": { "type": "boolean" },
           "line": { "type": "string", "maxLength": 90 },
           "term": { "type": "string", "maxLength": 10 },
           "amount": { "type": "string", "maxLength": 30 },
