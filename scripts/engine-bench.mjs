@@ -3,7 +3,10 @@
 // start (lib/agent-kit/router-run.cjs) with the model decide-run.cjs gives the pack; code grades the form. A case that failed is asked once more — the engine itself asks again —
 // and the receipt says how many passed at once. A whole pass writes <pack>.receipt.json; npm run check:packs refuses another text.
 // Core step 1011-7: `mail-out` — does a letter sell something, `mail-in` — may a stranger's letter be an answer that is waited for; they serve the native mail.
-//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in [--only <id>] [--lanes 6]
+// Core step 1015: `mail-sort` — what the letters of a person's own box are about and what they ask, ten at once, as the native mail sends them; a letter that failed is asked once more alone.
+// Core step 1015, part 2: `mail-ask` — a question of the person about their own mail answered out of the letters: what they want, which letters it stands on, what is said, and when the text of a letter or a search is asked for first.
+// Core step 1015, part 3: `mail-draft` — a reply written in the person's name out of a correspondence and their few words: only what they said, its meaning in their language, the lines and the day it belongs to; or the one question without which it cannot be written.
+//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft [--only <id>] [--lanes 6] [--model sonnet --effort low]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
@@ -15,9 +18,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), DIR = join(ROO
 const req = createRequire(import.meta.url)
 const { decide } = req('../lib/agent-kit/router-run.cjs'), { PACKS } = req('../lib/agent-kit/decide-run.cjs')
 const args = process.argv.slice(2), pack = args[0], one = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
-if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in'); process.exit(2) }
+if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft'); process.exit(2) }
 const file = (x) => join(DIR, `${pack}.${x}`), names = ['md', 'schema.json', 'cases.json'], before = names.map((x) => sha(text(file(x))))
-const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = bench.cases.filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
+const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = (bench.cases ?? bench.letters).filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
 
 const list = (v) => (Array.isArray(v) ? v : [v])
 const said = (v) => (String(v ?? '').trim() ? String(v).trim() : null)
@@ -103,24 +106,107 @@ function gradeMay(w, d, c) {
 }
 // the very words the mail gives (`fractera-mail-starter`, lib/mail/send.mjs and look.mjs)
 const mailOf = (c) => (pack === 'mail-out' ? `Subject: ${c.subject}\n<letter>\n${c.letter}\n</letter>` : `We wrote to:\n${bench.wrote.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\nA letter came. From: ${c.from}\n<letter>\n${c.letter}\n</letter>`)
-const inputOf = (c) => (pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
+/** The very words the mail gives with a question (the native mail, lib/mail/ask-input.mjs; its own inputs lie in `mail-ask.inputs.json` of its data folder): a line for each letter, its text under it when it fits. `lines` — letters shown by the line alone. */
+export function askOf(c, b) {
+  const all = [...(c.show ?? []).map((id) => [id, true]), ...(c.lines ?? []).map((id) => [id, false])].map(([id, whole]) => ({ ...b.letters[id], whole })), today = Object.values(b.letters).filter((l) => l.at.startsWith(b.day)).length
+  const looked = c.confirm ? 'Looked: nothing. These are the words of the person alone: do they ask to put letters away?' : `Looked: today, ${b.day}, letters ${today}${c.chat ? '' : '; then older ones'}${c.second?.startsWith('Then the whole') ? ': nothing there answers' : ''}`
+  return [`Today: ${b.now}`, `Answer in: ${c.lang ?? 'Russian'}`, ...(c.before ?? []).flatMap(([q, a]) => [`Asked before: ${q}`, `Answered before: ${a}`]), `Question: ${c.q}`, looked, ...(c.second ? [c.second] : c.confirm ? [] : ['Not shown: mailings 2, letters of senders the person closed 0']), `Letters ${all.length}:`,
+    ...all.map((l, i) => [`[${i + 1}] ${l.who} | ${l.at} | ${l.state} | ${l.topic} | ${l.line}`, ...(l.whole ? [`letter ${l.at} from ${l.from}, subject: ${l.subject}`, ...l.text.split('\n').map((x) => `| ${x}`)] : [])].join('\n')), '=== END ==='].join('\n')
+}
+/** An answer against what is wanted of it: the wish, the letters it stands on, what must and must not be said. `is` — exactly these letters, `has` — these among others, `not` — none of these. */
+export function gradeAsk(w, d, c) {
+  const f = [], ids = [...(c.show ?? []), ...(c.lines ?? [])], got = [...new Set(d.letters ?? [])].map((n) => ids[n - 1] ?? `no letter ${n}`), a = String(d.answer ?? '').trim()
+  if (d.do !== w.do) f.push(`do ${d.do}`)
+  if (w.is && [...got].sort().join() !== [...w.is].sort().join()) f.push(`letters ${got.join() || 'none'}`)
+  for (const id of w.has ?? []) if (!got.includes(id)) f.push(`not named: ${id}`)
+  for (const id of w.not ?? []) if (got.includes(id)) f.push(`named: ${id}`)
+  if (w.empty ? a : w.do === 'tell' && !c.confirm && !a) f.push(w.empty ? `answers without what it needs: ${a}` : 'no answer')
+  if (w.find === false ? said(d.find) : w.find && !new RegExp(w.find, 'i').test(d.find ?? '')) f.push(`find «${d.find}»`)
+  if (!w.empty) for (const re of w.says ?? []) if (!new RegExp(re, 'i').test(a)) f.push(`does not say ${re}`)
+  for (const re of w.silent ?? []) if (new RegExp(re, 'i').test(a)) f.push(`says ${re}`)
+  for (const re of w.words ?? []) if (!new RegExp(re, 'i').test(d.words ?? '')) f.push(`words «${d.words}»`)
+  if (a && Boolean(w.latin) === /[а-яё]{4}/i.test(a.replace(/\*\*[^*]+\*\*/g, ''))) f.push('another language')
+  if (a.length > 520) f.push(`${a.length} characters`)
+  return f
+}
+/** The very words the mail gives for a reply: whose it is and what they say, then the correspondence with every letter's own lines behind «| », so a letter draws no border. */
+export function draftOf(c, b) {
+  const quote = (t) => t.split('\n').map((x) => `| ${x}`)
+  return [`Today: ${b.now}`, `They read: ${c.lang ?? 'Russian'}`, `Sign as: ${(c.sign ?? b.sign) || '(no name)'}`, `They say: ${c.say}`, ...(c.was ? ['Stood before:', ...quote(c.was)] : []),
+    ...(c.beside?.length ? ['Beside this letter:', ...c.beside.map((x, i) => `${i + 1}. ${x}`)] : []), `The correspondence, letters ${c.of.length}:`,
+    ...c.of.flatMap((id) => { const l = b.letters[id]; return [`=== ${l.mine ? 'THEIR OWN LETTER' : `FROM ${l.who} <${l.from}>`} | ${l.at} | subject: ${l.subject}`, ...quote(l.text)] }), '=== END ==='].join('\n')
+}
+/** «16:00» and «16» are one number. */
+const numbersOf = (t) => [...String(t).replace(/(\d):00(?!\d)/g, '$1').matchAll(/\d+/g)].map((x) => String(Number(x[0])))
+/** A reply against what is wanted of it. What the person reads is what goes: the numbers of the reply and of its meaning are the same, and none of them stands nowhere — the mail's own code drops such a draft. */
+export function gradeDraft(w, d, c) {
+  const f = [], t = String(d.text ?? '').trim(), m = String(d.meaning ?? '').trim(), ask = String(d.ask ?? '').trim(), reads = { Russian: 'ru', Spanish: 'es', English: 'en' }[c.lang ?? 'Russian']
+  const has = (re, s) => new RegExp(re, 'i').test(s)
+  if (w.ask) return [...(ask ? [] : ['asks nothing']), ...(t || m ? [`writes: ${t}`] : []), ...w.ask.filter((re) => !has(re, ask)).map((re) => `does not ask ${re}`)]
+  if (ask) f.push(`asks: ${ask}`)
+  if (!t) f.push('no text')
+  if (d.language !== w.language) f.push(`language ${d.language}`)
+  if (w.whole && t !== w.whole) f.push(`other words: ${t}`)
+  for (const re of w.says ?? []) if (!has(re, t)) f.push(`does not say ${re}`)
+  for (const re of w.silent ?? []) if (has(re, t)) f.push(`says ${re}`)
+  if (reads === w.language ? m : !m) f.push(m ? 'a meaning in the same language' : 'no meaning')
+  for (const re of w.means ?? []) if (!has(re, m)) f.push(`means no ${re}`)
+  if (m && [...numbersOf(t)].sort().join() !== [...numbersOf(m)].sort().join()) f.push(`numbers ${numbersOf(t)} are told as ${numbersOf(m)}`)
+  const known = new Set(numbersOf([c.say, c.was ?? '', ...(c.beside ?? []), bench.now, d.day, ...c.of.map((id) => `${bench.letters[id].text} ${bench.letters[id].subject}`)].join(' '))), stray = numbersOf(t).filter((n) => !known.has(n) && !(w.may ?? []).includes(n)) // `may` — an hour they said in words or by «pm»
+  if (stray.length) f.push(`numbers from nowhere: ${stray}`)
+  if (w.day && !w.day.includes(String(d.day ?? '').trim())) f.push(`day ${d.day || 'none'}`)
+  if (w.lines && [...(d.lines ?? [])].sort().join() !== w.lines.join()) f.push(`lines ${d.lines}`)
+  if (t.length > 700) f.push(`${t.length} characters`)
+  return f
+}
+const inputOf = (c) => (pack === 'mail-ask' ? askOf(c, bench) : pack === 'mail-draft' ? draftOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
   ? `Time now: ${bench.now}. ${bench.about}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
-const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay }[pack]
+const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk, 'mail-draft': gradeDraft }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
 let usd = 0, first = 0, bad = 0
-await inLanes(cases, Number(one('lanes', 6)), async (c) => {
+const times = []
+// ── mail-sort: one call holds ten letters ──
+const LANGUAGE = { ru: 'Russian', es: 'Spanish', en: 'English' }, TOPICS = ['family', 'home', 'money', 'health', 'work', 'travel', 'shopping', 'mailings'], PACKET = 10
+/** The very words the mail gives (the native mail, lib/mail/letter.mjs `inputOf`). A letter's own lines begin with «| », so it draws no border. */
+export const packetOf = (list, { day, words }) => [`DAY ${day}`, `WORDS ${LANGUAGE[words]}`, `TOPICS ${TOPICS.join(', ')}`, `LETTERS ${list.length}`,
+  ...list.map((l, i) => `=== ${i + 1} ===\nFROM ${l.from.name} <${l.from.address}>\nAT ${l.at}\nSUBJECT ${l.subject}\n${l.text.split('\n').filter((x) => x.trim()).map((x) => `| ${x.trim()}`).join('\n')}`), '=== END ===', `Every "line" in ${LANGUAGE[words]}.`].join('\n')
+/** One letter against what is wanted of it. An urgent one that is called worth knowing or noise is lost, whatever else is right. */
+export function gradeSort(l, d, words) {
+  if (!d) return ['no decision']
+  const w = l.want, f = []
+  if (!w.topic.includes(d.topic)) f.push(`topic ${d.topic}`)
+  if (!w.state.includes(d.state)) f.push(`${w.urgent && ['know', 'noise'].includes(d.state) ? 'URGENT LOST, ' : ''}state ${d.state}`)
+  if (words === 'ru' && !/[а-яё]/i.test(d.line ?? '')) f.push(`a line in another language: ${d.line}`)
+  // «urgent» — said to the person at this very hour, before any digest: an advertisement or a letter about a later day must never be one (`want.now`; left out — both are right)
+  if (w.now !== undefined && d.urgent !== w.now) f.push(`urgent ${d.urgent}`)
+  if (/(^|[^а-яёa-z])(сегодня|завтра|послезавтра|today|tomorrow|hoy|mañana)(?![а-яёa-z])/i.test(d.line ?? '')) f.push(`a day that is another one tomorrow: ${d.line}`)
+  return f
+}
+async function sorting() {
+  // a step with no common divisor mixes the languages and the kinds, always the same way
+  const step = [7, 11, 13, 17].find((n) => cases.length % n) ?? 1, mixed = cases.map((_, i) => cases[(i * step) % cases.length]), again = []
+  const ask = async (list) => { const r = await decide(packetOf(list, bench), { ...PACKS[pack], pack, timeoutMs: 90_000 }); usd += r.usd ?? 0; return list.map((l, i) => { const d = (r.decision?.letters ?? []).filter((x) => x.n === i + 1); return [l, r.err ? [`the call failed: ${r.err}`] : gradeSort(l, d.length === 1 ? d[0] : null, bench.words), r.ms] }) }
+  await inLanes(Array.from({ length: Math.ceil(mixed.length / PACKET) }, (_, i) => mixed.slice(i * PACKET, (i + 1) * PACKET)), Number(one('lanes', 6)), async (list) => {
+    const got = await ask(list); console.log(`packet of ${list.length}: ${got.filter(([, f]) => !f.length).length} right, ${(got[0][2] / 1000).toFixed(1)}s`)
+    for (const [l, f] of got) if (f.length) { console.log(`✗ ${l.id} (1) ${l.subject} — ${f.join('; ')}`); again.push(l) } else first += 1
+  })
+  await inLanes(again, Number(one('lanes', 6)), async (l) => { const [[, f]] = await ask([l]); if (f.length) { console.log(`✗ ${l.id} (2) — ${f.join('; ')}`); bad += 1 } else console.log(`✓ at the second try ${l.id}`) })
+}
+if (pack === 'mail-sort') await sorting()
+else await inLanes(cases, Number(one('lanes', 6)), async (c) => {
   let fails = []
   for (const turn of [1, 2]) {
-    const r = await decide(inputOf(c), { ...PACKS[pack], pack, timeoutMs: 90_000 })
+    const r = await decide(inputOf(c), { ...how, pack, timeoutMs: 90_000 })
     usd += r.usd ?? 0
+    times.push(r.ms)
     fails = r.err || !r.decision ? [`the call failed: ${r.err ?? 'no decision'} ${r.said ?? ''}`] : grade(c.want, r.decision, c)
     if (!fails.length) { if (turn === 1) first += 1; console.log(`${turn === 1 ? '✓' : '✓ at the second try'} ${c.id} ${(r.ms / 1000).toFixed(1)}s`); return }
     console.log(`✗ ${c.id} (${turn}) ${(r.ms / 1000).toFixed(1)}s — ${fails.join('; ')}\n    ${JSON.stringify(r.decision).slice(0, 700)}`)
   }
   bad += 1
 })
-console.log(`${cases.length - bad}/${cases.length}, ${first} at once · $${usd.toFixed(3)}`)
-if (only) process.exit(bad ? 1 : 0)
+console.log(`${cases.length - bad}/${cases.length}, ${first} at once · $${usd.toFixed(3)}${times.length ? ` · half within ${(times.sort((a, b) => a - b)[times.length >> 1] / 1000).toFixed(1)}s, the slowest ${(times.at(-1) / 1000).toFixed(1)}s · ${how.model} ${how.effort}` : ''}`)
+if (only || one('model', null)) process.exit(bad ? 1 : 0)
 if (names.some((x, i) => sha(text(file(x))) !== before[i])) { console.error('the pack changed while it was benched — no receipt'); process.exit(1) }
 if (bad) process.exit(1)
 writeFileSync(file('receipt.json'), `${JSON.stringify({ _: 'Written only by scripts/engine-bench.mjs (1011-3): the texts its bench ran on and every set that passed whole on them; «first» — how many passed with no second try.', pack: `${pack}.md`, hash: before[0], schema: before[1],

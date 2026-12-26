@@ -62,6 +62,11 @@ expect('a set below its floor', run({ sets: { 'a.json': { cases: 2, passed: 2 } 
 expect('a partial pass', run({ sets: { 'a.json': { cases: 3, passed: 2 } } }), 'a whole pass only')
 expect('a set never run on this text', run({ lock: { sets: { 'a.json': 3, 'b.json': 1 } } }), 'the set b.json has not passed')
 expect('no receipt', run({ receipt: null }), 'no receipt of its bench')
+// 1015: a form the reader of a decision cannot read — a list of types, a null among the values; the bench said only «no decision»
+const formWith = (field) => { const f = JSON.parse(SCHEMA); f.properties.probe = field; return JSON.stringify(f) }
+expect('a form with a list of types', run({ schema: formWith({ type: ['string', 'null'] }) }), 'probe: a list of types')
+expect('a null deep inside a list of the form', run({ schema: formWith({ type: 'array', items: { type: 'object', properties: { term: { enum: ['a', null] } } } }) }), 'probe[].term: null')
+expect('a field that may be missing and is not required is held', run({ schema: formWith({ type: 'string', maxLength: 10 }) }), null)
 
 // 993-8: a text without a bench (the soul, the secretary's and the builder's packs, the element's instruction) — bytes and history ratchet
 const SOUL = text(join(ROOT, 'lib', 'agent-kit', 'soul.md'))
@@ -83,4 +88,4 @@ expect('text: heavier than its ceiling even with a raise', runText(soulPlus('\n'
 expect('text: a shorter text is held (the ratchet only stops growth)', runText(SOUL.slice(0, 2000)), null)
 
 if (failed) { console.log(`===PACKS_TEST_FAIL=== ${failed} case(s)`); process.exit(1) }
-console.log('===PACKS_TEST_OK=== 24 cases: the clean copies held, every spoiled copy refused for its own reason')
+console.log('===PACKS_TEST_OK=== 27 cases: the clean copies held, every spoiled copy refused for its own reason')

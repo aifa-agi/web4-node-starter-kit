@@ -110,6 +110,22 @@ const SAMPLES = [
   ['1001: папка в переменной внутри элемента, шаг наружу', 'ask', bash('S=lib; cd ${S} && cat ../../other/a.txt')],
   ['1001: переменная подоболочки наружу не выходит', 'ask', bash('(S=/private/tmp/a/b); cd $S; cat ../x.txt')],
   ['1001: переменная из подстановки неизвестна', 'ask', bash('S=$(cat where); cd $S && cat ../x.txt')],
+  // 1015: the folder of one's own outputs kept in a variable; what is read stands where `$P` does. A program that is being written goes up from its own folder.
+  ['1015: папка своих выводов в переменной', 'allow', bash(`P=${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results; tail -c +1900 $P/baoevyr62.txt | head -c 15500`)],
+  ['1015: она же, фигурные скобки и кавычки', 'allow', bash(`D="${RESULTS}--builder/1fd5b9c3-d04e-5d45-9cc0-6e501dbd9988/tool-results"; sed -n '38,560p' "\${D}/bae05hve3.txt" | grep '^[+-]'`)],
+  ['1015: из неё вверх к журналу', 'ask', bash(`P=${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results; cat $P/../../129ccdd4-20da-4bff-a041-1c55fb5cc6ea.jsonl`)],
+  ['1015: cd в неё и вверх', 'ask', bash(`P=${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results; cd $P/../.. && ls`)],
+  ['1015: значение обрезано оболочкой', 'ask', bash(`P=${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results; cat \${P%/*}/../x.jsonl`)],
+  ['1015: значение отдано программе', 'ask', bash(`P=${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results; export P; node lib/read.mjs`)],
+  ['1015: папка выводов соседа в переменной', 'ask', bash(`P=${RESULTS}x/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results; tail $P/a.txt`)],
+  ['1015: папка элемента в переменной, шаг наружу за ней', 'ask', bash(`D=${DIR}; cat $D/../auth/package.json`)],
+  ['1015: полный путь, что поднимается из своей папки в чужую', 'ask', bash(`cat ${DIR}/../auth/package.json`)],
+  ['1015: полный путь с шагом вверх, но внутри своей', 'allow', bash(`cat ${DIR}/lib/../package.json`)],
+  ['1015: heredoc пишет программу, она идёт вверх от своей папки', 'allow', bash("cat > lib/browser/run.test.mjs <<'E'\nimport { join } from 'node:path'\nconst root = join(import.meta.dirname, '..', '..')\nE")],
+  ['1015: Write: new URL от самого файла', 'allow', write('scripts/mail.mjs', "const root = fileURLToPath(new URL('..', import.meta.url))")],
+  ['1015: Write: от самого файла, но дальше элемента', 'ask', write('lib/a.mjs', "const root = join(import.meta.dirname, '..', '..', '..')")],
+  ['1015: Write: от папки процесса', 'ask', write('lib/deep/a.mjs', "const root = join(process.cwd(), '..', '..')")],
+  ['1015: Write: от папки процесса на строке, где назван и сам файл', 'ask', write('lib/deep/a.mjs', "const [a, b] = [import.meta.url, join(process.cwd(), '..')]")],
   ['996: свой вывод и ключи ядра в одной команде', 'ask', bash(`cat ${RESULTS}/129ccdd4-20da-4bff-a041-1c55fb5cc6ea/tool-results/a.txt ${fwd(ROOT)}/.env.local`)],
   // 704-1: папка оболочки внутри одной команды (✗ 2026-11-09, lqvop: `cd .. && …` после `cd` в подпапку — «вне папки»).
   ['704-1 lqvop: cd в подпапку, heredoc, затем cd .. обратно в корень', 'allow', bash([

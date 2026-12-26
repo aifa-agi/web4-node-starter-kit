@@ -34,7 +34,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, statSync, writeSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { homedir } from 'node:os'
-import { dirname, isAbsolute, resolve } from 'node:path'
+import { dirname, isAbsolute, posix, resolve } from 'node:path'
 
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : '' }
 const norm = (p) => String(p).replace(/\\/g, '/').replace(/^\/([a-z])\//i, '$1:/').replace(/\/+$/, '').toLowerCase()
@@ -52,6 +52,9 @@ const FOREIGN_INSIDE_OWN = [`${HOME}/.claude/projects`]
 // 1001 (✗ 22–23 December: eight questions about the builder's own outputs, each held it up to eight minutes): the builder works in the element's
 // own copy `.builder`, so Claude Code keeps its outputs in that folder's project — the same element, the same rule.
 const OWN_RESULTS = DIR ? [DIR, `${DIR}/.builder`].map((d) => `${HOME}/.claude/projects/${d.replace(/[^a-z0-9]/g, '-')}/`) : []
+// 1015 (✗ 25 and 26 December: six questions, eight minutes each — `P=<…/tool-results>; tail -c +1900 $P/a.txt`): such a folder kept in a variable is
+// named, not read; what is read stands where `$P` does, and the guard reads it there with its value (`shellParts`).
+const RESULTS_FOLDER = (p) => OWN_RESULTS.some((b) => p.startsWith(b) && /^[0-9a-f-]{36}\/tool-results$/.test(p.slice(b.length)))
 const ownResult = (p) => OWN_RESULTS.some((b) => p.startsWith(b) && /^[0-9a-f-]{36}\/tool-results\/[a-z0-9_-]+\.(txt|json)$/.test(p.slice(b.length)))
 
 const under = (p, base) => p === base || p.startsWith(`${base}/`)
@@ -60,6 +63,9 @@ function outside(p) {
   if (FOREIGN_INSIDE_OWN.some((b) => under(p, b))) return !ownResult(p)
   return !OWN.some((b) => under(p, b))
 }
+
+// 1015: a whole path may climb as well — `<my folder>/../auth/x` began with my folder and was taken for mine (found by a sample, 2026-12-26).
+const climbed = (p) => (/[\\/]\.\.(?:[\\/]|$)/.test(p) ? posix.normalize(String(p).replace(/\\/g, '/')) : p)
 
 // Пути в тексте: `C:\…`, `C:/…`, `/c/…`, `~/…`, `$HOME/…`, `%USERPROFILE%\…` и относительные с `..`. Адреса `scheme://` — не пути.
 function pathsIn(text, cwd) {
@@ -78,7 +84,7 @@ function pathsIn(text, cwd) {
   // 548-14: `..` — путь, только если перед ним нет точки: многоточие «wait...» читалось как родительская папка, и агент
   // переписывал свою заметку, пока не убрал многоточие (замерено 2026-10-20, template).
   for (const m of t.matchAll(/(?<![\w:/.])((?:\.\.[\\/])+[^\s"'`|&;<>()]*|\.\.(?=$|[\s"'`|&;<>()]))/g)) out.push(resolve(cwd || DIR, m[1]))
-  return out.map((p) => norm(isAbsolute(p) || /^[a-z]:/i.test(p) ? p : resolve(cwd || DIR, p)))
+  return out.map((p) => norm(isAbsolute(p) || /^[a-z]:/i.test(p) ? climbed(p) : resolve(cwd || DIR, p)))
 }
 
 // Пути, которые читает не процесс, а сам файл: их считают от папки файла node, TypeScript и просмотрщик Markdown. Прочие
@@ -99,6 +105,7 @@ function fileTextPaths(text, file, cwd) {
   }
   // 1001 (✗ 2026-12-22 23:09: «../steps-done/999-a.md» named in a report's prose was counted from the session's folder): nothing opens the paths
   // of a Markdown text, a reader counts them from the file they stand in — so does the guard; one that leaves the element from there still asks.
+  if (/\.[cm]?[jt]sx?$/i.test(norm(file))) { const up = upFromItself(t, base); t = up.text; out.push(...up.out) }
   return [...out, ...pathsIn(t, /\.mdx?$/i.test(norm(file)) ? base : cwd)]
 }
 
@@ -106,6 +113,17 @@ function fileTextPaths(text, file, cwd) {
 // `from '../../_libs/iso'`, `import('../a')`, `require('../a')` — and Python opens none of them: they are counted from the files the same script
 // names (`p='lib/a.mjs'`, `open('lib/a.mjs')`). One of them puts the import inside the element — it is that file's import; none does, or none
 // is named — read as before, from the command's folder. What Python itself opens (`open('../../x')`) is never an import.
+// 1015 (✗ 25 and 26 December: nine questions): a program that is being WRITTEN goes up from its own folder — `join(import.meta.dirname, '..', '..')`,
+// `new URL('..', import.meta.url)`, `resolve(__dirname, '../..')` — and says so on that very line. Such dots are counted from the file; one that
+// leaves the element from there still asks, and dots with no such word are counted from the command's folder, as before.
+const FROM_ITSELF = /^.*(?:import\.meta\.(?:dirname|url)|\b__dirname\b).*$/gm
+const UP = /(['"`])((?:\.\.\/?)+)\1(?:\s*,\s*(['"`])((?:\.\.\/?)+)\3)*/g
+function upFromItself(t, base) {
+  const out = []
+  const text = t.replace(FROM_ITSELF, (line) => (/process\.cwd|homedir|\bHOME\b/.test(line) ? line : line.replace(UP, (all) => { out.push(norm(resolve(base, ...[...all.matchAll(/\.\.(?:\/\.\.)*/g)].map((m) => m[0])))); return ' '.repeat(all.length) })))
+  return { text, out }
+}
+
 const NAMED_FILE = /(['"])((?:[\w@()[\].-]+\/)*[\w@()[\].-]+\.(?:[cm]?[jt]sx?|mdx?|json|css))\1/g
 function pythonTextPaths(text, cwd) {
   let t = String(text ?? '')
@@ -183,7 +201,8 @@ function scanLine(line, st) {
   const segs = []
   let start = 0
   const close = (end, next) => {
-    if (end > start) { segs.push({ start, end, cwd: st.cwd }); applyCd(line.slice(start, end), st) }
+    // 1015: the shell's own variables stand with their values, so `$P/../x` is the path it opens and no longer a riddle
+    if (end > start) { segs.push({ start, end, cwd: st.cwd, text: known(line.slice(start, end), st.vars) }); applyCd(line.slice(start, end), st) }
     start = next
   }
   let q = null
@@ -217,6 +236,15 @@ function scanLine(line, st) {
   return segs
 }
 
+/** 1015: a piece that only gives a folder of one's own outputs a name — `P=<…/tool-results>`. Not when the value is taken in another way than `$P` or `${P}` (cut, evaluated, given to a program): then it is read as before. */
+function onlyNamed(text, command) {
+  const words = String(text).trim().match(WORDS) ?? []
+  return words.length > 0 && words.every((w) => {
+    const m = /^([A-Za-z_]\w*)=([^]*)$/.exec(w)
+    return m && RESULTS_FOLDER(norm(unquote(m[2]))) && !new RegExp(`\\$\\{[!#]?${m[1]}[^}\\w]|\\b(?:export|declare|typeset|local|env|eval|printenv)\\b`).test(command)
+  })
+}
+
 function shellParts(command, cwd0) {
   const st = { cwd: cwd0, old: null, dirs: [], stack: [], found: [], vars: {} }
   const head = []
@@ -232,7 +260,7 @@ function shellParts(command, cwd0) {
       continue
     }
     const segs = scanLine(line, st)
-    for (const sg of segs) head.push({ text: line.slice(sg.start, sg.end), cwd: sg.cwd })
+    for (const sg of segs) if (!onlyNamed(sg.text ?? '', command)) head.push({ text: sg.text ?? line.slice(sg.start, sg.end), cwd: sg.cwd })
     for (const m of line.matchAll(HEREDOC)) {
       const sg = segs.find((s) => m.index >= s.start && m.index < s.end) ?? segs.at(-1)
       pending.push({ word: unquote(m.groups.raw), dash: m.groups.dash === '-', file: fileOf(line, m.index), body: [], cwd: sg ? sg.cwd : st.cwd, python: sg ? /^\s*(?:[A-Za-z_]\w*=\S*\s+)*(?:\S*\/)?python3?(?:\s+-[A-Za-z]+)*(?:\s+-)?\s*<</.test(line.slice(sg.start, sg.end)) : false })

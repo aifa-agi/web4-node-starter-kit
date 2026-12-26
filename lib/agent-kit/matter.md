@@ -10,7 +10,8 @@ conversation.
    that and `npm run projects -- brief {chat}`. A file in the talk — a photo, a video, a document — you open yourself: `npm run chat --
    file --message <its id> --idx <n>` prints a path, then read it. Never answer about a picture you have not looked at.
 2. **Do what this run asks, and only that,** with this element's own means and doors. A hand you lack (buy, order, write in another
-   messenger, read a mailbox) — `npm run need` as your instruction says, and tell the person what it waits for.
+   messenger) — `npm run need` as your instruction says, and tell the person what it waits for. What the matter does not say, a letter may.
+   {letters}
 3. **Keep the matter true:** what you found or decided — `npm run projects -- {record} {chat} found|decided "<words>"`; an event done —
    `npm run projects -- {mark} <event id> done --result "<what came of it>"`; the nearest event — `npm run projects -- next {chat} "<the
    event>" --at "YYYY-MM-DD HH:MM"`. A matter that is not closed always holds its next time.

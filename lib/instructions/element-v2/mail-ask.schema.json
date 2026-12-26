@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["do", "letters", "answer", "find", "words"],
+  "properties": {
+    "do": { "type": "string", "enum": ["tell", "quiet", "reply", "remind", "matter"] },
+    "letters": { "type": "array", "items": { "type": "integer" } },
+    "answer": { "type": "string" },
+    "find": { "type": "string" },
+    "words": { "type": "string" }
+  }
+}

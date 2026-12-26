@@ -1,0 +1,16 @@
+{
+  "_": "Written only by scripts/engine-bench.mjs (1011-3): the texts its bench ran on and every set that passed whole on them; «first» — how many passed with no second try.",
+  "pack": "mail-draft.md",
+  "hash": "1b78e99d79d9e0f7ceca5d5a9faca390d6b6aa56524940897fb42d1693fb383d",
+  "schema": "c2eb73c603775719abe511142234b22d0f026518aabc27d6ec54500ba1d47329",
+  "sets": {
+    "mail-draft.cases.json": {
+      "at": "2026-12-26T09:22:11.909Z",
+      "cases": 36,
+      "passed": 36,
+      "first": 35,
+      "casesHash": "a545d9ce9856bf2949be5c8ba8922105e1f7e9903f8b7b922e9062e3674bf71c",
+      "model": "sonnet low"
+    }
+  }
+}
