@@ -70,7 +70,7 @@ const pinFile = join(ROOT, 'WEB4-ITEMS-REGISTRY', KINDS[kind])
 const pin = readJson(pinFile, null)
 // 915-4: retired templates whose live elements take the custom template by `offer` (the history is shared) — the name → its repository.
 // 962: one map, kept in lib/web4-items/template-lag.cjs (the cards of born elements behind their template read it too)
-const { RETIRED_INTO_CUSTOM } = createRequire(import.meta.url)('../lib/web4-items/template-lag.cjs')
+const { RETIRED_INTO_CUSTOM, byHand } = createRequire(import.meta.url)('../lib/web4-items/template-lag.cjs')
 const planGate = createRequire(import.meta.url)('../lib/main-agent/plan-gate.cjs')
 if (!pin) fail('FAIL', `no pin file ${pinFile}`)
 const shop = join(ROOT, 'data', 'workshop', pin.from)
@@ -502,6 +502,7 @@ if (cmd === 'offer' || cmd === 'taken') {
     const out = execFileSync(process.execPath, [join(ROOT, 'scripts', 'main-agent-cli.mjs'), 'task', id, text], { cwd: ROOT, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
     console.log(out.trim().split('\n').pop())
   } catch (e) { fail('FAIL', `the task did not reach ${id}: ${String(e.stdout || e.message).trim().split('\n').pop()}`) }
+  byHand(ROOT, { id, base, target, kind })
   console.log(`===TEMPLATE_OFFERED=== ${id}: ${base} → ${target}, ${changed.length} path(s); after its report: npm run template -- taken ${kind} ${id} ${target}`)
   process.exit(0)
 }

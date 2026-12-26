@@ -67,5 +67,13 @@ t('962-4 settle: an offered element counts as taken only when its commit «Take 
   assert.deepEqual(lag.settled(root, { registry }), [])
 })
 
+t('1015: an offer the main agent made by hand is on its way - known as offered, neither recorded nor deployed by itself; a press of the person keeps its own record', () => {
+  const now = () => lag.bornLagging(root, { registry }).find((b) => b.id === 'old').offered?.state ?? null, item = { id: 'old', base: 'v0.3.285', target: 'v0.3.290', kind: 'custom' }
+  w('data/node/template-offers.json', {}); assert.equal(now(), null)
+  lag.byHand(root, item); assert.equal(now(), 'by-hand')
+  assert.deepEqual([lag.settled(root, { registry }), lag.deployWaits(root)], [[], []])
+  for (const [state, left] of [['offering', 'offering'], ['failed', 'by-hand']]) { w('data/node/template-offers.json', { old: { ...item, state } }); lag.byHand(root, item); assert.equal(now(), left) }
+})
+
 rmSync(root, { recursive: true, force: true })
 console.log(`template-lag: ${passed} passed${process.exitCode ? ', FAILED' : ''}`)
