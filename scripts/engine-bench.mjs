@@ -4,7 +4,8 @@
 // and the receipt says how many passed at once. A whole pass writes <pack>.receipt.json; npm run check:packs refuses another text.
 // Core step 1011-7: `mail-out` — does a letter sell something, `mail-in` — may a stranger's letter be an answer that is waited for; they serve the native mail.
 // Core step 1015: `mail-sort` — what the letters of a person's own box are about and what they ask, ten at once, as the native mail sends them; a letter that failed is asked once more alone.
-//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort [--only <id>] [--lanes 6]
+// Core step 1015, part 2: `mail-ask` — a question of the person about their own mail answered out of the letters: what they want, which letters it stands on, what is said, and when the text of a letter or a search is asked for first.
+//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask [--only <id>] [--lanes 6] [--model sonnet --effort low]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
@@ -16,7 +17,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), DIR = join(ROO
 const req = createRequire(import.meta.url)
 const { decide } = req('../lib/agent-kit/router-run.cjs'), { PACKS } = req('../lib/agent-kit/decide-run.cjs')
 const args = process.argv.slice(2), pack = args[0], one = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
-if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort'); process.exit(2) }
+if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask'); process.exit(2) }
 const file = (x) => join(DIR, `${pack}.${x}`), names = ['md', 'schema.json', 'cases.json'], before = names.map((x) => sha(text(file(x))))
 const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = (bench.cases ?? bench.letters).filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
 
@@ -104,11 +105,35 @@ function gradeMay(w, d, c) {
 }
 // the very words the mail gives (`fractera-mail-starter`, lib/mail/send.mjs and look.mjs)
 const mailOf = (c) => (pack === 'mail-out' ? `Subject: ${c.subject}\n<letter>\n${c.letter}\n</letter>` : `We wrote to:\n${bench.wrote.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\nA letter came. From: ${c.from}\n<letter>\n${c.letter}\n</letter>`)
-const inputOf = (c) => (pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
+/** The very words the mail gives with a question (the native mail, lib/mail/ask-input.mjs; its own inputs lie in `mail-ask.inputs.json` of its data folder): a line for each letter, its text under it when it fits. `lines` — letters shown by the line alone. */
+export function askOf(c, b) {
+  const all = [...(c.show ?? []).map((id) => [id, true]), ...(c.lines ?? []).map((id) => [id, false])].map(([id, whole]) => ({ ...b.letters[id], whole })), today = Object.values(b.letters).filter((l) => l.at.startsWith(b.day)).length
+  const looked = c.confirm ? 'Looked: nothing. These are the words of the person alone: do they ask to put letters away?' : `Looked: today, ${b.day}, letters ${today}${c.chat ? '' : '; then older ones'}${c.second?.startsWith('Then the whole') ? ': nothing there answers' : ''}`
+  return [`Today: ${b.now}`, `Answer in: ${c.lang ?? 'Russian'}`, ...(c.before ?? []).flatMap(([q, a]) => [`Asked before: ${q}`, `Answered before: ${a}`]), `Question: ${c.q}`, looked, ...(c.second ? [c.second] : c.confirm ? [] : ['Not shown: mailings 2, letters of senders the person closed 0']), `Letters ${all.length}:`,
+    ...all.map((l, i) => [`[${i + 1}] ${l.who} | ${l.at} | ${l.state} | ${l.topic} | ${l.line}`, ...(l.whole ? [`letter ${l.at} from ${l.from}, subject: ${l.subject}`, ...l.text.split('\n').map((x) => `| ${x}`)] : [])].join('\n')), '=== END ==='].join('\n')
+}
+/** An answer against what is wanted of it: the wish, the letters it stands on, what must and must not be said. `is` — exactly these letters, `has` — these among others, `not` — none of these. */
+export function gradeAsk(w, d, c) {
+  const f = [], ids = [...(c.show ?? []), ...(c.lines ?? [])], got = [...new Set(d.letters ?? [])].map((n) => ids[n - 1] ?? `no letter ${n}`), a = String(d.answer ?? '').trim()
+  if (d.do !== w.do) f.push(`do ${d.do}`)
+  if (w.is && [...got].sort().join() !== [...w.is].sort().join()) f.push(`letters ${got.join() || 'none'}`)
+  for (const id of w.has ?? []) if (!got.includes(id)) f.push(`not named: ${id}`)
+  for (const id of w.not ?? []) if (got.includes(id)) f.push(`named: ${id}`)
+  if (w.empty ? a : w.do === 'tell' && !c.confirm && !a) f.push(w.empty ? `answers without what it needs: ${a}` : 'no answer')
+  if (w.find === false ? said(d.find) : w.find && !new RegExp(w.find, 'i').test(d.find ?? '')) f.push(`find «${d.find}»`)
+  if (!w.empty) for (const re of w.says ?? []) if (!new RegExp(re, 'i').test(a)) f.push(`does not say ${re}`)
+  for (const re of w.silent ?? []) if (new RegExp(re, 'i').test(a)) f.push(`says ${re}`)
+  for (const re of w.words ?? []) if (!new RegExp(re, 'i').test(d.words ?? '')) f.push(`words «${d.words}»`)
+  if (a && Boolean(w.latin) === /[а-яё]{4}/i.test(a.replace(/\*\*[^*]+\*\*/g, ''))) f.push('another language')
+  if (a.length > 520) f.push(`${a.length} characters`)
+  return f
+}
+const inputOf = (c) => (pack === 'mail-ask' ? askOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
   ? `Time now: ${bench.now}. ${bench.about}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
-const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay }[pack]
+const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
 let usd = 0, first = 0, bad = 0
+const times = []
 // ── mail-sort: one call holds ten letters ──
 const LANGUAGE = { ru: 'Russian', es: 'Spanish', en: 'English' }, TOPICS = ['family', 'home', 'money', 'health', 'work', 'travel', 'shopping', 'mailings'], PACKET = 10
 /** The very words the mail gives (the native mail, lib/mail/letter.mjs `inputOf`). A letter's own lines begin with «| », so it draws no border. */
@@ -137,16 +162,17 @@ if (pack === 'mail-sort') await sorting()
 else await inLanes(cases, Number(one('lanes', 6)), async (c) => {
   let fails = []
   for (const turn of [1, 2]) {
-    const r = await decide(inputOf(c), { ...PACKS[pack], pack, timeoutMs: 90_000 })
+    const r = await decide(inputOf(c), { ...how, pack, timeoutMs: 90_000 })
     usd += r.usd ?? 0
+    times.push(r.ms)
     fails = r.err || !r.decision ? [`the call failed: ${r.err ?? 'no decision'} ${r.said ?? ''}`] : grade(c.want, r.decision, c)
     if (!fails.length) { if (turn === 1) first += 1; console.log(`${turn === 1 ? '✓' : '✓ at the second try'} ${c.id} ${(r.ms / 1000).toFixed(1)}s`); return }
     console.log(`✗ ${c.id} (${turn}) ${(r.ms / 1000).toFixed(1)}s — ${fails.join('; ')}\n    ${JSON.stringify(r.decision).slice(0, 700)}`)
   }
   bad += 1
 })
-console.log(`${cases.length - bad}/${cases.length}, ${first} at once · $${usd.toFixed(3)}`)
-if (only) process.exit(bad ? 1 : 0)
+console.log(`${cases.length - bad}/${cases.length}, ${first} at once · $${usd.toFixed(3)}${times.length ? ` · half within ${(times.sort((a, b) => a - b)[times.length >> 1] / 1000).toFixed(1)}s, the slowest ${(times.at(-1) / 1000).toFixed(1)}s · ${how.model} ${how.effort}` : ''}`)
+if (only || one('model', null)) process.exit(bad ? 1 : 0)
 if (names.some((x, i) => sha(text(file(x))) !== before[i])) { console.error('the pack changed while it was benched — no receipt'); process.exit(1) }
 if (bad) process.exit(1)
 writeFileSync(file('receipt.json'), `${JSON.stringify({ _: 'Written only by scripts/engine-bench.mjs (1011-3): the texts its bench ran on and every set that passed whole on them; «first» — how many passed with no second try.', pack: `${pack}.md`, hash: before[0], schema: before[1],

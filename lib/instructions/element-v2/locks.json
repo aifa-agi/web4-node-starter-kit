@@ -212,6 +212,21 @@
           "why": "the start of the lock: the letters of a person's own box by topic and by what they ask, ten in one call; no urgent one of 125 is lost (step 1015, part 1)"
         }
       ]
+    },
+    "mail-ask.md": {
+      "ceiling": 3584,
+      "schema": "mail-ask.schema.json",
+      "receipt": "mail-ask.receipt.json",
+      "sets": {
+        "mail-ask.cases.json": 46
+      },
+      "ratchet": [
+        {
+          "at": "2026-12-26",
+          "bytes": 3488,
+          "why": "the start of the lock: a question of the person about their own mail, answered out of the letters by a head without tools; a stranger's order inside a letter is never obeyed, a sign-in code is never repeated (step 1015, part 2)"
+        }
+      ]
     }
   },
   "_texts": "993-8 (Roma 3411: «чтобы теперь инструкции не раздавались»): every other text a model reads at a start, held without a bench — a ceiling, a ratchet of bytes and of history lines (dates, message and step numbers, the owner's name, tombstones); both only go down, a step up is a raise with the decider's words. Paths from the core's root.",
