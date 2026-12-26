@@ -17,7 +17,8 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 3. When the contract stands (`GET /api/contract`): the branch `mail/` in the custom template, mine, in `data/workshop/custom-993-10-11` (load `interface-design`, `use-primitives`, `use-shadcn` first), beside `browser/`; the plate's cure (91ab9cfc) rides in the same release.
 4. To him: one short message at a real turn. He was told: the element is born, its page is still the template's, a readable address (`mail.…`) comes when there is something to show; from him nothing now. His Gmail is connected by himself in the secure window at the end of part 1 — tests only on a made-up box, NEVER his own.
 5. `npm run permit`: its first call to the core's `node_modules` was denied (01:42) — it goes on inside its folder.
-**OWED ON THE MAIL:** the PDF anew with the sheets `n1-labels`, `n2-matter` and the new text · Q: does he agree that urgent comes at once and the rest in the morning (4709, not answered; not asked again — it stands so on the screens he called «в целом ок»).
+✅ 01:47: the page and the PDF are renewed (33 screens, 17 pages, looked at) and SENT to him; `data/services/cyj9t/page/` has the same text. READ IN THE CODE, not tried: a pack's WORDS are read from disk at every call (`router-run.cjs` → `readPack`), the LIST of packs is held by the running core (`decide-run.cjs` → PACKS): a new pack wants a restart of the core, perhaps no build.
+**OWED ON THE MAIL:** Q: does he agree that urgent comes at once and the rest in the morning (4709, not answered; not asked again — it stands so on the screens he called «в целом ок»).
 
 **HOW IT CAME TO THIS (25–26 Dec):**
 **DONE 18:32:** v0.3.339 is LIVE on «Рома 2» (ae666bc, built 18:31:39), 33 matters of 33 equal, `taken` recorded, «Можно!» sent with the walk (four sheets, 16 stills). Now two things side by side (4710: «буду согласовывать с тобой экраны почты пока заканчиваю браузером»):
