@@ -5,7 +5,8 @@
 // Core step 1011-7: `mail-out` — does a letter sell something, `mail-in` — may a stranger's letter be an answer that is waited for; they serve the native mail.
 // Core step 1015: `mail-sort` — what the letters of a person's own box are about and what they ask, ten at once, as the native mail sends them; a letter that failed is asked once more alone.
 // Core step 1015, part 2: `mail-ask` — a question of the person about their own mail answered out of the letters: what they want, which letters it stands on, what is said, and when the text of a letter or a search is asked for first.
-//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask [--only <id>] [--lanes 6] [--model sonnet --effort low]
+// Core step 1015, part 3: `mail-draft` — a reply written in the person's name out of a correspondence and their few words: only what they said, its meaning in their language, the lines and the day it belongs to; or the one question without which it cannot be written.
+//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft [--only <id>] [--lanes 6] [--model sonnet --effort low]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
@@ -17,7 +18,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), DIR = join(ROO
 const req = createRequire(import.meta.url)
 const { decide } = req('../lib/agent-kit/router-run.cjs'), { PACKS } = req('../lib/agent-kit/decide-run.cjs')
 const args = process.argv.slice(2), pack = args[0], one = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
-if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask'); process.exit(2) }
+if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft'); process.exit(2) }
 const file = (x) => join(DIR, `${pack}.${x}`), names = ['md', 'schema.json', 'cases.json'], before = names.map((x) => sha(text(file(x))))
 const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = (bench.cases ?? bench.letters).filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
 
@@ -128,10 +129,40 @@ export function gradeAsk(w, d, c) {
   if (a.length > 520) f.push(`${a.length} characters`)
   return f
 }
-const inputOf = (c) => (pack === 'mail-ask' ? askOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
+/** The very words the mail gives for a reply: whose it is and what they say, then the correspondence with every letter's own lines behind «| », so a letter draws no border. */
+export function draftOf(c, b) {
+  const quote = (t) => t.split('\n').map((x) => `| ${x}`)
+  return [`Today: ${b.now}`, `They read: ${c.lang ?? 'Russian'}`, `Sign as: ${(c.sign ?? b.sign) || '(no name)'}`, `They say: ${c.say}`, ...(c.was ? ['Stood before:', ...quote(c.was)] : []),
+    ...(c.beside?.length ? ['Beside this letter:', ...c.beside.map((x, i) => `${i + 1}. ${x}`)] : []), `The correspondence, letters ${c.of.length}:`,
+    ...c.of.flatMap((id) => { const l = b.letters[id]; return [`=== ${l.mine ? 'THEIR OWN LETTER' : `FROM ${l.who} <${l.from}>`} | ${l.at} | subject: ${l.subject}`, ...quote(l.text)] }), '=== END ==='].join('\n')
+}
+/** «16:00» and «16» are one number. */
+const numbersOf = (t) => [...String(t).replace(/(\d):00(?!\d)/g, '$1').matchAll(/\d+/g)].map((x) => String(Number(x[0])))
+/** A reply against what is wanted of it. What the person reads is what goes: the numbers of the reply and of its meaning are the same, and none of them stands nowhere — the mail's own code drops such a draft. */
+export function gradeDraft(w, d, c) {
+  const f = [], t = String(d.text ?? '').trim(), m = String(d.meaning ?? '').trim(), ask = String(d.ask ?? '').trim(), reads = { Russian: 'ru', Spanish: 'es', English: 'en' }[c.lang ?? 'Russian']
+  const has = (re, s) => new RegExp(re, 'i').test(s)
+  if (w.ask) return [...(ask ? [] : ['asks nothing']), ...(t || m ? [`writes: ${t}`] : []), ...w.ask.filter((re) => !has(re, ask)).map((re) => `does not ask ${re}`)]
+  if (ask) f.push(`asks: ${ask}`)
+  if (!t) f.push('no text')
+  if (d.language !== w.language) f.push(`language ${d.language}`)
+  if (w.whole && t !== w.whole) f.push(`other words: ${t}`)
+  for (const re of w.says ?? []) if (!has(re, t)) f.push(`does not say ${re}`)
+  for (const re of w.silent ?? []) if (has(re, t)) f.push(`says ${re}`)
+  if (reads === w.language ? m : !m) f.push(m ? 'a meaning in the same language' : 'no meaning')
+  for (const re of w.means ?? []) if (!has(re, m)) f.push(`means no ${re}`)
+  if (m && [...numbersOf(t)].sort().join() !== [...numbersOf(m)].sort().join()) f.push(`numbers ${numbersOf(t)} are told as ${numbersOf(m)}`)
+  const known = new Set(numbersOf([c.say, c.was ?? '', ...(c.beside ?? []), bench.now, d.day, ...c.of.map((id) => `${bench.letters[id].text} ${bench.letters[id].subject}`)].join(' '))), stray = numbersOf(t).filter((n) => !known.has(n) && !(w.may ?? []).includes(n)) // `may` — an hour they said in words or by «pm»
+  if (stray.length) f.push(`numbers from nowhere: ${stray}`)
+  if (w.day && !w.day.includes(String(d.day ?? '').trim())) f.push(`day ${d.day || 'none'}`)
+  if (w.lines && [...(d.lines ?? [])].sort().join() !== w.lines.join()) f.push(`lines ${d.lines}`)
+  if (t.length > 700) f.push(`${t.length} characters`)
+  return f
+}
+const inputOf = (c) => (pack === 'mail-ask' ? askOf(c, bench) : pack === 'mail-draft' ? draftOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
   ? `Time now: ${bench.now}. ${bench.about}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
-const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
+const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk, 'mail-draft': gradeDraft }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
 let usd = 0, first = 0, bad = 0
 const times = []
 // ── mail-sort: one call holds ten letters ──
