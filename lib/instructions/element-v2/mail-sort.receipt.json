@@ -1,14 +1,14 @@
 {
   "_": "Written only by scripts/engine-bench.mjs (1011-3): the texts its bench ran on and every set that passed whole on them; «first» — how many passed with no second try.",
   "pack": "mail-sort.md",
-  "hash": "5bd00e8ad2e7fb26a9a750d9f7c52ec75a5193feec6e687625e00f64b5092830",
+  "hash": "fe2b61a522436b10e692cb8e3f625f9e08df818e91e3fcb4ae63c2c29d1713f6",
   "schema": "64b2b80fe186a4ff54a953c33be8968c681510bded08f139d8143f8f567b58d5",
   "sets": {
     "mail-sort.cases.json": {
-      "at": "2026-12-26T08:59:56.754Z",
+      "at": "2026-12-26T09:05:06.824Z",
       "cases": 125,
       "passed": 125,
-      "first": 123,
+      "first": 119,
       "casesHash": "a1b592b0acfee8d7825fb210a1bd53d20524783da5b58f5bce9c98222a02266c",
       "model": "haiku medium"
     }
