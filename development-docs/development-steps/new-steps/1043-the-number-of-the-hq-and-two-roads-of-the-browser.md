@@ -16,6 +16,9 @@ Before it, 6598 (12:51): the browser cannot be one for all HQs; 6601 (12:56): it
 2. **HQ 01, 02, …** each run on a subscription of their own, never on the core's.
 3. **The browser is developed on two roads, on purpose:** inside every HQ (`/browser`, on that HQ's subscription) and as the native element Browser-use, for a person who builds an app of their own without an HQ. One and the same interface. When he asks why there are two: this decision, this date.
 
+   **(! His 6607, 13:16)** «… отдельные нативный элемент он в будущем будет предназначен только для кейсов где архитектор согласен за свой счёт оплачивать любые обращения архитектуры этому элементу. Это нужно прям в скобках и! Написать что в противном случае если вам нужно чтобы каждый пользователь сам оплачивал подписку они должны использовать свой собственный личный штаб в котором работает зеркало и архитектуры».
+   **Its limit, by Anthropic's terms** (code.claude.com/docs/en/legal-and-compliance, read 31 December): «Customers may not pay for, resell, or intermediate Claude usage on their end users' behalf», nor route requests through a plan's credentials on behalf of one's users. So the architect pays for the calls of their own elements, for their own work, in their own Chrome. And by the technique (docs/en/chrome): the extension must stand under the same account as Claude Code, so a stranger's Chrome could be led only by a shared sign-in, which is forbidden too.
+
 This narrows his 3161 of 20 December («Личный Штаб … всегда на подписке ядра», `991/991-main.md`): it holds for 00 alone. The natives stay as they were.
 
 ## Why the subscription decides (measured in 1042)
@@ -36,6 +39,7 @@ A node sees only the Chromes whose Claude extension stands under the SAME accoun
 - **B. 00 on a server.** How the user `fe-<id>` reaches the core's sign-in without opening the node's keys to anybody else: skill `server-wall` first, a design before code.
 - **C. The engine into the HQ.** From Browser-use (`e7xco`, 1.2.0, `own/`): the list of Chromes, the opening of a page, the closed list of calls, the signed press. Into `lib/browser` of the HQ, one place with today's `lib/chrome`, behind the same door `browser/api`; the screens are not touched. Its proof is his own press in his own Chrome.
 - **D. One interface on two roads.** Two copies drift apart by themselves, so the engine and the screens get ONE source and are taken by version, with a guard that compares. Which place is the source is decided in the plan of C.
+- **F. The warning on the face of Browser-use:** his (!) of 6607 in its description, its site and its README, in two languages, by its own agent; the exact words to him first.
 - **E. The custom template** gets A, C and D with its next release, so every new HQ is born with them.
 
 ## Two places

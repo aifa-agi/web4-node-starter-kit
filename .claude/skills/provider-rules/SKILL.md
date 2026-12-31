@@ -51,6 +51,9 @@ controls — the policy does not name the word «CAPTCHA» itself; never claim i
   the unmodified Claude Code binary with their own Claude subscription»).
 - **The integrator case** — other people using the node's agents: each person signs their own element in with their own subscription on its
   page «Подписка Claude Code» (the element's own Claude Code folder, step 689); their work never runs on the owner's subscription.
+  Paying for them is no way round it (code.claude.com/docs/en/legal-and-compliance, read 2026-12-31): «Customers may not pay for, resell,
+  or intermediate Claude usage on their end users' behalf». So the native Browser-use serves the architect's own work alone; another
+  person works through their own «Личный Штаб» (core step 1043).
 - **Big batch or scheduled jobs** (the skills catalog's marking, woken agent sessions): the subscription's limits «assume ordinary,
   individual usage»; Anthropic names no threshold — the more automatic work on the subscription, the higher the risk. The owner decides
   and is warned once a day.

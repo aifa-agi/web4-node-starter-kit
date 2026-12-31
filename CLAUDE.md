@@ -165,6 +165,10 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
 - **The control of the browser is developed on two roads, on purpose** (Roma, 2026-12-31, Telegram 6603): inside every «Личный Штаб» (its
   section `/browser`, on that HQ's subscription) and as the native element Browser-use, for a person who builds their own app without an
   HQ; one and the same interface. Asked why there are two, name this decision and its date.
+  **(! Browser-use is only for the case where the architect agrees to pay for every call of the elements to it. Where each person must pay
+  with their own subscription, each uses their own «Личный Штаб», which carries a mirror of the same architecture — Telegram 6607.)** What
+  the architect pays for is their own work in their own Chrome; another person's request never runs on the architect's Claude plan (skill
+  `provider-rules`).
 - The registry — `WEB4-ITEMS-REGISTRY/web4-items.json`, the folders — `WEB4-ITEMS/<kind>/<address>`. Installation (`services:install`)
   sets elements to pinned tags and never re-clones a born element — that would erase its agent's work.
 - There are two templates — custom and native; the passport field `elementType` says which one an element comes from.
