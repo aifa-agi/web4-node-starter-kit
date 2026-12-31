@@ -75,5 +75,8 @@ The template's, as it is: how it works, the architecture, the instruction, the s
 - The answer and the picture live one day, two at most.
 - Added by the core: the floor of the version (below it a lock that breaks lets a call pass) · not a word of the page in the journal, the log of the server or an error · no key in the environment of a run.
 
-## Open, for part 2 (the HQ)
-How the HQ finds you: the new template has no words of a passport (`provides`). On other nodes your id is `browser`; here it is a random one.
+## How the HQ finds you (settled on 31 December, 01:38)
+By the word `chrome-open`: `GET /api/node/pair-key?provides=chrome-open` of the core gives the id, the port and the key, here and on every node. The word is made of the group and the tool, as they stand in the card.
+
+## The first real answer of `chrome/list` (31 December, 01:33)
+`{"account":"a7…43@gmail.com","print":"5660e3ad6d17","chromes":[{"id":"69919417-…","name":"Browser 1","system":"macOS","since":"2026-12-31T00:21:29.181Z"}],"tries":1,"why":null}`: 6.5 s, the first try, $0.0013 of the plan. The core saw the same Chrome by its own tool in the same minutes, to the millisecond.
