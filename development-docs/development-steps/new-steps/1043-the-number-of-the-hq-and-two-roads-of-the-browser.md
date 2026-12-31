@@ -72,6 +72,13 @@ A node sees only the Chromes whose Claude extension stands under the SAME accoun
 
 **Price, my estimate:** the HQ about 60 thousand tokens, Browser-use about 25.
 
+## Part S. The end of the road as a show on two test sites (6627, 13:50, his own turn): A TALK, nothing is started
+
+His words, shortened: «явно предупредить человека о том что это фейковое запись для демонстрации … выпустить свою миниатюрную парикмахерскую и свою миниатюрную ресторан … не переживайте платить деньги не придётся, просто оставайтесь на активной вкладке и смотрите как курсор реагирует … открыть календарь посмотреть свободное время … забронировать он потребует e-mail, вписать тот же самый e-mail который есть у аккаунта … стрижку или укладку или стрижку + укладка … на улице или внутри помещения и столик на одного двух трёх или четырёх … агент нажимает кнопку отправить … на эту почту должна прийти информация о том что это был тестовый режим … проверить спам … разместить на Fractera … закрытый от индексации … только на одном английском языке минимальный интерфейс все очень крупное … наверху заголовки … тестовая парикмахерская тестовые ресторан … вернуть ссылку … Скажи как ты понял мою задачу».
+
+It takes the place of the two requests of screen 73. **Said back to him, his answer is waited for.** My additions, not agreed: pressing and typing are not built today (the lock refuses them), opened first for these two pages alone · «Отправляй» is his press, for the mail leaves for fractera.ai · one or two letters a day to one address, no free text in the letter · the cursor of the extension was not looked at; else the page draws it · the site is down → said, the browser stays connected.
+**After his «да»:** the task for fractera.ai as a FILE of its own (he forwards it), who sends the letters there is asked in it.
+
 ## Settled by me before the code (31 December, 13:50; the drawings and the price wait for his yes)
 
 **The drawings of the HQ's five screens:** `logs/1043/stills.mjs` (laid into the live page, 390 and 320 px), the pictures in `logs/1043/stills/`, a copy for the builder in `data/services/kub97/1043/drawings/`. Data on them (Booksy, Google Карты, LinkedIn, the dates) are an example. NOT shown to him yet: he has the walk of the road first.
