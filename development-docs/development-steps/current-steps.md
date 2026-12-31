@@ -11,6 +11,8 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 ## Letter to my next session — THE CURRENT ONE (2026-12-31, 18:03: THE FOUR TEST PAGES ARE LIVE; PART R IS BEING FINISHED IN THE HQ, THE PLAN OF THE SHOW IS ASKED OF BROWSER-USE)
 
+**18:40, THE NEWEST:** the guards of the core are green (prebuild 263 of 263, types, words 3 of 3; the code of 8603e3399). ASKED of him in Telegram with two pictures: «Ухожу на сборку, 10–20 минут. Можно?». His «да» → `npm run serve:rebuild` in the background; after it: the browser door answers `e7xco` no 403, then his one walk. No answer → nothing is built, the question is not repeated. Two questions wait for him: the build, and the week past 85 %.
+
 **18:36, THE NEWEST:** part R is LIVE in `kub97` since 18:28 (fc5639b5, deployed in 474 s). Walked by me on the live service with a browser of no profile (`logs/1043/walk-new2.mjs`, `live-r1.png`, `live-r2.png`): greeting → the list → «Не понимаю» → «Дальше» → «Есть ли здесь ваш аккаунт?» → «Вижу его в списке» → «Перейдите в него»; the page with the house 200, noindex. NOT seen live: R3 (the hint of the last tab) and a real Chrome: his walk.
 **His way to the road now:** the plate «Помочь» is gone from the home (a Chrome is chosen); HQ's bot → Настройки → «Браузер» → «Подключить браузер заново».
 **Faults for the next task to `kub97`:** 00 reads «оо» in the serif title · Настройки still says «Браузер. Выберите, какой» · the words about the choice of a browser in `lib/browser/moved.mjs` and in the older plate · from 64 and 69 the road goes to 55, not to R1.
