@@ -59,8 +59,14 @@ internet café, Chrome with the Claude extension signed in, Google Analytics ope
   https://claude.ai/chrome (then restart Chrome and sign in). The owner, 2026-11-04 (step 647): «рассказываем пользователю о том что он
   должен установить Chrome если использовать Safari … поставить соответствующие расширение и рассказать о том что без этого … задачи … не
   смогут быть решены».
-- If a browser tool answers «Browser extension is not connected» or «No browsers are connected», tell the person what to check, once; do
-  not retry in a loop.
+- **Which Chromes you see, and why one could be led and another not** (core step 1042; Roma, 2026-12-31, Telegram 6443: «в некоторых
+  случаях агенты удавалось управлять этими браузерами а в некоторых случаях нет я так и не понял почему»): only those whose extension
+  stands under the very Claude account this node stands under at that minute. The account goes with the subscription (four in five days
+  here), so after a switch a Chrome is gone from the list though nobody closed it. Each profile of Chrome has an extension and a sign-in of
+  its own; a profile without an open window is not seen. The number and the name of a browser («Browser 1») change and say nothing.
+- **An empty list in the first half minute is not a no.** The window of the right profile: `npm run browser -- open <address> --profile
+  <name>`; its extension connects by itself in about 30 s; ask three times, 15 s apart. Still empty, or «Browser extension is not
+  connected» → tell the person once what to check: the window of that profile, the account in its extension. Never a loop.
 - **No Chrome or no extension, and they do not want it** — you cannot act in their interface; say so in one line. Then lead them by words:
   one step per message, the exact place («справа вверху, кнопка «DNS»»), what to type, and wait for «готово» before the next step; a
   value they must paste you give in a separate message. A foreign screen is never described from memory (CLAUDE.md §6): open the public
