@@ -51,6 +51,21 @@ A node sees only the Chromes whose Claude extension stands under the SAME accoun
 | The Claude account of HQ 01 and further | the person of that HQ | their own sign-in on the page «Подписка Claude Code» of that HQ |
 | The start of Claude Code | the machine's | the HQ's own process |
 
+## Settled by me before the code (31 December, 13:50; the drawings and the price wait for his yes)
+
+**The drawings of the HQ's five screens:** `logs/1043/stills.mjs` (laid into the live page, 390 and 320 px), the pictures in `logs/1043/stills/`, a copy for the builder in `data/services/kub97/1043/drawings/`. Data on them (Booksy, Google Карты, LinkedIn, the dates) are an example. NOT shown to him yet: he has the walk of the road first.
+
+- **The change of the subscription repeats no step of the extension:** step 2 leads into the agreed road 46 to 73. One road for everybody, and nothing to keep right twice.
+- **The sign-in stays inside Telegram** (4664): HQ 00 leads to the Pult of the main bot, HQ 01 and further to the form of its own Mini App (`lib/node/tg-app/claude-signin.cjs`, modes `toMain` and `own`). To check in the code: a link that opens that very form; before it, the page of the panel is not used.
+- **«Выбрать другой браузер» becomes «Подключить браузер заново»:** the agreed road has no choice of browsers.
+- **The older browser's functions** (the switch, the journal, «why», words, photo, the guide of the Google key) stay with it until the kit can do the same.
+- **The page with the house** is the one named exception from «the pages of the node are closed».
+- **The leave takes a press bound to its words:** the core's signature gets a sha256 of site, state, acts and text (`lib/node/owner-press.cjs`): a part of mine, before D.
+- **Only reading is built in D.** «Заполнять» and «Отправлять» are recorded and still refused by the lock: said to him with the drawings.
+- **An HQ 01 of another person:** the terms of Anthropic are read again before the first one is born.
+
+**The order and the price:** `kub97` 0 and A (20 thousand tokens), `e7xco` A to C (66), then the two pages of the subscription, the kit in the HQ, the leaves last (kub97 D 90, e7xco D 90). The week stood at 75 % at 13:30, the stop is 85.
+
 ## Open
 
 - Does an element that is not an HQ (the one that leads the social networks) ask that person's HQ for the browser? Asked in 6600, not answered.
