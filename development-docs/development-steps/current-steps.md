@@ -9,16 +9,18 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-31, 11:40: HE AGREED THE SCREENS, THE ROAD IS BEING BUILT)
+## Letter to my next session — THE CURRENT ONE (2026-12-31, 11:41: HE AGREED THE SCREENS, BOTH AGENTS WRITE THE CODE OF THE ROAD)
 
 **Stand in the node's root** and never `cd` into a clone, a worktree or a folder of pictures, not even inside a command with `&&`: `git -C`, `(cd … && …)`, full paths.
 
 **HIS WORD (6586, 11:33, his own turn):** «Экран согласован приступать к строительству этого шага все разрешения даю заранее поэтому можешь продолжать пока всё не закончишь я буду доступен примерно через один час». I answered 6587: I build to the end by myself and tell him in an hour what works and what does not. He was told of nothing else since; no message about the reset.
 **What his word covers, as I read it:** the plans, the code, the merge and the deploy of the HQ (`kub97`) and of Browser-use (`e7xco`) for the connection, screens 46 to 73. NOT read into it: a build of this core, a release, a press or an opening in his real Chrome, anything of Jev, the mail or the server.
 
-**THE WORK.** The road with its forks and my decisions: `new-steps/1042-road.md` (the same file lies in `data/services/{kub97,e7xco}/1042/road/` with `screens.ru.md`, the drawings and the markup of the stills). At 11:40 both agents got a task `--plan-only`:
-- `kub97`: the whole road, a plan of at most 60 lines · `e7xco`: `limit: {used, resetsAt, window}` in the answer of `chrome/list`, measured, never guessed.
-**NEXT, at each report:** read the plan → `npm run plan -- assess <id> --plan <its file> …` → `approve <id> --said "Экран согласован приступать к строительству этого шага все разрешения даю заранее поэтому можешь продолжать пока всё не закончишь" --hours 12` → `npm run task -- <id>` with the whole work in one task. Then its report → I look at every built screen beside its drawing → the merge → the deploy: `sh logs/1042/live-hq.sh` in the background (476 s last time; it carries the mend of the phone too; its look and `hq-walk.mjs` still ask for the page `chrome-name`, which goes out: change them first) → `npm run eyes` → one message to him: what works, what does not, the first press is his.
+**THE WORK.** The road with its forks and my decisions: `new-steps/1042-road.md` (the same file lies in `data/services/{kub97,e7xco}/1042/road/` with `screens.ru.md`, the drawings and the markup of the stills). Both plans came at 11:37, were read, assessed and approved by his word until 23:40; both agents WRITE CODE since 11:41:
+- `e7xco`: 1.2.0, `limit: {used, resetsAt, window: five_hour|seven_day}` or null in the answer of `chrome/list`; its report brings the commit and `data/services/e7xco/1042/limit.md`; the deploy is mine.
+- `kub97`: the plan `data/services/kub97/1042/road/plan.md`, about 350 thousand tokens, three commits, a report after each, no stop between them; the built screens into `1042/road/built/`. NO merge and no deploy by it: I look first.
+**Decided by me on the way, to be named to him:** 48, 49, 50, 72, 73 carry honest words («скоро», «пока выбор только запоминается», «пока я поищу в интернете и заведу дело»), the list old → new stands in the plan · a stop by the limit (53) is the one place from which the road goes on from its step and not from 47.
+**NEXT:** at the report of `e7xco`: its deploy, one look at `chrome/list`. At the last report of `kub97`: every built screen beside its drawing → the merge → the deploy: `sh logs/1042/live-hq.sh` in the background (476 s last time; it carries the mend of the phone too; its look and `hq-walk.mjs` still ask for the page `chrome-name`, which becomes `chrome-page`: change them first) → `npm run eyes` → one message to him: what works, what does not, the first press is his.
 The notice «supervision-done … новых поручений не давай» comes after every single turn of an element: in the middle of this work it means «read the report», the work goes on by his word.
 **Mine in the road, to be named to him in the final message, each in a few words:** no «Connect»: a second «Нет, не вижу» opens the page in the next Chrome of the list, each by its own press · Jev (51, 74) is not shown until it works · the switch «Действовать самому» is kept, and what it really does on that day.
 
