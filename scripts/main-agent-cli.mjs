@@ -1350,6 +1350,8 @@ if (cmd === 'create') {
   const asked = flag('--app') ?? flag('--look')
   const look = lookLike ? 'own' : has('--native') ? 'project' : asked
   if (look !== 'own' && look !== 'project') fail('--app project|own — ask the person first: «Чем будет этот элемент? Частью вашего проекта (те же люди и вход, облик и настройки из CONFIG) или самостоятельным приложением (свои люди и учётные записи, свой облик и настройки; выбирается один раз)»')
+  // 1043: `--hq` — one more Personal HQ; its number is the node's, and it is the end of its name
+  if (has('--hq') && has('--native')) fail('--hq: a Personal HQ is a custom element, drop --native')
   if (lookLike && asked === 'project') fail('--look-like gives the element a look of its own, so it is an app of its own: drop --app project')
   // 683 (разбор экзамена D5): рождение — подшаг шага ядра; нет имени элемента в `current-steps.md` — предупреждение, не отказ.
   { const nm = (flag('--name') ?? '').trim(); let steps = ''; try { steps = readFileSync(join(ROOT, 'development-docs', 'development-steps', 'current-steps.md'), 'utf8') } catch { /* нет записей */ }
@@ -1460,7 +1462,7 @@ if (cmd === 'create') {
   console.log(`draft ${id} — birth starts (clone of the template, install, build: a few minutes)`)
 
   // 2. Рождение — тот же путь, что кнопка «Родить элемент»; 804-2: ответ человека — `--app`.
-  const birth = spawnSync(process.execPath, [join(ROOT, 'scripts', 'item-birth.mjs'), id, ...(has('--native') ? ['--native'] : []), '--app', look, ...(lookLike ? ['--look-like', lookLike] : []), ...((flag('--name') ?? '').trim() ? ['--name', flag('--name').trim()] : []), '--describe', ((flag('--describe') ?? '').trim() || role), ...(vectorFile ? ['--vector-file', resolve(vectorFile)] : [])], { cwd: ROOT, encoding: 'utf8', windowsHide: true, timeout: 20 * 60_000 })
+  const birth = spawnSync(process.execPath, [join(ROOT, 'scripts', 'item-birth.mjs'), id, ...(has('--native') ? ['--native'] : []), ...(has('--hq') ? ['--hq'] : []), '--app', look, ...(lookLike ? ['--look-like', lookLike] : []), ...((flag('--name') ?? '').trim() ? ['--name', flag('--name').trim()] : []), '--describe', ((flag('--describe') ?? '').trim() || role), ...(vectorFile ? ['--vector-file', resolve(vectorFile)] : [])], { cwd: ROOT, encoding: 'utf8', windowsHide: true, timeout: 20 * 60_000 })
   const log = `${birth.stdout ?? ''}${birth.stderr ?? ''}`
   if (!/===BIRTH_OK===/.test(log)) fail(`birth of ${id} failed: ${log.trim().split(/\r?\n/).slice(-3).join(' | ')}`)
   const dir = itemDir(id)
@@ -1474,7 +1476,9 @@ if (cmd === 'create') {
   if (Object.keys(newArea).length) writeArea(id, newArea)
   // 678-2: имя для людей — в данные ядра (`name-file.cjs`): меню, шапка и `card` покажут его, а не случайный адрес.
   const display = (flag('--name') ?? '').trim()
-  if (display) nameFile.writeName(id, display, ROOT)
+  const hqNumber = require('../lib/web4-items/hq-number.cjs'), number = has('--hq') ? hqNumber.numberOf(ROOT, id) : null
+  if (display) nameFile.writeName(id, number ? hqNumber.nameWith(display, number) : display, ROOT)
+  if (number) console.log(`Personal HQ ${number}: ${number === hqNumber.FIRST ? 'on the core\'s subscription' : `on its own subscription alone — its person signs in on /<lang>/${id}/subscription before its agent can start`}`)
   // 682: первая сессия закроется сама по её «закончил», и тебя разбудит одна строка — без опроса `state`.
   if (has('--close-after-first-session')) firstSession.set(id, { name: display }, ROOT)
 

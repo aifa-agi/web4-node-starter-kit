@@ -304,6 +304,12 @@ if (!process.argv.includes('--native')) {
   if (role) registry.services[registry.services.length - 1].adminRole = role
   else stage('роли админов элементов кончились (980) — элемент родится без своей роли, управлять им сможет только архитектор')
 }
+// 1043 (Roma 6603): a Personal HQ is born with its number — 00 on the core's subscription, 01 and on each on its own.
+if (process.argv.includes('--hq')) {
+  const number = require('../lib/web4-items/hq-number.cjs').nextNumber(ROOT, registry)
+  if (native || !number) fail(native ? 'a Personal HQ is a custom element: --hq and --native do not go together' : 'all hundred numbers of the HQs are given')
+  registry.services[registry.services.length - 1].hq = number
+}
 writeFileSync(REGISTRY_FILE, JSON.stringify(registry, null, 2) + '\n', 'utf8')
 stage('записан в реестр узла')
 

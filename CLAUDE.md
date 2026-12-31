@@ -160,8 +160,8 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
 - `root` is one ordinary custom element, equal to every other.
 - **Every «Личный Штаб» has a number of two digits, and the number says whose subscription it runs on** (Roma, 2026-12-31, Telegram 6603):
   **00** — the node's first HQ — always runs on the core's subscription, no exception, so whoever installs a node signs in to Claude once;
-  **01, 02 …** — every further HQ — each on its own, never the core's. 00 is the one `npm run hq` names. The number is not in the code
-  yet (step 1043): until then you hold the rule at every birth (skill `create-element`).
+  **01, 02 …** — every further HQ — each on its own, never the core's. 00 is the one `npm run hq` names. The number is given at
+  birth, `npm run create -- --hq` (skill `create-element`).
 - **The control of the browser is developed on two roads, on purpose** (Roma, 2026-12-31, Telegram 6603): inside every «Личный Штаб» (its
   section `/browser`, on that HQ's subscription) and as the native element Browser-use, for a person who builds their own app without an
   HQ; one and the same interface. Asked why there are two, name this decision and its date.

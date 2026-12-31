@@ -67,9 +67,9 @@ The owner of Fractera, 2026-10-23: «не всегда в наш проект п
    reading the store's `elementType` (native) — read the nearest analogue's card before naming the type.
    - **one more «Личный Штаб»** (Roma, 2026-12-31, Telegram 6603) — ask nothing about its subscription, the number answers. The first HQ of
      a node is **00** and runs on the core's subscription, always. If `npm run hq` already names one, the new one is **01** (then 02 …)
-     and runs on its OWN subscription, never on the core's. Put the number into its name («Личный Штаб 01»), its role and its starting
-     vector. The code does not hold the number yet (core step 1043): at home a new HQ would start on the core's subscription, so do not
-     wake it and give it no task until its person has signed in on its page «Подписка Claude Code». Its browser works the same way: an
+     and runs on its OWN subscription, never on the core's. `create … --hq` gives the number by itself, writes it into the
+     registry and at the end of the name («Личный Штаб 01»); say it in the role and the starting vector too. A further HQ has no agent
+     until its person has signed in on its page «Подписка Claude Code»: its task fails with `no-account`, never on the core's account. Its browser works the same way: an
      agent sees only the Chromes whose Claude extension stands under its own account.
 4. **Create.** Write the task into a file in this folder (no shell quoting of the person's words), then:
    ```

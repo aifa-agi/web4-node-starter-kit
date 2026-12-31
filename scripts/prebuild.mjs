@@ -174,6 +174,7 @@ export const CHECKS = [
   'scripts/wake-refused.test.mjs',
   'scripts/build-reader.test.mjs',
   'scripts/own-only.test.mjs',
+  'lib/web4-items/hq-number.test.mjs',
   'scripts/wake-button.test.mjs',
   'scripts/admitted-channel.test.mjs',
   'scripts/journal-since.test.mjs',
