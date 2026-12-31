@@ -80,3 +80,6 @@ By the word `chrome-open`: `GET /api/node/pair-key?provides=chrome-open` of the 
 
 ## The first real answer of `chrome/list` (31 December, 01:33)
 `{"account":"a7…43@gmail.com","print":"5660e3ad6d17","chromes":[{"id":"69919417-…","name":"Browser 1","system":"macOS","since":"2026-12-31T00:21:29.181Z"}],"tries":1,"why":null}`: 6.5 s, the first try, $0.0013 of the plan. The core saw the same Chrome by its own tool in the same minutes, to the millisecond.
+
+## The first real answer of `chrome/open` (31 December, 01:51)
+In his Chrome, by his word for one opening: `opened: true`, `https://fractera.ai/ru`, the title of the page, one sentence, `files: [{ name: "page.jpg", type: "image/jpeg", bytes: 134734, url: "<look>/page.jpg" }]` (1440 × 778; the url is taken with the asker's own key and lives a day). 20.7 s, $0.006. The order of the calls: the search of tools, `select_browser`, `tabs_context_mcp`, `navigate`, `tabs_context_mcp`, the screenshot, `get_page_text`. From 1.1.3 the sentence is at most 140 signs and names only what stands on the page.
