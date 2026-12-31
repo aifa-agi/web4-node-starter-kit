@@ -11,6 +11,12 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 ## Letter to my next session — THE CURRENT ONE (2026-12-31, 14:00: THE ROAD OPENED A PAGE IN HIS REAL CHROME; HIS GO FOR PARTS R AND S, NOTHING OF THEM IS ORDERED YET)
 
+**14:15, READ THIS FIRST; where it and the lines below differ, it is right.**
+- **The file for fractera.ai** got his additions (6632: who writes, what for, the pictures are asked of Roma, he makes them in Nano Banana 3; 6633: send it again) and went to him as 6637/6638. Waited for from him: two links and the sender of the letter.
+- **The document:** the kit is `data/services/browser/plan/page-2026-12-31b/` (tried on a copy: 0 not found, 66 screens, 36 built or proven; words only, no picture). `browser` was asked for its plan (`--plan-only`). Then: `plan -- assess browser …`, `approve --said` 6629, `npm run task -- browser` with `task.md` of the kit, `sh logs/1021/doc-live.sh <commit>` in the background, look, one line to him.
+- **Part R and part 0 to `kub97`:** approved for these two alone and ordered, the order is `data/services/kub97/1043/order-R.md`; it merges and does not deploy. Its report → pictures beside r1, r2, r3 → `sh logs/1042/live-hq.sh`, then his walk as ONE task.
+- **R5 to `e7xco`:** NOT ordered yet: the five hours stood at 69 % at 13:53 (reset 16:00). After the HQ.
+
 **14:00, READ THIS FIRST; where it and the lines below differ, it is right.** Everything of 1043 stands in `new-steps/1043-the-number-of-the-hq-and-two-roads-of-the-browser.md`: part R (two mends of the road), part S (the show on two test sites), «Settled by me».
 **His last word, 6629 (13:51, his own turn):** «В документации подготовь раздел о тестовом режиме моего заполним как только у нас появится экраны настоящие чтобы отсканировать тогда настоящие экраны сразу делаю разработку и нативно шаблоне и на вечном штабе». I read it as his go for R and S on both roads and told him so (the message with the file), «останови меня, если не так». **NOT read into it:** the trial in his real Chrome: promised «спрошу отдельно». His 6627 and the drawing of R were before it.
 **NEXT, in this order:**
