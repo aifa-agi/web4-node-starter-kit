@@ -15,3 +15,13 @@ What the node can tell apart by itself: an empty list · one Chrome · several �
 - **Empty list, one and the same to the node:** Chrome is closed (his 1) · a computer without the extension (his 2) · the extension is not under this subscription (his 3) · added: the window of another profile is open · the subscription was changed and the extension stayed under the old account · the computer sleeps or has no network · Chrome was opened just now (about half a minute, so the node waits before it says no) · the person has only a phone at hand.
 - **Not «does not answer», a question of its own:** several computers answer at once, all under the subscription (his 4). Beside it: the person sits at one computer, and another one answers.
 - **Not the browser's fault, known to the node exactly:** the tokens of the plan are spent (his 5).
+
+## Step 1 of the help, his text (6499, 10:04), shortened and said back in 6500 or so; not agreed yet
+One common answer for every reason of an empty list (his silence on the question is a yes by deed: he wrote that answer himself).
+1. «Сейчас я не вижу ни одного компьютера с Chrome для аккаунта a7…@gmail.com. Возможно, Chrome закрыт, в нём нет расширения Claude или оно неактивно. Пройдём этот путь вместе. Шаг 1. Откройте компьютер, запустите Google Chrome и войдите в аккаунт a7…@gmail.com.» Keys: «Выполнено» · «Не понимаю, что значит „войти в аккаунт“».
+2. Not understood: the round avatar at the top right, whose mail is there; not that one → add a Chrome profile, sign in under a7…; ready when the avatar shows a7…. Keys: «Получилось» · «Не получилось».
+3. Not managed: without this sign-in the browser cannot be led, try again.
+
+**Mine, waiting for his word:** after «Выполнено» and «Получилось» the node checks the contact itself (up to a minute): an answer ends the help at step 1, silence leads to step 2, the extension · a third key «У меня нет такого аккаунта Google» straight to the extension: what counts is the sign-in inside the Claude extension, and a subscription may stand on a mail that is not Google's.
+
+**His photos of Chrome are coming:** redraw them with made-up names and mails, none of his; the words of the keys are taken from the photos, never from memory.
