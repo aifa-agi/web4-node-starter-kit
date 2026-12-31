@@ -51,6 +51,27 @@ A node sees only the Chromes whose Claude extension stands under the SAME accoun
 | The Claude account of HQ 01 and further | the person of that HQ | their own sign-in on the page «Подписка Claude Code» of that HQ |
 | The start of Claude Code | the machine's | the HQ's own process |
 
+## Part R. His walk of the road, 31 December, 13:43: it works, two places to mend. FIRST in the order
+
+**Proven by his own photographs (6622, 6623):** «Открывай» opened our page with the house in his real Chrome, twice, in the profile he sat at. This is the first launch through the HQ by his own press on the new road.
+
+- **6621 (his own turn, «Запланируй эту работу»):** «мы забыли сделать с тобой развилку ведь Олег мог существовать в одной из тех вкладок на которые достаточно просто переключиться … предыдущий шаг наверно должен быть таким видите ли вы свой аккаунт в числе существующих если видите то перейдите в него».
+- **6623 (came while I worked):** «ты открыл вкладку, но не перешёл на неё … повтори в цикл снова открылась вторая вкладка … мы не попытались сделать открытую вкладку активнойа во-вторых не предложили за запасной вариант если она неактивна согласен? Исправь это пожалуйста в обоих вариантах и для личных штаба и для нормативного элемента браузер». The code of it waits for his «да» to the drawings.
+
+**The drawings:** `logs/1043/road-stills.mjs`, `logs/1043/stills/r1…r3`, all three on `road-three.png`.
+
+| Part | What changes | Where | Proof |
+|---|---|---|---|
+| R1 | After 54 a new step «Есть ли здесь ваш аккаунт?»: «Он уже открыт» → 58, «Вижу его в списке» → R2, «Его нет» → 55, «Добавить профиль» | HQ | a walk of each of the three keys on the stand-in |
+| R2 | «Перейдите в него»: Chrome's list has names and no mails, so the mail is compared after the switch; «Не та» → the next one, all looked at → «Добавить профиль» | HQ | the same walk, both keys |
+| R3 | «Нет, не вижу» never opens a second tab at once: first «Вкладка открылась рядом». Only «Такой вкладки нет» → the next Chrome of the list, or «другой компьютер» | HQ | the count of openings on the stand-in: one after «Нет», not two |
+| R4 | Our page names itself in the strip of tabs: the title «Нажмите сюда» and the house as its icon (today both tabs say «Личный Штаб») | HQ | the title and the icon in the page's own markup |
+| R5 | The engine tries to bring the new tab forward and says honestly whether it did | Browser-use, then by the kit into the HQ | one trial in his real Chrome, by his leave |
+
+**What is known of R5:** the documentation of Anthropic (code.claude.com/docs/en/chrome) names no way to make a tab the active one, and the tools we have seen name none either. So it is a trial with an unknown end, and R3 with R4 has to be good enough without it. The switch of tabs by the core (`npm run browser`) works only on the node's own computer: not a way here, the person's Chrome stands elsewhere.
+
+**Price, my estimate:** the HQ about 60 thousand tokens, Browser-use about 25.
+
 ## Settled by me before the code (31 December, 13:50; the drawings and the price wait for his yes)
 
 **The drawings of the HQ's five screens:** `logs/1043/stills.mjs` (laid into the live page, 390 and 320 px), the pictures in `logs/1043/stills/`, a copy for the builder in `data/services/kub97/1043/drawings/`. Data on them (Booksy, Google Карты, LinkedIn, the dates) are an example. NOT shown to him yet: he has the walk of the road first.
