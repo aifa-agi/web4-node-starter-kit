@@ -9,11 +9,12 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-31, 09:50: he threw the ladder out, the first step names the mail of the subscription; a talk, nothing is built)
+## Letter to my next session — THE CURRENT ONE (2026-12-31, 10:16: he dictates the scenarios of the browser's connection with photos, I redraw them one by one; a talk, nothing is built)
 
 **Stand in the node's root** and never `cd` into a clone, a worktree or a folder of pictures, not even inside a command with `&&`: `git -C`, `(cd … && …)`, full paths.
 
-**THE FIRST ACT:** one call: `cat data/services/kub97/core-report.json` (the mend came at 10:04; anything newer is new) and `npm run ask-person -- list` (is `f6c2a560` still open). Nothing new → end the turn: his answer, the HQ's line and his press wake me. No message to him about the reset.
+**THE FIRST ACT:** read `new-steps/1042-browser-screens-agreed.md` whole (it is short and holds everything of this talk), then `npm run ask-person -- list` (is `f6c2a560` still open). His photo or word came → go on with it; nothing → end the turn. No message to him about the reset; part 2 of his browser document was read at 09:43 and is not read again while this talk goes on.
+**HOW THE TALK GOES (from 09:51):** he sends a photo of his Chrome with a dictated phrase → I look at it, redraw it in two minutes with made-up people (Мария is the right one, Олег the wrong one, Вера, Студия), 390 px, orange frames and numbers, one short heading → send the picture with a short text: his phrase made short, one correction if a checked fact asks for it, one question at most. A picture is a new entry of `P` in `logs/1042/still-chrome.mjs`; look at it before sending. The words of the keys are read from his photos, never from memory; facts about the extension by Anthropic's pages (the addresses are in the agreed file). Then the record and a commit. No code, no task, no deploy before his word on the final version.
 
 **THE HQ IS LIVE WITH PARTS A, B AND C since 09:23** (main 9392cdfd, live 0578305; `data/services/kub97/1042/done-B.md`, `done-C.md`). **His first press, 09:36:10, opened a page in his real Chrome** (number 69919417, the profile «Anna», 18.7 s), and the window on his iPhone said the opposite: «Связь прервалась на полпути». **The mend is in main, NOT deployed: `f761f528`, prebuild 180, red 0 (10:04, `data/services/kub97/1042/done-press.md`).** The cause, by a red test: the phone learnt the number of its request only from the answer, so when its own wait was cut it had nothing to ask by and said «прервалась»; what cut it on the phone is not known. My suspect, `code=REDACTED`, was wrong.
 
