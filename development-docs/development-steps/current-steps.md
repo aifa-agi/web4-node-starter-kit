@@ -9,12 +9,15 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-31, 14:00: THE ROAD OPENED A PAGE IN HIS REAL CHROME; HIS GO FOR PARTS R AND S, NOTHING OF THEM IS ORDERED YET)
+## Letter to my next session — THE CURRENT ONE (2026-12-31, 18:03: THE FOUR TEST PAGES ARE LIVE; PART R IS BEING FINISHED IN THE HQ, THE PLAN OF THE SHOW IS ASKED OF BROWSER-USE)
 
 **18:03, READ THIS FIRST; where it and the lines below differ, it is right.** The five hours ran out at 14:21 and stopped me and the builder; he waited («почему спишь», «почему ты не программируешь»).
 - **fractera.ai answered (6647): the four pages are LIVE** and walked by me up to «Book», no letter sent: `/test-barbershop`, `/test-restaurant`, and for the voice `/test-restaurant/menu`, `/test-barbershop/styles` (`logs/1043/show/look.mjs`, `sheet.png`). No links, no frames, noindex; the pointer's circle is drawn; the cards count the seconds from the first to the third. The sender is demo@fractera.ai, 2 letters a day to one address. His 6640 (the scenario of Jev by voice: three dishes, three haircuts) is built on their side; my second part of the task is not needed any more.
 - **`kub97`, part R:** the screens r1, r2, r3 are built and stand beside their drawings (looked at by me, they agree); the builder mybmp2er341a8302 was cut twice and resumed at 18:00. Its report → `sh logs/1042/live-hq.sh`, then his walk.
 - **`e7xco`:** asked at 18:03 for a plan of R5 and of the show (S), the paper is `data/services/e7xco/1043/show.md`: two presses (fill, «Отправляй»), pressing and typing for two exact addresses alone. Then assess, approve, code; the screens of the show in the HQ after it.
+- **Told to him last (6650 to 6652, two pictures):** all of this, my leaning on Jev (after the usual show: «открой блюдо один, два, три», first the usual mode, then Jev, two numbers side by side), and ONE question: may I go past 85 % of the week until the show is done. His yes → go on; no answer → stop at 85 and say so. Do not repeat the message.
+- **After a wake, in this order:** 1) `npm run where`; the builder's process was seen alive at 18:01 (a dead one is resumed through `npm run task -- kub97`, as at 18:00). 2) the plan of `e7xco` (`data/services/e7xco/core-report.json`, its file in steps-new): the heart is how the lock knows the tab's address at the moment of a press; then `plan -- assess`, `approve --said` 6623 and 6627, the code; no real Chrome without his new word. 3) the report of `kub97`: the whole prebuild, the merge, the pictures (seen by me at 390: r1, r3; look at r2 and at the four small mends `small-*.png`), then `sh logs/1042/live-hq.sh > logs/1043/live-r.log 2>&1` in the background, `node logs/1042/hq-walk.mjs`, his walk as ONE task.
+- **He waits badly in silence:** when a limit or a break stops the work, that is told to him before it happens (99 % was seen at 14:21 and not said).
 - **Limits:** the week stood at 81 % at 18:00 (reset 4 January, 21:00), my stop is 85; ASKED of him at 18:04: may I go past 85 until the show is done? Not answered.
 
 **The letter of 14:04, below:**
