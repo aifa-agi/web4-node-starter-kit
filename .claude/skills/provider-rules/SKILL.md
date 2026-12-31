@@ -54,6 +54,11 @@ controls — the policy does not name the word «CAPTCHA» itself; never claim i
 - **Big batch or scheduled jobs** (the skills catalog's marking, woken agent sessions): the subscription's limits «assume ordinary,
   individual usage»; Anthropic names no threshold — the more automatic work on the subscription, the higher the risk. The owner decides
   and is warned once a day.
+- **A provider's program is never taken apart** (core step 1042, 2026-12-31: an element's agent wanted to read the code out of the Claude Code
+  program with `strings` to learn a hook's behaviour; the main agent had done the same before). Anthropic's Consumer Terms forbid «to
+  decompile, reverse engineer, disassemble, or otherwise reduce our Services to human-readable form», the Commercial Terms, D.4, to
+  «reverse engineer or duplicate the Services» (both read that day). The lawful way to the same answer: its `--help`, its documentation
+  (code.claude.com/docs), its public changelog, and a measured trial of the behaviour.
 - **Never recommend an Anthropic API key — in any text of the project.** The owner, 2026-11-04: «отдельный ключ API Anthropic  - prohibit! Категорически запрещается в проекте рекомендовать использовать ключ от Anthropic потому что использование ключа Anthropic прерывает использование подписки. По этой причине только ключ ОпенАи у нас для него есть переменных окружение специальные контейнер». An Anthropic key in the
   environment takes the place of the subscription for Claude Code. Automatic work done by the built tools themselves (text, images,
   speech, vectors) goes through the node's **OpenAI key** — the page «Переменные окружения» (`OPENAI_API_KEY`, `lib/openai-key.ts`,
