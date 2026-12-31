@@ -6,6 +6,8 @@ A talk, not a plan of code: nothing is built until he agrees the final version (
 1. Never designed for his MacBook (6490): nothing about the person's Chrome is read from the machine.
 2. The first step names the mail of the subscription; no ladder, nothing to choose, nothing to type (6490).
 
+3. Few words and beautiful (6516, 10:11, came while I worked: knowledge): «… писать нужно компактно мало и красиво просто я хочу чтобы ты знала всех сценариях которые можно заведомо отрисовать и при необходимости подставлять». The texts below are the sense, not the length: on a screen one or two short lines, one picture, the keys. The pictures are a set drawn beforehand (situation, picture, phrase); the helper puts in the one that fits.
+
 ## Agreed
 **Screen 1, the plate on the home** (6494 his words, 6495 the still, 6497 «первое экран зафиксируй для плана по будущему обновлении инструкций»): «Перейдите в браузер» / «a7…@gmail.com» / the key «Помочь». The still: `data/main-agent/screens/1042/first-screen.png`. The mail is the node's own sign-in to Claude and changes with the subscription.
 **The node is not signed in to Claude** (6497: «эти два карточки просто не показываем, то есть не показываем браузер и не показываем почту»; he wrote «не вошел в хром», read as «в Claude», said back to him): neither the plate of the browser nor the plate of the mail is shown.
