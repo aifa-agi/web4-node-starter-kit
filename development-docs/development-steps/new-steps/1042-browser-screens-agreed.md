@@ -1,0 +1,17 @@
+# 1042 — the connection of the browser anew: the screens and rules agreed with Roma, one by one
+
+A talk, not a plan of code: nothing is built until he agrees the final version (6491). After it, this file becomes the plan and goes into the skills and instructions that speak of the browser. It takes the place of the choice by mails (screens 39, 40, 45 of his document, parts B and C of the HQ).
+
+## The laws of this design
+1. Never designed for his MacBook (6490): nothing about the person's Chrome is read from the machine.
+2. The first step names the mail of the subscription; no ladder, nothing to choose, nothing to type (6490).
+
+## Agreed
+**Screen 1, the plate on the home** (6494 his words, 6495 the still, 6497 «первое экран зафиксируй для плана по будущему обновлении инструкций»): «Перейдите в браузер» / «a7…@gmail.com» / the key «Помочь». The still: `data/main-agent/screens/1042/first-screen.png`. The mail is the node's own sign-in to Claude and changes with the subscription.
+**The node is not signed in to Claude** (6497: «эти два карточки просто не показываем, то есть не показываем браузер и не показываем почту»; he wrote «не вошел в хром», read as «в Claude», said back to him): neither the plate of the browser nor the plate of the mail is shown.
+
+## Under discussion: why the browser does not answer (6497, his five; my sorting is in the answer to it)
+What the node can tell apart by itself: an empty list · one Chrome · several · the limit of the plan with the hour it ends. Nothing more.
+- **Empty list, one and the same to the node:** Chrome is closed (his 1) · a computer without the extension (his 2) · the extension is not under this subscription (his 3) · added: the window of another profile is open · the subscription was changed and the extension stayed under the old account · the computer sleeps or has no network · Chrome was opened just now (about half a minute, so the node waits before it says no) · the person has only a phone at hand.
+- **Not «does not answer», a question of its own:** several computers answer at once, all under the subscription (his 4). Beside it: the person sits at one computer, and another one answers.
+- **Not the browser's fault, known to the node exactly:** the tokens of the plan are spent (his 5).
