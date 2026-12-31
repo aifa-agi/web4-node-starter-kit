@@ -54,7 +54,7 @@ One engine, one start, one file that starts it. Model by its alias `haiku`; the 
 ## What proves it
 1. **Without a Chrome, a stand-in for Claude:** an empty list twice and then one Chrome · three empty lists · two Chromes · an account changed between two calls · a page that orders a click, a second address, a script → refused by the lock · a press with a wrong signature, late, used twice, of another app, for another element · a private address · the limit of the plan · two requests at once.
 2. **The lock spoiled on purpose** (throws, hangs, is not there, its order cannot be read) → the call does not pass.
-3. **Once with the real Chrome,** after all of it is green: `list` through your own road; then the engine opens `https://fractera.ai/ru` with a stand-in for the press key of the core, in a trial of yours beside the live tools, never a road of the live element without a press. The title, the sentence, the picture and the seconds go into your report.
+3. **With the real Chrome,** after all of it is green. First `list`, by your own live road: it opens nothing and needs no press; what came back and the seconds go into your report. **The first `open` waits.** A page opens in the person's Chrome by their own press, and the node keeps a fence besides: no terminal of an agent drives that Chrome. One check of `open` before the first press is asked of the architect by the core, and the core brings you their word. Until it comes no run that opens anything is started, by a command, a script or a test. Keep the check ready: the live code of the tool, `https://fractera.ai/ru`, a key of the check in place of the core's.
 4. The whole check of the template and its build.
 
 ## Not in it
