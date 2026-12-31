@@ -77,13 +77,20 @@ let passed = 0
 // `NODE_UPDATE_ONLY=i,j` — only those cases (a debugging aid; CI runs them all). Parts side by side: each with its own TMPDIR and its own
 // `NODE_UPDATE_PORTS=<first port>`, else they take each other's ports and count each other's temporary copies.
 const ONLY = process.env.NODE_UPDATE_ONLY ? process.env.NODE_UPDATE_ONLY.split(',') : null
+const failed = [] // a red case does not hide the ones after it: on GitHub a run is a quarter of an hour, and a person's press before it
 let inCase = false, owedTarget = null // 1032: a release of Fractera named between the cases is made when a case that runs needs it
 const t = async (name, fn) => {
   const letter = /^\((\w)\)/.exec(name)?.[1] ?? /^(\d{3}-\w+)/.exec(name)?.[1]
   if (ONLY && letter && !ONLY.includes(letter)) return console.log(`  - ${name} (skipped: NODE_UPDATE_ONLY)`)
   const at = Date.now()
-  inCase = true; owedTarget?.(); owedTarget = null
-  await fn(); inCase = false; passed += 1; console.log(`  ✓ ${name} · ${Math.round((Date.now() - at) / 1000)} s`)
+  const took = () => `${Math.round((Date.now() - at) / 1000)} s`
+  inCase = true
+  const owed = owedTarget; owedTarget = null
+  try { owed?.(); await fn(); passed += 1; console.log(`  ✓ ${name} · ${took()}`) } catch (e) {
+    failed.push(name); console.log(`  ✗ ${name} · ${took()}\n${e?.stack ?? e}\n`)
+    for (const s of stubs) killAll(s) // its processes stand at the ports of the next one
+  }
+  inCase = false
 }
 
 // a person with nobody's identity: an empty home, no global or system config; npm, npx and pm2 are the test kit's
@@ -204,8 +211,11 @@ try {
   const edit = (dir, file, from, to) => { const p = join(dir, file); const s = readFileSync(p, 'utf8'); assert.ok(s.includes(from), `${file} has «${from}»`); writeFileSync(p, s.replace(from, to)) }
   // a target moves alpha to `v` and beta (one build folder) to v1.0.1 — so every break meets both kinds of element build
   const pin = (v) => (w) => { edit(w, REG, '"version": "v0.0.1"', `"version": "${v}"`); edit(w, REG, '"version": "v1.0.0"', '"version": "v1.0.1"') }
+  // ✗ CI windows, 2026-12-31: the case (A) found the folder of the case (a) — «a» and «A» are one name on Windows and on a Mac. Here the parts of the
+  // stand run apart, each in its own folder, so nobody met it before GitHub did.
+  const folderOf = (name) => name.replace(/[A-Z]/g, (c) => `cap-${c.toLowerCase()}`)
   const node = (name, own) => {
-    const dir = join(base, name)
+    const dir = join(base, folderOf(name))
     git(base, 'clone', '-q', bare, dir); git(dir, 'reset', '-q', '--hard', BASE); git(dir, 'config', 'user.useConfigOnly', 'true')
     mkdirSync(join(dir, 'logs'), { recursive: true }); writeFileSync(join(dir, 'logs', 'origin.json'), '{"verdict":"fork"}\n')
     if (own) own(dir); else appendFileSync(join(dir, 'development-docs', 'development-steps', 'current-steps.md'), '\nThe node itself, written at install.\n')
@@ -269,7 +279,7 @@ try {
   async function prepare(name, own, { deleted = [], awake = [] } = {}) {
     const dir = node(name, own)
     // 1038-13: `awake` — born asleep, woken since by a call, as on fractera.ai; there the node's own gatekeeper and watch really run
-    const e = { ...env, PM2_STUB_STATE: join(base, `pm2-${name}.json`), FAKE_NPM_PREBUILD: 'pass', ...(awake.length ? { PM2_STUB_REAL: 'fractera-gatekeeper,fractera-elements-watch' } : {}) }
+    const e = { ...env, PM2_STUB_STATE: join(base, `pm2-${folderOf(name)}.json`), FAKE_NPM_PREBUILD: 'pass', ...(awake.length ? { PM2_STUB_REAL: 'fractera-gatekeeper,fractera-elements-watch' } : {}) }
     stubs.push(e.PM2_STUB_STATE)
     copyFileSync(join(dir, '.env.local.example'), join(dir, '.env.local'))
     writeFileSync(join(dir, 'logs', 'runtime.json'), JSON.stringify({ port: CORE, hostname: '127.0.0.1' }) + '\n')
@@ -567,7 +577,7 @@ try {
   const coreAnswers = async () => (await fetch(`http://127.0.0.1:${CORE}/api/health`, { signal: AbortSignal.timeout(1000) })).ok
   const cutCase = async (name, extra, at, by) => {
     const n = await prepare(name); const was = snapshot(n)
-    const mark = join(base, `hang-${name}`)
+    const mark = join(base, `hang-${folderOf(name)}`)
     const u = startUpdate(n, { ...extra, FAKE_HANG_MARK: mark }, by)
     await until(() => existsSync(mark) && readFileSync(mark, 'utf8').length > 0, 180_000, `the hang point of (${name})${u.out().slice(-1500)}`)
     assert.equal(state(n.dir).stage, at, u.out().slice(-1500))
@@ -918,11 +928,15 @@ try {
     const n = await prepare('S'); const was = snapshot(n)
     const tg = join(n.dir, 'data', 'services', 'build', 'channel', 'telegram'); mkdirSync(tg, { recursive: true })
     writeFileSync(join(tg, '.env'), 'TELEGRAM_BOT_TOKEN=1032:stub\n'); writeFileSync(join(tg, 'access.json'), '{"allowFrom":["7"]}'); writeFileSync(join(tg, 'person.json'), '{"lang":"ru"}')
+    // ✗ CI ubuntu, 2026-12-31: a stage was long here from one second, and GitHub's machine was through with all three elements inside it: nothing was said,
+    // one message instead of two. A stage is long here from its second look, whatever the machine; `NODE_UPDATE_LOOK_MS=400` on a Mac looks as
+    // rarely as 50 does on a machine eight times faster.
+    const LOOK = process.env.NODE_UPDATE_LOOK_MS ?? '50', LONG_FROM = process.env.NODE_UPDATE_LONG_MS ?? '1'
     /** An update with the person's chat beside it: Telegram's stand-in writes down every call, whichever process makes it. */
     const talk = (name, more = {}) => {
       const file = join(base, `chat-${name}.jsonl`)
       const opts = [more.NODE_OPTIONS, `--import=${pathToFileURL(join(KIT, 'tg-stub.mjs')).href}`].filter(Boolean).join(' ')
-      const r = update(n, { FRACTERA_LONG_STAGE_MS: '1000', FRACTERA_WATCH_MS: '200', ...more, TG_STUB_CHAT: file, NODE_OPTIONS: opts })
+      const r = update(n, { FRACTERA_LONG_STAGE_MS: LONG_FROM, FRACTERA_WATCH_MS: LOOK, ...more, TG_STUB_CHAT: file, NODE_OPTIONS: opts })
       return { r, calls: () => readFileSync(file, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).filter((c) => c.ok) }
     }
     /** The law of the chat: one message alive; a second one only for the moment between the new one and the removal of the old; the last word is the
@@ -1104,4 +1118,5 @@ try {
   for (const s of stubs) killAll(s)
   rmSync(base, { recursive: true, force: true })
 }
-console.log(`${passed} passed`)
+console.log(`${passed} passed${failed.length ? `, ${failed.length} failed:\n${failed.map((n) => `  ✗ ${n}`).join('\n')}` : ''}`)
+if (failed.length) process.exit(1)
