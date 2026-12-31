@@ -116,3 +116,12 @@ So a step in the chat: two marks («не использую браузер дл�
 **The rank, my answer to his question:** h1 the page («How to connect your browser»), h2 the step (the account in Chrome, the extension, hello, the tab), h3 the screen. Never h4 or h5 here.
 **Taken from:** the texts of the live document (screens 46 to 73), the pictures from the built HQ, its English dictionary (`built/sheet-en-390-*`), the alt by section 4a of `use-aio` (230-420 letters). By `data/main-agent/skills/starter-site/SKILL.md`: a page is a question, not a screen, so the screens stand together on the pages of their questions.
 **When:** after he has walked the road himself: the pictures are then of what works. 51 and 74 (Jev) come with their mode.
+
+## Two places
+
+| What is needed | Whose it is | By which road it comes |
+|---|---|---|
+| The Chrome, its profile and sign-ins, the press «Открывай» | the person's | the Claude extension in it, through their Claude account; their own press in the Mini App |
+| The device they read on (phone or computer), the language | the person's | the window they opened, its address |
+| The words «вижу» or «не вижу» about the opened page | the person's | their own press; never guessed from the machine |
+| Claude Code, its process, the record of the road | the machine's | the element's process and its data folder |

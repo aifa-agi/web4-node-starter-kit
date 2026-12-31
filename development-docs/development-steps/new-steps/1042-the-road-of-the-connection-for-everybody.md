@@ -27,3 +27,12 @@ The screens with every word and key: `screens.ru.md`, numbers 46 to 73. The draw
 ## What goes out of the HQ
 The choice by mails, the page and door `chrome-name` with its codes, the marks of the steps, the calls that name a Chrome. The page with the house takes the place of `chrome-name`: public, `noindex`, no data on it, no code in its address.
 The older element `browser` is not touched.
+
+## Two places
+
+| What is needed | Whose it is | By which road it comes |
+|---|---|---|
+| The Chrome, its profile and sign-ins, the press «Открывай» | the person's | the Claude extension in it, through their Claude account; their own press in the Mini App |
+| The device they read on (phone or computer), the language | the person's | the window they opened, its address |
+| The words «вижу» or «не вижу» about the opened page | the person's | their own press; never guessed from the machine |
+| Claude Code, its process, the record of the road | the machine's | the element's process and its data folder |

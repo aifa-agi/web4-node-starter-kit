@@ -20,7 +20,6 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 5. To him BEFORE any code: the words of the warning, the drawings of the new HQ screens (skills of interface first), the price. Then `npm run plan -- assess`, `approve`, the task. **The week stands at about 75 %, I stop at 85:** 510 thousand of the HQ and the part of `e7xco` may not fit; the order that serves his aim («проверить и авторизацию в подписку через личный штаб и через нативный элемент»): 0, A, the page of the subscription and of its change on both roads; the kit and the leaves after them.
 **Told to him last (6612):** the numbers are in the code, his HQ is named «Личный Штаб 00», both write plans, he will first check the connection through the HQ, then see the words and the drawings, code after them, Jev not in this round.
 **A build of this core** is needed for the pages to know the numbers: never without his «да» to «Ухожу на сборку, 10–20 минут — можно?»; it stops the agents.
-**`check:steps` is red on two files of mine**, `new-steps/1042-road.md` and `1042-browser-screens-agreed.md` (names of 6 to 8 words, the table «Two places»): to mend before the next prebuild.
 
 **Stand in the node's root** and never `cd` into a clone, a worktree or a folder of pictures, not even inside a command with `&&`: `git -C`, `(cd … && …)`, full paths.
 
@@ -50,12 +49,12 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 4. One message to him with a picture and one task: he opens «Помочь» on the home and walks the road at his computer; «Открывай» is HIS press.
 **To be named to him in it, few words each:** 48, 49, 50, 72, 73 say «скоро» or «пока»: the agent does not press or type on sites yet, «Действовать самому» only remembers the choice, a task of 73 bears a matter and searches the internet · no «Connect»: a second «Нет, не вижу» opens the page in the next Chrome · Jev (51, 74) is not shown · a stop by the limit is the one place from which the road goes on from its step. **Not checked by anybody:** his real Chrome with the new road, the real search of 73, an iPhone, a really empty limit.
 5. After the deploy: ⬜ become 🟧 in his document (below), `plan -- close kub97`, the supervision off.
-**His idea of 12:30 (6593), answered (6594), recorded, not begun:** all these screens go onto the site of the browser too: the end of `new-steps/1042-browser-screens-agreed.md`. After he has walked the road.
+**His idea of 12:30 (6593), answered (6594), recorded, not begun:** all these screens go onto the site of the browser too: the end of `new-steps/1042-the-agreed-screens-of-the-browser-connection.md`. After he has walked the road.
 
 **THE DOCUMENT is live since 11:08** (`browser` 558e42b, 66 screens, 46 to 74 are new). A remark of his → a small kit by the pattern of `data/services/browser/plan/page-2026-12-31/`; a plan file in the element's `steps-new/` with the table «Two places» comes first, or `plan -- assess` refuses; a number taken out is named in its `readiness.test.mjs`; then `sh logs/1021/doc-live.sh <commit>`. When the road is live, its ⬜ in the document become 🟧, not before.
 **LAWS OF THIS DESIGN:** never for his MacBook (6490) · one road for everybody from the first step, no balls (6564) · few words (6516).
 **OPEN with him, later, one at a time:** the test of «Connect» (he sits at the Mac and writes «готов») · the film with the moving cursor · the connection lost in the middle of a matter · how to switch the browser off · a node that serves several people.
-**REGISTERED, not built:** Jev in `browser-use`, the form of its key, the rule of the router (`new-steps/1042-browser-screens-agreed.md`, «the plan of Jev»).
+**REGISTERED, not built:** Jev in `browser-use`, the form of its key, the rule of the router (`new-steps/1042-the-agreed-screens-of-the-browser-connection.md`, «the plan of Jev»).
 
 **THE HQ IS LIVE WITH PARTS A, B AND C since 09:23** (main 9392cdfd, live 0578305; `data/services/kub97/1042/done-B.md`, `done-C.md`). **His first press, 09:36:10, opened a page in his real Chrome** (number 69919417, the profile «Anna», 18.7 s), and the window on his iPhone said the opposite: «Связь прервалась на полпути». **The mend is in main, NOT deployed: `f761f528`, prebuild 180, red 0 (10:04, `data/services/kub97/1042/done-press.md`).** The cause, by a red test: the phone learnt the number of its request only from the answer, so when its own wait was cut it had nothing to ask by and said «прервалась»; what cut it on the phone is not known. My suspect, `code=REDACTED`, was wrong.
 
