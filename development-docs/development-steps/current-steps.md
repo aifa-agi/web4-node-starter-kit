@@ -11,7 +11,13 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 ## Letter to my next session — THE CURRENT ONE (2026-12-31, 14:00: THE ROAD OPENED A PAGE IN HIS REAL CHROME; HIS GO FOR PARTS R AND S, NOTHING OF THEM IS ORDERED YET)
 
-**14:04, READ THIS FIRST; where it and the lines below differ, it is right.**
+**18:15, READ THIS FIRST; where it and the lines below differ, it is right.** The five hours ran out at 14:21 and stopped me and the builder; he waited («почему спишь», «почему ты не программируешь»).
+- **fractera.ai answered (6647): the four pages are LIVE** and walked by me up to «Book», no letter sent: `/test-barbershop`, `/test-restaurant`, and for the voice `/test-restaurant/menu`, `/test-barbershop/styles` (`logs/1043/show/look.mjs`, `sheet.png`). No links, no frames, noindex; the pointer's circle is drawn; the cards count the seconds from the first to the third. The sender is demo@fractera.ai, 2 letters a day to one address. His 6640 (the scenario of Jev by voice: three dishes, three haircuts) is built on their side; my second part of the task is not needed any more.
+- **`kub97`, part R:** the screens r1, r2, r3 are built and stand beside their drawings (looked at by me, they agree); the builder mybmp2er341a8302 was cut twice and resumed at 18:00. Its report → `sh logs/1042/live-hq.sh`, then his walk.
+- **`e7xco`:** asked at 18:15 for a plan of R5 and of the show (S), the paper is `data/services/e7xco/1043/show.md`: two presses (fill, «Отправляй»), pressing and typing for two exact addresses alone. Then assess, approve, code; the screens of the show in the HQ after it.
+- **Limits:** the week stood at 81 % at 18:00 (reset 4 January, 21:00), my stop is 85: said to him.
+
+**The letter of 14:04, below:**
 - **The file for fractera.ai** got his additions (6632: who writes, what for, the pictures are asked of Roma, he makes them in Nano Banana 3; 6633: send it again) and went to him as 6637/6638. Waited for from him: two links and the sender of the letter.
 - **The document: DONE, live since 14:02** (`browser` d5cfd16): the chapter «Тестовый режим» in words, the mends of 54, 71, 73, the road 🟧. Looked at on a phone (`logs/1043/doc/sheet.png`), told to him with the link. The pictures of the chapter wait for real screens. A paragraph of a screen never OPENS with a mark: the date first, then «⬜» (its `readiness.test.mjs`).
 - **Part R and part 0 to `kub97`:** approved for these two alone and ordered, the order is `data/services/kub97/1043/order-R.md`; it merges and does not deploy. Its report → pictures beside r1, r2, r3 → `sh logs/1042/live-hq.sh`, then his walk as ONE task.
