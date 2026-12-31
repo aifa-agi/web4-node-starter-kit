@@ -9,7 +9,19 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-31, 13:26: STEP 1043 HAS HIS GO, THE ROAD IS BEING DEPLOYED, THE HQ'S PLAN IS ON THE TABLE)
+## Letter to my next session — THE CURRENT ONE (2026-12-31, 14:00: THE ROAD OPENED A PAGE IN HIS REAL CHROME; HIS GO FOR PARTS R AND S, NOTHING OF THEM IS ORDERED YET)
+
+**14:00, READ THIS FIRST; where it and the lines below differ, it is right.** Everything of 1043 stands in `new-steps/1043-the-number-of-the-hq-and-two-roads-of-the-browser.md`: part R (two mends of the road), part S (the show on two test sites), «Settled by me».
+**His last word, 6629 (13:51, his own turn):** «В документации подготовь раздел о тестовом режиме моего заполним как только у нас появится экраны настоящие чтобы отсканировать тогда настоящие экраны сразу делаю разработку и нативно шаблоне и на вечном штабе». I read it as his go for R and S on both roads and told him so (the message with the file), «останови меня, если не так». **NOT read into it:** the trial in his real Chrome: promised «спрошу отдельно». His 6627 and the drawing of R were before it.
+**NEXT, in this order:**
+1. **The section «Тестовый режим» of his document** (browser.throughsongs.com, the element `browser`): words and the order of the steps, marked ⬜, with places for pictures that come from REAL screens later. The pattern of a kit: `data/services/browser/plan/page-2026-12-31/` (task.md, apply.mjs, make.py), a plan in the element's `steps-new/` with «Two places», assess, approve, then `sh logs/1021/doc-live.sh <commit>`. Mend there too: 55 gets the fork before it, 71 the hint of the last tab, 73 the show in place of the two requests.
+2. **Part R to `kub97`** (R1 to R4) with the first line of small faults (the name cut on the home, «Выберите браузер … их несколько», «напиши» → «напишите», the wrong plate of a new person); drawings in `data/services/kub97/1043/drawings/` (r1, r2, r3). `kub97` was awake at 13:40 with a matter of its own: look first. **R5 to `e7xco`**, the code with the stand-in, no real Chrome. Both have a plan «asked» of 1043: `npm run plan -- assess <id> --can … --tokens … "…"`, then `approve <id> --said "<his words>"`, for R alone, not for the whole plan.
+3. **Part S:** the file for fractera.ai is SENT to him (`data/main-agent/files/fractera-ai-two-test-pages.md`), he forwards it and brings two links and the sender of the letter. Before them: the design of the pressing and typing for these two pages alone (the closed list of `lock.cjs`, by the exact address), his press «Отправляй» before the mail leaves, the drawings of the warning and of the ending to him.
+4. The five drawings of the subscription and of the leaves (`logs/1043/stills/0…4-390.png`), one question, when R is under way.
+**Learnt today:** the folder of an element is closed to `git -C` too (refused at 13:46, not tried again); the log of his two presses is not read, his photographs were enough. The page's trial needs its own look: is the cursor of the extension seen on the page.
+**Limits:** the week stood at 75 % at 13:33, stop at 85. The release card `f6c2a560` is still open, so a second card would be hidden: questions go as messages.
+
+**The letter of 13:26, below:**
 
 **READ THIS PART FIRST; where it and the lines below differ, it is right.** The lines «12:51 … 13:20» below are the talk of today in order; the sections of 12:50 about the merge are done.
 **NEXT, in this order:**
