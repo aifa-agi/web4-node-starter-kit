@@ -1375,7 +1375,12 @@ if (cmd === 'create') {
   // 953: the person's own words asking the newborn to start building now — the only way the birth wakes it (see «6.»).
   const startWord = (flag('--start') ?? '').trim()
   const quizFile = flag('--quiz-file')
-  if (role && brief && !quizFile) fail('--quiz-file <path> is required: your draft of the element\'s product quiz — everything you know about it in product words (the form: skill create-element, «The quiz draft»)')
+  // 1042 (✗ found 2026-12-31, before the first native of the new tree was born here): it keeps the documents of its work in `own/development`, where a
+  // product quiz has no place — its own check:dev-docs is red on a file its table does not name, and `quiz:tree`, `check:product` are not there.
+  // Nothing is asked and nothing is written: its first step is the request in its intake, planned by its own skill.
+  const ownNative = has('--native') && readJson(join(ROOT, 'WEB4-ITEMS-REGISTRY', 'native-template.json'), {}).tree === 'own'
+  if (quizFile && ownNative) fail('--quiz-file is for a custom element: a native has no product quiz, its request lies in its intake — run again without it')
+  if (role && brief && !quizFile && !ownNative) fail('--quiz-file <path> is required: your draft of the element\'s product quiz — everything you know about it in product words (the form: skill create-element, «The quiz draft»)')
   let quizDraft = null
   if (quizFile) {
     if (!existsSync(quizFile)) fail(`no file ${quizFile}`)
@@ -1595,7 +1600,7 @@ if (cmd === 'create') {
       : 'Ведёт тебя архитектор: три подтверждающие строки — ему, начинай после его «да».'
     // 548-14: первая сессия коротка — ✗ замерено 2026-10-20: с «опиши себя в паспорте» и «квиз и план шага» в одном поручении агент
     // нового элемента потратил 11 запросов модели и 850 тыс. токенов кэша на чтение своего кода, паспорта и сторожей до первого вопроса.
-    const text = `${modes.WORDS.build} Тебя создал главный агент узла под задание архитектора; твой человек сам попросил начать: «${startWord.replace(/[«»]/g, '"')}». Твоя роль: ${role} Задание лежит в твоей приёмной: ${docs}/pre-steps/${name}. Ядро уже проверило узел и сеть для твоей роли — никто её не делает, она твоя: \`npm run need\` — только для возможности ВНЕ твоей роли (шаг 682). ${quizDraft ? `Главный агент записал в твой квиз продукта всё, что о тебе ясно (${docs}/product/quiz.json), и твой первый шаг (${docs}/current-step.md, ${docs}/steps-new/${step1}): разработка начинается с анализа квиза (шаг 736). Сделай шаг 1 по его плану: хватает — спланируй шаг 2 и дай три подтверждающие строки; не хватает — вопросы одним сообщением главному агенту (npm run tell-core) и остановись. Код, сторожа и скрипты до плана шага 2 не читай.` : 'Первая сессия — коротко: назови задание, задай первый вопрос продуктового квиза (навык product-quiz) и остановись.'} ${lead}`
+    const text = `${modes.WORDS.build} Тебя создал главный агент узла под задание архитектора; твой человек сам попросил начать: «${startWord.replace(/[«»]/g, '"')}». Твоя роль: ${role} Задание лежит в твоей приёмной: ${docs}/pre-steps/${name}. Ядро уже проверило узел и сеть для твоей роли — никто её не делает, она твоя: \`npm run need\` — только для возможности ВНЕ твоей роли (шаг 682). ${quizDraft ? `Главный агент записал в твой квиз продукта всё, что о тебе ясно (${docs}/product/quiz.json), и твой первый шаг (${docs}/current-step.md, ${docs}/steps-new/${step1}): разработка начинается с анализа квиза (шаг 736). Сделай шаг 1 по его плану: хватает — спланируй шаг 2 и дай три подтверждающие строки; не хватает — вопросы одним сообщением главному агенту (npm run tell-core) и остановись. Код, сторожа и скрипты до плана шага 2 не читай.` : ownNative ? 'Первая сессия — план шага по этому заданию твоим навыком use-development-docs, без кода: что строишь, чем докажешь, чего не делаешь.' : 'Первая сессия — коротко: назови задание, задай первый вопрос продуктового квиза (навык product-quiz) и остановись.'} ${lead}`
     const r = await core('/api/agents/wake', { method: 'POST', body: JSON.stringify({ service: id, text, from: 'main agent', about: role, reason: 'main-agent-create', supervised: by === 'main' }) }).catch((e) => ({ body: { ok: false, reason: e.message } }))
     const b = r.body ?? {}
     woke = b.ok ? (b.pending ? 'its person was asked in Telegram to turn it on' : 'its agent started with the task') : `not woken: ${b.reason}${b.freeMb ? ` (free ${b.freeMb} MB, needs ${b.perSessionMb} MB)` : ''} — run later: npm run task -- ${id} "<the same task>"`
@@ -1616,9 +1621,10 @@ if (cmd === 'create') {
   console.log(siteLine)
   console.log(`role: ${role}`)
   // 701-2: the vector read back from the element's own instruction — proof that it lies where the element reads it.
-  { let t = ''; try { t = readFileSync(join(dir, 'CLAUDE.md'), 'utf8') } catch { /* no instruction */ }
-    const m = /### From the core\n([\s\S]*?)\n### The laws of this element/.exec(t)
-    console.log(m ? `vector: section 11 «From the core» of its CLAUDE.md, ${m[1].trim().split('\n').length} lines` : 'vector: NOT in its CLAUDE.md — tell its agent the vector with npm run task') }
+  { const own = elementTree.isOwnTree(dir), file = own ? 'own/INSTRUCTION.md' : 'CLAUDE.md'
+    let t = ''; try { t = readFileSync(join(dir, ...file.split('/')), 'utf8') } catch { /* no instruction */ }
+    const m = (own ? /### From the core\n([\s\S]*?)\n<!-- \/private -->/ : /### From the core\n([\s\S]*?)\n### The laws of this element/).exec(t)
+    console.log(m ? `vector: «From the core» of its ${file}, ${m[1].trim().split('\n').length} lines` : `vector: NOT in its ${file} — tell its agent the vector with npm run task`) }
   console.log(`task: ${docs}/pre-steps/${name}`)
   if (firstStep.written.length) console.log(`first step: ${firstStep.written.join(', ')} · ${firstStep.checks.join(' · ')}`)
   console.log(`agent: ${woke}`)

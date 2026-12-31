@@ -69,6 +69,7 @@ The owner of Fractera, 2026-10-23: «не всегда в наш проект п
    ```
    npm run create -- --role "<one sentence>" --name "<the name the person sees in the menu>" --vector-file vector-<words>.md --quiz-file quiz-<words>.json --describe "<what it is for in this node, 1–3 sentences>" --app project|own --area "<the field>" --grows "<a job>; <another>" --brief-file task-<words>.md [--start "<the person's own words asking to start now>"] [--close-after-first-session] [--supervise main] [--native]
    ```
+   **A native has no product quiz** (step 1042): `--quiz-file` is for a custom element alone; the request in the native's intake is its first step.
    **The quiz draft** (core step 736; the owner, 2026-11-13: «при создании нового элемента ты опишешь все что тебе ясно об этом
    элементе в продуктовом Quiz. Создашь первый шаг которому будет описано что разработка проекта начинается с анализа существующего
    продуктового Quiz, есть информация недостаточно агент начинает взаимодействия с главным элементом чтобы тот передал вопросы
