@@ -11,6 +11,10 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 ## Letter to my next session — THE CURRENT ONE (2026-12-31, 18:03: THE FOUR TEST PAGES ARE LIVE; PART R IS BEING FINISHED IN THE HQ, THE PLAN OF THE SHOW IS ASKED OF BROWSER-USE)
 
+**18:10, THE NEWEST:** the plan of `e7xco` for R5 and S is read (`data/services/e7xco/1043/plan-show.md`): good. **R5 alone is approved (by 6623) and ordered at 18:07**, the order with the core's corrections is `1043/order-R5.md`; its report → the commit, then `POST /api/node/deploy {ids:["e7xco"]}`. **S (S1 to S3, ~73 thousand written) is NOT ordered:** it waits for his word about the week's limit.
+**The core is changed for both and needs ONE core build (never without his «да»):** `/api/node/browser` lets the element that gives `chrome-open` send `focus` with a whole address (it answered 403 `ask-browser` on this node: the plan had not seen it), and `/api/node/press` takes `what` (sha256 of the act's words) into the signature. 18 tests, tsc 0, `check:api` ok; not seen live. Until the build `front` is false. The numbers of the HQ wait for the same build.
+**For S, to the HQ later:** its call of `/api/node/press` for «Отправляй» sends `what`; the second press is good for 120 seconds, the screen has to show that time.
+
 **18:08, after the reset:** Roma told in one line (6654: the week 83 %, stop at 85 unless he says otherwise; his answer is waited for). The builder of `kub97` is alive (pid 63758), `e7xco` writes its plan. A background wait runs, `sh logs/1043/wait-reports.sh <pid>`: it ends with the builder or a fresh report. Looked at at 390: r2 and the small mends of the home, `/browser` and the field agree with the order. **One fault for the next task to `kub97`:** on the home the serif title draws the number 00 with old-style figures, it reads «Личный Штаб оо» (lining figures are needed, or the digits in the face of the text).
 
 **18:03, READ THIS FIRST; where it and the lines below differ, it is right.** The five hours ran out at 14:21 and stopped me and the builder; he waited («почему спишь», «почему ты не программируешь»).

@@ -62,7 +62,9 @@ export async function POST(req: NextRequest) {
     console.log(`[node/browser] ${from} ${act} of stop ${stop} → ${r.ok ? "ok" : r.reason}`)
     return NextResponse.json(r.ok ? { ok: true, ...(r.host ? { host: r.host } : {}), ...(r.url ? { url: r.url } : {}) } : { ok: false, reason: r.reason }, { status: r.ok ? 200 : r.reason === "not-found" ? 404 : 409, headers: HEADERS })
   }
-  if (gated()) return NextResponse.json({ ok: false, reason: "ask-browser" }, { status: 403, headers: HEADERS })
+  // 1043-R5: the element that opens pages in the person's Chrome (`chrome-open`) brings its own tab forward: `focus` with a whole address, no host.
+  const ownTab = typeof body.focus === "string" && /^https:\/\//.test(body.focus.trim()) && body.open === undefined && lock.opensChrome(from, ROOT)
+  if (!ownTab && gated()) return NextResponse.json({ ok: false, reason: "ask-browser" }, { status: 403, headers: HEADERS })
   let out: Result
   if (typeof body.focus === "string") {
     const target = body.focus.trim()

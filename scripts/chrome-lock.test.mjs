@@ -167,6 +167,20 @@ await t('a press from the Personal HQ: signed for its bot\'s launch by the owner
   assert.deepEqual([why('hq1', launch(8, '2:hq')), why('hq1', launch(9, '2:hq')), why('hq1', launch(7, '1:main')), why('hq1', ''), why('hq1', launch(7, '2:hq'), NOW + 25 * 3600e3), why('other', launch(7, '3:other')), why(null, launch(7, '2:hq'))],
     ['not-owner', 'not-allowed', 'forged', 'no-data', 'stale', 'not-hq', 'not-hq'])
 })
+await t('a press names its act (1043-S): `what` is inside the signature; another form of it is refused, never dropped', () => {
+  const press = req(join(ROOT, 'lib', 'node', 'owner-press.cjs')), app = req(join(ROOT, 'lib', 'node', 'telegram-webapp.cjs')), NOW = 1_800_000_000_000
+  const home = join(tmp, 'press-home'), f = { auth_date: String(NOW / 1000), user: JSON.stringify({ id: 7 }) }
+  const init = new URLSearchParams({ ...f, hash: app.sign(f, '2:hq') }).toString(), what = 'ab'.repeat(32)
+  const r = press.pressFrom(home, 'hq1', init, NOW, what)
+  assert.equal(r.ok, true, r.reason)
+  assert.equal(JSON.parse(Buffer.from(r.token.split('.')[0], 'base64url')).what, what)
+  for (const bad of ['', 'send', what.toUpperCase(), `${what}0`, null, 7, { what }]) assert.equal(press.pressFrom(home, 'hq1', init, NOW, bad).reason, 'bad-what')
+})
+await t('a tab is brought forward for the one element that opens pages in the person\'s Chrome (1043-R5), for nobody else', () => {
+  const home = node('front-home', [{ id: 'brows', kind: 'core', folder: 'b', port: 1, provides: ['browser-gate'] }, { id: 'road', kind: 'user', folder: 'r', port: 2, provides: ['chrome-list', 'chrome-open'] }, { id: 'hq1', kind: 'user', folder: 'h', port: 3 }])
+  assert.deepEqual(['road', 'hq1', 'brows', 'gone', '', null].map((id) => lock.opensChrome(id, home)), [true, false, false, false, false, false])
+  assert.equal(lock.opensChrome('road', join(tmp, 'no-such-node')), false)
+})
 await t('a worktree of the workshop belongs to its node', () => {
   assert.equal(lock.nodeRoot('/n/data/workshop/core-1'), '/n'); assert.equal(lock.nodeRoot('/n'), '/n')
 })
