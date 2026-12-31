@@ -63,5 +63,17 @@ Screens · whose Chrome is which · a switch or a consent kept here · clicks, f
 ## Your site
 The template's, as it is: how it works, the architecture, the instruction, the skills, the scripts. Of your own: one home page (what you do, the two tools, whose press opens a page) and what the template makes from the sheets by itself. Its words on Sonnet by your skill of the guide, after the tools work.
 
+## What its plan settled, for the app that calls (31 December, 00:46; agreed 00:47)
+- An answer may take two minutes. The door holds the app 100 s at most, then gives 202 `working` with `look`; the app asks there until 200.
+- One chair for both tools. `open` while another page is being opened: `busy`, 429, with the seconds, and the number of the request stays free. `list` waits its turn.
+- `lang` is required. `since` is null when the extension does not name it. `print` covers the account and its organisation: the extension must stand in the same one.
+- A refusal comes in the template's envelope, its `why` begins with a steady word, and the screens are drawn from these words:
+  the architect's: `not_signed_in` · `no_claude` (a Claude Code below 2.1.295 too) · `plan_limit` (with `retryAfter` in seconds) · `app_foreign`;
+  the person's: `press_none` · `press_bad` · `press_late` · `press_used` · `press_foreign` · `chrome_gone` (come again in 30 s) · `site_leave` (the extension asks for its own leave for this site);
+  the app's: `address_closed` · the site's: `page_failed` · nobody's: `chair_taken` · its own: `claude_silent` · `asker_unknown` · `cut_short` (look at the Chrome, then press again).
+  A `why` without such a word is the template's own.
+- The answer and the picture live one day, two at most.
+- Added by the core: the floor of the version (below it a lock that breaks lets a call pass) · not a word of the page in the journal, the log of the server or an error · no key in the environment of a run.
+
 ## Open, for part 2 (the HQ)
 How the HQ finds you: the new template has no words of a passport (`provides`). On other nodes your id is `browser`; here it is a random one.
