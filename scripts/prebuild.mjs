@@ -72,6 +72,7 @@ export const CHECKS = [
   'scripts/root-birth.test.mjs',
   'scripts/passport-payer.test.mjs',
   'scripts/passport-network.test.mjs',
+  'scripts/passport-tools.test.mjs',
   'scripts/caller-vault.test.mjs',
   'scripts/check-microservices.mjs',
   'scripts/check-config-schemas.mjs',

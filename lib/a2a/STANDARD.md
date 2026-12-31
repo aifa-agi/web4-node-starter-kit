@@ -27,7 +27,9 @@ element really implements. Until an element has an A2A endpoint (`message/send` 
 we never announce an interface that does not answer.
 
 AgentSkill: `id`, `name`, `description`, `tags` (required), `examples`, `inputModes`, `outputModes` (media types).
-**inputModes / outputModes = «what I accept / what I return»**; `examples` = what a caller would ask in words.
+**inputModes / outputModes = «what I accept / what I return»**; `examples` = what a caller would ask in words, an empty list — none given.
+`id` is a plain word (`current-user`) or a tool of a native of the new tree, `tool:<group>/<tool>`, written by its `npm run own`. The registry keeps
+the word of it, `<group>-<tool>` (`wordOfSkill` in `passport.mjs`), and a neighbour finds the element by that word: `GET /api/node/pair-key?provides=chrome-open`.
 
 ## The Fractera extension — `https://fractera.ai/a2a/ext/node/v1`
 
@@ -36,7 +38,7 @@ Declared in `capabilities.extensions[]` as `{ uri, description, required: false,
 | Key | Meaning |
 |---|---|
 | `visibility` | `node` (neighbours only) or `network` (may be announced to other nodes) |
-| `doors` | concrete doors per skill: `{ skill, protocol: http|mcp, method, path, key, input, output, errors, callers, spends? }` — input/output are JSON examples; `spends` — the env NAMES of the integrations a paying door spends (920-1) |
+| `doors` | concrete doors per skill: `{ skill, protocol: http|mcp, method, path, key, input, output, errors, callers, spends? }` — `key` is the header a caller sends its key in (`X-Node-Key`, in older cards `node-key`), `session` or `none`; input/output are JSON examples; `spends` — the env NAMES of the integrations a paying door spends (920-1) |
 | `consumes` | what the element needs from neighbours: `{ skill, from, why }` — «what I need for this» |
 | `process` | what it does by itself: `{ kind: signal|schedule|subscription, what }`; an outside service — `{ kind: integration, what, service, env, docs?, payer?, keys?, fallback? }`: `env` is the NAME of the key's variable, never the key; `payer` `caller` (each caller its own key, `keys` — the https page where it is got; `fallback` `refuse` by default or `owner-for-project`) or `owner` (the owner pays, for the project's own callers only) — 920-1 |
 | `catalog` | `null` or `{ find, get, contribute }` doors of its catalog (levels 3–4) |

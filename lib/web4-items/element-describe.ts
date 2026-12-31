@@ -1,5 +1,5 @@
 import "server-only"
-import { SKILLS_LIMIT } from "@/lib/a2a/passport.mjs"
+import { SKILLS_LIMIT, wordOfSkill } from "@/lib/a2a/passport.mjs"
 import { spawnSync } from "node:child_process"
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
@@ -37,7 +37,8 @@ export const TASK = [
 
 const TEMPLATE_SUMMARY = /^The template of a node element/i
 const BIRTH_SUMMARY = /^WEB4 element \S+, born from /i
-const CAPABILITY = /^[a-z0-9][a-z0-9-]{1,47}$/
+// 1042: a tool of a native is taken as its word (`tool:chrome/open` → `chrome-open`), 79 signs at most; `whoGives` finds the element by the same word.
+const CAPABILITY = /^[a-z0-9][a-z0-9-]{1,78}$/
 // 333-3: НАВЫК ДИЗАЙНА ЭЛЕМЕНТА — короткое имя (`impeccable`, `design-taste-frontend`, `sections`). Слово владельца: «в коллекции
 // собственной информации о себе мы теперь всегда передаем название навыка дизайна … глобальный реестр … должен получать этот
 // навык». Поле необязательное; имя вне библиотеки `WEB4-ITEMS-REGISTRY/design-skills.json` — не ошибка (элемент мог прийти извне),
@@ -71,7 +72,7 @@ export function passportDescription(id: string): { ok: true; summary: string; pr
   if (summary.length < 20) return { ok: false, error: "summary-missing" }
   if (TEMPLATE_SUMMARY.test(summary) || BIRTH_SUMMARY.test(summary)) return { ok: false, error: "summary-not-written" }
   if (!Array.isArray(props.provides) || props.provides.length === 0) return { ok: false, error: "provides-missing" }
-  const provides = props.provides.map((p) => (typeof p === "string" ? p.trim() : ""))
+  const provides = props.provides.map((p) => (typeof p === "string" ? wordOfSkill(p.trim()) ?? "" : ""))
   if (provides.length > SKILLS_LIMIT || provides.some((p) => !CAPABILITY.test(p)) || new Set(provides).size !== provides.length) {
     return { ok: false, error: "provides-bad-shape" }
   }

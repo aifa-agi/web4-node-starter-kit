@@ -130,7 +130,7 @@ export function findEntries(query: string, limit = 10, { withOff = false }: { wi
   const common = (id: string) => (count.get(id) ?? 0) >= 3 && (count.get(id) ?? 0) * 2 >= carded.length
   return [...carded, ...roleOnly]
     .map((e) => {
-      const tags = [...new Set(e.skills.filter((s) => !common(s.id)).flatMap((s) => [s.id, ...s.id.split("-"), ...s.tags, ...s.tags.flatMap((t) => t.split("-"))]).map((t) => t.toLowerCase()))]
+      const tags = [...new Set(e.skills.filter((s) => !common(s.id)).flatMap((s) => [s.id, ...s.id.split(/[^a-z0-9]+/), ...s.tags, ...s.tags.flatMap((t) => t.split("-"))]).map((t) => t.toLowerCase()))]
       const role = wordsOf(roles[e.id] ?? "")
       const text = wordsOf(`${e.name} ${e.description}`)
       const score = words.reduce((n, w) => n + (tags.includes(w) ? 3 : tags.some((t) => near(t, w)) ? 1 : 0) + (role.some((t) => near(t, w)) ? 2 : 0) + (text.some((t) => near(t, w)) ? 1 : 0), 0)
