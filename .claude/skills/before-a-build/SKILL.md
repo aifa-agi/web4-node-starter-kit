@@ -72,6 +72,9 @@ case of the stand, or it is named to the person as not proven. ✗ 2026-12-30: 4
 GitHub runs that stand after every push of the core to Fractera's main. Read its answer before a server is updated, as you read the starter's: `gh run list -R
 Fractera/web4-node-starter-kit --branch main -L 1`. Red → the reason is found, and the stand runs here first, its cases side by side (`NODE_UPDATE_ONLY`,
 `NODE_UPDATE_PORTS`, six lanes at most). ✗ 2026-12-30: it was red from 1.3.49 to 1.3.52 for a control of our own test, nobody looked, and no case of it ran there.
+**GitHub looks first** (since 1.3.54): a release of the core goes to its own branch `new-step-<version>` of Fractera, where the same check runs, and only a green
+`ubuntu-latest` of that very commit sends it to Fractera's main, then to the fork's main. Red → nothing went out to anybody, and the press prints the red step.
+Windows takes three times longer and does not decide: it is read afterwards.
 
 ## 2. Prove before the build what can be proven before it
 
@@ -104,9 +107,9 @@ Fractera/web4-node-starter-kit --branch main -L 1`. Red → the reason is found,
 - **A Fractera release is never held back** (the owner, 2026-12-03, Telegram 3226: «Я не хочу говорить если. Лучше выпускай сейчас лучше
   эти маленькими шагами зато потом ничего не забыть»): a fix proven on this node goes out at once as its own small release (notes, its
   script, `--check`, the owner's «Выполнить» card). Never keep a server's freshness hanging on a condition the owner must remember
-  («if you type a new key there, tell me»). Batching is for core BUILDS on this node, not for releases. The release script keeps the commit its checks saw and stops when HEAD moved before the
-  push; while its card waits or runs (`logs/run-<id>.log` without `===RUN_RC=`), commit nothing to the core (✗ 2026-12-07: 1.3.28
-  went out with a tool commit made during its prebuild — proven green only afterwards).
+  («if you type a new key there, tell me»). Batching is for core BUILDS on this node, not for releases. The release script names its commit by hash, the one its checks saw, never HEAD: what is
+  committed while its card waits neither stops it nor goes out with it (✗ 2026-12-07: 1.3.28 went out with a tool commit made during
+  its prebuild — proven green only afterwards).
 - **Ask the architect** (or the administrator of that element) — only when the choice is theirs: the wait costs them, a server update
   needs their hands, money or a publication rides on it. One message: the matrix in words, what is proven, what only the live server
   shows, and your pick with why.
