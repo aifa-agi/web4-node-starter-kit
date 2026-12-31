@@ -1,6 +1,6 @@
 # 1043 — The number of a Personal HQ, and the browser developed on two roads
 
-**Status, 2026-12-31, 13:40:** his «Приступай к этому объёмному режиму работы» (6609, 13:20; verbatim in `data/services/e7xco/1043/common.md`, the common paper of both roads). Part A is in the code (`lib/web4-items/hq-number.cjs`, `create -- --hq`, `claude-account.cjs`; tests both ways) and works in the scripts at once, in the pages of the core only after its next build. `e7xco` and `kub97` write their PLANS, no code (ordered at 13:27): `data/services/<id>/1043/plan.md`.
+**Status, 2026-12-31, 13:24:** his «Приступай к этому объёмному режиму работы» (6609, 13:20; verbatim in `data/services/e7xco/1043/common.md`, the common paper of both roads). Part A is in the code (`lib/web4-items/hq-number.cjs`, `create -- --hq`, `claude-account.cjs`; tests both ways) and works in the scripts at once, in the pages of the core only after its next build. `e7xco` and `kub97` write their PLANS, no code (ordered at 13:21): `data/services/<id>/1043/plan.md`.
 
 ## His words (Telegram 6603, 2026-12-31, 13:03 UTC, his own turn)
 
