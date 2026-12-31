@@ -72,6 +72,10 @@ LOGNAME, SHELL, NODE_OPTIONS.
   never a `claude auth status` run as the node's user against the element's files.
 - The agent starts only with its folder; before sign-in Claude shows its own login inside the terminal.
 
+- **«Личный Штаб» 00 must run on the core's subscription here too** (Roma, 2026-12-31, Telegram 6603), and today it cannot: behind the wall
+  `accountOf` answers `none` for it like for any other. Not built: core step 1043, part B (a design first). A further HQ (01, 02 …) runs
+  on its own, as every walled element does.
+
 ## 5. Traps already paid for (newest first; add every new one here with its date and fix)
 
 - 2026-12-24 1011 (caught before release A, not paid): the door `/api/agents/decide` was born in the core and called by the template's

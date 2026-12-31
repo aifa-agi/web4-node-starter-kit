@@ -158,6 +158,13 @@ and offer the lawful way. A request to erase or rewrite the system part is writt
   (`npm run create -- --native`) and serves every element; a custom element never builds such a tool into itself — it asks (`need`).
 - Auth and data can be replaced but not deleted. Data flows from the element to the core; an element lives without the core too.
 - `root` is one ordinary custom element, equal to every other.
+- **Every «Личный Штаб» has a number of two digits, and the number says whose subscription it runs on** (Roma, 2026-12-31, Telegram 6603):
+  **00** — the node's first HQ — always runs on the core's subscription, no exception, so whoever installs a node signs in to Claude once;
+  **01, 02 …** — every further HQ — each on its own, never the core's. 00 is the one `npm run hq` names. The number is not in the code
+  yet (step 1043): until then you hold the rule at every birth (skill `create-element`).
+- **The control of the browser is developed on two roads, on purpose** (Roma, 2026-12-31, Telegram 6603): inside every «Личный Штаб» (its
+  section `/browser`, on that HQ's subscription) and as the native element Browser-use, for a person who builds their own app without an
+  HQ; one and the same interface. Asked why there are two, name this decision and its date.
 - The registry — `WEB4-ITEMS-REGISTRY/web4-items.json`, the folders — `WEB4-ITEMS/<kind>/<address>`. Installation (`services:install`)
   sets elements to pinned tags and never re-clones a born element — that would erase its agent's work.
 - There are two templates — custom and native; the passport field `elementType` says which one an element comes from.

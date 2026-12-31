@@ -39,6 +39,7 @@ memory). My answer 3120 (the plan below), 3122 (the account rule).
 must not leave a diff that conflicts the next merge — read node-records before 991-3's code.
 
 ## Widened by his word (Telegram 3161, 2026-12-20 13:23): the HQ and EVERY native on the core's subscription, always
+**Narrowed on 2026-12-31 (Telegram 6603): for the HQ it holds for number 00 alone, every further HQ has its own subscription. See `1043-the-number-of-the-hq-and-two-roads-of-the-browser.md`; 991-6 is its part B.**
 «Обязательно штаб должен ехать на подписки ядра. Условия одно пользователь поднимает наш сервер и вводит только одну подписку и сразу же
 может начинать работать … Зафиксируй … пройти и проверить что все нативные элементы плюс Личный Штаб приезжают всегда на подписки ядра».
 Kept in the deep memory. The audit by code (`lib/agent-kit/claude-account.cjs` accountOf: own → own; walled or `app: own` → none; else node):

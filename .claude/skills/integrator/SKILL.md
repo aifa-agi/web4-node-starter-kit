@@ -23,6 +23,8 @@ One person who can drive the node is enough; everyone else only talks.
   step 689); Anthropic's services are for
   people of 18 and older; a minor's work does not run on a Claude subscription, and the lawful way for it is the architect's decision,
   never yours (skill `provider-rules`, «The integrator case»).
+- **A «Личный Штаб» for another person is a further HQ: 01, 02 …, on its own subscription**; only 00, the node's first, runs on the core's
+  (Roma, 2026-12-31, Telegram 6603; how it is born: skill `create-element`).
 - **Registration needs the own domain** — on the temporary address it is closed (`/api/domain/activate`, skill `use-domain`).
 - **An account belongs to an app**: the person registers on their element's site and becomes its administrator; other elements stay
   invisible to them (`npm run role` when the role is missing).
