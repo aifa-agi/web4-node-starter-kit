@@ -9,9 +9,9 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2027-01-01, 17:20: ONE TASK, THE BROWSER RUNS; THE SHOW AND THE FAST CHECK ARE LIVE ON THIS MAC, ORDER T IS BEING BUILT)
+## Letter to my next session — THE CURRENT ONE (2027-01-01, 17:47: ONE TASK, THE BROWSER RUNS; THE SHOW AND THE FAST CHECK ARE LIVE ON THIS MAC, ORDER T IS BEING BUILT)
 
-Rewritten whole at 17:20; the letter before it is in git: commit 8faba4c99, this file. The step: `new-steps/1043-the-number-of-the-hq-and-two-roads-of-the-browser.md` (its last three sections).
+Rewritten whole at 17:20, added to at 17:47; the letter before it is in git: commit 8faba4c99, this file. The step: `new-steps/1043-the-number-of-the-hq-and-two-roads-of-the-browser.md` (its last three sections).
 
 **THE ONE TASK, his word 6743, 6744 (17:13):** «Стой» · «Я не хочу сейчас решать задачу чтобы Личный Штаб не вводил свой пароль. Это явный сдвиг в сторону нашей основной задачи запустить браузер». So 1043-B (the core's subscription for HQ 00 on a server) is PUT ASIDE, a sketch without code; on a server the HQ signs in to Claude by itself on its page «Подписка Claude Code». 6747 (17:14): «Все что сейчас мы должны сделать это пусть с дополнительным вводом логина и пароля но штаб ноль ноль и любой другой штаб пусть пока вводит пароль это не препятствия». Nothing beside the browser is started.
 
@@ -20,6 +20,7 @@ Rewritten whole at 17:20; the letter before it is in git: commit 8faba4c99, this
 **BEING MADE NOW:** `kub97`, its builder (pid 78543 since 16:58): **order T**, `data/services/kub97/1043/order-truth.md` with T4 «the server is the measure». Its permission questions about the plate of the home are a false alarm: the relative path stands inside its test file and leads into its own folder; the one of 17:10 is allowed, the one of 17:12 was refused by time at 17:20; **he said «Да» at 17:22 (6752) to: the builder repeats it and finishes the browser, I accept the work and deploy it on THIS MAC.** Passed to `kub97` at 17:23 with that word. Supervision on, cycle 12 of 20.
 
 **NEXT, in this order:**
+0. (17:47) The wait for the report of T runs again after the reset: `sh logs/1043/wait-reports.sh 78543` in the background. Beside it write G1 (the last section of the step): code, test, `check:types`, commit, NO build. The eight parts of his documents were read at 17:23 today, do not read them again.
 1. `npm run where`; `data/services/kub97/core-report.json` newer than 16:57:25 = the report of T: read it at once; else ONE background wait `sh logs/1043/wait-reports.sh`.
 2. Report of T → the pictures `data/services/kub97/1043/built/t-*` beside the agreed screen 5 and `drawings/t-open-browser.png` (`node logs/1043/s-sheet.mjs <out> <width> <file …>` → `logs/1043/s/`) → `sh logs/1043/live-one.sh kub97 24692` in the background (about 9 min) → `node logs/1043/live-w.mjs`. No press, no real Chrome.
 3. Then the shortest road to a server, a PLAN to him before any code: the release of the custom template with the new screens (skills `release-template`, `before-a-build`, `server-wall`), and the hands there. Behind the wall `accountOf` gives Browser-use no sign-in of its own either: the hands inside the HQ (part C of 1043, his decision 6603) leave one sign-in, Browser-use beside it means two. Weigh it, say it in two lines.
@@ -35,6 +36,8 @@ Rewritten whole at 17:20; the letter before it is in git: commit 8faba4c99, this
 
 - 6756, 6757, 6760 «Согласен» (17:36): of the four custom entries of the menu the two empty drafts `cyj9t` (the mail) and `feakv` (the browser) are removed, `root` is renamed «Сайт throughsongs.com»; done 17:38. Left: `kub97` «Личный Штаб 00» and the site. He wants ONE: a later step after the browser, a node that lives without `root` (`lib/hosting/hostnames.mjs` gives `architect.<zone>` only while `root` exists).
 - The server: a draft of the plan is in the step (the hands inside the HQ), not shown to him whole yet. GitHub's red `three-os` on main is a test mended in 1.3.54.
+
+- 6762 (17:44): every new server has ONE custom element, «Личный Штаб 00», and here the two change places in the list. Ordered: G1 in the step (the code is NOT begun). Told him: the edit now, the build of the core after the builder's report and his own yes to it.
 
 **OWED TO HIM:**
 - His question of 6681, after he has played with the show: middle screens of a site on the phone («ты можешь возвращать в Telegram готовые интерфейсы с сайта? … можем это сложить в ядро самого браузера?»). A design talk, start nothing.
