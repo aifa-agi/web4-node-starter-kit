@@ -11,6 +11,10 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 ## Letter to my next session — THE CURRENT ONE (2027-01-01, 15:58: THE WIDGET IS BEING BUILT IN THE HQ, THE SHOW IS BUILT ON THE STAND-IN, ITS SIX SCREENS ARE ASKED)
 
+**1 January, 16:16, THE NEWEST:** W is LIVE in `kub97` since 16:12 (66fc437d, 483 s). Proven on the living service (`node logs/1043/live-w.mjs`): the home, `/ru/browser` and Настройки say one state, consoles clean, 00 is right. `e7xco` published its description: `whoGives('chrome-show')` = `e7xco` (a deploy alone does not do it: after every new tool ask `describe:publish`).
+**HIS WALK IS ASKED (Telegram, with two live pictures):** the widget → «Подключить браузер заново» → «Не понимаю» → … «Открывай»: does the tab come forward by itself. His answer → the journal of `e7xco`, what `front` said beside what he saw. The word for the first real show is NOT asked yet: with the six screens live.
+The builder of `kub97` makes the six screens since 16:07 (chat myd6rkzn0d65ba6d); a wait runs, `sh logs/1043/wait-reports.sh`.
+
 **1 January, 16:10, THE NEWEST:** order W is merged in `kub97` (1f52f32c, 7c939fb4, 66fc437d), its pictures agree with the drawing (looked at by me, sheets in `logs/1043/w/`); its deploy runs (`logs/1043/live-w.log`). **The six screens are ordered** (`order-show.md`, approved by 6681, sent at 16:08) with two small faults of W first: the title cut at 320, and the switch «Мой браузер» that cannot be turned on again while the older element says `choose`.
 NEXT: W live → the live home, `/ru/browser` and Настройки say one state (`node logs/1043/walk-new2.mjs`) → to him ONE task: his walk of the road, with his word for the first real show asked in it. The report of `kub97` about the screens → pictures beside the drawings → deploy. W's fault of the switch: until it is mended he must NOT turn «Мой браузер» off.
 
