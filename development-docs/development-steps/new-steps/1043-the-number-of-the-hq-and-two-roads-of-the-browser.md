@@ -121,7 +121,7 @@ His words: «Возможно ты сам можешь разбудить бра
 - The core itself: Fractera's main stands on 1.3.53; 1.3.54 waits for his press since 08:27 (card `f6c2a560`); everything of 1043 in the core goes after it.
 - The node's Claude account changed at 17:10 to ad…@fractera.ai (his own act): the extension under a7… is not seen any more. Before his walk he is told under which mail to sign in to the extension.
 
-## The shortest road to a server: a draft of the plan (1 January, 17:35; no code, goes to Roma after order T is live here)
+## The shortest road to a server: a draft of the plan (1 January, 17:25; no code, goes to Roma after order T is live here)
 His frame, 6747: the HQ signs in to Claude by itself on a server, 1043-B is put aside. Two ways for the hands:
 
 | | The hands inside the HQ (part C) | Browser-use beside the HQ |
