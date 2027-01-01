@@ -33,7 +33,7 @@ Rewritten whole at 17:20; the letter before it is in git: commit 8faba4c99, this
 - 17:10: he changed the node's subscription himself to ad…@fractera.ai (the week at 0 %). The extension in his Chrome most likely stands under a7…@gmail.com: «Не подключён» is right then. Before his walk tell him the mail to sign in with.
 - The card `f6c2a560`, Fractera 1.3.54, waits since 08:27 (told in 6741). While it is open no second card: questions go as messages.
 
-- 6756, 6757 (17:31, 17:33): «почему я вижу два личных штаба внутри кастомных шаблонов?», «Я бы хотел чтобы … оставался только один элемент … что ты по этому поводу думаешь? Сейчас там четыре». Found: `kub97` «Личный Штаб 00» (renamed 31 Dec) · `root` «Личный штаб» (the site of throughsongs.com, template page) · the empty drafts `cyj9t` (the mail was born of it, registry) and `feakv` (by its date the browser's, not proven), `data/web4-drafts.json`. Answered: the drafts away, `root` renamed «Сайт throughsongs.com», NOT deleted now: `lib/hosting/hostnames.mjs` gives `architect.<zone>` only while `root` exists. **His yes awaited, nothing touched.** A node with no `root` = a later step.
+- 6756, 6757, 6760 «Согласен» (17:36): of the four custom entries of the menu the two empty drafts `cyj9t` (the mail) and `feakv` (the browser) are removed, `root` is renamed «Сайт throughsongs.com»; done 17:38. Left: `kub97` «Личный Штаб 00» and the site. He wants ONE: a later step after the browser, a node that lives without `root` (`lib/hosting/hostnames.mjs` gives `architect.<zone>` only while `root` exists).
 - The server: a draft of the plan is in the step (the hands inside the HQ), not shown to him whole yet. GitHub's red `three-os` on main is a test mended in 1.3.54.
 
 **OWED TO HIM:**
