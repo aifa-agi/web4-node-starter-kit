@@ -9,7 +9,14 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2026-12-31, 18:03: THE FOUR TEST PAGES ARE LIVE; PART R IS BEING FINISHED IN THE HQ, THE PLAN OF THE SHOW IS ASKED OF BROWSER-USE)
+## Letter to my next session — THE CURRENT ONE (2027-01-01, 15:58: THE WIDGET IS BEING BUILT IN THE HQ, THE SHOW IS BUILT ON THE STAND-IN, ITS SIX SCREENS ARE ASKED)
+
+**1 January, 15:58, RESET AT 260 THOUSAND; the lines of 1 January below are right, those of 31 December are history.** Done and live: part R in the HQ, R5, the core's build of 18:45 with both doors. In this order:
+1. **`npm run where`**, then one background wait: `sh logs/1043/wait-reports.sh` (it ends with a fresh report of `e7xco` or `kub97`); the supervision of both is on. A wait or a build never in the foreground; a core build only `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`.
+2. **Report of `e7xco`** (`show.check.mjs`) → `sh logs/1043/live-one.sh e7xco 24702` in the background.
+3. **Report of `kub97`** (order W) → the pictures `data/services/kub97/1043/built/w-*` beside `drawings/w-widget-always.png` → `sh logs/1043/live-one.sh kub97 24692` in the background → the live home, `/ru/browser` and Настройки say one state (`node logs/1043/walk-new2.mjs`) → to him ONE task, his walk of the road (Настройки → «Браузер» → «Подключить браузер заново» → «Не понимаю» → «Дальше» … «Открывай»: does the tab come forward by itself, a photograph).
+4. **His answer about the six screens** (6676 to 6678, «Такие экраны строить?») → his yes: the order to `kub97` by `contract-show.md` after W is merged, and the file for fractera.ai (`aria-label` on the buttons of the two test pages), which he forwards.
+5. No real Chrome, no real fill without a new word of his. The question is asked once, it is not repeated.
 
 **1 January, 15:55, THE NEWEST:** `e7xco` has BUILT S on the stand-in (ebc354e, 1.4.0, `chrome/show` 1.0.0), not deployed: first `show.check.mjs` (the check of the first real fill, raw forms kept with the mail masked) is ordered, its report → ONE deploy (`logs/1043/live-one.sh e7xco 24702`). The contract: `data/services/e7xco/1043/contract-show.md`, a copy lies at `kub97`.
 - **Its find:** «Done. This was a test.» stands on the page also when the letter was NOT sent: the line under it is the truth.
