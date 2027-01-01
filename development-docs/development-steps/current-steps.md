@@ -35,6 +35,8 @@ Rewritten at 18:50; the letter before it is in git: commit 9de7dd176, this file.
 
 **6805 (19:01):** the list of computers shows three rows and the beginning of the fourth, a vertical scroll (`logs/1043/scroll-still.mjs` → `signs-3.png`); it is in the order of `kub97`, point A6, and was sent to its agent.
 
+**6807 (19:01): the same for any site, not the test pages alone?** Yes as the shape: the choice of the computer, the return after a break, the waiting are one piece for every opening (added to both orders, both agents told); presses on OTHER sites are not opened by this step (the lock, the consent, the sign-in are later parts of his document). He was told both halves. At the assessment look that the code really stands apart.
+
 **NEXT, in this order:**
 1. `kub97` ANSWERED 18:46 (`data/services/kub97/1043/answer-walk.md`, read; told to him after 6783): out of two it opens the Chrome that joined LAST, `system` comes in the list and is thrown away in `keepList`, `front` is not read; «Не подключён» = the formerly chosen id is not in the list (a conclusion from the code). Proposed to him: with two Chromes first «За каким компьютером вы сейчас?» Mac / Windows (simpler than my screen 1), and «Вижу другие ваши Chrome: Mac, Windows. Выберите свой» in the place of «Не подключён». **Awaited now: the report of `e7xco`** (the cause of the three `claude_silent` and the plan by steps with its seconds): ⟦node · report⟧, or `sh logs/1043/wait-reports.sh` in the background.
 2. His word on the seven screens (`logs/1043/steps-1.png`, `steps-2.png`; the source `steps-still.mjs`). A change → redraw and send, no code.
