@@ -11,6 +11,9 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 ## Letter to my next session — THE CURRENT ONE (2027-01-01, 15:58: THE WIDGET IS BEING BUILT IN THE HQ, THE SHOW IS BUILT ON THE STAND-IN, ITS SIX SCREENS ARE ASKED)
 
+**1 January, 16:10, THE NEWEST:** order W is merged in `kub97` (1f52f32c, 7c939fb4, 66fc437d), its pictures agree with the drawing (looked at by me, sheets in `logs/1043/w/`); its deploy runs (`logs/1043/live-w.log`). **The six screens are ordered** (`order-show.md`, approved by 6681, sent at 16:08) with two small faults of W first: the title cut at 320, and the switch «Мой браузер» that cannot be turned on again while the older element says `choose`.
+NEXT: W live → the live home, `/ru/browser` and Настройки say one state (`node logs/1043/walk-new2.mjs`) → to him ONE task: his walk of the road, with his word for the first real show asked in it. The report of `kub97` about the screens → pictures beside the drawings → deploy. W's fault of the switch: until it is mended he must NOT turn «Мой браузер» off.
+
 **1 January, 15:55 (his clock), THE NEWEST: HIS YES TO THE SIX SCREENS, 6681: «Продолжай , экраны строй.»** Point 4 below is answered.
 - The order is written: `data/services/kub97/1043/order-show.md`. It is assessed, approved (`--said` 6681) and sent to `kub97` ONLY after W is merged.
 - **The file for fractera.ai was forwarded by him before my withdrawal, and he lets it be built** (6689: «Пусть строит задача ушла»; my 6688 had withdrawn it after his 6687: «как же тогда работал бы обычный сайт? … мы делаем зря наш инструмент?»). The pages get `aria-label`, so the show there proves nothing about an ordinary site. PROMISED to him (6690): a separate check of the tool on a page WITHOUT hidden names. A button the tool cannot read is mended in `e7xco`, never on a page.
