@@ -120,3 +120,18 @@ His words: «Возможно ты сам можешь разбудить бра
 3. **Browser-use** (`e7xco`) is born here and is no part of an installation: how it comes to a server is not decided (preinstalled, or the hands inside the HQ by part C, then a server needs no second element).
 - The core itself: Fractera's main stands on 1.3.53; 1.3.54 waits for his press since 08:27 (card `f6c2a560`); everything of 1043 in the core goes after it.
 - The node's Claude account changed at 17:10 to ad…@fractera.ai (his own act): the extension under a7… is not seen any more. Before his walk he is told under which mail to sign in to the extension.
+
+## The shortest road to a server: a draft of the plan (1 January, 17:35; no code, goes to Roma after order T is live here)
+His frame, 6747: the HQ signs in to Claude by itself on a server, 1043-B is put aside. Two ways for the hands:
+
+| | The hands inside the HQ (part C) | Browser-use beside the HQ |
+|---|---|---|
+| Sign-ins to Claude on a server | one, the HQ's page «Подписка Claude Code» | two: behind the wall `accountOf` answers `none` for each element by itself |
+| What is installed | nothing new: it comes with the release of the custom template | one more element on every server, and how it gets there is not decided |
+| A further HQ (01 …) | works the same, on its own person's plan | does not fit: the architect would pay for another person's work (6607) |
+| What has to be written | the engine of `e7xco` cut out as a kit (its plan 3, part C: about 45 thousand tokens, NOT built), then taken by `kub97` behind its own door | the birth on a server |
+
+- **Pick: the hands inside the HQ.** It is his decision 6603 and it leaves one sign-in.
+- **To settle before code:** (1) the HQ's own process runs as `fe-<id>`: does it start `claude -p` with its own `CLAUDE_CONFIG_DIR` by itself, or by the helper in a unit of its own, as a matter's run does; (2) the signed press of the core through the wall; (3) the chair: one for the HQ, taken from outside.
+- **Order:** the kit in `e7xco` → taken by `kub97`, proven on the stand-in, then live here → the release of the custom template → his press of the update → his sign-in on the HQ's page → his walk.
+- **Before all of it, still not proven:** that a Claude on a server acts in his Chrome at all (the file for fractera.ai's main agent, his «сейчас или потом?» awaited). It can be tried today, without any release.
