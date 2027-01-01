@@ -11,6 +11,11 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 ## Letter to my next session — THE CURRENT ONE (2027-01-01, 15:58: THE WIDGET IS BEING BUILT IN THE HQ, THE SHOW IS BUILT ON THE STAND-IN, ITS SIX SCREENS ARE ASKED)
 
+**1 January, 15:55 (his clock), THE NEWEST: HIS YES TO THE SIX SCREENS, 6681: «Продолжай , экраны строй.»** Point 4 below is answered.
+- The order is written: `data/services/kub97/1043/order-show.md`. It is assessed, approved (`--said` 6681) and sent to `kub97` ONLY after W is merged.
+- The file for fractera.ai: `logs/1043/for-fractera-ai-aria-label.md` (measured live: service, place and time have no text of their own, the days have), given to him to forward.
+- **HIS QUESTION WAITS, to be answered AFTER he has played with the show (his order: «сначала я проверю и поиграюсь … потом ответишь»):** «То есть насколько я понимаю ты предлагаешь промежуточное решение. В отличие от классического инструмента управления браузером ты можешь возвращать в Telegram готовые интерфейсы с сайта? … в отличие от автономного режима когда ты говоришь забронируй меня в парикмахерскую вслепую ты можешь на телефон получать промежуточный экраны? Это только в тестовом режиме или мы можем это сложить в ядро самого браузера? Просто это было бы очень сильным преимуществом.» Bring it up yourself when he has walked the show; it is a design talk, start nothing from it.
+
 **1 January, 15:58, RESET AT 260 THOUSAND; the lines of 1 January below are right, those of 31 December are history.** Done and live: part R in the HQ, R5, the core's build of 18:45 with both doors. In this order:
 1. **`npm run where`**, then one background wait: `sh logs/1043/wait-reports.sh` (it ends with a fresh report of `e7xco` or `kub97`); the supervision of both is on. A wait or a build never in the foreground; a core build only `node scripts/spawn-free.mjs scripts/serve.mjs rebuild`.
 2. **Report of `e7xco`** (`show.check.mjs`) → `sh logs/1043/live-one.sh e7xco 24702` in the background.
