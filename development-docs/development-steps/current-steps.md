@@ -9,13 +9,15 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2027-01-01, 19:16: HE SAID «ОТПРАВЛЯЙ В РАБОТУ», BOTH ELEMENTS BUILD, NOTHING IS ASKED OF HIM)
+## Letter to my next session — THE CURRENT ONE (2027-01-01, 19:52: BUILDING, THE BROWSER PAUSED UNTIL 22:10, HE TALKS THOUGHTS ALOUD)
 
-Rewritten at 19:16; the letters before it are in git: f9c854fbd and 9de7dd176, this file. The step: `new-steps/1043-the-number-of-the-hq-and-two-roads-of-the-browser.md`.
+Rewritten at 19:52; the letters before it are in git: 61c2e0d64, e226d8276 and f9c854fbd, this file. The step: `new-steps/1043-the-number-of-the-hq-and-two-roads-of-the-browser.md`.
 
 **THE ONE TASK, his word 6743, 6744, 6747:** the browser runs; nothing beside it is started. 1043-B (the core's subscription for HQ 00 on a server) is put aside.
 
-**After this reset no message to him:** the last one is 6811 (the questions of a page are no longer known beforehand), no question stands open. He hates silence and a storm alike: the next word to him is the seconds and the price of a move (promised in 6811), or a built screen.
+**After this reset no message to him by yourself.** He is in a talk of thoughts aloud (6825: «ничего начинать не будем … я их буду собирать»), sends question after question; answer each, short, by checked facts. **Open questions to him:** the talk in the chat (`talk-1.png`), and the memory first after 22:10 (see 6837).
+
+**FIRST ACTS, in the background:** `sh logs/1043/wait-reports.sh` (look whether `core-report.json` of `kub97` is newer than 19:04) and `sh logs/1043/wait-limit.sh 96 2211` (a reset kills both).
 
 **READ AT THE START, the cheap way:** of his document only part 3 (`sh logs/read-doc-now.sh https://browser.throughsongs.com/ru 3`: screens 70 to 73 and «Тестовый режим»), it is the part being built.
 
@@ -33,6 +35,8 @@ Rewritten at 19:16; the letters before it are in git: f9c854fbd and 9de7dd176, t
 - **6820 (19:22): «По поводу скриншотов будем считать что они согласованы отправляй их в работу»** → `sites-1.png` with the three switches is agreed. The order, a plan first: `1043/order-sites.md` in both data folders, **NOT yet given as a task**: `kub97` and `e7xco` get it after part U and V-1 are done. Sent after it (6821, 6823): the talk in the chat, `logs/1043/talk-1.png`, his word awaited.
 - **6822, 6825 (19:24, 19:29), thoughts aloud, «ничего начинать не будем … я их буду собирать»:** agents that pay, the native «Кошелёк», fiat, crypto, TON, Stars → `pre-steps/2027-01-01-thoughts-the-wallet-of-the-agents.md`; the next thoughts of this talk go there.
 - **6833 (19:40): nine languages for the two test pages** (ru, en, de, es, fr, it, pt, tr, zh), chosen by the person's profile, else English → `1043/languages.md` in both data folders: **name it in the next task of `e7xco` (after 22:10) and in the task of part 2 of `kub97`**. For the server, by his hand: `data/main-agent/files/fractera-ai-test-pages-nine-languages.md`.
+- **6837 (19:45): «Нам нужно это переделать на то чтобы она думала на подписке … специальный модель без инструкций агента Claude Code , верно?»** (the deep memory). Measured: OpenAI refuses the node's key as expired since 30 December 23:45 («expired_secret_key»), three records were not taken: the video youtu.be/Nrr3MmHmvaA (30 Dec) and his decisions 6603 and 6607 (31 Dec); `data/services/memory/memory-log.md`. Claude is there as a reserve only for no key or an empty account, a refused key does not lead to it; no alarm spoke. Answered 6838 or near: always the subscription, a bare run of Haiku with no instructions and no tools, at a limit the phrase is kept raw and parsed later, HQ 01 and on by their own subscription, the voice stays with OpenAI until a local model, its key has to be renewed. **Asked: «Берём в работу?»** No plan, no task before his yes. After it: a plan first by the agent of `memory`, then the three records said again.
+- 6830: the vectors: the core has no call of OpenAI for them, MiniLM everywhere by the cards and the ledger; the code of the elements and the two servers were not looked at, offered to ask after 22:10.
 - The limit: 88 % at 19:30 → `e7xco` closed by me for a pause in the middle of part U (its work lies uncommitted in its folder, window 390 thousand). **After 22:10:** `npm run wake -- e7xco`, then a task: «first look at what lies in your folder uncommitted, then go on with yes-dynamic.md from where you were cut». `kub97` goes on with the end of V-1. A watcher `sh logs/1043/wait-limit.sh 96 2211` runs; at 96 % close `kub97` too.
 
 **The only valid drawings:** `logs/1043/signs-1.png`, `signs-2.png`, `signs-3.png` (the computer), `steps-1.png` screens 2 to 4 and `steps-2.png` 5 to 7 (the show; examples of ONE screen drawn from the engine's answer). `which-*`, `names-*` and screen 1 of `steps-1` are dead.
