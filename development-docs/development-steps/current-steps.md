@@ -11,6 +11,12 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 ## Letter to my next session — THE CURRENT ONE (2026-12-31, 18:03: THE FOUR TEST PAGES ARE LIVE; PART R IS BEING FINISHED IN THE HQ, THE PLAN OF THE SHOW IS ASKED OF BROWSER-USE)
 
+**1 January, 15:55, THE NEWEST:** `e7xco` has BUILT S on the stand-in (ebc354e, 1.4.0, `chrome/show` 1.0.0), not deployed: first `show.check.mjs` (the check of the first real fill, raw forms kept with the mail masked) is ordered, its report → ONE deploy (`logs/1043/live-one.sh e7xco 24702`). The contract: `data/services/e7xco/1043/contract-show.md`, a copy lies at `kub97`.
+- **Its find:** «Done. This was a test.» stands on the page also when the letter was NOT sent: the line under it is the truth.
+- **Its main risk:** the words of the buttons of the page stand in an inner span; if `read_page` gives them no name the show stops before the first press. Insurance: `aria-label` with the same words (a taken time says Taken) on the two pages of fractera.ai: a file for him to forward, AFTER his answer about the drawings.
+- **The six screens of the show are drawn and SENT to him** (`logs/1043/stills/show-1.png`, `show-2.png`, copies `s-show-*.png` at `kub97`), one question: «такие экраны?». His yes → an order to `kub97` (after W), by the contract; «не ушло» and «неизвестно» are two more ends, in words alone. A real fill only by a new word of his.
+- `kub97`: its builder makes W (chat myd55fbuad7d4f72).
+
 **1 January, 15:30, THE NEWEST:** his yes, 6674: «Да начинай, про подачку тебе не надо думать есть другая». Read as: the widget is ordered AND the week's limit is no longer my stop (he has another account; I never switch it, memory `claude-second-account-rule`, the two clauses were named on 29 November). Both said back to him (6675).
 - **`kub97`: order W** (`data/services/kub97/1043/order-W.md`, drawing `drawings/w-widget-always.png`): the widget always, one function of the state for three screens, four small faults. Its report → the pictures `1043/built/w-*` beside the drawing → `sh logs/1043/live-one.sh kub97 24692` in the background → the live home and `/browser` say one thing.
 - **`e7xco`: order S** (`data/services/e7xco/1043/order-S.md`), S1 to S3 on the stand-in. Its report → deploy by the same script (port 24702) → `contract-show.md` → the screens of the show in the HQ: FIRST their drawings to him (the warning, what was chosen, «Отправляй», the ending; 120 seconds are seen on the screen).
