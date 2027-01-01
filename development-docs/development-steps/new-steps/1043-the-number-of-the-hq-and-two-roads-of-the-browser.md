@@ -113,3 +113,10 @@ His words: «Возможно ты сам можешь разбудить бра
 - **Not proven: a server ACTING in his Chrome.** Tested first, before the release, because everything else stands on it: the file `data/main-agent/files/fractera-ai-chrome-from-the-server.md` for the main agent of fractera.ai (one page, one press, no `Book`), sent to him to forward.
 - **What works on a Mac alone and must not be leaned on:** the tab brought forward (`focus`, `front: true`). On a server `front` is false: the words «Она справа, последняя, с домиком» carry the road there. The walk on the stand-in is done with `front: false` too.
 - **Then:** the show and order T merged → looked at here → the release of `kub97`'s road and `e7xco` to the servers (skill before-a-build, server-wall) → his press of the update → his walk ON THE SERVER. His walk on this Mac is no longer the proof.
+
+## What stands between this Mac and the server (read in the code, 1 January, 17:15): three things, not one release
+1. **No subscription behind the wall.** `accountOf` (`lib/agent-kit/claude-account.cjs`): a walled element without its own sign-in → `none`. So on a server neither the HQ 00 nor Browser-use can start Claude, and without Claude there is no road to the Chrome. This is part B (991-6), his decision 6603 («устанавливает приложение должен всего один раз внести свою подписку»), never built. It comes FIRST. Design before code, skill `server-wall`.
+2. **The screens** are in `kub97` alone: they reach others by a release of the custom template (pinned v0.3.345).
+3. **Browser-use** (`e7xco`) is born here and is no part of an installation: how it comes to a server is not decided (preinstalled, or the hands inside the HQ by part C, then a server needs no second element).
+- The core itself: Fractera's main stands on 1.3.53; 1.3.54 waits for his press since 08:27 (card `f6c2a560`); everything of 1043 in the core goes after it.
+- The node's Claude account changed at 17:10 to ad…@fractera.ai (his own act): the extension under a7… is not seen any more. Before his walk he is told under which mail to sign in to the extension.
