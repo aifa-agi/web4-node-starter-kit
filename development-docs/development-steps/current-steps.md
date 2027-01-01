@@ -29,6 +29,8 @@ Rewritten whole at 16:36; the long letter before it, with 31 December, is in git
 
 **17:15:** he changed the subscription at 17:10 (ad…@fractera.ai, 0 %), the builder goes on with order T · **between this Mac and a server stand THREE things** (end of the step 1043): part B first (the core's subscription for HQ 00 and the browser's hands behind the wall), its design is my work NOW, beside the builder; then the template; then how Browser-use gets there · 1.3.54 waits for his press (`f6c2a560`), told to him.
 
+**17:22:** the design of part B is written: `new-steps/1043-B-the-subscription-of-the-core-for-hq-00-on-a-server.md` (B1: the core itself runs the browser's hands, the sign-in never crosses the wall; B2, the HQ's agent, is open). To say to him with the next answer: the held server test does not depend on the update, its main agent can do it today.
+
 **NEXT, in this order:**
 1. `npm run where`; the times of `data/services/{kub97,e7xco}/core-report.json` (newer than 16:05:53 and 16:32:12 = a new report: read it at once), then ONE background wait `sh logs/1043/wait-reports.sh`.
 2. **Report of `kub97` about the show** → its pictures beside `drawings/s-show-1.png`, `s-show-2.png` (sheets by a script, as `logs/1043/w/`) → at once **order T**: `data/services/kub97/1043/order-truth.md` (already assessed and approved, 6718): `npm run task -- kub97 "…"` with the words of the order before it (read first, build exactly, stand-in only, merge, no deploy, one reply-core) → beside it `sh logs/1043/live-one.sh kub97 24692` in the background (483 s) → `node logs/1043/live-w.mjs` and the new end of the road looked at live.
