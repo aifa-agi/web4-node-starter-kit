@@ -11,6 +11,8 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 ## Letter to my next session — THE CURRENT ONE (2027-01-01, 15:58: THE WIDGET IS BEING BUILT IN THE HQ, THE SHOW IS BUILT ON THE STAND-IN, ITS SIX SCREENS ARE ASKED)
 
+**1 January, 16:26, THE NEWEST:** he WALKED the road at 16:16 to 16:19 up to its OLD end and wrote «Новых экранов нет» (6696, two photographs): the six screens are still at the builder; I had called him too early, said so (6698). By the records: `chrome/open` in his real Chrome in 20 s, `front: true`, the core's log `[node/browser] e7xco focus → ok` at 16:18:45, he pressed «Да, вижу её» at the first try. **ASKED of him, one thing: did the tab come before him by itself?** Until his answer `front` is the node's word alone. He pressed «Найди свободное время на стрижку»: a real matter of the HQ (a search), not the show.
+
 **1 January, 16:16, THE NEWEST:** W is LIVE in `kub97` since 16:12 (66fc437d, 483 s). Proven on the living service (`node logs/1043/live-w.mjs`): the home, `/ru/browser` and Настройки say one state, consoles clean, 00 is right. `e7xco` published its description: `whoGives('chrome-show')` = `e7xco` (a deploy alone does not do it: after every new tool ask `describe:publish`).
 **HIS WALK IS ASKED (Telegram, with two live pictures):** the widget → «Подключить браузер заново» → «Не понимаю» → … «Открывай»: does the tab come forward by itself. His answer → the journal of `e7xco`, what `front` said beside what he saw. The word for the first real show is NOT asked yet: with the six screens live.
 The builder of `kub97` makes the six screens since 16:07 (chat myd6rkzn0d65ba6d); a wait runs, `sh logs/1043/wait-reports.sh`.
