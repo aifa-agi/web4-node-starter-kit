@@ -50,3 +50,10 @@ of context for agents and gives 4 thousand below 24 GB of video memory (docs.oll
 3. The executor of the reserve and the simple artifacts.
 4. The local rung.
 The red screen's own text and place were not looked at: his words are taken for it.
+
+## 6858 (20:41): could one of the servers of fractera.ai/ru/launch/managed-ai-agent-server run such a model?
+The page names six (8, 12, 24, 48, 64, 96 GB; 4 to 18 cores; 167 to 1133 $ a year without the copies), no graphics card on any. gpt-oss-20b
+needs about 16 GB and calls functions (huggingface.co/openai/gpt-oss-20b). It fits from 48 GB up beside a node, 24 GB is the edge.
+The speed on a processor is MY ESTIMATE, not a measurement: a parse of the memory 1.5 to 3 minutes, a matter 10 minutes and more. So: work
+at night and the last reserve, not the live chat. 48 GB costs 422 $ a year more than 12 GB, about 600 thousand parses on gpt-6-luna.
+Offered: the prices of servers with a graphics card. Told him: the page says «Оплата откроется 1 января» and still «Скоро» on that day.
