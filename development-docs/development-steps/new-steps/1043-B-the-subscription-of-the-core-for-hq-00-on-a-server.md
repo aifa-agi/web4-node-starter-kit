@@ -1,5 +1,7 @@
 # 1043-B. HQ 00 on a server works on the core's subscription: the design (1 January 2027, 17:20; no code yet)
 
+**PUT ASIDE by Roma, 1 January, 17:13 (6744):** «Я не хочу сейчас решать задачу чтобы Личный Штаб не вводил свой пароль. Это явный сдвиг в сторону нашей основной задачи запустить браузер». Nothing of it is built until he says so; on a server the HQ signs in by itself.
+
 **His words:** 6603 «когда пользователь устанавливает приложение должен всего один раз внести свою подписку»; 6727 «Личный Штаб … почти никогда не будет работать на своем компьютере … доделывать и тестировать на сервере».
 
 ## What is so today (read)
