@@ -143,3 +143,9 @@ His words: «Ну ты зафиксировал? Что каждая новый 
 - **The build of the core:** only after the report of the builder of order T, and only after his yes to the build itself. Look for what else rides in it.
 - **G2, a newborn node:** `root` is «Личный Штаб 00» from its birth: the number and the name given by the installer, on a FRESH installation only. ✗ Not in the shipped registry entry: on a node like this one `hq: '00'` on `root` would take the number from `kub97`. Design with the release for the server.
 - **Only the place in the list changes here**, the address throughsongs.com stays with the site. A node without `root`: later.
+
+## The two test sites in the settings, and the switches of a site (Roma, 2027-01-01, 19:15, Telegram 6812): a design talk
+His words: «у нас есть список разрешенных действий на сайте в этом списке по дефолту без возможности удалить будут два этих сайта … если пользователь голосом скажет закажи мне в тестовом ресторане столик на снаружи на два человека в субботу в 11:30 то с выключенным переключателем нам покажут все эти промежуточные экраны, а если переключатель будет переведён в положение допустить автоматизацию то агент пройдёт все эти шаги самостоятельно … Например должна быть настройка проекты могут управлять событиями в этом сайте?»
+- Proposed by me (6814), his word awaited: the third switch «Отправлять без моего слова», off at first, open only while the agent goes through the steps itself.
+- What it asks of the code: the right to answer a question comes from a signed press today; with the switch on, from the words said beforehand. Only the place for it is left free in the engine now (`yes-dynamic.md`, 4); no switch is built before his word.
+- The drawing: `logs/1043/sites-1.png`.
