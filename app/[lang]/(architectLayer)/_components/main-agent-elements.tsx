@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { listDrafts } from '@/lib/web4-items/drafts'
-import { builtInDraft } from '@/lib/web4-items/built-in-elements'
+import menuState from '@/lib/web4-items/menu-state.cjs'
 import { addressOf } from '@/lib/web4-items/element-address'
 import { elementLabel } from '@/lib/web4-items/element-name'
 import { getService } from '@/lib/microservices/registry'
@@ -16,19 +16,19 @@ import { mainAgentUi } from '../_i18n/main-agent.i18n'
 // настройки». Сводных данных пока нет (не входит в 528) — страница ядра ведёт к той же странице у каждого элемента.
 //
 // 🔒 СПИСОК — ИЗ ДАННЫХ УЗЛА, А НЕ РУКОЙ: кастомные элементы — те же, что в левом меню (`listDrafts`); страница элемента — из его
-// дерева (`item-tree.ts`) с теми же флагами паспорта, что у меню. 606: у root то же дерево кастомного элемента — он первая строка списка,
-// как в левом меню (прежде здесь стояло «root работает на прежнем шаблоне: такой страницы у него пока нет»).
+// дерева (`item-tree.ts`) с теми же флагами паспорта, что у меню. 606: у root то же дерево кастомного элемента.
+// Порядок — как в левом меню: «Личный Штаб 00», root, затем остальные (1043-G1).
 
 export function MainAgentElements({ lang, path }: { lang: string; path: string }) {
   const ui = mainAgentUi(lang)
   const trail = findTreePath(path.split('/'))
-  const rows = [...(builtInDraft('root') ? [{ id: 'root' }] : []), ...listDrafts()].map((d) => {
-    const slug = addressOf(d.id)
-    const ctx = treeContextOf(d.id)
+  const rows = (menuState.customOrder(listDrafts().map((d) => d.id)) as string[]).map((id) => {
+    const slug = addressOf(id)
+    const ctx = treeContextOf(id)
     const visible = !!trail && trail.every((t) => treeVisible(t, ctx))
-    const note = !getService(d.id) ? ui.draft : visible ? null : ui.off
+    const note = !getService(id) ? ui.draft : visible ? null : ui.off
     // 721-2: подпись — имя элемента для людей; адрес остаётся только в ссылке.
-    return { slug, label: elementLabel(d.id, lang), href: visible ? `/${lang}${ARCHITECT_HOME}/${slug}/${path}` : null, note }
+    return { slug, label: elementLabel(id, lang), href: visible ? `/${lang}${ARCHITECT_HOME}/${slug}/${path}` : null, note }
   })
 
   return (

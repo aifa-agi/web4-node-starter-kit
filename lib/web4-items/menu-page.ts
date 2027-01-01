@@ -20,7 +20,7 @@ export function menuStates(): Map<string, MenuState> {
   return menuState.allStates(process.cwd()) as Map<string, MenuState>
 }
 
-/** Порция кастомных элементов (root — только с `withRoot`, у левого меню он своей строкой): `compact` — ссылка ведёт на «Живой сайт», как у короткого меню. */
+/** Порция кастомных элементов (Штаб 00 и root — только с `withRoot`, у левого меню они своими строками): `compact` — ссылка ведёт на «Живой сайт», как у короткого меню. */
 export function menuPortion(lang: string, o: { from?: number; limit?: number; q?: string; active?: boolean; compact?: boolean; description?: boolean; withRoot?: boolean }) {
   const ui = web4DraftsUi(lang)
   const page = menuState.menuPage(process.cwd(), { from: o.from ?? 0, limit: o.limit ?? 12, q: o.q ?? "", active: !!o.active, custom: true, withRoot: !!o.withRoot, description: !!o.description }) as {

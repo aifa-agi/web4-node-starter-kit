@@ -4,7 +4,7 @@ import { statSync } from "node:fs"
 import { join } from "node:path"
 import { listDrafts } from "@/lib/web4-items/drafts"
 import { addressOf } from "@/lib/web4-items/address-file.mjs"
-import { builtInDraft } from "@/lib/web4-items/built-in-elements"
+import menuState from "@/lib/web4-items/menu-state.cjs"
 import { isNativeElement } from "@/lib/a2a/element-passport"
 import { elementDisplayName } from "@/lib/web4-items/element-name"
 
@@ -20,7 +20,7 @@ function mtimeOf(file: string): number {
 }
 
 export function menuEntries(): MenuStampEntry[] {
-  const ids = [...(builtInDraft("root") ? ["root"] : []), ...listDrafts().map((d) => d.id)]
+  const ids = menuState.customOrder(listDrafts().map((d) => d.id)) as string[]
   const natives = new Set(listDrafts().filter((d) => d.native).map((d) => d.id))
   return ids.map((id) => ({ id, address: addressOf(id), name: elementDisplayName(id), native: natives.has(id) || isNativeElement(id) }))
 }

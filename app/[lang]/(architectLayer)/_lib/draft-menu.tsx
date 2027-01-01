@@ -6,7 +6,7 @@ import { elementLabel } from '@/lib/web4-items/element-name'
 import { ITEM_TREE, treeLang, treeListed, type TreePage } from '@/lib/web4-items/item-tree'
 import { elementPassport, hasCatalog, isNativeElement } from '@/lib/a2a/element-passport'
 import { treeContextOf } from '@/lib/web4-items/tree-context'
-import { BUILT_IN_STATIC, MEMORY_GROUP, builtInDraft, builtInIds } from '@/lib/web4-items/built-in-elements'
+import { BUILT_IN_STATIC, MEMORY_GROUP, builtInIds } from '@/lib/web4-items/built-in-elements'
 import { hasDoc } from '@/lib/web4-items/element-docs'
 import { web4DraftsUi } from '../_i18n/web4-drafts.i18n'
 import { CreateDraftButton, type CreateDraftWords } from '../_components/create-draft-button.client'
@@ -16,6 +16,8 @@ import type { MenuMode } from '@/lib/node-menu-mode'
 import { ARCHITECT_HOME } from './architect-menu'
 import { MAIN_AGENT } from './main-agent-scheme'
 import { menuStates, stateWord } from '@/lib/web4-items/menu-page'
+import menuState from '@/lib/web4-items/menu-state.cjs'
+import hqNumber from '@/lib/web4-items/hq-number.cjs'
 import { MenuMore } from '../_components/menu-more.client'
 import { tgMenuOf, tgMenuItems } from './draft-menu-tg' // 790: the Mini App menu under «Working process»
 
@@ -142,7 +144,9 @@ export function withDrafts(menu: WorkspaceItem[], lang: string, currentPath: str
   // островком `MenuMore` (без JavaScript — ссылка «Все проекты»).
   const all = listDrafts()
   const nativeOf = (d: { id: string; native?: boolean }) => d.native === true || isNativeElement(d.id)
-  const customAll = all.filter((d) => !nativeOf(d))
+  // 1043-G1 (владелец 2027-01-01, Telegram 6762): «Личный Штаб 00» — первой строкой, root — за ним; оба своими строками, вне порций.
+  const head0 = menuState.customHead() as string[]
+  const customAll = all.filter((d) => !nativeOf(d) && !head0.includes(d.id))
   const here = (id: string) => { const dir = `${ARCHITECT_HOME}/${addressOf(id)}`; return currentPath === dir || currentPath.startsWith(`${dir}/`) }
   const PORTION = 12
   const shownCustom = customAll.filter((d, k) => k < PORTION || here(d.id))
@@ -160,8 +164,8 @@ export function withDrafts(menu: WorkspaceItem[], lang: string, currentPath: str
   const customs = drafts.filter((d) => !d.native).map(strip)
   // 606 (владелец 2026-10-30: «…в левом меню ядра существует старый интерфейс не такой как у стандартов в нормальных кастомных
   // элементов»; этап 9 — «Кастомный, план подтверждаю»): root — элемент реестра, не черновик; его дерево строится тем же `treeItem`, что у
-  // lagrix, первой строкой кастомной зоны, выше кнопки создания. Нет root в реестре — нет и пункта.
-  const rootTree = builtInDraft('root') ? [strip(treeItem({ id: 'root' }, false))] : []
+  // lagrix, в начале кастомной зоны. Первый в начале — выше кнопки создания, второй — под ней. Нет root в реестре — нет и пункта.
+  const heads = head0.map((id) => strip(treeItem({ id }, false)))
   const page = at(currentPath)
   const more: WorkspaceItem[] = customAll.length > PORTION
     ? [{ label: ui.allProjects, node: <MenuMore lang={lang} from={PORTION} total={customAll.length} skip={shownCustom.slice(PORTION).map((d) => d.id)} projectsHref={at(`${ARCHITECT_HOME}/dashboard/projects`)} words={{ allProjects: ui.allProjects, loadingMore: ui.loadingMore, loadFailed: ui.loadFailed }} /> }]
@@ -169,15 +173,13 @@ export function withDrafts(menu: WorkspaceItem[], lang: string, currentPath: str
   // 722-9 (владелец 2026-11-11: «раз ты уже сделал этот инструмент внутри верхнего меню пусть он только там и остается. Одновременно с
   // этим из левого меню убирай все что ты построил я имею в виду инструмент для поиска и Checkbox»): поиск — только в шапке, флажок
   // «только работающие» переезжает в выпадающий список шапки (722-10); в левом меню остаются точки состояния.
-  const customZone = [...rootTree, button, ...customs, ...more]
+  const customZone = [...heads.slice(0, 1), button, ...heads.slice(1), ...customs, ...more]
   const withCustom = [...menu.slice(0, cut), ...natives, zone(ui.zoneCustom, 'custom', holds(customZone, page)), ...inZone(customZone, 'custom'), ...menu.slice(cut)]
   // Нет пункта «Главный агент» (`build`) — первой зоны нет: подпись над пустотой хуже её отсутствия.
   const c = withCustom.findIndex((m) => m.href === at(`${ARCHITECT_HOME}/${CORE}`))
   if (c < 0) return withCustom
   // Зона «Нативные» — от «Ядра» до подписи «Кастомные».
   const end = withCustom.findIndex((m) => m.zoneHead?.id === 'custom')
-  // 586 (владелец 2026-10-24): Root — кастомный элемент, первой строкой кастомной зоны. С 606 он строится выше деревом; вынимать его из
-  // папок меню больше не нужно: старая группа `architect/root` снята.
   const nativeZone = withCustom.slice(c + 1, end)
   const customTail = withCustom.slice(end)
   // 560-2: элементы памяти — подзона «Память» на месте первого из них; их пункты остаются первым уровнем (глубина деревьев не теряется).
@@ -243,8 +245,10 @@ export function withDrafts(menu: WorkspaceItem[], lang: string, currentPath: str
     return [...head, zone(ui.zoneNative, 'native', holds(nativeZone, page)), nativeButton, ...grouped.map(upper), ...tail]
   }
   // Короткое меню: кастомные элементы — первым уровнем, только название, щелчок — их «Живой сайт» (`preview` дерева). 899-4 (владелец
-  // 2026-12-02, Telegram 3041: «вкладку главный сайт … скрыть … показывать её только … в полном режиме»): root — только в полном меню.
-  const named = [...customs].map((t): WorkspaceItem => upper({ label: t.label, icon: t.icon, href: `${t.href}/preview`, active: !!t.open, ...(t.state ? { state: t.state } : {}) }))
+  // 2026-12-02, Telegram 3041: «вкладку главный сайт … скрыть … показывать её только … в полном режиме»): root — только в полном меню,
+  // если он не сам Штаб 00.
+  const shown = heads.filter((_, k) => head0[k] !== 'root' || hqNumber.firstHq(process.cwd()) === 'root')
+  const named = [...shown, ...customs].map((t): WorkspaceItem => upper({ label: t.label, icon: t.icon, href: `${t.href}/preview`, active: !!t.open, ...(t.state ? { state: t.state } : {}) }))
   // «Между секции основное и кастомными элементами в компактной настройках должен быть сепаратор как между паспортом и основной»: та же
   // черта, что над подписью зоны, — без подписи и без переключателя.
   const separator: WorkspaceItem = { label: '', node: <div data-block="mmsep" aria-hidden className="mt-2 border-t border-border" /> }
