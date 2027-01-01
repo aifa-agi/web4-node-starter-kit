@@ -23,6 +23,8 @@ Rewritten whole at 16:36; the long letter before it, with 31 December, is in git
 
 **16:50:** `e7xco` step 5 is done (1.5.0, `chrome/list` 1.2.0, 4a70d83), LIVE since 16:47 (looked at: commit, health, both tools; the seconds in a real Chrome not seen yet), supervision off, its agent closed; `contract-list.md` lies at `kub97`; order T got T4 «the server is the measure» and the new answers. After his next opening of the Mini App read `watch` in the journal of `e7xco`.
 
+**17:00:** the show is merged (`kub97` 0dde550e, its report `1043/report-show.md`, accepted), its deploy runs (`logs/1043/live-kub97-show.log`); **order T is given to `kub97`**, with T4 (the server is the measure). Points 1 to 3 below are done but the live look at the show.
+
 **NEXT, in this order:**
 1. `npm run where`; the times of `data/services/{kub97,e7xco}/core-report.json` (newer than 16:05:53 and 16:32:12 = a new report: read it at once), then ONE background wait `sh logs/1043/wait-reports.sh`.
 2. **Report of `kub97` about the show** → its pictures beside `drawings/s-show-1.png`, `s-show-2.png` (sheets by a script, as `logs/1043/w/`) → at once **order T**: `data/services/kub97/1043/order-truth.md` (already assessed and approved, 6718): `npm run task -- kub97 "…"` with the words of the order before it (read first, build exactly, stand-in only, merge, no deploy, one reply-core) → beside it `sh logs/1043/live-one.sh kub97 24692` in the background (483 s) → `node logs/1043/live-w.mjs` and the new end of the road looked at live.
