@@ -67,7 +67,7 @@ Rewritten at 19:52; the letters before it are in git: 61c2e0d64, e226d8276 and f
 - 6722: the router of the HQ gets a tenth desk, to run the app itself → step 1044, planned, after the browser.
 - 6724, 6727: «Личный Штаб он почти никогда не будет работать на своем компьютере»: nothing that works only where the node and the Chrome share a Mac.
 - 6731: the server test, `data/main-agent/files/fractera-ai-chrome-from-the-server.md`: «продублируйте мне это задание позже когда закончишь разработку»; asked at 17:15 «сейчас или потом?», unanswered → sent again after the update.
-- The card `f6c2a560`, Fractera 1.3.54, waits since 08:27 (told in 6741): while it is open no second card, questions go as messages.
+- The card `f6c2a560` (release Fractera 1.3.54): the old task was cancelled by the person, 2027-01-01 20:01. 1.3.54 is NOT released; not asked again by itself, its changes ride in the next release, which needs his new yes. No card is open now from this one.
 - 6756 to 6760: he wants ONE custom entry in the menu: later, a node that lives without `root` (`lib/hosting/hostnames.mjs` gives `architect.<zone>` only while `root` exists). 6762: every new server has one custom element, «Личный Штаб 00».
 - 6769: a living line over the terminal of the HQ («Строитель работает … последнее действие в …»), offered for AFTER the browser, unanswered.
 - The node's subscription is ad…@fractera.ai; both his Chromes, Windows and Mac, stand under it.
