@@ -99,3 +99,10 @@ It takes the place of the two requests of screen 73. **Said back to him; his 662
 - Does an element that is not an HQ (the one that leads the social networks) ask that person's HQ for the browser? Asked in 6600, not answered.
 - May the number of a deleted HQ be given again? Mine: no. Not asked.
 - The road of the connection is merged in the HQ (771c19e6) and not deployed; it asks Browser-use.
+
+## A closed Chrome can be woken (Roma, 2027-01-01, Telegram 6724), a proposal, his word awaited
+His words: «Возможно ты сам можешь разбудить браузер если он находится в числе уже подключённых … на самом деле ты мог бы вызвать браузер и такой метод существует?»
+- **Yes, on the computer the node stands on, macOS:** `lib/node/browser.cjs` `open(address, { profile })`, no model. 31 December, 00:20:54: a window of the right profile opened by it, the extension connected by itself at 00:21:29, 35 s (1042, the first launch). Chrome was running then with a window of another profile; a Chrome fully quit is NOT measured.
+- **No** for a Chrome on another computer (a node on a server): nothing there hears the node until the extension is connected. Windows, Linux: not measured.
+- Browser-use and the HQ never use it: they only ask who is connected. An empty list does not tell a closed tab, a closed window and a quit Chrome apart.
+- The shape proposed: «Не подключён» → the key «Открыть браузер» → the core opens the remembered profile with the HQ's page → up to 45 s → «Подключён». By a press alone, never at an opening of the Mini App: a Chrome that jumps up on the laptop by itself is not wanted. To keep: which profile belongs to the chosen Chrome.
