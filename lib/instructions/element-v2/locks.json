@@ -133,11 +133,11 @@
       ]
     },
     "planner.md": {
-      "ceiling": 5632,
+      "ceiling": 6656,
       "schema": "planner.schema.json",
       "receipt": "planner.receipt.json",
       "sets": {
-        "planner.cases.json": 214
+        "planner.cases.json": 231
       },
       "ratchet": [
         {
@@ -188,6 +188,15 @@
           "raise": {
             "by": "Roma, Telegram 5939",
             "words": "Согласовано, из еняния в работу. … чтобы архитектура знала о том что элементы живут в разных временных пространственных и физических слоях"
+          }
+        },
+        {
+          "at": "2027-01-02",
+          "bytes": 6433,
+          "why": "the planner names the browser only when a matter needs a booking on a site of the person's list: two events, every answer their words give handed to the site, never for a meeting, a story or another place (core step 1043); the ceiling 5632 → 6656 is the main agent's decision for that work, seventeen new samples",
+          "raise": {
+            "by": "Roma, Telegram 6964, 6992",
+            "words": "планировщик должен получить доступ к инструменту управления браузером тогда когда он нужен если я ему говорю запиши в календарь мою встречу с партнёром разумеется тут не нужен никакой браузер"
           }
         }
       ]

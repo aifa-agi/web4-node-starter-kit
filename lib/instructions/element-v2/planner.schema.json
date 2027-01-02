@@ -81,6 +81,7 @@
          "person",
          "mail",
          "browser",
+         "site",
          "secretary",
          "builder"
         ]
@@ -139,6 +140,49 @@
         },
         "required": [
          "what"
+        ]
+       },
+       "site": {
+        "type": "object",
+        "description": "only with the tool site",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "the key of the site in the given list"
+         },
+         "said": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+           "type": "object",
+           "properties": {
+            "about": {
+             "type": "string",
+             "description": "what the answer is about, in their language: «день», «время», «сколько человек», «зал», «услуга», «имя», «почта»"
+            },
+            "words": {
+             "type": "string",
+             "description": "the answer alone, copied letter by letter out of their words: «на двоих»; a name bare; a mail as it stands, «[mail 1]» too; «на мою почту» — the word account"
+            },
+            "day": {
+             "type": "string",
+             "description": "only for the day, as it was said, never counted: today, tomorrow, +2, mon … sun, or a date YYYY-MM-DD"
+            },
+            "time": {
+             "type": "string",
+             "description": "only for the hour: HH:MM"
+            }
+           },
+           "required": [
+            "about",
+            "words"
+           ]
+          }
+         }
+        },
+        "required": [
+         "name",
+         "said"
         ]
        }
       },

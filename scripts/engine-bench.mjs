@@ -80,6 +80,16 @@ function actsFails(w, d, c) {
   if (w.rest ? !new RegExp(w.rest, 'i').test(d.rest ?? '') : said(d.rest)) f.push(`rest «${d.rest}»`)
   return f
 }
+/** The booking on a site against what is wanted of it: `said` — a pattern for each answer, each met by one pair of its own. */
+function siteFails(w, ev, c) {
+  const e = ev.find((x) => x.action?.tool === 'site'), s = e?.action?.site, pairs = [...(s?.said ?? [])], f = []
+  if (!s) return ['no site in the action']
+  if (s.name !== w.name) f.push(`site ${s.name}`)
+  if (said(e.at) || said(e.day)) f.push('the booking has an hour of its own')
+  for (const p of pairs) if (p.words !== 'account' && !c.said.toLowerCase().includes(String(p.words).toLowerCase())) f.push(`words nobody said: «${p.words}»`)
+  for (const x of w.said) { const i = pairs.findIndex((p) => new RegExp(x.words, 'i').test(p.words) && (!x.day || x.day.includes(p.day)) && (!x.time || p.time === x.time)); if (i < 0) f.push(`no pair ${JSON.stringify(x)}`); else pairs.splice(i, 1) }
+  return [...f, ...(pairs.length > 1 ? [`pairs too many: ${JSON.stringify(pairs)}`] : [])]
+}
 export function gradePlanner(w, d, c = {}) {
   const ev = d.events ?? [], acts = ev.map((e) => e.action).filter(Boolean), to = acts.flatMap((a) => a.letter?.to ?? []), f = []
   if (w.either) { if (!w.either.some((x) => !gradePlanner(x, d, c).length)) f.push(`none of the ways: ${JSON.stringify(w.either)}`) }
@@ -102,6 +112,10 @@ export function gradePlanner(w, d, c = {}) {
   if (w.noAsk?.includes(d.ask?.about)) f.push(`asks ${d.ask.about} again`)
   if (w.options && (d.ask?.options ?? []).length !== w.options) f.push(`${(d.ask?.options ?? []).length} buttons`)
   if (!JSON.stringify(c.want ?? {}).includes('"zone"') && ev.some((e) => said(e.zone))) f.push(`a clock nobody named: ${ev.map((e) => e.zone)}`)
+  // core step 1043: the action `site` — whose site, and every answer their words gave, letter for letter; the booking has no hour of its own, and with no list in the input none is named
+  const booked = acts.filter((x) => x.tool === 'site' || x.site)
+  if ((w.noSite || !c.sites) && booked.length) f.push('a site nobody asked to book on')
+  if (w.site) f.push(...siteFails(w.site, ev, c))
   if (w.chooses !== undefined && said(d.chooses) !== w.chooses) f.push(`chooses ${d.chooses}`)
   if (w.project && !w.project.includes(d.project)) f.push(`project ${d.project}`)
   if ((w.project || w.titled) && !said(d.title)) f.push('no title')
@@ -270,7 +284,7 @@ export function gradeOffers(w, d, c) {
   return f
 }
 const inputOf = (c) => (pack === 'mail-offers' ? offersOf(c, bench) : pack === 'mail-rule' ? ruleOf(c, bench) : pack === 'mail-ask' ? askOf(c, bench) : pack === 'mail-draft' ? draftOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
-  ? `Time now: ${c.now ?? bench.now}, by the clock of ${c.clock ?? bench.clock}.${c.clock ? '' : ` ${bench.about}`}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}${c.list ? `\nTheir matters by number${bench.lists[c.list].looks ? `, they look at the plan of ${bench.lists[c.list].looks}` : ''}:\n${bench.lists[c.list].lines.join('\n')}` : ''}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
+  ? `Time now: ${c.now ?? bench.now}, by the clock of ${c.clock ?? bench.clock}.${c.clock ? '' : ` ${bench.about}`}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}${c.list ? `\nTheir matters by number${bench.lists[c.list].looks ? `, they look at the plan of ${bench.lists[c.list].looks}` : ''}:\n${bench.lists[c.list].lines.join('\n')}` : ''}${c.sites ? `\nThe sites that book for them: ${bench.sites}` : ''}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
 const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk, 'mail-draft': gradeDraft, 'mail-rule': gradeRule, 'mail-offers': gradeOffers }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
 let usd = 0, first = 0, bad = 0

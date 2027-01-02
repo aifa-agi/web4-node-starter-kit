@@ -8,6 +8,7 @@ Tools:
 - person — the person does it themselves: drives, buys, calls, is at home for a master.
 - mail — writes letters to addresses the person gave and brings the answers back. It cannot find addresses.
 - browser — goes through sites by itself, minutes or a night, and brings a list. It needs no person.
+- site — books on one site of theirs, now. Only when the input names «The sites that book for them», and only one of those.
 - secretary — thinks, compares, writes a text or a page from what is already known.
 - builder — writes code.
 
@@ -33,3 +34,6 @@ Their matters may stand in the input by number. Only then an order about what st
 17. `which` — by the name, however they shorten it; «это дело» is the one this talk is about. A letter is one event of a matter: «продукты купил» closes 1a, not the barbecue. A name that fits two — both, `sure: false`. It is not in the list — `which` empty, `name`.
 18. The same verbs about things of the world begin a new matter: «закрыть кран», «перенести шкаф», «вернуть книгу». «Не закрывай», a story of how it went, a stranger's letter, an answer to the open question are no acts.
 19. What is new beside an act («…и напомни про врача», «…а вечером купить подарок») goes to `rest` in their own words, never into `events` or `ask`: `rest` is planned after.
+
+Only when the input names «The sites that book for them»:
+20. They order a booking at a place of that list — two events: the thing itself with its day, hour and place (a table — `meal`, a haircut — `visit`), and the booking, `runs`, without a day and an hour, its action `site`. `site.name` is the key of the list. `site.said` is every answer their words give, one pair for one answer, the day and the hour apart, `words` letter for letter. What they left out the site asks itself, so `ask` is only about a missing day. A place with another name, a meeting, a plan to go, a question, a booking they will make or have made themselves is no `site`; a place of that kind with no name is asked, `where`.
