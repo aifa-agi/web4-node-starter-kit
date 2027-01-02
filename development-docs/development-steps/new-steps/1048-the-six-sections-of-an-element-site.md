@@ -6,6 +6,15 @@ His map, 7110, whole in `data/node/memory/episodes/2027-01.jsonl` (13:11 UTC): d
 
 Workshop: `data/workshop/fractera-native-item-starter`, main = v0.2.4 = c4f05e5, clean.
 
+## Two places
+
+| What is needed | Whose it is | By which road it comes |
+|---|---|---|
+| The pages, the list of routes and the sections | the machine's: the files of the element | read from the disk at the build |
+| The language of the site | the same for everybody: English | his decision, 7004 |
+| The width of the screen | the person's | their own browser, by the style sheet |
+| The day a page was changed | the day of whoever writes it | the line `changed` in the head of the page |
+
 1. **`lib/site/sections.mjs`, the one list of the six sections**, in his order: `/` Description, `/how-it-works`, `/install`, `/set-up`, `/cases`, `/under-the-hood`; for each what it answers and which stage of `grow-with-the-architect` fills it. The menu, the check and the skill read this list. The addresses are fixed.
 2. **A page of the starter alone:** a line `for: starter` in the head of a common page; `readPages` leaves it out on the site of an element (`starterSite()` in `pages.mjs` knows). The starter's own `/how-it-works`, `/set-up` and `/cases` carry it, so an element never shows them as its own. `/install` is common: how a starter gets onto a node, with `%NAME%`.
 3. **The pages for developers go under the hood:** `how-it-works/*`, `build/*`, `stay-in-control/*` → `/under-the-hood/…`. `guide/moved.json`, old address → new, as permanent redirects in `next.config.ts`; an own page at an old address wins over its redirect. Redirects run before `proxy.ts` and the rewrites. The old addresses are named outside `guide/` in `own/guide/README.md:5`, `write-the-guide` (line 16), `lib/site/pages.mjs:109`, `scripts/check-site.test.mjs:21`, and perhaps in the own pages of `e7xco` and `ta9nq`: say it in the offer.
