@@ -908,6 +908,12 @@
    "since": "1048",
    "note": "a native of the new tree: the order of the work with the architect, the home page first, then the place, the screens, the cases"
   },
+  "map-of-the-site": {
+   "class": "element",
+   "only": "native",
+   "since": "1048",
+   "note": "a native of the new tree: the six sections of an element's site and the ladder of a function"
+  },
   "write-the-guide": {
    "class": "element",
    "only": "native",
