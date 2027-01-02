@@ -76,6 +76,13 @@ try {
   commit(shop('beta'), 'my own work', { 'lib/both.mjs': lines(9, { 1: 'my own' }) }); git(shop('beta'), 'checkout', '-q', '--detach')
 
   const services = [...Object.keys(made).map((id) => ({ id, repo: repo(id), version: 'v1.0.0' })), { id: 'born', repo: repo('nowhere'), version: 'v1.0.0', born: { at: '2026-12-29' } }, { id: 'its-template', repo: repo('toy-template'), version: 'v0.1.0' }]
+  await t('a version of the starter without its own words is not released', async () => {
+    const { historyLacks } = await import('../lib/deploy/starter-history.mjs')
+    const part = (body, head = '## 0.2.5 | 2027-01-02 | Six sections') => `# History\n\n${head}\n\n${body}\n\n## 0.2.4 | 2027-01-01 | Before\n\n### Added\n- The chat through Google.\n`
+    assert.equal(historyLacks(part('### Added\n- The outlines of four pages.\n\n### Removed\n- The home of the starter.'), 'v0.2.5'), null)
+    assert.equal(historyLacks(part('### Added\n- The outlines of four pages.').replaceAll('\n', '\r\n'), 'v0.2.5'), null)
+    for (const [text, why] of [['', /begins with nothing/], [part('### Added\n- The outlines.').replace('0.2.5', '0.2.3'), /begins with 0\.2\.3, and 0\.2\.5 is released/], [part('Much is new.'), /says nothing of what was added/], [part('### Added\n\n### Changed\n- The menu has six sections.'), /“Added” of 0\.2\.5 has no line/], [part('### New\n- The outlines of four pages.'), /a list “New”/], [part('### Added\n- The outlines of four pages.', '## 0.2.5 | | '), /needs its day and its title/]]) assert.match(historyLacks(text, 'v0.2.5') ?? '', why)
+  })
   const { rolloutInWorkshop } = await import('./template-workshop.mjs')
   const pins = []
   const run = async (args, more = {}) => {

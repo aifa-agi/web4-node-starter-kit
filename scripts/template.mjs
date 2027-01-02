@@ -40,6 +40,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { stepLines } from '../lib/deploy/prebuild-list.mjs'
+import { historyLacks } from '../lib/deploy/starter-history.mjs'
 import { longLines } from './check-ps1.mjs'
 import { doTake, planTake } from '../lib/parts/take.mjs'
 
@@ -186,6 +187,9 @@ if (cmd === 'release') {
   const uncommitted = () => { git(shop, ['add', '-A']); return git(shop, ['diff', '--cached', '--name-only', 'HEAD']).split('\n').filter(Boolean) }
   const dirty = uncommitted()
   if (dirty.length) fail('FAIL', `commit or drop first: ${dirty.join(', ')}`)
+  // 1048: a starter that keeps its history says what this version added, changed and removed, before anything else is run
+  const history = join(shop, 'STARTER-VERSIONS.md'), unsaid = existsSync(history) ? historyLacks(readFileSync(history, 'utf8'), version) : null
+  if (unsaid) fail('NO_HISTORY', unsaid)
   if (gitOk(shop, ['rev-parse', '-q', '--verify', `refs/tags/${version}`])) fail('FAIL', `tag ${version} exists — a tag is never moved; take the next patch`)
   if (gitOk(shop, ['ls-remote', '--tags', 'origin', `refs/tags/${version}`])) fail('FAIL', `tag ${version} is on GitHub already`)
   // 950-7: the right before the prebuild and the tag — a refusal costs no prebuild and leaves no tag behind.

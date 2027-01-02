@@ -914,6 +914,12 @@
    "since": "1048",
    "note": "a native of the new tree: the six sections of an element's site and the ladder of a function"
   },
+  "write-a-version": {
+   "class": "element",
+   "only": "native",
+   "since": "1048",
+   "note": "a native of the new tree: what a version added, changed and removed, in words"
+  },
   "write-the-guide": {
    "class": "element",
    "only": "native",
