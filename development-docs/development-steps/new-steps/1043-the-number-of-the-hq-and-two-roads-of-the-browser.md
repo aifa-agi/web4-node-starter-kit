@@ -150,3 +150,15 @@ His words: «у нас есть список разрешенных действ
 - What it asks of the code: the right to answer a question comes from a signed press today; with the switch on, from the words said beforehand. Only the place for it is left free in the engine now (`yes-dynamic.md`, 4); no switch is built before his word.
 - The drawing: `logs/1043/sites-1.png`.
 - **By voice too (6816, 19:20):** «состояние самих переключателей та же управляется голосом из чата … давай вместе настроем ограничения для сайта номер один … и зависимости от ответа в чате переключатель останутся в нужном положении». Proposed in answer: reading open pages comes before any setting; one message a site with its three switches, cautious at first; off by a word, on by a word and a press; only the person changes them. In this release on the two test sites alone.
+
+## The walk of 2 January and what comes after it
+- 02:48:30 to 02:49:52 he walked the barbershop to its end by his own hand, five steps, 82 seconds; the letter came in Russian (6931, 6933, 6935). The mending of the old tab (`e7xco` 1.8.2, dff3e22) is live since 02:52, not proven by his own opening yet.
+- 6931: «Просто в этой картинке подсказки убери чёрную кнопку и все будет нормально» → `data/services/kub97/1043/order-picture-2.md`, it replaces the first order. ✗ My own fault: a drawn control on a phone is taken for a live one. A hint shows WHERE to look and never a key that cannot be pressed.
+- **The window by a phrase in the chat (6937), planned next, no code:** «пользователь буквально должен сказать в каком браузере я сейчас работаю а в ответ получить информацию о том что в браузере который сейчас доступен … всплывёт окно для подтверждения … на каком он выберет тот и станет основным».
+
+| What is needed | Whose it is | By which road it comes |
+|---|---|---|
+| The phrase | the person's | their message to the HQ's bot, read by its purpose |
+| Which computers are connected | the person's | `chrome/list` of `e7xco`, by their Claude account |
+| The right to open the page there | the person's | today a press signed from a Mini App launch; for the HQ's own page alone perhaps their own words in the bot: to settle in the plan |
+| Which computer is theirs now | the person's | the black key they press on the page itself |

@@ -22,3 +22,10 @@ The router is the core's (a core build, its bench with every old case green agai
 
 ## Before the code
 The list of the HQ's screens and switches from its own agent · one drawing: his phrase → the form in the feed · the cases of the bench with the expected answers · his «да».
+
+## Two places
+| What is needed | Whose it is | By which road it comes |
+|---|---|---|
+| The phrase and its language | the person's | their message to the HQ's bot, read by its purpose |
+| The hour or the day a phrase names | the person's | the zone the HQ keeps of them, never the machine's |
+| The settings and the screens that are turned or opened | the machine's | the HQ's own records, by its own doors |
