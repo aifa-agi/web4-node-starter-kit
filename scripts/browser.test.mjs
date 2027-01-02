@@ -28,6 +28,15 @@ t('the AppleScript list becomes rows: window, tab, the active one, address, titl
   assert.deepEqual(rows[0], { w: 1, t: 1, active: true, url: 'http://localhost:24680/ru/build/terminal', title: 'Терминал | Fractera' })
   assert.equal(b.parseList('').length, 0)
 })
+t('whose Chrome (1043): the person\'s own process by its number; a tool\'s Chrome never answers for it, two of the person\'s are said, none is «not running»', () => {
+  const bin = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+  const tools = [`  901 ${bin} --headless=new --disable-gpu`, `  902 ${bin} --user-data-dir=/tmp/x about:blank`, `  903 ${bin} --remote-debugging-port=9222`, '  904 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Helpers/Google Chrome Helper.app/Contents/MacOS/Google Chrome Helper --type=renderer']
+  assert.deepEqual(b.ownChrome([...tools, `  390 ${bin}`].join('\n')), { ok: true, pid: 390 })
+  assert.deepEqual(b.ownChrome(`  390 ${bin} --profile-directory=Default --restart`), { ok: true, pid: 390 })
+  assert.deepEqual(b.ownChrome(tools.join('\n')), { ok: false, reason: 'not-running' })
+  assert.deepEqual(b.ownChrome(`  390 ${bin}\n  391 ${bin}`), { ok: false, reason: 'rival-browser' })
+  assert.equal(b.ownChrome('').reason, 'not-running')
+})
 t('the choice: the same address beats an address that starts with it, a host, then words; the front window first', () => {
   assert.equal(b.pick(rows, 'https://www.linkedin.com/feed').t, 1)
   assert.equal(b.pick(rows, 'https://mail.google.com/mail/u/1').w, 2, 'the address decides between two Gmail tabs')
