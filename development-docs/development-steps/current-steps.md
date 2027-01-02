@@ -9,13 +9,19 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2027-01-02, 03:02: HE WALKED THE WHOLE ROAD; THE HINT WITHOUT THE KEY AND THE PERMISSIONS OF SITES GO LIVE NEXT; THE LIMIT IS NEAR)
+## Letter to my next session — THE CURRENT ONE (2027-01-02, 04:07: THE PLAN OF THE BRIDGE IS BEING WRITTEN; HIS WALK IN THE TEST RESTAURANT HAS NOT REACHED THE PAGE YET; THE LIMIT IS AT 96 %)
 
-Rewritten at 03:02. The fuller letter before it, with every word of his evening: `git show 9fe6bcd42:development-docs/development-steps/current-steps.md`. The steps: `new-steps/1043-the-number-of-the-hq-and-two-roads-of-the-browser.md`, `new-steps/1045-the-mail-on-the-new-native-template.md`.
+The steps: `new-steps/1043-the-number-of-the-hq-and-two-roads-of-the-browser.md`, `new-steps/1045-the-mail-on-the-new-native-template.md`. The fuller letter of the evening: `git show 9fe6bcd42:development-docs/development-steps/current-steps.md`.
 
 **LIVE:** `e7xco` 1.8.4 (86b9361, built 04:01:28 UTC) · `kub97` 6948e338 (built 03:20:16 UTC).
 
-**THE LIMIT FIRST: 79 % of five hours at 02:58, it was 68 % at 02:46; the reset is at 06:30, the week 19 %** (`npm run where` prints it). My own window of 265 thousand at max effort ate most of it. So: a small window, several acts in one call, no long reading. The hint and its deploy go first. `rxknt` was told to finish part 1, commit and rest until my word after 06:35. My own work on the starter goes on after 06:35 too. He is told of the rest of the mail in the next message.
+**THE LIMIT: 96 % of five hours at 04:03, the reset at 06:30** (`npm run where`). 6970: «Я переключу модель когда будет нужно»: he switches by himself, nothing of it from me. Until then no work but the one below.
+
+**NOW, in this order:**
+1. `data/services/kub97/session-mode.json`: is the builder on Opus, max? (Woken on Sonnet at 04:03; the switch stands scheduled for the end of its turn, its permission was refused at 04:06 with the word to end the turn; the router's text lies for it in `data/services/kub97/1043/router/`.) Still Sonnet → `npm run session -- model opus kub97 --effort max --continue`. Its report → read `data/services/kub97/1043/plan-bridge.md`, assess it, the screens drawn, to Roma; no code before his «да».
+2. His next try by the records: `node logs/1043/walk-watch.mjs <ISO from> <minutes>` in the background (the one started at 04:04 may live on). A failure → read `why` of the record first.
+3. 06:35 (a background alarm for 06:34 may live on; if not, set it): the plan of `kub97` if it was cut · a fresh session of `rxknt`, «part 2, go on by your letter» · my four places of the starter (3 below).
+4. Open questions to him, never more than one in an answer: an optional question of a site, stop or pass over (asked 03:24) · a plan for the projects on OpenAI's model (asked 03:10).
 
 **0. HE PASSED, 02:48:30 to 02:49:52, by his own hand:** the barbershop, five steps, 82 seconds, «Готово. Это был тест…», the letter came in Russian. His words:
 - 6931 (02:50): «карточка которую ты показываешь имеет картинку на которой нарисована кнопка а я её принял настоящую кнопку и пытался на неё нажимать … Просто в этой картинке подсказки убери чёрную кнопку и все будет нормально».
