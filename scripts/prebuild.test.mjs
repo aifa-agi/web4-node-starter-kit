@@ -86,6 +86,14 @@ await t('an update and a first installation take the same list without its proof
   assert.equal(p.apart, true); assert.ok(p.steps.length > 60 && p.left > 100); assert.deepEqual(p.steps.slice(0, WRITERS.length).map((s) => s.text), WRITERS.map((l) => `node ${l}`))
   assert.ok(p.steps.every((s) => !/\.test\.|--spoil/.test(s.text)))
 })
+await t('an element that names its own checks has them in the list, one that names none is read as before (1045)', async () => {
+  const dir = join(TMP, 'own-checks'), script = (more) => `export const WRITERS = ['w.mjs']\nexport const CHECKS = ['c.mjs']\n${more}`
+  for (const [name, more] of [['none', ''], ['some', "export const ownChecks = (root) => ({ checks: [root.endsWith('some') ? 'own/a.test.mjs' : 'another folder'] })\n"]]) {
+    mkdirSync(join(dir, name, 'scripts'), { recursive: true }); writeFileSync(join(dir, name, 'scripts/prebuild.mjs'), script(more))
+  }
+  assert.deepEqual(await stepLines(join(dir, 'none'), scripts.prebuild), ['node w.mjs', 'node c.mjs'])
+  assert.deepEqual(await stepLines(join(dir, 'some'), scripts.prebuild), ['node w.mjs', 'node c.mjs', 'node own/a.test.mjs'])
+})
 await t('no command is longer than Windows takes; the one line of all the checks, as 1.3.48 had it, is refused', () => {
   assert.deepEqual(longLines(scripts), []); assert.deepEqual(longLines({ prebuild: lines.join(' && ') }).map((x) => x.name), ['prebuild'])
   assert.deepEqual(longLines({ a: 'x'.repeat(8000), b: 'x'.repeat(8001) }), [{ name: 'b', length: 8001 }])
