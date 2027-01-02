@@ -12,7 +12,7 @@
 
 ## Substeps
 - **A. DONE 11:31, `ta9nq`, https://ta9nq.throughsongs.com answers 200.** The birth on the native starter v0.2.3, name «Text to Speech», part of the project, led by the core. Its words: `logs/1048/`.
-- **B. The old element** `b0df5` «Голос» goes: its plan copied to `data/services/b0df5/voice-archive/` first, then his own press in the window of deletion (the loss sheet: 2 commits, no code, no base, nobody calls it).
+- **B. DONE, his press, before 11:40.** The old element `b0df5` «Голос» goes: its plan copied to `data/services/b0df5/voice-archive/` first, then his own press in the window of deletion (the loss sheet: 2 commits, no code, no base, nobody calls it).
 - **C. The plan with no code** (ordered 11:35, `data/services/ta9nq/order-plan.md`), then his yes, then the build.
 
 ## Measured (elevenlabs.io, 2 January 2027, 11:30)
@@ -20,3 +20,5 @@ v4, v3 and Multilingual v2 cost the same, $0.08 for 1000 characters; v4 Turbo, v
 
 **7027 (11:29), can the build go without paying a plan:** answered yes. Everything but the sound on a stand-in of the service, no key; the comparison of the models on the free plan (10 000 characters of v4, v3, Multilingual v2 or 20 000 of the fast ones a month; not for commerce; the voices of the library are closed by the API, the Default voices ended on 31 December, so a voice made by a description, NOT tried by the API); the library for $1, the first month of Starter, until 12 January. The key is asked by the secure window when the sound is reached.
 The older plan and its notes: `logs/1048/voice-archive/` (the models read on 25 December, v4 has no speed, the History of the account keeps text and sound, the terms of territory).
+
+**The plan** (11:36, `data/services/ta9nq/plan.md`) assessed «partly». It corrects what the core told him: v4 Turbo and v3 Conversational are documented over a websocket only; the cheap model of the first version is Flash v2.5. The terms exclude a person in Russia or Belarus. Owed by the starter for the panel: a screen behind sign-in in `own/`, the link person → app, a name for each calling native.
