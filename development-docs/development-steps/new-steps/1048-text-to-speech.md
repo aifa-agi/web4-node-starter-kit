@@ -22,3 +22,5 @@ v4, v3 and Multilingual v2 cost the same, $0.08 for 1000 characters; v4 Turbo, v
 The older plan and its notes: `logs/1048/voice-archive/` (the models read on 25 December, v4 has no speed, the History of the account keeps text and sound, the terms of territory).
 
 **The plan** (11:36, `data/services/ta9nq/plan.md`) assessed «partly». It corrects what the core told him: v4 Turbo and v3 Conversational are documented over a websocket only; the cheap model of the first version is Flash v2.5. The terms exclude a person in Russia or Belarus. Owed by the starter for the panel: a screen behind sign-in in `own/`, the link person → app, a name for each calling native.
+
+**The screens of the panel, drawn** (2 January 2027): five stills of 390 px in the element's own tokens, no overflow at 320: no key, key alive, key refused, voice and model, spent. The names of voices and the sums are examples, the prices are the service's. `data/main-agent/screens/1048/panel/`. They wait for his yes; nothing is built.
