@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "do",
+    "id",
+    "ids",
+    "name",
+    "color",
+    "key",
+    "on",
+    "at",
+    "said",
+    "question"
+  ],
+  "properties": {
+    "do": {
+      "type": "string",
+      "enum": [
+        "add",
+        "rename",
+        "remove",
+        "color",
+        "chat",
+        "lock",
+        "switch",
+        "place",
+        "rule",
+        "ask"
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 30
+    },
+    "color": {
+      "type": "string",
+      "enum": [
+        "",
+        "red",
+        "orange",
+        "grey",
+        "blue",
+        "green",
+        "violet",
+        "yellow",
+        "pink",
+        "teal",
+        "brown",
+        "indigo",
+        "lime"
+      ]
+    },
+    "key": {
+      "type": "string",
+      "enum": [
+        "",
+        "gmailLabels",
+        "urgentNow",
+        "digest"
+      ]
+    },
+    "on": {
+      "type": "boolean"
+    },
+    "at": {
+      "type": "string"
+    },
+    "said": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "question": {
+      "type": "string",
+      "maxLength": 200
+    }
+  }
+}

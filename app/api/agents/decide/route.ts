@@ -6,7 +6,7 @@ import { ownElementOf } from "@/lib/node/own-agent"
 // or `{ ok: false, reason, until? }`: `limit` — the account's limit, until when; `busy`, `memory`, `failed` — again a little later; `walled`, `no-account` — this element thinks by a
 // run of its executor. The core chooses the model; nothing is executed here (`lib/agent-kit/decide-run.cjs`). 🔒 An element's key thinks only for itself, on its own account.
 export const dynamic = "force-dynamic"
-export const maxDuration = 120
+export const maxDuration = 180
 
 const HEADERS = { "Cache-Control": "no-store" }
 type Answer = Record<string, unknown> & { ok: boolean; reason?: string }

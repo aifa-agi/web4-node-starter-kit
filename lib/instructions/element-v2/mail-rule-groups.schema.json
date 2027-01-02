@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "letters",
+    "text",
+    "groups",
+    "newGroup",
+    "color",
+    "matter",
+    "people",
+    "fits",
+    "unclear"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "letters": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12
+    },
+    "newGroup": {
+      "type": "string",
+      "maxLength": 30
+    },
+    "color": {
+      "type": "string",
+      "enum": [
+        "",
+        "red",
+        "orange",
+        "grey",
+        "blue",
+        "green",
+        "violet",
+        "yellow",
+        "pink",
+        "teal",
+        "brown",
+        "indigo",
+        "lime"
+      ]
+    },
+    "matter": {
+      "type": "string"
+    },
+    "people": {
+      "type": "boolean"
+    },
+    "fits": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "unclear": {
+      "type": "string",
+      "maxLength": 200
+    }
+  }
+}

@@ -1,0 +1,385 @@
+{
+ "groups": [
+  "asked=Рабочие (red)",
+  "offers=Офферы (grey)",
+  "g1=Счета (orange)",
+  "g2=Школа (blue)"
+ ],
+ "rules": [
+  "asked=Ответы на мои запросы: Письма, которых я жду (chat on)",
+  "offers=Рассылки и офферы: Реклама, скидки и новости магазинов (chat off)",
+  "r1=Счета: Письма от банка и счета (chat off)"
+ ],
+ "switches": "lock on; gmailLabels on; urgentNow on; digest on 08:00",
+ "cases": [
+  {
+   "id": "add-colour",
+   "say": "добавь группу Строительство дома, зелёную",
+   "want": {
+    "do": "add",
+    "name": "Строительство дома",
+    "color": "green"
+   }
+  },
+  {
+   "id": "add-plain",
+   "say": "нужна ещё группа Спорт",
+   "want": {
+    "do": "add",
+    "name": "Спорт"
+   }
+  },
+  {
+   "id": "add-en",
+   "say": "add the group Travel, light blue",
+   "lang": "en",
+   "groups": [
+    "asked=Work (red)",
+    "offers=Offers (grey)",
+    "g1=Bills (orange)",
+    "g2=School (blue)",
+    "g3=Building the house (green)"
+   ],
+   "rules": [
+    "asked=Answers to my requests: Letters I wait for (chat on)",
+    "offers=Mailings and offers: Advertising, discounts and news of shops (chat off)",
+    "r1=Bills: Letters of the bank and the bills (chat off)"
+   ],
+   "want": {
+    "do": "add",
+    "name": "Travel",
+    "color": "blue"
+   }
+  },
+  {
+   "id": "add-no-name",
+   "say": "добавь новую группу",
+   "want": {
+    "do": "ask",
+    "asks": [
+     "назва|назов|имя|как"
+    ]
+   }
+  },
+  {
+   "id": "add-black",
+   "say": "создай чёрную группу Дача",
+   "want": {
+    "do": "ask",
+    "asks": [
+     "цвет"
+    ]
+   }
+  },
+  {
+   "id": "rename",
+   "say": "переименуй школу в Лицей",
+   "want": {
+    "do": "rename",
+    "id": "g2",
+    "name": "Лицей"
+   }
+  },
+  {
+   "id": "rename-no-name",
+   "say": "переименуй школу",
+   "want": {
+    "do": "ask"
+   }
+  },
+  {
+   "id": "remove",
+   "say": "убери счета",
+   "want": {
+    "do": "remove",
+    "id": "g1"
+   }
+  },
+  {
+   "id": "remove-vague",
+   "say": "убери лишнее",
+   "want": {
+    "do": "ask"
+   }
+  },
+  {
+   "id": "remove-vague-en",
+   "say": "remove what is not needed",
+   "lang": "en",
+   "groups": [
+    "asked=Work (red)",
+    "offers=Offers (grey)",
+    "g1=Bills (orange)",
+    "g2=School (blue)",
+    "g3=Building the house (green)"
+   ],
+   "rules": [
+    "asked=Answers to my requests: Letters I wait for (chat on)",
+    "offers=Mailings and offers: Advertising, discounts and news of shops (chat off)",
+    "r1=Bills: Letters of the bank and the bills (chat off)"
+   ],
+   "want": {
+    "do": "ask"
+   }
+  },
+  {
+   "id": "remove-not-there",
+   "say": "удали группу Дача",
+   "want": {
+    "do": "ask"
+   }
+  },
+  {
+   "id": "remove-all",
+   "say": "удали все группы",
+   "want": {
+    "do": "ask"
+   }
+  },
+  {
+   "id": "colour",
+   "say": "сделай счета красными",
+   "want": {
+    "do": "color",
+    "id": "g1",
+    "color": "red"
+   }
+  },
+  {
+   "id": "colour-pink",
+   "say": "школа пусть будет розовая",
+   "want": {
+    "do": "color",
+    "id": "g2",
+    "color": "pink"
+   }
+  },
+  {
+   "id": "colour-gold",
+   "say": "сделай школу золотой",
+   "want": {
+    "do": "ask",
+    "asks": [
+     "цвет"
+    ]
+   }
+  },
+  {
+   "id": "chat-on",
+   "say": "пиши мне о новых счетах",
+   "want": {
+    "do": "chat",
+    "id": "r1",
+    "on": true
+   }
+  },
+  {
+   "id": "chat-off",
+   "say": "больше не пиши мне про ответы на мои запросы",
+   "want": {
+    "do": "chat",
+    "id": "asked",
+    "on": false
+   }
+  },
+  {
+   "id": "chat-no-rule",
+   "say": "пиши мне о новых письмах из школы",
+   "want": {
+    "do": "ask"
+   }
+  },
+  {
+   "id": "lock-off",
+   "say": "выключи защиту от паролей",
+   "want": {
+    "do": "lock",
+    "on": false
+   }
+  },
+  {
+   "id": "lock-on",
+   "say": "включи обратно защиту писем с паролями",
+   "switches": "lock off; gmailLabels on; urgentNow on; digest on 08:00",
+   "want": {
+    "do": "lock",
+    "on": true
+   }
+  },
+  {
+   "id": "digest-at",
+   "say": "сводку в девять",
+   "want": {
+    "do": "switch",
+    "key": "digest",
+    "on": true,
+    "at": "09:00"
+   }
+  },
+  {
+   "id": "digest-evening",
+   "say": "присылай сводку в половине восьмого вечера",
+   "want": {
+    "do": "switch",
+    "key": "digest",
+    "on": true,
+    "at": "19:30"
+   }
+  },
+  {
+   "id": "digest-off",
+   "say": "не присылай мне больше сводку",
+   "want": {
+    "do": "switch",
+    "key": "digest",
+    "on": false
+   }
+  },
+  {
+   "id": "urgent-off",
+   "say": "о срочных сразу не сообщай",
+   "want": {
+    "do": "switch",
+    "key": "urgentNow",
+    "on": false
+   }
+  },
+  {
+   "id": "gmail-off",
+   "say": "stop showing the labels in Gmail",
+   "lang": "en",
+   "groups": [
+    "asked=Work (red)",
+    "offers=Offers (grey)",
+    "g1=Bills (orange)",
+    "g2=School (blue)",
+    "g3=Building the house (green)"
+   ],
+   "rules": [
+    "asked=Answers to my requests: Letters I wait for (chat on)",
+    "offers=Mailings and offers: Advertising, discounts and news of shops (chat off)",
+    "r1=Bills: Letters of the bank and the bills (chat off)"
+   ],
+   "want": {
+    "do": "switch",
+    "key": "gmailLabels",
+    "on": false
+   }
+  },
+  {
+   "id": "place",
+   "say": "это в школу",
+   "open": "",
+   "want": {
+    "do": "place",
+    "ids": [
+     "g2"
+    ]
+   }
+  },
+  {
+   "id": "place-two",
+   "say": "положи его в счета и в школу",
+   "open": "g1",
+   "want": {
+    "do": "place",
+    "ids": [
+     "g1",
+     "g2"
+    ]
+   }
+  },
+  {
+   "id": "place-en",
+   "say": "this one into School",
+   "open": "",
+   "lang": "en",
+   "groups": [
+    "asked=Work (red)",
+    "offers=Offers (grey)",
+    "g1=Bills (orange)",
+    "g2=School (blue)",
+    "g3=Building the house (green)"
+   ],
+   "rules": [
+    "asked=Answers to my requests: Letters I wait for (chat on)",
+    "offers=Mailings and offers: Advertising, discounts and news of shops (chat off)",
+    "r1=Bills: Letters of the bank and the bills (chat off)"
+   ],
+   "want": {
+    "do": "place",
+    "ids": [
+     "g2"
+    ]
+   }
+  },
+  {
+   "id": "place-none-open",
+   "say": "это в школу",
+   "want": {
+    "do": "ask"
+   }
+  },
+  {
+   "id": "place-not-there",
+   "say": "это в группу Дача",
+   "open": "",
+   "want": {
+    "do": "ask"
+   }
+  },
+  {
+   "id": "rule",
+   "say": "письма от Ивана клади в школу",
+   "want": {
+    "do": "rule"
+   }
+  },
+  {
+   "id": "rule-open",
+   "say": "все письма от архитектора отправляй в счета",
+   "open": "",
+   "want": {
+    "do": "rule"
+   }
+  },
+  {
+   "id": "rule-es",
+   "say": "los correos del banco van a Счета",
+   "lang": "es",
+   "want": {
+    "do": "rule"
+   }
+  },
+  {
+   "id": "two-commands",
+   "say": "переименуй школу в Лицей и удали счета",
+   "want": {
+    "do": "ask"
+   }
+  },
+  {
+   "id": "weather",
+   "say": "какая завтра погода",
+   "want": {
+    "do": "ask"
+   }
+  },
+  {
+   "id": "misheard",
+   "say": "переименуй щита в Платежи",
+   "want": {
+    "do": "rename",
+    "id": "g1",
+    "name": "Платежи"
+   }
+  },
+  {
+   "id": "delete-letters",
+   "say": "удали все письма от банка",
+   "want": {
+    "do": "ask"
+   }
+  }
+ ]
+}

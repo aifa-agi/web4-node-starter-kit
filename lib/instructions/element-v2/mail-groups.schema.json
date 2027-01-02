@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "groups"
+  ],
+  "properties": {
+    "groups": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "folder",
+          "words",
+          "senders"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "folder": {
+            "type": "string"
+          },
+          "words": {
+            "type": "string",
+            "maxLength": 90
+          },
+          "senders": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}

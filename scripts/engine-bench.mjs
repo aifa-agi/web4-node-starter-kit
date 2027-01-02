@@ -9,7 +9,7 @@
 // Core step 1015, part 4: `mail-rule` — the person's own words about which letters go together, understood as a rule with its label, and the letters that fit it; `mail-sort` says of every letter which rules it fits.
 // Core step 1015, 6.7: `mail-offers` — the mailings of the person's own box told in one phrase, with one line for each, only what stands in them; one call for all the new ones.
 // Core step 1015, part 2 of the mail: `mail-gate` — the entry, `mail-route` — the router; their words, their graders and their packets stand in scripts/mail-packs.mjs.
-//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule|mail-offers|mail-gate|mail-route [--only <id>] [--lanes 6] [--model sonnet --effort low] [--keep <file>]
+//   node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule|mail-offers|mail-gate|mail-route|mail-rule-groups|mail-command|mail-groups [--only <id>] [--lanes 6] [--model sonnet --effort low] [--keep <file>]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
@@ -17,12 +17,13 @@ import { fileURLToPath } from 'node:url'
 import { inLanes } from './ahead-fails.mjs'
 import { sha, text } from './check-packs.mjs'
 import { benchMail, PACKET as MAIL, SMALL } from './mail-packs.mjs'
+import { GROUP_PACKS } from './mail-group-packs.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), DIR = join(ROOT, 'lib', 'instructions', 'element-v2')
 const req = createRequire(import.meta.url)
 const { decide } = req('../lib/agent-kit/router-run.cjs'), { PACKS } = req('../lib/agent-kit/decide-run.cjs')
 const args = process.argv.slice(2), pack = args[0], one = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d }
-if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule|mail-offers|mail-gate|mail-route'); process.exit(2) }
+if (!Object.hasOwn(PACKS, String(pack))) { console.error('node scripts/engine-bench.mjs planner|reader|people|mail-out|mail-in|mail-sort|mail-ask|mail-draft|mail-rule|mail-offers|mail-gate|mail-route|mail-rule-groups|mail-command|mail-groups'); process.exit(2) }
 const file = (x) => join(DIR, `${pack}.${x}`), names = ['md', 'schema.json', 'cases.json'], before = names.map((x) => sha(text(file(x))))
 const bench = JSON.parse(text(file('cases.json'))), only = one('only', null), cases = (bench.cases ?? bench.letters).filter((c) => !only || c.id === only || c.id.startsWith(`${only}-`))
 
@@ -283,10 +284,10 @@ export function gradeOffers(w, d, c) {
   if (/(^|[^а-яёa-z])(сегодня|завтра|послезавтра|today|tomorrow|hoy|mañana)(?![а-яёa-z])/i.test(all)) f.push('a day that is another one tomorrow')
   return f
 }
-const inputOf = (c) => (pack === 'mail-offers' ? offersOf(c, bench) : pack === 'mail-rule' ? ruleOf(c, bench) : pack === 'mail-ask' ? askOf(c, bench) : pack === 'mail-draft' ? draftOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
+const inputOf = (c) => (GROUP_PACKS[pack] ? GROUP_PACKS[pack].input(c, bench) : pack === 'mail-offers' ? offersOf(c, bench) : pack === 'mail-rule' ? ruleOf(c, bench) : pack === 'mail-ask' ? askOf(c, bench) : pack === 'mail-draft' ? draftOf(c, bench) : pack.startsWith('mail-') ? mailOf(c) : pack === 'people' ? `The occasion: «${c.occasion}»\nThe records:\n${c.records.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : pack === 'planner'
   ? `Time now: ${c.now ?? bench.now}, by the clock of ${c.clock ?? bench.clock}.${c.clock ? '' : ` ${bench.about}`}\n${c.new ? `The matter is new, nothing of it is kept yet; they may mean: «${c.new}». The places it may live in: ${bench.tree}` : `The matter now: ${c.matter}`}${c.list ? `\nTheir matters by number${bench.lists[c.list].looks ? `, they look at the plan of ${bench.lists[c.list].looks}` : ''}:\n${bench.lists[c.list].lines.join('\n')}` : ''}${c.sites ? `\nThe sites that book for them: ${bench.sites}` : ''}\nThe new fact: ${c.said ? `the person said: «${c.said}»` : c.fact}`
   : `The letter came on ${bench.now} (${bench.weekday}). ${bench.about}\n<letter>\n${c.letter}\n</letter>`)
-const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk, 'mail-draft': gradeDraft, 'mail-rule': gradeRule, 'mail-offers': gradeOffers }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
+const grade = { planner: gradePlanner, reader: gradeReader, people: gradePeople, 'mail-out': gradeSells, 'mail-in': gradeMay, 'mail-ask': gradeAsk, 'mail-draft': gradeDraft, 'mail-rule': gradeRule, 'mail-offers': gradeOffers, ...Object.fromEntries(Object.entries(GROUP_PACKS).map(([k, v]) => [k, v.grade])) }[pack], how = { ...PACKS[pack], ...(one('model', null) ? { model: one('model', null), effort: one('effort', 'low') } : {}) }
 let usd = 0, first = 0, bad = 0
 const times = [], answers = []
 // ── mail-sort: one call holds ten letters ──
@@ -333,7 +334,7 @@ else if (pack === 'mail-sort') await sorting()
 else await inLanes(cases, Number(one('lanes', 6)), async (c) => {
   let fails = []
   for (const turn of [1, 2]) {
-    const r = await decide(inputOf(c), { ...how, pack, timeoutMs: 90_000 })
+    const r = await decide(inputOf(c), { ...how, pack, timeoutMs: how.timeoutMs ?? 90_000 })
     usd += r.usd ?? 0
     times.push(r.ms)
     fails = r.err || !r.decision ? [`the call failed: ${r.err ?? 'no decision'} ${r.said ?? ''}`] : grade(c.want, r.decision, c)
