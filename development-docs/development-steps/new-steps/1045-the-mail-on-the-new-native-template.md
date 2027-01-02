@@ -26,3 +26,7 @@
 ## Log
 - 02:12 the plan read whole · 02:17 his yes · 02:36 the birth began.
 - 02:51 the plan of `rxknt` assessed «partly» and approved by his «Разрешаю»; parts 1 and 2 given · 02:55 B1 `who` done in the clone of the starter, bc462b0: 18 samples of 18, four spoiled copies red · 03:00 the limit at 79 %: `rxknt` rests after part 1 until my word after 06:35.
+- 04:16 part 2 of `rxknt` done (8d05714, 548cd56) · 04:23 the four places written in the starter, eedcd7d.
+- 04:30 **the living proof** of B3 to B5 on a built server (a copy with one tool, an own refusal, a tick, an old address; keys made up): 14 of 14, each with its negative: no key, a spoiled key, the gate from outside, an unknown address, an address in the place of a common door refused by `npm run own`; two ticks a minute apart. B2, `own/checks.json`, is proven by its tests alone.
+- Found by the proof and mended, b78bef4: the check of the card sent to `npm run door:add`, which the native starter has not; `npm run own` writes the old addresses into the card itself. 0c7b3b5: the skill `add-a-tool` tells of the four places. Prebuild 42 of 42; 22 tests in four zones and the stand 44 of 44 on 0c7b3b5.
+- The release is written, `logs/1045/release-023.sh` (a branch of its own on GitHub, Linux and Windows, then the tag), and waits for his press.
