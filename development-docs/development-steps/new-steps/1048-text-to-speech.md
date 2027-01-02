@@ -17,3 +17,6 @@
 
 ## Measured (elevenlabs.io, 2 January 2027, 11:30)
 v4, v3 and Multilingual v2 cost the same, $0.08 for 1000 characters; v4 Turbo, v3 Conversational and Flash v2.5 $0.04. The older generations are NOT cheaper. Over 10 000 voices in the library, closed by the API to the free plan. The stress in Russian was compared by nobody yet.
+
+**7027 (11:29), can the build go without paying a plan:** answered yes. Everything but the sound on a stand-in of the service, no key; the comparison of the models on the free plan (10 000 characters of v4, v3, Multilingual v2 or 20 000 of the fast ones a month; not for commerce; the voices of the library are closed by the API, the Default voices ended on 31 December, so a voice made by a description, NOT tried by the API); the library for $1, the first month of Starter, until 12 January. The key is asked by the secure window when the sound is reached.
+The older plan and its notes: `logs/1048/voice-archive/` (the models read on 25 December, v4 has no speed, the History of the account keeps text and sound, the terms of territory).
