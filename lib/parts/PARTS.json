@@ -1081,7 +1081,7 @@
       "parts": [
         {
           "id": "tool-voice-input",
-          "version": "1.1.2"
+          "version": "1.1.3"
         }
       ],
       "scope": "any",
@@ -1247,7 +1247,7 @@
         "en": "Typed draft from words",
         "ru": "Типизированный черновик из слов"
       },
-      "version": "1.1.2",
+      "version": "1.1.3",
       "parts": [
         {
           "id": "voice-control",
@@ -1294,7 +1294,7 @@
         "lib/openai-key",
         "lib/usage-ledger.cjs"
       ],
-      "bodyHash": "db40bdad9630c81d"
+      "bodyHash": "a2322949f1231c24"
     },
     {
       "id": "tool-flow-view",
@@ -1437,11 +1437,11 @@
         },
         {
           "id": "tool-fact-draft",
-          "version": "1.1.2"
+          "version": "1.1.3"
         },
         {
           "id": "tool-socials-ai",
-          "version": "1.1.0"
+          "version": "1.1.1"
         },
         {
           "id": "tool-translations-dialog",
@@ -1670,7 +1670,7 @@
         "en": "Social links from a phrase",
         "ru": "Соцсети из фразы"
       },
-      "version": "1.1.0",
+      "version": "1.1.1",
       "parts": [
         {
           "id": "app-dialog",
@@ -1722,7 +1722,7 @@
         "lib/socials/catalogue",
         "lib/usage-ledger.cjs"
       ],
-      "bodyHash": "b1db887fbe7ff829"
+      "bodyHash": "6fb0a4d51b6723c4"
     },
     {
       "id": "tool-terminal-drawer",
@@ -1930,7 +1930,7 @@
         },
         {
           "id": "tool-voice-input",
-          "version": "1.1.2"
+          "version": "1.1.3"
         }
       ],
       "scope": "any",
@@ -2043,7 +2043,7 @@
         "en": "Voice input",
         "ru": "Голосовой ввод"
       },
-      "version": "1.1.2",
+      "version": "1.1.3",
       "parts": [],
       "scope": "any",
       "what": {
@@ -2094,7 +2094,7 @@
         "lib/usage-ledger.cjs",
         "lib/utils"
       ],
-      "bodyHash": "dc6aca4367a99359"
+      "bodyHash": "481be8a75a100515"
     },
     {
       "id": "tools-tab",
@@ -2167,7 +2167,7 @@
       "parts": [
         {
           "id": "tool-voice-input",
-          "version": "1.1.2"
+          "version": "1.1.3"
         }
       ],
       "scope": "any",

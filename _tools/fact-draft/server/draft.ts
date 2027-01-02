@@ -20,7 +20,11 @@ import { recordOk, recordRefusal } from "@/lib/usage-ledger.cjs"
 // полей, и ничего кроме. Текст от модели, попадающий в `eval`, — открытая дверь
 // на сервер с ключами; запрет назван в 81-8 и действует уже здесь.
 
-const MODEL = process.env.OPENAI_TEXT_MODEL ?? "gpt-4o-mini"
+// gpt-4o-mini goes away on 14 January 2027 (OpenAI's deprecations). Our default is told not to reason, a model the person chose gets no
+// such word (some refuse it), and no call names a temperature: the newer models answer it with 400.
+const DEFAULT_MODEL = "gpt-6-luna"
+const MODEL = process.env.OPENAI_TEXT_MODEL?.trim() || DEFAULT_MODEL
+const EFFORT = MODEL === DEFAULT_MODEL ? { reasoning_effort: "none" } : {}
 const MIN_WORDS = 3
 
 /** Название языка для модели: она пишет ответ на языке владельца. */
@@ -88,7 +92,7 @@ export async function draftFromWords(
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
       body: JSON.stringify({
         model: MODEL,
-        temperature: 0,
+        ...EFFORT,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: system },

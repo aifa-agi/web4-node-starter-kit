@@ -55,7 +55,8 @@ async function callModel(key: string, audio: File, language: string, model: stri
   const upstream = new FormData();
   upstream.append("file", audio, audio.name || "speech.webm");
   upstream.append("model", model);
-  upstream.append("language", language);
+  // gpt-transcribe takes `languages` in the place of `language` and never both (OpenAI, guides/speech-to-text, read 2 January 2027).
+  upstream.append(model === TRANSCRIBE_FALLBACK_MODEL ? "languages[]" : "language", language);
 
   // 726-0: the refusal is read by the node's ONE reader of OpenAI's errors (`lib/openai-error.cjs`, the list from OpenAI's guide) —
   // «no money», «a spend limit», «the key» and «slow down» ask the person for different actions; OpenAI's own words go to the log.

@@ -7,7 +7,7 @@ import { join } from "node:path"
 import { NextRequest, NextResponse } from "next/server"
 import { requireRoles } from "@/lib/auth/require-roles"
 import { openAiKey } from "@/lib/openai-key"
-import { textModelId } from "@/lib/openai-text-model"
+import { textModelEffort, textModelId } from "@/lib/openai-text-model"
 import { readOpenAiSdkError, logOpenAiError } from "@/lib/openai-error.cjs"
 import { recordOk, recordRefusal } from "@/lib/usage-ledger.cjs"
 import { readMenuMode } from "@/lib/node-menu-mode"
@@ -81,6 +81,7 @@ async function pickByModel(text: string, lang: string, list: Short[]): Promise<P
       // 722-7: один повтор, не больше 12 с. ✗ Замерено на узле владельца 2026-11-11: OpenAI ответил 429 (предел запросов), AI SDK по
       // умолчанию повторял с паузами, и поиск ждал 20,9 с, прежде чем отдать векторы.
       maxRetries: 1,
+      ...(textModelEffort() ? { providerOptions: { openai: { reasoningEffort: textModelEffort() as string } } } : {}),
       abortSignal: AbortSignal.timeout(12_000),
     })
     recordOk({ ...call, usage: totalUsage })

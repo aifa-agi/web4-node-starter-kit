@@ -142,7 +142,7 @@
       "parts": [
         {
           "id": "tool-voice-input",
-          "version": "1.1.2"
+          "version": "1.1.3"
         }
       ],
       "scope": "any",
@@ -226,7 +226,7 @@
       "id": "fact-draft",
       "entry": "client/fact-draft.client.tsx",
       "dir": "_tools/fact-draft",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "parts": [
         {
           "id": "voice-control",
@@ -446,7 +446,7 @@
       "id": "socials-ai",
       "entry": "client/socials-ai-dialog.client.tsx",
       "dir": "_tools/socials-ai",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "parts": [
         {
           "id": "app-dialog",
@@ -631,7 +631,7 @@
         },
         {
           "id": "tool-voice-input",
-          "version": "1.1.2"
+          "version": "1.1.3"
         }
       ],
       "scope": "any",
@@ -716,7 +716,7 @@
       "id": "voice-input",
       "entry": "client/voice-input.client.tsx",
       "dir": "_tools/voice-input",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "parts": [],
       "scope": "any",
       "needs": [

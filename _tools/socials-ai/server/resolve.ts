@@ -105,7 +105,11 @@ Rules that matter:
 - If you cannot recognise the network, return "name": "" and leave the rest empty.
 - These slugs have a drawn icon here, prefer them when they fit: ${KNOWN_KEYS}.`
 
-const MODEL = process.env.OPENAI_TEXT_MODEL ?? "gpt-4o-mini"
+// gpt-4o-mini goes away on 14 January 2027 (OpenAI's deprecations). Our default is told not to reason, a model the person chose gets no
+// such word (some refuse it), and no call names a temperature: the newer models answer it with 400.
+const DEFAULT_MODEL = "gpt-6-luna"
+const MODEL = process.env.OPENAI_TEXT_MODEL?.trim() || DEFAULT_MODEL
+const EFFORT = MODEL === DEFAULT_MODEL ? { reasoning_effort: "none" } : {}
 
 /** Название языка для модели: она пишет подсказку на языке владельца. */
 function languageName(lang: string): string {
@@ -139,6 +143,7 @@ export async function resolveSocial(phrase: string, lang: string): Promise<Socia
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
       body: JSON.stringify({
         model: MODEL,
+        ...EFFORT,
         response_format: { type: "json_object" },
         messages: [
           {
