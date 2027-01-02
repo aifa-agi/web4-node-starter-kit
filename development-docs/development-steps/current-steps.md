@@ -20,6 +20,7 @@ The steps: `new-steps/1043-the-number-of-the-hq-and-two-roads-of-the-browser.md`
 **04:12, HE SIGNED IN TO ANOTHER CLAUDE ACCOUNT HIMSELF; work goes on** (`npm run where` for the limit: 33 % of five hours at 04:09, the reset at 06:00).
 - **THE PLAN OF THE BRIDGE IS READY** (`data/services/kub97/1043/plan-bridge.md`), assessed «yes». Four screens drawn (`logs/1043/bridge-1.png`, by `bridge-still.mjs`; rendered with `qlmanage`, no second Chrome), sent in 6976, 6977; the question «строю первую часть?» is a card. WAITS FOR HIS «да» → `npm run plan -- approve kub97 --said "…"`, then part 1. Before part 1: `momentOf` and `dayAround` must count by the person's zone. The core owes: `site` in the pack `planner` (then the pack `wish` is not needed), the desk `browser` in the router with its bench; the build is asked apart. Told him: a weekly matter cannot have one day moved yet.
 - **HIS WALK:** 04:08 connected anew with the new account (chrome `748f146a`): the list, the house (did not come forward: `focus` not-found at 04:08:50, ok at 04:09:09) and the second page went well, the list again at 04:09:45; the restaurant was not opened by 04:10:52. My watcher goes on.
+- **`rxknt` (the mail) was woken at 04:12 with part 2.** `e7xco` gets its task and a deploy only when he does not walk.
 - For `e7xco`, its next task: Haiku called `list_connected_browsers` with an extra field `query`, was refused and said "done"; the second run caught it at 04:05 (`l-8540d519`).
 
 **NOW, in this order:**
