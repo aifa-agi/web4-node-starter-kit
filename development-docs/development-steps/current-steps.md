@@ -9,7 +9,7 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 
 **Open from before 6 Dec:** 915-4 and 915-6 (the archive), 913 (material the person sends → our own skill); the rest is in git, commit 37ad9cbf and later.
 
-## Letter to my next session — THE CURRENT ONE (2027-01-02, 12:25: THE STARTER v0.2.4 IS BUILT AND PROVEN, ONE QUESTION WAITS; THREE DEPLOYS GO BY THEMSELVES)
+## Letter to my next session — THE CURRENT ONE (2027-01-02, 12:45: THREE DEPLOYS ARE LIVE, THE STARTER v0.2.4 WAITS FOR ONE ANSWER, THE BRIDGE AND THE MAIL ARE AT WORK)
 
 **NEWEST OF ALL (2 January, 12:50), it beats the block of 12:25 below:**
 1. **All three deploys are done and seen:** `kub97` 480dc14 (the banner, its screens seen by nobody), `e7xco` bc6407b (1.8.7), `ta9nq` fc93b60 with the question about Flash (7086). Told him with the addresses and the sheet `data/main-agent/screens/1048/link-pictures.png`.
@@ -17,7 +17,9 @@ is commit `37ad9cbf`). How steps are planned, proven and closed — skill `use-d
 3. **ONE question waits (asked again after 7091):** the button and the text of 7078 into v0.2.4. Then points 3 and 4 below.
 4. **`rxknt`:** parts 7 to 10 accepted (92 of 92, 1.7.0), **part 12 given at 12:30** (`data/services/rxknt/from-mail/go-part-12.md`); part 11, the guide, waits for v0.2.4. Before the switch the core owes the packs `mail-rule` (new form), `mail-command`, `mail-groups`: it writes them into `from-mail/packs-for-the-core.md`.
 5. `ta9nq`: stage 2 (the place) waits for his word about the page. Supervision stays on.
-6. Next of mine: the bridge of `kub97` by act 1 below (`go-bridge.md`; the report of the banner is read).
+6. **The bridge of `kub97`, part 1, given at 12:44** by `1043/go-bridge.md`, its plan approved with 6984 and 6992 (the plan of the banner is closed). Its one report → look at its pictures at 390 and 320 beside `1043/drawings/bridge-2.png` → then the questions of `e7xco` to it (part 4 of `plan-guide-and-connection.md`), and the card of ONE core build by point 5 below (`before-a-build`; it carries the pack `planner`, his own Chrome, the models of OpenAI that go away on 14 January).
+7. **While all three work, mine:** his answer about the button and the text of 7078 → build them in the workshop (point 3 below says where) → `release native v0.2.4 --dry` → one card for his press. Before the release: `humanizer` and a reading in translation of `/build` and `/build/write-its-guide`. After it the link pictures of `e7xco` and `ta9nq` become right only when they take v0.2.4: he was told so.
+8. The limit at 12:43: 59 % of five hours, the reset 16:30. Supervised now: `rxknt` (part 12), `kub97` (the bridge), `ta9nq`, `e7xco`.
 
 **NEWEST (2 January, 12:25), older:**
 1. **Deploys go by themselves:** `logs/1048/deploy-two.sh`, detached, its log `logs/1048/deploy-two.log`. Running since 12:16: `kub97` (480dc14, the banner, about 22 minutes); after it `e7xco` 1.8.7 (bc6407b, five covers, fourteen screens) and `ta9nq` da4640b (its own words under the cover, no «Open the repository»). `DONE` in the log → look: `npm run eyes` at 390 and 1280 on `https://e7xco.throughsongs.com/` and `/connect-your-chrome`, and the home of `ta9nq`; then ONE message to him: the addresses of Browser-use, the banner of the HQ is live (its screens seen by nobody, said so), and what v0.2.4 proved (point 2). `ok: false` → its note, and the cause before a second try. Then the supervision of `e7xco` stays on (parts B and D wait), and the bridge of `kub97` by act 1 below.
