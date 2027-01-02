@@ -11,9 +11,9 @@
 | The sound file | the machine makes it, the person hears it | the answer of the tool |
 
 ## Substeps
-- **A. The birth** on the native starter v0.2.3, name «Text to Speech», part of the project, led by the core. Its words: `logs/1048/`.
+- **A. DONE 11:31, `ta9nq`, https://ta9nq.throughsongs.com answers 200.** The birth on the native starter v0.2.3, name «Text to Speech», part of the project, led by the core. Its words: `logs/1048/`.
 - **B. The old element** `b0df5` «Голос» goes: its plan copied to `data/services/b0df5/voice-archive/` first, then his own press in the window of deletion (the loss sheet: 2 commits, no code, no base, nobody calls it).
-- **C. The plan with no code**, then his yes, then the build.
+- **C. The plan with no code** (ordered 11:35, `data/services/ta9nq/order-plan.md`), then his yes, then the build.
 
 ## Measured (elevenlabs.io, 2 January 2027, 11:30)
 v4, v3 and Multilingual v2 cost the same, $0.08 for 1000 characters; v4 Turbo, v3 Conversational and Flash v2.5 $0.04. The older generations are NOT cheaper. Over 10 000 voices in the library, closed by the API to the free plan. The stress in Russian was compared by nobody yet.
