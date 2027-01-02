@@ -392,6 +392,51 @@
           "why": "the start of the lock: the router of a person's own mailbox, five living letters in one call, thirteen fields of each and the matter it belongs to; of 167 letters with no matter none is given one for sure (step 1015, part 2 of the mail)"
         }
       ]
+    },
+    "mail-rule-groups.md": {
+      "ceiling": 4096,
+      "schema": "mail-rule-groups.schema.json",
+      "receipt": "mail-rule-groups.receipt.json",
+      "sets": {
+        "mail-rule-groups.cases.json": 26
+      },
+      "ratchet": [
+        {
+          "at": "2027-01-02",
+          "bytes": 3697,
+          "why": "the start of the lock: the person's words become a rule that leads to groups or to a matter, and a group nobody named is never chosen for them (step 1045)"
+        }
+      ]
+    },
+    "mail-command.md": {
+      "ceiling": 3328,
+      "schema": "mail-command.schema.json",
+      "receipt": "mail-command.receipt.json",
+      "sets": {
+        "mail-command.cases.json": 39
+      },
+      "ratchet": [
+        {
+          "at": "2027-01-02",
+          "bytes": 2891,
+          "why": "the start of the lock: one phrase about the groups and the switches becomes one command, and what is removed is never guessed (step 1045)"
+        }
+      ]
+    },
+    "mail-groups.md": {
+      "ceiling": 2304,
+      "schema": "mail-groups.schema.json",
+      "receipt": "mail-groups.receipt.json",
+      "sets": {
+        "mail-groups.cases.json": 10
+      },
+      "ratchet": [
+        {
+          "at": "2027-01-02",
+          "bytes": 2048,
+          "why": "the start of the lock: the groups found in the senders of 200 letters, five letters at least, no name out of a stranger's subject (step 1045)"
+        }
+      ]
     }
   },
   "_texts": "993-8 (Roma 3411: «чтобы теперь инструкции не раздавались»): every other text a model reads at a start, held without a bench — a ceiling, a ratchet of bytes and of history lines (dates, message and step numbers, the owner's name, tombstones); both only go down, a step up is a raise with the decider's words. Paths from the core's root.",

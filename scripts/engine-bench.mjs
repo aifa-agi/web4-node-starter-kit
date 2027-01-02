@@ -337,7 +337,7 @@ else await inLanes(cases, Number(one('lanes', 6)), async (c) => {
     const r = await decide(inputOf(c), { ...how, pack, timeoutMs: how.timeoutMs ?? 90_000 })
     usd += r.usd ?? 0
     times.push(r.ms)
-    fails = r.err || !r.decision ? [`the call failed: ${r.err ?? 'no decision'} ${r.said ?? ''}`] : grade(c.want, r.decision, c)
+    fails = r.err || !r.decision ? [`the call failed: ${r.err ?? 'no decision'} ${r.said ?? ''}`] : grade(c.want, r.decision, c, bench)
     if (!fails.length && r.decision) answers.push({ id: c.id, turn, decision: r.decision }) // --keep: what the head really said, for whoever proves their own code on it with no model
     if (!fails.length) { if (turn === 1) first += 1; console.log(`${turn === 1 ? '✓' : '✓ at the second try'} ${c.id} ${(r.ms / 1000).toFixed(1)}s`); return }
     console.log(`✗ ${c.id} (${turn}) ${(r.ms / 1000).toFixed(1)}s — ${fails.join('; ')}\n    ${JSON.stringify(r.decision).slice(0, 700)}`)

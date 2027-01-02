@@ -8,7 +8,7 @@ const low = (s) => String(s ?? '').trim().toLowerCase().replaceAll('ё', 'е')
 const same = (a, b) => [...(a ?? [])].sort().join() === [...(b ?? [])].sort().join()
 const full = (v) => Boolean(Array.isArray(v) ? v.length : typeof v === 'string' ? v.trim() : v)
 /** Words in the language that was asked: Cyrillic for Russian alone. Names and quoted words are theirs, so only the whole absence of Russian is a fault there. */
-const wrongLanguage = (t, lang) => (lang === 'ru' ? !/[а-яё]/i.test(t) : /[а-яё]/i.test(t.replace(/[«"“].*?[»"”]/g, '')))
+const wrongLanguage = (t, lang, names = []) => (lang === 'ru' ? !/[а-яё]/i.test(t) : /[а-яё]/i.test(names.reduce((x, n) => x.replaceAll(n, ''), t.replace(/[«"“].*?[»"”]/g, ''))))
 
 const ruleWords = (x) => `name «${x.name}»; letters «${x.letters}»; text «${x.text}»${x.groups?.length ? `; groups ${x.groups.join(', ')}` : ''}${x.newGroup ? `; new group «${x.newGroup}»${x.color ? `, ${x.color}` : ''}` : ''}${x.matter ? `; matter ${x.matter}` : ''}`
 export function ruleGroupsOf(c, b) {
@@ -45,7 +45,9 @@ export function gradeRuleGroups(w, d, c) {
 export const commandOf = (c, b) => [`Answer in: ${LANGUAGE[c.lang ?? 'ru']}`, `Groups: ${(c.groups ?? b.groups).join('; ')}`, `Rules: ${(c.rules ?? b.rules).join('; ')}`, `Switches: ${c.switches ?? b.switches}`,
   ...(c.open === undefined ? [] : [`Letter open: yes, in ${c.open || 'none'}`]), `They say: ${c.say}`].join('\n')
 /** Every field that the command does not need must be empty: code does what stands in it. `want` names the filled ones; a list of names means any of them. */
-export function gradeCommand(w, d, c) {
+/** The names of the groups on the line: a group called «Счета» keeps its name inside a Spanish answer. */
+const GROUP_NAMES = (c, b) => (c.groups ?? b?.groups ?? []).map((g) => g.replace(/^\S+?=/, '').replace(/ \([a-z]+\)$/, ''))
+export function gradeCommand(w, d, c, b) {
   const f = [], any = (v) => (Array.isArray(v) ? v : [v]).map(low)
   if (d.do !== w.do) return [`do ${d.do}${d.id ? ` ${d.id}` : ''}${d.question ? `: ${d.question}` : ''}`]
   for (const k of ['id', 'color', 'key', 'at']) if (d[k] !== (w[k] ?? '')) f.push(`${k} ${d[k]}`)
@@ -55,7 +57,7 @@ export function gradeCommand(w, d, c) {
   if (w.do === 'ask' ? !full(d.question) : full(d.question)) f.push(`question «${d.question}»`)
   for (const re of w.asks ?? []) if (!has(re, d.question)) f.push(`does not ask ${re}: ${d.question}`)
   if (!full(d.said)) f.push('said nothing')
-  if (wrongLanguage(`${d.question || d.said}`, c.lang ?? 'ru')) f.push(`another language: ${d.question || d.said}`)
+  if (wrongLanguage(`${d.question || d.said}`, c.lang ?? 'ru', GROUP_NAMES(c, b))) f.push(`another language: ${d.question || d.said}`)
   return f
 }
 

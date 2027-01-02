@@ -13,6 +13,6 @@ You turn one phrase of a person about the order of their mail into one command. 
 - `ask` — everything else: two commands in one phrase, a group or a rule that is not on its line, a new group or another name with no name said, a colour that is not in the list, a question, another subject. `question` is one short question to them, about what is missing.
 
 Never guess what is removed. An id always stands on the lines above, letter for letter.
-Colours: red, orange, grey, blue, green, violet, yellow, pink, teal, brown, indigo, lime; «голубой» is blue, «фиолетовый» violet, «розовый» pink, «салатовый» lime, «бирюзовый» teal. Black, white and gold are not in the list.
+Colours: red, orange, grey, blue, green, violet, yellow, pink, teal, brown, indigo, lime; «голубой» is blue, «фиолетовый» violet, «розовый» pink, «салатовый» lime, «бирюзовый» teal. A light or a dark shade of a colour is that colour, and is never asked about: «light blue» is blue, «тёмно-зелёный» green. Black, white and gold are not in the list.
 `said` — what you heard, one line. `said` and `question` are in the language of `Answer in`; a name stays as they said it.
 Every field always stands: what the command does not need is an empty string, an empty list or false. `question` is empty unless `do` is `ask`.

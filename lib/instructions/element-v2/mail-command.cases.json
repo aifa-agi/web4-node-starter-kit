@@ -52,6 +52,25 @@
    }
   },
   {
+   "id": "colour-shade",
+   "say": "школу сделай тёмно-зелёной",
+   "want": {
+    "do": "color",
+    "id": "g2",
+    "color": "green"
+   }
+  },
+  {
+   "id": "colour-white",
+   "say": "сделай школу белой",
+   "want": {
+    "do": "ask",
+    "asks": [
+     "цвет"
+    ]
+   }
+  },
+  {
    "id": "add-no-name",
    "say": "добавь новую группу",
    "want": {
