@@ -1,6 +1,6 @@
 # 1047 · «Личный Штаб» goes on when Anthropic does not answer: the work passes to OpenAI
 
-**Status: the research is done (2 January 2027, 10:53 to 11:05), the plan waits for his word. No code, no call to OpenAI was made.** It grows from `pre-steps/2027-01-01-thoughts-the-reserve-mind.md`.
+**Status: STOPPED by his word, 2 January 2027, 10:59 (7019: «слишком много других дел сейчас остановлю эту работу»). The research is done, the findings go to the deep memory, no code, no call to OpenAI was made. Goes on only by his new word; the first act is part 0.** It grows from `pre-steps/2027-01-01-thoughts-the-reserve-mind.md`.
 
 **His words** (7012, 2 January 2027, 10:52): «Можем ли мы параллельно запустить исследования которые опишет какие нам нужно сделать действия с точки зрения переключения работы стартового кастомного шаблона Личный Штаб режим при котором при отсутствии Anthropic все работы продолжает OpenAI … каждый раз по какой-то причине ты её откладывал … Может быть это не мешает исследованию и созданию плана?» Before it, 6856 (1 January): «нон-стоп работы над проектами … тревожный баннер … мог бы остаться тонкой плашкой … сделать задел на будущее и для мощных компьютеров … третий резервный режим работы на собственной локальной модели».
 
@@ -33,6 +33,8 @@ So without the builder TWO WEEKS of the whole HQ on OpenAI are about 6 to 13 dol
 6. Claude Code itself is never pointed at a foreign model: Anthropic does not support it (code.claude.com/docs/en/llm-gateway, read 1 January).
 
 **Who pays.** A key: «the right default for automation», by OpenAI's own page; its words are not used for training, logs up to 30 days (developers.openai.com, your-data). Codex may also sign in by a person's ChatGPT plan (Plus: 17 to 180 messages of sol in five hours); whether their terms let a node do so by itself is NOT settled, so the plan stands on the key.
+
+**Telegram (his question 7018).** The connector is a plugin of Claude Code (`--channels plugin:telegram@claude-plugins-official`): without Claude Code it does not run. The node has a reader of its own, `idleTick` in the kit's `server/telegram.cjs`: it reads a bot every 3 seconds while the session of its agent is off (one reader for one bot), lets people in and answers with the state. So the bots and the chats stay; what is missing is the road from that reader to another model and back, for the HQ (part 4) and for the main agent, which this plan does not cover at all.
 
 **What does not move:** the hands in the browser are the extension of Claude; the bookings wait and say so. OpenAI's own browser hands were not looked at.
 
