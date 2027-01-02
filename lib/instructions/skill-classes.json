@@ -902,6 +902,12 @@
    "since": "1038-10",
    "note": "a native of the new tree: how the pages of the guide are written, two portraits, so and not so"
   },
+  "grow-with-the-architect": {
+   "class": "element",
+   "only": "native",
+   "since": "1048",
+   "note": "a native of the new tree: the order of the work with the architect, the home page first, then the place, the screens, the cases"
+  },
   "write-the-guide": {
    "class": "element",
    "only": "native",
